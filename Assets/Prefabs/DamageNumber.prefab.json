@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "name": "DamageNumber",
+  "objects": [
+    {
+      "id": "dmgnumber00001",
+      "name": "DamageNumber",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "TextMeshPro",
+          "data": {
+            "text": "0",
+            "fontSize": 6.5,
+            "fontStyle": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rectSize": [
+              4,
+              1
+            ],
+            "pivot": [
+              0.5,
+              0.5
+            ],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "sortingOrder": 30
+          },
+          "enabled": true
+        },
+        {
+          "type": "DamageNumber",
+          "data": {
+            "lifetime": 0.75,
+            "rise": 2.2,
+            "critScale": 1.45
+          },
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

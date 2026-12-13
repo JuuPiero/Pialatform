@@ -404,7 +404,8 @@
         {
           "type": "PlayerInputSource",
           "data": {
-            "actions": "8cdac357c910a96705bbb692f36fa3bb"
+            "actions": "8cdac357c910a96705bbb692f36fa3bb",
+            "replay": ""
           },
           "enabled": true
         },
@@ -413,7 +414,24 @@
           "data": {
             "hitShake": 0.25,
             "hurtShake": 0.6,
-            "killShake": 0.5
+            "numberHeight": 1.7,
+            "killShake": 0.5,
+            "hitSparks": {
+              "go": "fxsparks000001",
+              "type": "ParticleSystem",
+              "index": 0
+            },
+            "dust": {
+              "go": "fxdust00000001",
+              "type": "ParticleSystem",
+              "index": 0
+            },
+            "damageNumberPrefab": "d75cf7c7ebec16c2a9c2b6701cf393aa",
+            "sparkCount": 7,
+            "landDustSpeed": 9,
+            "damageColor": [1, 0.95, 0.85, 1],
+            "critColor": [1, 0.75, 0.2, 1],
+            "hurtColor": [1, 0.35, 0.35, 1]
           },
           "enabled": true
         },
@@ -486,6 +504,3730 @@
               "index": 0
             },
             "seed": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fxsparks000001",
+      "name": "Hit Sparks",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "ParticleSystem",
+          "data": {
+            "main": {
+              "duration": 1,
+              "loop": false,
+              "prewarm": false,
+              "startDelay": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startLifetime": {
+                "mode": "TwoConstants",
+                "constantMin": 0.15,
+                "constantMax": 0.32,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSpeed": {
+                "mode": "TwoConstants",
+                "constantMin": 5,
+                "constantMax": 12,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSize3D": false,
+              "startSize": {
+                "mode": "TwoConstants",
+                "constantMin": 0.07,
+                "constantMax": 0.15,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSizeY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSizeZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotation3D": false,
+              "startRotationX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotationY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotation": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "flipRotation": 0,
+              "startColor": {
+                "mode": "TwoColors",
+                "colorMin": [1, 0.95, 0.7, 1],
+                "colorMax": [1, 0.6, 0.2, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "gravityModifier": {
+                "mode": "Constant",
+                "constantMin": 1.2,
+                "constantMax": 1.2,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "simulationSpace": "World",
+              "simulationSpeed": 1,
+              "deltaTime": "Scaled",
+              "scalingMode": "Local",
+              "playOnAwake": false,
+              "maxParticles": 200,
+              "stopAction": "None"
+            },
+            "emission": {
+              "enabled": false,
+              "rateOverTime": {
+                "mode": "Constant",
+                "constantMin": 10,
+                "constantMax": 10,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "rateOverDistance": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "bursts": []
+            },
+            "shape": {
+              "enabled": true,
+              "shapeType": "Circle",
+              "angle": 25,
+              "radius": 0.08,
+              "donutRadius": 0.2,
+              "radiusThickness": 1,
+              "arc": 360,
+              "arcMode": "Random",
+              "arcSpread": 0,
+              "arcSpeed": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "length": 5,
+              "boxThickness": [0, 0, 0],
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1],
+              "alignToDirection": false,
+              "randomDirectionAmount": 0,
+              "sphericalDirectionAmount": 0,
+              "randomPositionAmount": 0
+            },
+            "velocityOverLifetime": {
+              "enabled": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "orbitalX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalZ": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetZ": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "radial": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "speedModifier": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "limitVelocityOverLifetime": {
+              "enabled": false,
+              "separateAxes": false,
+              "limit": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "limitY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "limitZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "dampen": 1,
+              "drag": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "multiplyDragByParticleSize": true,
+              "multiplyDragByParticleVelocity": true
+            },
+            "inheritVelocity": {
+              "enabled": false,
+              "mode": "Initial",
+              "curve": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "lifetimeByEmitterSpeed": {
+              "enabled": false,
+              "curve": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 1,
+                      "inTangent": 0,
+                      "outTangent": -1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 0,
+                      "inTangent": -1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "forceOverLifetime": {
+              "enabled": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "randomized": false
+            },
+            "colorOverLifetime": {
+              "enabled": true,
+              "color": {
+                "mode": "Gradient",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 0.5, 0.2, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 0.6
+                    },
+                    {
+                      "alpha": 0,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              }
+            },
+            "colorBySpeed": {
+              "enabled": false,
+              "color": {
+                "mode": "Gradient",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "range": [0, 1]
+            },
+            "sizeOverLifetime": {
+              "enabled": true,
+              "separateAxes": false,
+              "size": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 1,
+                      "inTangent": 0,
+                      "outTangent": -0.8,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 0.2,
+                      "inTangent": -0.8,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "sizeBySpeed": {
+              "enabled": false,
+              "separateAxes": false,
+              "size": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "rotationOverLifetime": {
+              "enabled": false,
+              "separateAxes": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0.785398,
+                "constantMax": 0.785398,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "rotationBySpeed": {
+              "enabled": false,
+              "separateAxes": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0.785398,
+                "constantMax": 0.785398,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "externalForces": {
+              "enabled": false,
+              "multiplierCurve": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "influenceFilter": "LayerMask",
+              "influenceMask": -1,
+              "influenceList": []
+            },
+            "noise": {
+              "enabled": false,
+              "separateAxes": false,
+              "strength": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "strengthY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "strengthZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "frequency": 0.5,
+              "scrollSpeed": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "damping": true,
+              "octaveCount": 1,
+              "octaveMultiplier": 0.5,
+              "octaveScale": 2,
+              "quality": "High",
+              "positionAmount": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "rotationAmount": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "sizeAmount": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "collision": {
+              "enabled": false,
+              "type": "Planes",
+              "mode": "Collision3D",
+              "collidesWith": -1,
+              "quality": "High",
+              "planes": [],
+              "dampen": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "bounce": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "lifetimeLoss": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "minKillSpeed": 0,
+              "maxKillSpeed": 10000,
+              "radiusScale": 1,
+              "sendCollisionMessages": false
+            },
+            "trigger": {
+              "enabled": false,
+              "colliders": [],
+              "inside": "Kill",
+              "outside": "Ignore",
+              "enter": "Ignore",
+              "exit": "Ignore",
+              "radiusScale": 1
+            },
+            "subEmitters": {
+              "enabled": false,
+              "subEmitters": []
+            },
+            "textureSheetAnimation": {
+              "enabled": false,
+              "mode": "Grid",
+              "numTilesX": 1,
+              "numTilesY": 1,
+              "animation": "WholeSheet",
+              "rowMode": "Custom",
+              "rowIndex": 0,
+              "timeMode": "Lifetime",
+              "fps": 30,
+              "speedRange": [0, 1],
+              "frameOverTime": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startFrame": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "cycleCount": 1,
+              "sprites": []
+            },
+            "lights": {
+              "enabled": false,
+              "ratio": 0,
+              "useRandomDistribution": true,
+              "light": null,
+              "useParticleColor": true,
+              "sizeAffectsRange": true,
+              "alphaAffectsIntensity": true,
+              "range": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "intensity": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "maxLights": 20
+            },
+            "trails": {
+              "enabled": false,
+              "mode": "PerParticle",
+              "ratio": 1,
+              "lifetime": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "minVertexDistance": 0.2,
+              "worldSpace": false,
+              "dieWithParticles": true,
+              "textureMode": "Stretch",
+              "sizeAffectsWidth": true,
+              "sizeAffectsLifetime": false,
+              "inheritParticleColor": true,
+              "colorOverLifetime": {
+                "mode": "Color",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "widthOverTrail": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "colorOverTrail": {
+                "mode": "Color",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "ribbonCount": 1
+            },
+            "customData": {
+              "enabled": false,
+              "custom1": {
+                "mode": "Disabled",
+                "vectorComponentCount": 4,
+                "x": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "y": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "z": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "w": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "color": {
+                  "mode": "Color",
+                  "colorMin": [1, 1, 1, 1],
+                  "colorMax": [1, 1, 1, 1],
+                  "gradientMin": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  },
+                  "gradientMax": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  }
+                }
+              },
+              "custom2": {
+                "mode": "Disabled",
+                "vectorComponentCount": 4,
+                "x": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "y": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "z": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "w": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "color": {
+                  "mode": "Color",
+                  "colorMin": [1, 1, 1, 1],
+                  "colorMax": [1, 1, 1, 1],
+                  "gradientMin": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  },
+                  "gradientMax": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  }
+                }
+              }
+            },
+            "useAutoRandomSeed": true,
+            "randomSeed": 0
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParticleSystemRenderer",
+          "data": {
+            "renderMode": "Stretch",
+            "cameraVelocityScale": 0,
+            "velocityScale": 0.035,
+            "lengthScale": 1,
+            "mesh": "builtin:Cube",
+            "normalDirection": 1,
+            "sharedMaterial": "builtin:Default-ParticleSystem",
+            "trailMaterial": null,
+            "sortMode": "None",
+            "sortingFudge": 0,
+            "minParticleSize": 0,
+            "maxParticleSize": 0.5,
+            "alignment": "View",
+            "flip": [0, 0, 0],
+            "allowRoll": true,
+            "pivot": [0, 0, 0],
+            "maskInteraction": "None",
+            "sortingLayerID": 0,
+            "sortingOrder": 20,
+            "texture": "",
+            "blendMode": "Additive"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fxdust00000001",
+      "name": "Dust",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "ParticleSystem",
+          "data": {
+            "main": {
+              "duration": 1,
+              "loop": false,
+              "prewarm": false,
+              "startDelay": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startLifetime": {
+                "mode": "TwoConstants",
+                "constantMin": 0.3,
+                "constantMax": 0.55,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSpeed": {
+                "mode": "TwoConstants",
+                "constantMin": 0.6,
+                "constantMax": 2.2,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSize3D": false,
+              "startSize": {
+                "mode": "TwoConstants",
+                "constantMin": 0.18,
+                "constantMax": 0.38,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSizeY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startSizeZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotation3D": false,
+              "startRotationX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotationY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startRotation": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "flipRotation": 0,
+              "startColor": {
+                "mode": "TwoColors",
+                "colorMin": [0.78, 0.7, 0.6, 0.7],
+                "colorMax": [0.62, 0.55, 0.48, 0.55],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "gravityModifier": {
+                "mode": "Constant",
+                "constantMin": -0.05,
+                "constantMax": -0.05,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "simulationSpace": "World",
+              "simulationSpeed": 1,
+              "deltaTime": "Scaled",
+              "scalingMode": "Local",
+              "playOnAwake": false,
+              "maxParticles": 150,
+              "stopAction": "None"
+            },
+            "emission": {
+              "enabled": false,
+              "rateOverTime": {
+                "mode": "Constant",
+                "constantMin": 10,
+                "constantMax": 10,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "rateOverDistance": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "bursts": []
+            },
+            "shape": {
+              "enabled": true,
+              "shapeType": "Circle",
+              "angle": 25,
+              "radius": 0.3,
+              "donutRadius": 0.2,
+              "radiusThickness": 1,
+              "arc": 180,
+              "arcMode": "Random",
+              "arcSpread": 0,
+              "arcSpeed": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "length": 5,
+              "boxThickness": [0, 0, 0],
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1],
+              "alignToDirection": false,
+              "randomDirectionAmount": 0,
+              "sphericalDirectionAmount": 0,
+              "randomPositionAmount": 0
+            },
+            "velocityOverLifetime": {
+              "enabled": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "orbitalX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalZ": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetX": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetY": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "orbitalOffsetZ": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "radial": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "speedModifier": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "limitVelocityOverLifetime": {
+              "enabled": false,
+              "separateAxes": false,
+              "limit": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "limitY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "limitZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "dampen": 1,
+              "drag": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "multiplyDragByParticleSize": true,
+              "multiplyDragByParticleVelocity": true
+            },
+            "inheritVelocity": {
+              "enabled": false,
+              "mode": "Initial",
+              "curve": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "lifetimeByEmitterSpeed": {
+              "enabled": false,
+              "curve": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 1,
+                      "inTangent": 0,
+                      "outTangent": -1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 0,
+                      "inTangent": -1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "forceOverLifetime": {
+              "enabled": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "space": "Local",
+              "randomized": false
+            },
+            "colorOverLifetime": {
+              "enabled": true,
+              "color": {
+                "mode": "Gradient",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 0,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              }
+            },
+            "colorBySpeed": {
+              "enabled": false,
+              "color": {
+                "mode": "Gradient",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "range": [0, 1]
+            },
+            "sizeOverLifetime": {
+              "enabled": true,
+              "separateAxes": false,
+              "size": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0.6,
+                      "inTangent": 0,
+                      "outTangent": 0.6,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1.2,
+                      "inTangent": 0.6,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "sizeBySpeed": {
+              "enabled": false,
+              "separateAxes": false,
+              "size": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "rotationOverLifetime": {
+              "enabled": false,
+              "separateAxes": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0.785398,
+                "constantMax": 0.785398,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "rotationBySpeed": {
+              "enabled": false,
+              "separateAxes": false,
+              "x": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "y": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "z": {
+                "mode": "Constant",
+                "constantMin": 0.785398,
+                "constantMax": 0.785398,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "range": [0, 1]
+            },
+            "externalForces": {
+              "enabled": false,
+              "multiplierCurve": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "influenceFilter": "LayerMask",
+              "influenceMask": -1,
+              "influenceList": []
+            },
+            "noise": {
+              "enabled": false,
+              "separateAxes": false,
+              "strength": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "strengthY": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "strengthZ": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "frequency": 0.5,
+              "scrollSpeed": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "damping": true,
+              "octaveCount": 1,
+              "octaveMultiplier": 0.5,
+              "octaveScale": 2,
+              "quality": "High",
+              "positionAmount": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "rotationAmount": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "sizeAmount": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              }
+            },
+            "collision": {
+              "enabled": false,
+              "type": "Planes",
+              "mode": "Collision3D",
+              "collidesWith": -1,
+              "quality": "High",
+              "planes": [],
+              "dampen": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "bounce": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "lifetimeLoss": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "minKillSpeed": 0,
+              "maxKillSpeed": 10000,
+              "radiusScale": 1,
+              "sendCollisionMessages": false
+            },
+            "trigger": {
+              "enabled": false,
+              "colliders": [],
+              "inside": "Kill",
+              "outside": "Ignore",
+              "enter": "Ignore",
+              "exit": "Ignore",
+              "radiusScale": 1
+            },
+            "subEmitters": {
+              "enabled": false,
+              "subEmitters": []
+            },
+            "textureSheetAnimation": {
+              "enabled": false,
+              "mode": "Grid",
+              "numTilesX": 1,
+              "numTilesY": 1,
+              "animation": "WholeSheet",
+              "rowMode": "Custom",
+              "rowIndex": 0,
+              "timeMode": "Lifetime",
+              "fps": 30,
+              "speedRange": [0, 1],
+              "frameOverTime": {
+                "mode": "Curve",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "inTangent": 0,
+                      "outTangent": 1,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "inTangent": 1,
+                      "outTangent": 0,
+                      "inWeight": 0.333333,
+                      "outWeight": 0.333333,
+                      "weightedMode": "None"
+                    }
+                  ],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "startFrame": {
+                "mode": "Constant",
+                "constantMin": 0,
+                "constantMax": 0,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "cycleCount": 1,
+              "sprites": []
+            },
+            "lights": {
+              "enabled": false,
+              "ratio": 0,
+              "useRandomDistribution": true,
+              "light": null,
+              "useParticleColor": true,
+              "sizeAffectsRange": true,
+              "alphaAffectsIntensity": true,
+              "range": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "intensity": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "maxLights": 20
+            },
+            "trails": {
+              "enabled": false,
+              "mode": "PerParticle",
+              "ratio": 1,
+              "lifetime": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "minVertexDistance": 0.2,
+              "worldSpace": false,
+              "dieWithParticles": true,
+              "textureMode": "Stretch",
+              "sizeAffectsWidth": true,
+              "sizeAffectsLifetime": false,
+              "inheritParticleColor": true,
+              "colorOverLifetime": {
+                "mode": "Color",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "widthOverTrail": {
+                "mode": "Constant",
+                "constantMin": 1,
+                "constantMax": 1,
+                "curveMultiplier": 1,
+                "curveMin": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                },
+                "curveMax": {
+                  "keys": [],
+                  "preWrapMode": "ClampForever",
+                  "postWrapMode": "ClampForever"
+                }
+              },
+              "colorOverTrail": {
+                "mode": "Color",
+                "colorMin": [1, 1, 1, 1],
+                "colorMax": [1, 1, 1, 1],
+                "gradientMin": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                },
+                "gradientMax": {
+                  "colorKeys": [
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 0
+                    },
+                    {
+                      "color": [1, 1, 1, 1],
+                      "time": 1
+                    }
+                  ],
+                  "alphaKeys": [
+                    {
+                      "alpha": 1,
+                      "time": 0
+                    },
+                    {
+                      "alpha": 1,
+                      "time": 1
+                    }
+                  ],
+                  "mode": "Blend"
+                }
+              },
+              "ribbonCount": 1
+            },
+            "customData": {
+              "enabled": false,
+              "custom1": {
+                "mode": "Disabled",
+                "vectorComponentCount": 4,
+                "x": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "y": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "z": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "w": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "color": {
+                  "mode": "Color",
+                  "colorMin": [1, 1, 1, 1],
+                  "colorMax": [1, 1, 1, 1],
+                  "gradientMin": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  },
+                  "gradientMax": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  }
+                }
+              },
+              "custom2": {
+                "mode": "Disabled",
+                "vectorComponentCount": 4,
+                "x": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "y": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "z": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "w": {
+                  "mode": "Constant",
+                  "constantMin": 0,
+                  "constantMax": 0,
+                  "curveMultiplier": 1,
+                  "curveMin": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  },
+                  "curveMax": {
+                    "keys": [],
+                    "preWrapMode": "ClampForever",
+                    "postWrapMode": "ClampForever"
+                  }
+                },
+                "color": {
+                  "mode": "Color",
+                  "colorMin": [1, 1, 1, 1],
+                  "colorMax": [1, 1, 1, 1],
+                  "gradientMin": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  },
+                  "gradientMax": {
+                    "colorKeys": [
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 0
+                      },
+                      {
+                        "color": [1, 1, 1, 1],
+                        "time": 1
+                      }
+                    ],
+                    "alphaKeys": [
+                      {
+                        "alpha": 1,
+                        "time": 0
+                      },
+                      {
+                        "alpha": 1,
+                        "time": 1
+                      }
+                    ],
+                    "mode": "Blend"
+                  }
+                }
+              }
+            },
+            "useAutoRandomSeed": true,
+            "randomSeed": 0
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParticleSystemRenderer",
+          "data": {
+            "renderMode": "Billboard",
+            "cameraVelocityScale": 0,
+            "velocityScale": 0,
+            "lengthScale": 2,
+            "mesh": "builtin:Cube",
+            "normalDirection": 1,
+            "sharedMaterial": "builtin:Default-ParticleSystem",
+            "trailMaterial": null,
+            "sortMode": "None",
+            "sortingFudge": 0,
+            "minParticleSize": 0,
+            "maxParticleSize": 0.5,
+            "alignment": "View",
+            "flip": [0, 0, 0],
+            "allowRoll": true,
+            "pivot": [0, 0, 0],
+            "maskInteraction": "None",
+            "sortingLayerID": 0,
+            "sortingOrder": 15,
+            "texture": "",
+            "blendMode": ""
           },
           "enabled": true
         }

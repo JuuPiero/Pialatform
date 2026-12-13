@@ -11,6 +11,15 @@ const DEADZONE = 0.4;
  */
 export class PlayerInputSource extends MonoBehaviour {
   @field(InputActionAsset) actions: InputActionAsset | null = null;
+  /**
+   * Scripted input for automated play tests (overrides the devices while non-empty): steps `<buttons>:<frames>`
+   * separated by ';', buttons = letters L R U D J A S (dash) K (skill) I, '-' = none. E.g. "R:40;A:6;-:4;A:6".
+   */
+  replay = '';
+
+  private _replay: number[] = [];
+  private _replaySource = '';
+  private _replayFrame = 0;
 
   private _move: InputAction | null = null;
   private _buttons: [InputAction | null, number][] = [];
@@ -42,6 +51,7 @@ export class PlayerInputSource extends MonoBehaviour {
 
   /** The held buttons right now. */
   read(): number {
+    if (this.replay) return this.readReplay();
     let bits = 0;
     if (this._move) {
       const v = this._move.readValueInto(this._v);
@@ -53,4 +63,28 @@ export class PlayerInputSource extends MonoBehaviour {
     for (const [action, bit] of this._buttons) if (action?.isPressed()) bits |= bit;
     return bits;
   }
+
+  private readReplay(): number {
+    if (this.replay !== this._replaySource) {
+      this._replaySource = this.replay;
+      this._replay = parseReplay(this.replay);
+      this._replayFrame = 0;
+    }
+    const f = this._replayFrame++;
+    return f < this._replay.length ? this._replay[f] : 0;
+  }
+}
+
+const REPLAY_BITS: Record<string, number> = { L: BTN_LEFT, R: BTN_RIGHT, U: BTN_UP, D: BTN_DOWN, J: BTN_JUMP, A: BTN_ATTACK, S: BTN_DASH, K: BTN_SKILL, I: BTN_INTERACT };
+
+/** One entry of held bits per frame. */
+function parseReplay(text: string): number[] {
+  const frames: number[] = [];
+  for (const step of text.split(';')) {
+    const [keys, count] = step.trim().split(':');
+    let bits = 0;
+    for (const k of keys ?? '') bits |= REPLAY_BITS[k.toUpperCase()] ?? 0;
+    for (let i = 0, n = Number(count) || 1; i < n; i++) frames.push(bits);
+  }
+  return frames;
 }
