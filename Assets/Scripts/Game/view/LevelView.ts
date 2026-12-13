@@ -1,4 +1,4 @@
-import { GameObject, Material, MonoBehaviour, ScriptableObject, Sprite, SpriteRenderer, Vector3, destroy, field, instantiate, serializable } from '@pia/core';
+import { GameObject, Material, MaterialPropertyBlock, MonoBehaviour, ScriptableObject, Sprite, SpriteRenderer, Vector3, destroy, field, instantiate, serializable } from '@pia/core';
 import { Tile, Tilemap, Vector3Int } from 'com.pia.tilemap';
 import type { World } from '../../Sim/world/World';
 import type { Room } from '../../Sim/world/Room';
@@ -35,6 +35,12 @@ export class LevelView extends MonoBehaviour {
   @field({ assetType: 'texture' }) worldArt = '';
   /** Material of crates and plates (the lit sprite material of the level). */
   @field(Material) propMaterial: Material | null = null;
+  /** Light on the water (Lumera/Water Sheen), one quad per horizontal run of water cells. */
+  @field(Material) waterSheen: Material | null = null;
+  /** The white quad the sheen draws on (uv = its canvas). */
+  @field(Sprite) fxQuad: Sprite | null = null;
+  /** Sorting order of the sheen (above the water tilemap). */
+  sheenOrder = 16;
   /** How fast crates glide to their cell (1 / s). */
   crateEase = 18;
 
@@ -88,6 +94,7 @@ export class LevelView extends MonoBehaviour {
       }
     }
     ground.setTiles(cells, tiles);
+    this.buildSheen(room);
     hazards.setTiles(spikeCells, spikeTiles);
 
     if (room.shrine) this.prop(this.shrinePrefab, room.shrine.x, room.shrine.y);
@@ -159,6 +166,49 @@ export class LevelView extends MonoBehaviour {
       const surface = cy === grid.height - 1 || grid.get(cx, cy + 1) !== CELL_WATER;
       this.water.setTile(pos, this.tile(`${this.waterTexture}#${surface ? 'Swamp_4_8' : 'Swamp_5_8'}`));
     } else if (this.features && this.worldArt) this.features.setTile(pos, this.tile(`${this.worldArt}#World_Vine`));
+  }
+
+  /**
+   * Covers the water with sheen quads: one per horizontal run of water cells that are all surface (their top edge is
+   * the water line) or all below it. The shader works in world space, so runs join without seams.
+   */
+  private buildSheen(room: Room): void {
+    const mat = this.waterSheen, quad = this.fxQuad;
+    if (!mat || !quad) return;
+    const grid = room.grid;
+    const w = grid.width, h = grid.height;
+    const water = (x: number, y: number): boolean => y >= 0 && y < h && grid.get(x, y) === CELL_WATER;
+    const surface = (x: number, y: number): boolean => !water(x, y + 1);
+    for (let cy = 0; cy < h; cy++) {
+      let cx = 0;
+      while (cx < w) {
+        if (!water(cx, cy)) {
+          cx++;
+          continue;
+        }
+        const top = surface(cx, cy);
+        let end = cx;
+        while (end + 1 < w && water(end + 1, cy) && surface(end + 1, cy) === top) end++;
+        let depth = 0;
+        if (!top) while (water(cx, cy + 1 + depth)) depth++;
+        const len = end - cx + 1;
+        const go = new GameObject('Sheen');
+        go.transform.setParent(this.transform, false);
+        go.transform.position = new Vector3(cx + len / 2, cy + 0.5, 0);
+        go.transform.localScale = new Vector3(len, 1, 1);
+        const sr = go.addComponent(SpriteRenderer);
+        sr.sprite = quad;
+        sr.sortingOrder = this.sheenOrder;
+        sr.sharedMaterials = [mat];
+        const block = new MaterialPropertyBlock();
+        block.setVector('_Rect', { x: cx, y: cy, z: len, w: 1 });
+        block.setFloat('_Depth', depth);
+        block.setFloat('_Surface', top ? 1 : 0);
+        sr.setPropertyBlock(block);
+        this._props.push(go);
+        cx = end + 1;
+      }
+    }
   }
 
   private worldSprite(name: string): Sprite | null {
