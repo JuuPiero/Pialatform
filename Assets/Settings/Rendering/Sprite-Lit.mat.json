@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "type": "Material",
+  "data": {
+    "shader": "builtin:Universal Render Pipeline/2D/Sprite-Lit-Default",
+    "properties": {}
+  }
+}

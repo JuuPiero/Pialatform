@@ -56,6 +56,21 @@
             "customBlends": []
           },
           "enabled": true
+        },
+        {
+          "type": "UniversalAdditionalCameraData",
+          "data": {
+            "renderType": "Base",
+            "cameraStack": [],
+            "clearDepth": true,
+            "renderPostProcessing": true,
+            "antialiasing": "None",
+            "taaBaseBlendFactor": 0.875,
+            "taaVarianceClampScale": 0.9,
+            "taaContrastAdaptiveSharpening": 0,
+            "volumeLayerMask": -1
+          },
+          "enabled": true
         }
       ]
     },
@@ -209,7 +224,7 @@
             "maskInteraction": "None",
             "sortingLayerID": 0,
             "sortingOrder": 0,
-            "material": null,
+            "material": "dd23bfb69b658f1bc6d34fe25608aa4d",
             "uvInset": 0.5
           },
           "enabled": true
@@ -271,7 +286,7 @@
             "maskInteraction": "None",
             "sortingLayerID": 0,
             "sortingOrder": 1,
-            "material": null,
+            "material": "dd23bfb69b658f1bc6d34fe25608aa4d",
             "uvInset": 0.5
           },
           "enabled": true
@@ -4325,7 +4340,7 @@
             "size": [64, 12],
             "maskInteraction": "None",
             "sharedMaterials": [
-              "builtin:Sprites-Default"
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
             ],
             "sortingLayerID": 0,
             "sortingOrder": -20,
@@ -4372,7 +4387,7 @@
             "size": [64, 12],
             "maskInteraction": "None",
             "sharedMaterials": [
-              "builtin:Sprites-Default"
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
             ],
             "sortingLayerID": 0,
             "sortingOrder": -10,
@@ -5062,6 +5077,100 @@
             "cancelButton": "Escape",
             "inputActionsPerSecond": 10,
             "repeatDelay": 0.5
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lv61ieb9to005s",
+      "name": "Lighting",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lv62yqni5p005t",
+      "name": "Global Light 2D",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lv61ieb9to005s",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Light2D",
+          "data": {
+            "lightType": "Global",
+            "color": [0.78, 0.8, 1, 1],
+            "intensity": 0.82,
+            "pointLightInnerRadius": 0,
+            "pointLightOuterRadius": 1,
+            "pointLightInnerAngle": 360,
+            "pointLightOuterAngle": 360,
+            "shapePath": [
+              [-0.5, -0.5, 0],
+              [0.5, -0.5, 0],
+              [0.5, 0.5, 0],
+              [-0.5, 0.5, 0]
+            ],
+            "shapeLightFalloffSize": 0.5,
+            "lightCookieSprite": "",
+            "falloffIntensity": 0.5,
+            "targetSortingLayers": [0],
+            "blendStyleIndex": 0,
+            "normalMapQuality": "Disabled",
+            "normalMapDistance": 3,
+            "shadowsEnabled": false,
+            "shadowIntensity": 0.75,
+            "lightOrder": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lv6zjfc183007j",
+      "name": "Global Volume",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lv61ieb9to005s",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Volume",
+          "data": {
+            "mode": "Global",
+            "blendDistance": 0,
+            "weight": 1,
+            "priority": 0,
+            "profile": "4a14aa739e12884af8bf8cc5d209ffbd"
           },
           "enabled": true
         }

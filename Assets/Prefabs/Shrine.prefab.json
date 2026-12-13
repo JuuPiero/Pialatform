@@ -29,11 +29,68 @@
             "size": [1, 1],
             "maskInteraction": "None",
             "sharedMaterials": [
-              "builtin:Sprites-Default"
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
             ],
             "sortingLayerID": 0,
             "sortingOrder": 2,
             "pixelsPerUnit": 100
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lv6ve8v7xp006l",
+      "name": "Lantern Light",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu0m2jjafq000w",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [-0.1, 1.05, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Light2D",
+          "data": {
+            "lightType": "Point",
+            "color": [1, 0.7, 0.38, 1],
+            "intensity": 1.7,
+            "pointLightInnerRadius": 0.4,
+            "pointLightOuterRadius": 6.5,
+            "pointLightInnerAngle": 360,
+            "pointLightOuterAngle": 360,
+            "shapePath": [
+              [-0.5, -0.5, 0],
+              [0.5, -0.5, 0],
+              [0.5, 0.5, 0],
+              [-0.5, 0.5, 0]
+            ],
+            "shapeLightFalloffSize": 0.5,
+            "lightCookieSprite": "",
+            "falloffIntensity": 0.4,
+            "targetSortingLayers": [0],
+            "blendStyleIndex": 0,
+            "normalMapQuality": "Disabled",
+            "normalMapDistance": 3,
+            "shadowsEnabled": false,
+            "shadowIntensity": 0.75,
+            "lightOrder": 0
+          },
+          "enabled": true
+        },
+        {
+          "type": "LightFlicker",
+          "data": {
+            "light": null,
+            "intensityAmount": 0.12,
+            "radiusAmount": 0.04,
+            "speed": 1
           },
           "enabled": true
         }
