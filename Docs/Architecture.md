@@ -25,8 +25,12 @@ Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (N
   core/      math, rng có seed, sự kiện
   content/   kiểu dữ liệu nội dung + ContentDB (load + kiểm tra)
   world/     lưới tile, va chạm AABB, World (tick), màn chơi
-  actors/    Actor, PlayerActor (state machine), EnemyActor + ai/
-  combat/    công thức sát thương, giải hitbox
+  actors/    Actor, PlayerActor (state machine), EnemyActor + brains.ts (Slime, Skeleton, Boss theo `phases` trong dữ liệu),
+             Party (đội 3 người: chỉ người trên sân nằm trong `world.actors`, đổi người = `world.replaceActor`;
+             hồi đổi, tự đổi khi gục, Cộng Hưởng → outro + intro), Projectile (đạn / vùng do đòn thả ra qua
+             `MoveDef.spawns`: đánh bằng chỉ số + phe của chủ, xuyên, hút, bám theo)
+  combat/    công thức sát thương, giải hitbox (dấu nguyên tố + phản ứng từ `Data/combat/reactions.json`, né hoàn hảo,
+             phá giáp, cộng năng lượng / Cộng Hưởng cho đội của người đánh)
   session/   Session (giao diện) + LocalSession
             ▲
             │ chỉ đọc trạng thái + gửi input
@@ -36,10 +40,13 @@ Game/  (component Pia)
   view/           ActorView (sprite + animation tua theo Sim, tự bắn animation event mà thời gian clip đi qua), LevelView (Tilemap), CameraRig (Cinemachine),
                   ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent),
                   RoomDecor (cỏ / đá rải theo hash của phòng + ô, đạo cụ đặt tay `props` trong JSON phòng)
-  fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages)
+  fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages,
+                  hiệu ứng phản ứng / né hoàn hảo / phá giáp / đổi pha boss), VfxPool + OneShotVfx (hiệu ứng sprite một lần, có pool)
   audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền,
                   FootstepSounds (animation event `onFootstep` → cue tiếng bước, nhỏ dần theo khoảng cách tới camera)
   ui/             Hud (thanh máu + vệt trễ, tên phòng, "Path Cleared"; GameRoot đẩy trạng thái vào `present`),
+                  PartyHud / PartySlot (đội: máu, năng lượng, hồi skill, thanh Cộng Hưởng), BossBar (máu boss theo màu dấu,
+                  vạch chuyển pha), AuraMarkers (biểu tượng nguyên tố trên đầu mục tiêu có dấu — ở view/),
                   ScreenFader (mờ đen bằng com.pia.tween khi chết / hồi sinh / rơi khỏi màn)
 ```
 
@@ -81,7 +88,10 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
 - Mọi số tinh chỉnh nằm trong `Data/`; field `@field` trên component chỉ dành cho **tham chiếu asset** và tham số
   hiển thị (màu, độ mượt camera...).
 - Test: `Tests~/*.test.ts` chạy bằng Node (`node Tools~/test.mjs`), Sim test không cần editor.
-  `playthrough.test.ts`: một bot chơi màn Oakwood từ đầu tới đích bằng Sim thật (đổi bố cục làm màn không qua được → test hỏng).
+  `playthrough.test.ts`: một bot dẫn đội khởi đầu đi màn Oakwood từ đầu tới đấu trường boss bằng Sim thật (đổi bố cục
+  làm màn không qua được → test hỏng). `party.test.ts`: các cơ chế phase 2 từng cái một. `boss.test.ts`: một bot đánh
+  Hollow Warden với cả đội và phải thắng, có đổi người, skill, tuyệt kỹ, phản ứng, né hoàn hảo, phá giáp (điều kiện
+  "xong" của phase 2).
 
 ## 5. Công cụ
 

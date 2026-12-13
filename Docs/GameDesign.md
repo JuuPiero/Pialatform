@@ -86,7 +86,18 @@ rigidbody: cảm giác platformer chính xác, chạy giống hệt nhau trên c
   (một đòn / hiệu ứng để lại), người vào sân tung **Intro** (đòn vào sân). Đổi người khi thanh chưa đầy thì chỉ đổi
   thường (hồi đổi 1 s).
 - **Choáng / giáp (Poise)**: quái có thanh giáp; phá giáp → choáng, nhận thêm sát thương.
+- **Boss**: không bị đẩy lùi / hút / trói; chia **pha** theo % máu (dữ liệu `phases` của quái): mỗi pha có dấu nguyên tố
+  bẩm sinh riêng, tốc độ, nhịp đánh và bộ đòn chọn ngẫu nhiên có trọng số theo khoảng cách; vào pha mới thì gầm
+  (bất tử trong lúc gầm). Boss gục → vùng được giải phóng.
 - Chết: nhân vật gục → tự đổi sang người còn sống; cả đội gục → hồi sinh ở điểm dịch chuyển gần nhất.
+
+**Đội khởi đầu (đã làm ở phase 2)** — phím 1 / 2 / 3 hoặc Tab đổi người, E skill, Q tuyệt kỹ:
+
+| Nhân vật | Nguyên tố | Lối đánh | Skill | Tuyệt kỹ |
+|---|---|---|---|---|
+| Aria | Đá | cận chiến khiên + kiếm, combo 3 đòn | Shield Bash (phá giáp mạnh) | Quake (chấn động diện rộng) |
+| Rhea | Gió | bắn cung tầm xa, đòn gió cận | Gale Cutter (lưỡi gió xuyên, gây Cuốn) | Tempest (lốc xoáy hút quái) |
+| Vex | Bóng | dao găm nhanh, lướt | Shadowstep (dịch chuyển chém) | Knife Fan (quạt dao bóng) |
 
 ### 3.3 Nguyên tố và phản ứng
 Năm nguyên tố **Lửa (Solar)**, **Nước (Tide)**, **Gió (Gale)**, **Sét (Volt)**, **Bóng (Umbra)**, cộng **Đá
@@ -111,6 +122,14 @@ dmg = ATK × hệ số kỹ năng × (1 + %tăng sát thương) × chí mạng �
 hệ số phòng thủ = (cấp tấn công + 100) / (cấp tấn công + 100 + DEF mục tiêu)
 ```
 Một hàm thuần trong `Sim/combat/damage.ts`, dùng cho cả client (offline) và server (co-op).
+
+### 3.5 Boss đầu tiên: Hollow Warden (đã làm)
+Bộ xương khổng lồ phủ rêu canh **Warden's Hollow**, đấu trường sau Thornridge (có đền nghỉ ngay trước cửa).
+- **Pha 1 — dấu Lửa**: chém lớn (gồng lâu: cơ hội né hoàn hảo), dậm đất tung hai **sóng đất** chạy dọc sàn (nhảy qua
+  hoặc lướt xuyên). Vex (Bóng) gây **Nhật Thực**, Rhea (Gió) gây **Cuốn**.
+- **Pha 2 (≤ 50 % máu) — dấu Nước**: gầm đẩy lùi, nhanh hơn, thêm lao chém tầm trung và **mưa gai** bắn vòng cung.
+  Vex gây **Chìm**; thanh máu boss đổi màu theo dấu.
+- Thanh giáp lớn: phá giáp (Shield Bash, chuỗi đòn nặng, tuyệt kỹ) → boss choáng 2 s, nhận thêm sát thương.
 
 ## 4. Hệ thống RPG
 
