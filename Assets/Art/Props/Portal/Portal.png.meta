@@ -1,0 +1,99 @@
+{
+  "guid": "570b8fcd04eba833706c696ddd931a33",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 24,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0
+    },
+    "sprites": [
+      {
+        "id": "28ac18694593",
+        "name": "Portal_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "26a36e2e7e90",
+        "name": "Portal_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "02ae17d71295",
+        "name": "Portal_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "b3ff4f0cd3f7",
+        "name": "Portal_3",
+        "x": 192,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "9ae8ebf6e48a",
+        "name": "Portal_4",
+        "x": 256,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "4079abc17df7",
+        "name": "Portal_5",
+        "x": 320,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "cefef76b2cba",
+        "name": "Portal_6",
+        "x": 384,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      }
+    ]
+  }
+}

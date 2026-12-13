@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "Walk",
+  "length": 1.2,
+  "loop": true,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.7,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.8,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.9,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 1,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 1.1,
+          "v": 11,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "37b572cebfa5bdf51190fd1297a2d780#d5acf4fdcb90",
+        "37b572cebfa5bdf51190fd1297a2d780#6a7bd1b64067",
+        "37b572cebfa5bdf51190fd1297a2d780#d41bf177f4fe",
+        "37b572cebfa5bdf51190fd1297a2d780#05c067683fca",
+        "37b572cebfa5bdf51190fd1297a2d780#6a2d590b02b8",
+        "37b572cebfa5bdf51190fd1297a2d780#5eb4c0e08ca0",
+        "37b572cebfa5bdf51190fd1297a2d780#7dbb0119d2bb",
+        "37b572cebfa5bdf51190fd1297a2d780#e5f4ebb6ffe8",
+        "37b572cebfa5bdf51190fd1297a2d780#2927839c6e50",
+        "37b572cebfa5bdf51190fd1297a2d780#6aa918241b60",
+        "37b572cebfa5bdf51190fd1297a2d780#adf01afdb17a",
+        "37b572cebfa5bdf51190fd1297a2d780#63a28ecaa043"
+      ]
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "Death",
+  "length": 1.08333,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.41667,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.58333,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.66667,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.75,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.83333,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.91667,
+          "v": 11,
+          "i": "constant"
+        },
+        {
+          "t": 1,
+          "v": 12,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "37b572cebfa5bdf51190fd1297a2d780#e2fafd629592",
+        "37b572cebfa5bdf51190fd1297a2d780#147f31000bb7",
+        "37b572cebfa5bdf51190fd1297a2d780#a261ab08f1db",
+        "37b572cebfa5bdf51190fd1297a2d780#300e31437a8f",
+        "37b572cebfa5bdf51190fd1297a2d780#28e0cb1ae987",
+        "37b572cebfa5bdf51190fd1297a2d780#46f04d238141",
+        "37b572cebfa5bdf51190fd1297a2d780#9aad08769227",
+        "37b572cebfa5bdf51190fd1297a2d780#55fd3d42ae1b",
+        "37b572cebfa5bdf51190fd1297a2d780#6598145f747f",
+        "37b572cebfa5bdf51190fd1297a2d780#0bb2c58ade26",
+        "37b572cebfa5bdf51190fd1297a2d780#7eccae9b1488",
+        "37b572cebfa5bdf51190fd1297a2d780#e5c16be720f8",
+        "37b572cebfa5bdf51190fd1297a2d780#92126445f2d6"
+      ]
+    }
+  ],
+  "events": []
+}

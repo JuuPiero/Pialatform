@@ -1,0 +1,555 @@
+{
+  "guid": "37b572cebfa5bdf51190fd1297a2d780",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 20,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.47,
+      "y": 0.25
+    },
+    "sprites": [
+      {
+        "id": "6c7607dbf94c",
+        "name": "Skeleton_Flail_0",
+        "x": 0,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "569a10dd0aa7",
+        "name": "Skeleton_Flail_1",
+        "x": 64,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "82f73a560d28",
+        "name": "Skeleton_Flail_2",
+        "x": 128,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "7cfa126e8f97",
+        "name": "Skeleton_Flail_3",
+        "x": 192,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "57008bb91313",
+        "name": "Skeleton_Flail_4",
+        "x": 256,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "e15339be0b75",
+        "name": "Skeleton_Flail_5",
+        "x": 320,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "8f59f498598e",
+        "name": "Skeleton_Flail_6",
+        "x": 384,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "8dc12bff03f4",
+        "name": "Skeleton_Flail_7",
+        "x": 448,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "a89ee2bb26b6",
+        "name": "Skeleton_Flail_8",
+        "x": 512,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "05bce6af7d00",
+        "name": "Skeleton_Flail_9",
+        "x": 576,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "2de43312b1e5",
+        "name": "Skeleton_Flail_10",
+        "x": 640,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "94ec4ff762a8",
+        "name": "Skeleton_Flail_11",
+        "x": 704,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "011c11ee5157",
+        "name": "Skeleton_Flail_12",
+        "x": 768,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "e2fafd629592",
+        "name": "Skeleton_Death_0",
+        "x": 0,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "147f31000bb7",
+        "name": "Skeleton_Death_1",
+        "x": 64,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "a261ab08f1db",
+        "name": "Skeleton_Death_2",
+        "x": 128,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "300e31437a8f",
+        "name": "Skeleton_Death_3",
+        "x": 192,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "28e0cb1ae987",
+        "name": "Skeleton_Death_4",
+        "x": 256,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "46f04d238141",
+        "name": "Skeleton_Death_5",
+        "x": 320,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "9aad08769227",
+        "name": "Skeleton_Death_6",
+        "x": 384,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "55fd3d42ae1b",
+        "name": "Skeleton_Death_7",
+        "x": 448,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "6598145f747f",
+        "name": "Skeleton_Death_8",
+        "x": 512,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "0bb2c58ade26",
+        "name": "Skeleton_Death_9",
+        "x": 576,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "7eccae9b1488",
+        "name": "Skeleton_Death_10",
+        "x": 640,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "e5c16be720f8",
+        "name": "Skeleton_Death_11",
+        "x": 704,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "92126445f2d6",
+        "name": "Skeleton_Death_12",
+        "x": 768,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "d5acf4fdcb90",
+        "name": "Skeleton_Walk_0",
+        "x": 0,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "6a7bd1b64067",
+        "name": "Skeleton_Walk_1",
+        "x": 64,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "d41bf177f4fe",
+        "name": "Skeleton_Walk_2",
+        "x": 128,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "05c067683fca",
+        "name": "Skeleton_Walk_3",
+        "x": 192,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "6a2d590b02b8",
+        "name": "Skeleton_Walk_4",
+        "x": 256,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "5eb4c0e08ca0",
+        "name": "Skeleton_Walk_5",
+        "x": 320,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "7dbb0119d2bb",
+        "name": "Skeleton_Walk_6",
+        "x": 384,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "e5f4ebb6ffe8",
+        "name": "Skeleton_Walk_7",
+        "x": 448,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "2927839c6e50",
+        "name": "Skeleton_Walk_8",
+        "x": 512,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "6aa918241b60",
+        "name": "Skeleton_Walk_9",
+        "x": 576,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "adf01afdb17a",
+        "name": "Skeleton_Walk_10",
+        "x": 640,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "63a28ecaa043",
+        "name": "Skeleton_Walk_11",
+        "x": 704,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "1bec8248771e",
+        "name": "Skeleton_Idle_0",
+        "x": 0,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "290f00670008",
+        "name": "Skeleton_Idle_1",
+        "x": 64,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "7ecd9a0efc4f",
+        "name": "Skeleton_Idle_2",
+        "x": 128,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "90f1cbcff30e",
+        "name": "Skeleton_Idle_3",
+        "x": 192,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "7aec29416fbe",
+        "name": "Skeleton_Hurt_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "2ebda907ab15",
+        "name": "Skeleton_Hurt_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "87a1ee903ac9",
+        "name": "Skeleton_Hurt_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.25
+        }
+      }
+    ]
+  }
+}

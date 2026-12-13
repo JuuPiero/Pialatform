@@ -1,0 +1,495 @@
+{
+  "version": 2,
+  "name": "Oakwood",
+  "settings": {
+    "pipeline": "2d",
+    "ambientIntensity": 1,
+    "fog": false,
+    "fogColor": [0.5, 0.55, 0.6, 1],
+    "fogNear": 10,
+    "fogFar": 80
+  },
+  "objects": [
+    {
+      "id": "maincam",
+      "name": "Main Camera",
+      "active": true,
+      "tag": "MainCamera",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 10],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Camera",
+          "data": {
+            "clearFlags": "Solid Color",
+            "backgroundColor": [0.09, 0.11, 0.13, 1],
+            "cullingMask": -1,
+            "projection": "Orthographic",
+            "fieldOfView": 60,
+            "orthographicSize": 6.5,
+            "nearClipPlane": 0.3,
+            "farClipPlane": 1000,
+            "depth": 0,
+            "useOcclusionCulling": true,
+            "targetTexture": null
+          },
+          "enabled": true
+        },
+        {
+          "type": "CinemachineBrain",
+          "data": {
+            "updateMethod": "LateUpdate",
+            "ignoreTimeScale": false,
+            "worldUpOverride": null,
+            "defaultBlend": {
+              "style": "EaseInOut",
+              "time": 2
+            },
+            "customBlends": []
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2c0z46gn0009",
+      "name": "Camera Bounds",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "PolygonCollider2D",
+          "data": {
+            "isTrigger": true,
+            "sharedMaterial": null,
+            "friction": 0.4,
+            "bounciness": 0,
+            "density": 1,
+            "usedByEffector": false,
+            "offset": [0, 0],
+            "paths": [
+              {
+                "points": [
+                  [0, 0.5],
+                  [-0.4755, 0.1545],
+                  [-0.2939, -0.4045],
+                  [0.2939, -0.4045],
+                  [0.4755, 0.1545]
+                ]
+              }
+            ]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2c2b1ml8000a",
+      "name": "Level",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Grid",
+          "data": {
+            "cellSize": [1, 1, 0],
+            "cellGap": [0, 0, 0],
+            "cellLayout": "Rectangle",
+            "cellSwizzle": "XYZ"
+          },
+          "enabled": true
+        },
+        {
+          "type": "LevelView",
+          "data": {
+            "ground": {
+              "go": "lu2gktiu1g000c",
+              "type": "Tilemap",
+              "index": 0
+            },
+            "hazards": {
+              "go": "lu2glqcpu6000d",
+              "type": "Tilemap",
+              "index": 0
+            },
+            "tilesets": [
+              {
+                "key": "oakwood",
+                "texture": "Assets/Art/Tilesets/OakWoods/OakWoods.png"
+              }
+            ],
+            "spikes": "Assets/Art/Props/Spikes.png",
+            "shrinePrefab": "2ac75e53636a6d2a27daec4a67b1971c",
+            "goalPrefab": "756c55df3a438a1a8018bb59d3b2d16a"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2gktiu1g000c",
+      "name": "Ground",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2c2b1ml8000a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Tilemap",
+          "data": {
+            "animationFrameRate": 1,
+            "color": [1, 1, 1, 1],
+            "tileAnchor": [0.5, 0.5, 0],
+            "orientation": "XY",
+            "orientationOffset": [0, 0, 0],
+            "orientationRotation": [0, 0, 0],
+            "orientationScale": [1, 1, 1],
+            "gameObjectMode": "Instantiate",
+            "tileData": {
+              "formatVersion": 1,
+              "bounds": [],
+              "tiles": [],
+              "sprites": [],
+              "colors": [],
+              "matrices": [],
+              "prefabs": [],
+              "cells": ""
+            }
+          },
+          "enabled": true
+        },
+        {
+          "type": "TilemapRenderer",
+          "data": {
+            "sortOrder": "BottomLeft",
+            "mode": "Chunk",
+            "detectChunkCullingBounds": "Auto",
+            "chunkCullingBounds": [0, 0, 0],
+            "chunkSize": {
+              "x": 32,
+              "y": 32,
+              "z": 32
+            },
+            "maskInteraction": "None",
+            "sortingLayerID": 0,
+            "sortingOrder": 0,
+            "material": null,
+            "uvInset": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2glqcpu6000d",
+      "name": "Hazards",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2c2b1ml8000a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Tilemap",
+          "data": {
+            "animationFrameRate": 1,
+            "color": [1, 1, 1, 1],
+            "tileAnchor": [0.5, 0.5, 0],
+            "orientation": "XY",
+            "orientationOffset": [0, 0, 0],
+            "orientationRotation": [0, 0, 0],
+            "orientationScale": [1, 1, 1],
+            "gameObjectMode": "Instantiate",
+            "tileData": {
+              "formatVersion": 1,
+              "bounds": [],
+              "tiles": [],
+              "sprites": [],
+              "colors": [],
+              "matrices": [],
+              "prefabs": [],
+              "cells": ""
+            }
+          },
+          "enabled": true
+        },
+        {
+          "type": "TilemapRenderer",
+          "data": {
+            "sortOrder": "BottomLeft",
+            "mode": "Chunk",
+            "detectChunkCullingBounds": "Auto",
+            "chunkCullingBounds": [0, 0, 0],
+            "chunkSize": {
+              "x": 32,
+              "y": 32,
+              "z": 32
+            },
+            "maskInteraction": "None",
+            "sortingLayerID": 0,
+            "sortingOrder": 1,
+            "material": null,
+            "uvInset": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2gjvyknt000b",
+      "name": "CM Follow",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 10],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "CinemachineCamera",
+          "data": {
+            "priority": 0,
+            "standbyUpdate": "RoundRobin",
+            "blendHint": "None",
+            "trackingTarget": null,
+            "customLookAtTarget": false,
+            "lookAtTarget": null,
+            "lens": {
+              "fieldOfView": 60,
+              "orthographicSize": 6.5,
+              "nearClipPlane": 0.3,
+              "farClipPlane": 1000,
+              "dutch": 0,
+              "modeOverride": "None"
+            }
+          },
+          "enabled": true
+        },
+        {
+          "type": "CinemachinePositionComposer",
+          "data": {
+            "cameraDistance": 10,
+            "deadZoneDepth": 0,
+            "composition": {
+              "screenPosition": [0, 0],
+              "deadZone": {
+                "enabled": true,
+                "size": [0.06, 0.12]
+              },
+              "hardLimits": {
+                "enabled": false,
+                "size": [0.8, 0.8],
+                "offset": [0, 0]
+              }
+            },
+            "centerOnActivate": true,
+            "targetOffset": [0, 1.2, 0],
+            "damping": [0.35, 0.5, 0],
+            "lookahead": {
+              "enabled": true,
+              "time": 0.25,
+              "smoothing": 10,
+              "ignoreY": true
+            }
+          },
+          "enabled": true
+        },
+        {
+          "type": "CinemachineConfiner2D",
+          "data": {
+            "boundingShape2D": {
+              "go": "lu2c0z46gn0009",
+              "type": "PolygonCollider2D",
+              "index": 0
+            },
+            "damping": 0.2,
+            "centerWhenOversized": true
+          },
+          "enabled": true
+        },
+        {
+          "type": "CinemachineImpulseListener",
+          "data": {
+            "applyAfter": "Noise",
+            "channelMask": 1,
+            "gain": 1,
+            "use2DDistance": false,
+            "useCameraSpace": true
+          },
+          "enabled": true
+        },
+        {
+          "type": "CinemachineImpulseSource",
+          "data": {
+            "impulseDefinition": {
+              "impulseChannel": 1,
+              "impulseShape": "Bump",
+              "impulseDuration": 0.2,
+              "impulseType": "Uniform",
+              "dissipationRate": 0.25,
+              "dissipationDistance": 100,
+              "propagationSpeed": 343
+            },
+            "defaultVelocity": [0, -1, 0]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lu2lr3htqr000g",
+      "name": "Game",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "PlayerInputSource",
+          "data": {
+            "actions": "8cdac357c910a96705bbb692f36fa3bb"
+          },
+          "enabled": true
+        },
+        {
+          "type": "FxDirector",
+          "data": {
+            "hitShake": 0.25,
+            "hurtShake": 0.6,
+            "killShake": 0.5
+          },
+          "enabled": true
+        },
+        {
+          "type": "CameraRig",
+          "data": {
+            "vcam": {
+              "go": "lu2gjvyknt000b",
+              "type": "CinemachineCamera",
+              "index": 0
+            },
+            "bounds": {
+              "go": "lu2c0z46gn0009",
+              "type": "PolygonCollider2D",
+              "index": 0
+            },
+            "impulse": {
+              "go": "lu2gjvyknt000b",
+              "type": "CinemachineImpulseSource",
+              "index": 0
+            }
+          },
+          "enabled": true
+        },
+        {
+          "type": "GameRoot",
+          "data": {
+            "content": [
+              "f897c38cc989e5a764833d02413e259c",
+              "d687bb75cf3756f1c56baa59bc8477e4",
+              "9c5188dff0ab8d005816c314c9b5f622",
+              "6fff851ad9796143872c446d65901780",
+              "fdf2cfc82b6e4b8abceb89a59ae13061",
+              "35526a53a9be74805967691005dfd162",
+              "534fab2f16f598b2861a57e1193a4f46",
+              "c7b86fac785f982fa29d6c2195f69069"
+            ],
+            "views": [
+              {
+                "id": "char.aldric",
+                "prefab": "2176837b39481dfe92a694251b6c830c"
+              },
+              {
+                "id": "enemy.skeleton",
+                "prefab": "416cfd992ea151d27beabd194869c417"
+              },
+              {
+                "id": "enemy.slime",
+                "prefab": "b0a747b2fb22ef21c520f1b20e86be2a"
+              }
+            ],
+            "level": {
+              "go": "lu2c2b1ml8000a",
+              "type": "LevelView",
+              "index": 0
+            },
+            "cameraRig": {
+              "go": "lu2lr3htqr000g",
+              "type": "CameraRig",
+              "index": 0
+            },
+            "input": {
+              "go": "lu2lr3htqr000g",
+              "type": "PlayerInputSource",
+              "index": 0
+            },
+            "fx": {
+              "go": "lu2lr3htqr000g",
+              "type": "FxDirector",
+              "index": 0
+            },
+            "seed": 0
+          },
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

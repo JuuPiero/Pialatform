@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "name": "Shrine",
+  "objects": [
+    {
+      "id": "lu0m2jjafq000w",
+      "name": "Shrine",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Props/OakWoods/lamp.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Simple",
+            "size": [1, 1],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "builtin:Sprites-Default"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": 2,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "guid": "5ea3b614b7f1e0eba9237719c9e8f9d8",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 24,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "sprites": [
+      {
+        "id": "fcec36d7830b",
+        "name": "Slime_Idle_0",
+        "x": 0,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "bca88a5fd160",
+        "name": "Slime_Idle_1",
+        "x": 32,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "555234151f95",
+        "name": "Slime_Idle_2",
+        "x": 64,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "18009208f4b4",
+        "name": "Slime_Idle_3",
+        "x": 96,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "2820c6d5b41b",
+        "name": "Slime_Idle_4",
+        "x": 128,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "bab2d4bfdbf0",
+        "name": "Slime_Idle_5",
+        "x": 160,
+        "y": 96,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "e8de05c45499",
+        "name": "Slime_Hurt_0",
+        "x": 0,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "817df7ac4465",
+        "name": "Slime_Hurt_1",
+        "x": 32,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "730e0e1146f5",
+        "name": "Slime_Hurt_2",
+        "x": 64,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "7ece923b5c78",
+        "name": "Slime_Hurt_3",
+        "x": 96,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "04e811100dd7",
+        "name": "Slime_Hurt_4",
+        "x": 128,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "8f472b982901",
+        "name": "Slime_Hurt_5",
+        "x": 160,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "1cd127d9d954",
+        "name": "Slime_Hop_0",
+        "x": 0,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "292c32306638",
+        "name": "Slime_Hop_1",
+        "x": 32,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "279c95528a00",
+        "name": "Slime_Hop_2",
+        "x": 64,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "7ba1181e0a6f",
+        "name": "Slime_Hop_3",
+        "x": 96,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "5a117d85887f",
+        "name": "Slime_Hop_4",
+        "x": 128,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "ca9d5774002a",
+        "name": "Slime_Hop_5",
+        "x": 160,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "927d9f8d0382",
+        "name": "Slime_Hop_6",
+        "x": 192,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "f15370646a93",
+        "name": "Slime_Hop_7",
+        "x": 224,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "55bf91d7dea8",
+        "name": "Slime_Hop_8",
+        "x": 256,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "2a6934fe5e51",
+        "name": "Slime_Death_0",
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "a463354ef747",
+        "name": "Slime_Death_1",
+        "x": 32,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "237664091c80",
+        "name": "Slime_Death_2",
+        "x": 64,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "4cfff50b6608",
+        "name": "Slime_Death_3",
+        "x": 96,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "c35690663019",
+        "name": "Slime_Death_4",
+        "x": 128,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "66fe28af97d0",
+        "name": "Slime_Death_5",
+        "x": 160,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "f386a01c5c7d",
+        "name": "Slime_Death_6",
+        "x": 192,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "9c7518e934b9",
+        "name": "Slime_Death_7",
+        "x": 224,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "4a01c8eb2924",
+        "name": "Slime_Death_8",
+        "x": 256,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.03
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Portal",
+  "length": 0.7,
+  "loop": true,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 6,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "570b8fcd04eba833706c696ddd931a33#28ac18694593",
+        "570b8fcd04eba833706c696ddd931a33#26a36e2e7e90",
+        "570b8fcd04eba833706c696ddd931a33#02ae17d71295",
+        "570b8fcd04eba833706c696ddd931a33#b3ff4f0cd3f7",
+        "570b8fcd04eba833706c696ddd931a33#9ae8ebf6e48a",
+        "570b8fcd04eba833706c696ddd931a33#4079abc17df7",
+        "570b8fcd04eba833706c696ddd931a33#cefef76b2cba"
+      ]
+    }
+  ],
+  "events": []
+}

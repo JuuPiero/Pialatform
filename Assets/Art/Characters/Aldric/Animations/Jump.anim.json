@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "Jump",
+  "length": 0.42857,
+  "loop": false,
+  "frameRate": 14,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.07143,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.14286,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.21429,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.28571,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.35714,
+          "v": 5,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#18796fc150e5",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#2adcd184427f",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#00ade02bca09",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#932b8c087b2a",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#e1555f5b74ac",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#9bc4447b1c4d"
+      ]
+    }
+  ],
+  "events": []
+}

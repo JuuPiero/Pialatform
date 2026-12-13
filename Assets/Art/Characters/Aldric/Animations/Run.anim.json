@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Run",
+  "length": 0.58333,
+  "loop": true,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.41667,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 6,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#823f6c0dcac9",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#97b7cbab6122",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#8916b403cb6f",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#cdd15a428244",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#118918592c8d",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#2b234df4dd9e",
+        "39b6e54a2dc3b95bd0d09fb7e4fade93#eec934a2f0ed"
+      ]
+    }
+  ],
+  "events": []
+}

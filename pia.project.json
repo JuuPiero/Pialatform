@@ -3,6 +3,9 @@
   "dimension": "2d",
   "version": "0.1.0",
   "scenes": [
-    "Assets/Scenes/SampleScene.scene.json"
-  ]
+    "Assets/Scenes/Oakwood.scene.json"
+  ],
+  "physics": {
+    "backend2d": "builtin"
+  }
 }

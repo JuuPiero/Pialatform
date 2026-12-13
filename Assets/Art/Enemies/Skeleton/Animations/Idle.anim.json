@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Idle",
+  "length": 0.66667,
+  "loop": true,
+  "frameRate": 6,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "37b572cebfa5bdf51190fd1297a2d780#1bec8248771e",
+        "37b572cebfa5bdf51190fd1297a2d780#290f00670008",
+        "37b572cebfa5bdf51190fd1297a2d780#7ecd9a0efc4f",
+        "37b572cebfa5bdf51190fd1297a2d780#90f1cbcff30e"
+      ]
+    }
+  ],
+  "events": []
+}
