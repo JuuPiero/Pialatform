@@ -50,3 +50,8 @@ export function loadContent(extra: unknown[] = []): ContentDB {
   extra.forEach((json, i) => db.add(json, `extra[${i}]`));
   return db.finish();
 }
+
+/** One JSON file of Assets/Data (path relative to it). */
+export function readData(rel: string): unknown {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'Assets/Data', rel), 'utf8').replace(/^﻿/, ''));
+}

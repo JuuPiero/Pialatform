@@ -655,7 +655,11 @@
               "88f2975ea684abd58b506e7553dfe6db",
               "0bd04ff73de7102f6d482e213c5b5665",
               "fd8938f0f481a22ed77f032c72d1ddf6",
-              "e063fd05f41c1c6a5eeb390d31d5430a"
+              "e063fd05f41c1c6a5eeb390d31d5430a",
+              "54c22acb718e0d2afc5526a2d9f28b5a",
+              "f12aa7aac4a4539888940eb5f914ec3e",
+              "e0071fb178f6ed86178955ddefeab0ee",
+              "da620f9e42788e8a54229d28af0f1dce"
             ],
             "views": [
               {
@@ -721,6 +725,18 @@
               {
                 "id": "aria.outro",
                 "prefab": "75d462ca2851d860bc66f10a08759435"
+              },
+              {
+                "id": "enemy.warden",
+                "prefab": "e353a23d21c78552a7ef07f7cafee408"
+              },
+              {
+                "id": "warden.wave",
+                "prefab": "93f7c641cb3fd8070dc3b57c66249c9e"
+              },
+              {
+                "id": "warden.thorn",
+                "prefab": "cd190b5055b55f6832f20d17a3d80484"
               }
             ],
             "level": {
@@ -767,6 +783,11 @@
             "auraMarkers": {
               "go": "lzebd54e84ed83",
               "type": "AuraMarkers",
+              "index": 0
+            },
+            "bossBar": {
+              "go": "lzaa8e8bded313",
+              "type": "BossBar",
               "index": 0
             }
           },
@@ -4686,6 +4707,69 @@
                 "volume": 0.35,
                 "pitchMin": 0.85,
                 "pitchMax": 1.15
+              },
+              {
+                "key": "switch",
+                "clips": [
+                  "eba9e383b8d3ac9f5cb27143d1dfa33d"
+                ],
+                "volume": 0.55,
+                "pitchMin": 1.25,
+                "pitchMax": 1.35
+              },
+              {
+                "key": "skill",
+                "clips": [
+                  "1b02e04df1c9d854e1ea268c78e584a6"
+                ],
+                "volume": 0.6,
+                "pitchMin": 1.15,
+                "pitchMax": 1.25
+              },
+              {
+                "key": "ultimate",
+                "clips": [
+                  "fd542cd09280c3e9206321eca858d59d"
+                ],
+                "volume": 0.8,
+                "pitchMin": 0.7,
+                "pitchMax": 0.75
+              },
+              {
+                "key": "perfectDodge",
+                "clips": [
+                  "fd542cd09280c3e9206321eca858d59d"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1.5,
+                "pitchMax": 1.6
+              },
+              {
+                "key": "reaction",
+                "clips": [
+                  "1b02e04df1c9d854e1ea268c78e584a6"
+                ],
+                "volume": 0.75,
+                "pitchMin": 0.8,
+                "pitchMax": 0.9
+              },
+              {
+                "key": "poiseBreak",
+                "clips": [
+                  "25d67369c2f64881ce3d529b1759ca50"
+                ],
+                "volume": 0.8,
+                "pitchMin": 0.65,
+                "pitchMax": 0.7
+              },
+              {
+                "key": "phase",
+                "clips": [
+                  "25d67369c2f64881ce3d529b1759ca50"
+                ],
+                "volume": 1,
+                "pitchMin": 0.5,
+                "pitchMax": 0.55
               }
             ],
             "music": {
@@ -7367,6 +7451,289 @@
             "sprite": "",
             "color": [0.45, 0.8, 1, 1],
             "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzaa8e8bded313",
+      "name": "Boss Bar",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0],
+            "anchorMax": [0.5, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 54],
+            "sizeDelta": [960, 74]
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "BossBar",
+          "enabled": true,
+          "data": {
+            "group": {
+              "go": "lzaa8e8bded313",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "nameText": {
+              "go": "lzab3748487aed",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "fill": {
+              "go": "lze0b277b25915",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "trail": {
+              "go": "lze0d40dff4de7",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "fillImage": {
+              "go": "lze0b277b25915",
+              "type": "Image",
+              "index": 0
+            },
+            "phaseNotch": {
+              "go": "lzd20cf703454f",
+              "type": "RectTransform",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lzab3748487aed",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzaa8e8bded313",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 40]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Hollow Warden",
+            "fontSize": 32,
+            "fontStyle": 1,
+            "color": [0.98, 0.9, 0.78, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz1f32c01a1dd2",
+      "name": "Bar",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzaa8e8bded313",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 4],
+            "sizeDelta": [0, 22]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.05, 0.03, 0.05, 0.9],
+            "cornerRadius": 4,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Outline",
+          "data": {
+            "effectColor": [0.85, 0.72, 0.5, 0.8],
+            "effectDistance": [2, -2],
+            "useGraphicAlpha": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lze0d40dff4de7",
+      "name": "Trail",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz1f32c01a1dd2",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.9, 0.7, 0.85],
+            "cornerRadius": 4,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lze0b277b25915",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz1f32c01a1dd2",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.86, 0.22, 0.2, 1],
+            "cornerRadius": 4,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzd20cf703454f",
+      "name": "Phase Notch",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz1f32c01a1dd2",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0],
+            "anchorMax": [0.5, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [4, 6]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.95, 0.85, 0.9],
+            "cornerRadius": 0,
             "raycastTarget": false
           },
           "enabled": true

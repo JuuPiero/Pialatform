@@ -17,6 +17,8 @@ export class EnemyActor extends Actor {
   readonly homeX: number;
   /** Ticks before the next attack is allowed. */
   attackCooldown = 0;
+  /** Boss phase index (def.phases). */
+  phase = 0;
 
   constructor(
     id: number,
@@ -34,8 +36,9 @@ export class EnemyActor extends Actor {
     // no attack the instant a player shows up: the first one comes after a full cooldown
     this.attackCooldown = def.ai.attackCooldown;
     this.brain = createBrain(def.ai.type);
-    if (def.aura) {
-      this.aura = def.aura;
+    const aura = def.phases?.length ? def.phases[0].aura : def.aura;
+    if (aura) {
+      this.aura = aura;
       this.auraTicks = -1;
     }
   }
@@ -92,5 +95,10 @@ export class EnemyActor extends Actor {
 
   protected enterHurt(_w: World): void {}
 
-  protected enterDead(_w: World): void {}
+  protected enterDead(w: World): void {
+    // the region's boss down: cleared (unless another boss of the room still stands)
+    if (!this.def.boss) return;
+    for (const a of w.actors) if (a !== this && a instanceof EnemyActor && a.def.boss && !a.dead) return;
+    w.complete(this.id);
+  }
 }

@@ -11,6 +11,7 @@ import { AudioDirector } from './audio/AudioDirector';
 import { FxDirector } from './fx/FxDirector';
 import { PlayerInputSource } from './input/PlayerInputSource';
 import { Hud } from './ui/Hud';
+import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
 import { AuraMarkers } from './view/AuraMarkers';
 import { ActorView } from './view/ActorView';
@@ -43,9 +44,12 @@ export class GameRoot extends MonoBehaviour {
   @field(Hud) hud: Hud | null = null;
   @field(PartyHud) partyHud: PartyHud | null = null;
   @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
+  @field(BossBar) bossBar: BossBar | null = null;
   /** Offline only: the game runs this much slower for `focusSlowTime` seconds after a perfect dodge. */
   focusSlowScale = 0.3;
   focusSlowTime = 0.45;
+  /** Offline only: slow motion when a boss falls (seconds, same scale). */
+  bossDeathSlowTime = 1.4;
   /** Seed of the session's random numbers (0 = from the clock). */
   seed = 0;
 
@@ -91,12 +95,14 @@ export class GameRoot extends MonoBehaviour {
     for (const e of events) {
       if (e.type === 'switch' && e.actor === me) this.cameraRig?.follow(this.viewOf(me)?.transform ?? null);
       else if (e.type === 'perfectDodge' && e.actor === me && s instanceof LocalSession) this._slow = this.focusSlowTime;
+      else if (e.type === 'death' && s instanceof LocalSession && isBoss(s.world.actor(e.actor))) this._slow = this.bossDeathSlowTime;
     }
     this.fx?.play(events, this);
     this.audio?.play(events, s.world, me);
     this.hud?.present(s.world, this.localPlayer, events);
     this.auraMarkers?.present(s.world, this);
     this.partyHud?.present(party, this.auraMarkers);
+    this.bossBar?.present(s.world, this.auraMarkers);
   }
 
   /** The view of an actor (null when it has none). */
@@ -158,4 +164,8 @@ export class GameRoot extends MonoBehaviour {
     view.actorId = a.id;
     return view;
   }
+}
+
+function isBoss(a: Actor | null): boolean {
+  return a instanceof EnemyActor && a.def.boss === true;
 }

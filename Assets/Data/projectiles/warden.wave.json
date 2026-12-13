@@ -1,0 +1,32 @@
+{
+  "kind": "projectile",
+  "id": "warden.wave",
+  "w": 1,
+  "h": 0.9,
+  "speed": 8.5,
+  "vy": 0,
+  "angle": 90,
+  "gravity": 0,
+  "lifetime": 80,
+  "pierce": true,
+  "hitInterval": 0,
+  "stopOnWall": true,
+  "pull": 0,
+  "pullRadius": 0,
+  "follow": false,
+  "hit": {
+    "id": "warden.wave",
+    "frames": 1,
+    "hitboxes": [],
+    "power": 1.1,
+    "knockbackX": 7,
+    "knockbackY": 7,
+    "hitstop": 6,
+    "hitstun": 22,
+    "poiseDamage": 0,
+    "cancelFrom": 1,
+    "next": "",
+    "lunge": 0,
+    "lungeFrames": 0
+  }
+}

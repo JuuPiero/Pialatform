@@ -1,5 +1,5 @@
 // Phase 1 "done" check: a simple bot plays the Oakwood level with the real content, from the new-game start to the
-// goal (gate → hollow → ridge), through the Sim only. It runs toward the next exit, jumps walls and gaps (air jump
+// boss arena (gate → hollow → ridge → arena; the boss fight itself is boss.test.ts), through the Sim only. It runs toward the next exit, jumps walls and gaps (air jump
 // when still blocked, ledge grabs climb by holding forward), dashes over hazards and slashes enemies in its way.
 // A layout change that makes the level impossible (or a controller regression) fails here.
 import { EnemyActor } from '../Assets/Scripts/Sim/actors/EnemyActor';
@@ -13,7 +13,9 @@ import { assert, done, loadContent, test } from './harness';
 console.log('playthrough');
 
 /** Where the bot heads in each room: an exit digit, or 'goal'. */
-const ROUTE: Record<string, string> = { 'oakwood.gate': '1', 'oakwood.hollow': '2', 'oakwood.ridge': 'goal' };
+const ROUTE: Record<string, string> = { 'oakwood.gate': '1', 'oakwood.hollow': '2', 'oakwood.ridge': '2' };
+/** Reaching this room ends the run. */
+const END_ROOM = 'oakwood.arena';
 
 class Bot {
   private prev = 0;
@@ -87,9 +89,9 @@ class Bot {
   }
 }
 
-test('the bot plays Oakwood from the start to the goal', () => {
+test('the bot plays Oakwood from the start to the boss arena', () => {
   const content = loadContent();
-  const s = new LocalSession(content, 7, [['char.aria']]);
+  const s = new LocalSession(content, 7);
   const bot = new Bot(s);
   const visited: string[] = [s.world.room.id];
   let completed = false;
@@ -102,9 +104,12 @@ test('the bot plays Oakwood from the start to the goal', () => {
     const events: SimEvent[] = s.drainEvents();
     for (const e of events) {
       if (e.type === 'levelComplete') completed = true;
-      if (e.type === 'death' && e.actor === s.playerId(0)) deaths++;
+      // a fallen member is replaced by the next one: only a wiped party counts
+      if (e.type === 'death' && e.actor === s.playerId(0) && s.party(0).allDead) deaths++;
       if (e.type === 'room') visited.push(s.world.room.id);
+      if (e.type === 'room' && s.world.room.id === END_ROOM) completed = true;
     }
+    if (completed) break;
     // progress watchdog: distance to the target must shrink at least every 20 s
     const p = s.world.actor(s.playerId(0)) as PlayerActor;
     if (s.world.room.id !== room) {
@@ -120,8 +125,8 @@ test('the bot plays Oakwood from the start to the goal', () => {
     assert(t - bestAt < 60 * 20, `stuck in ${room} at (${p.x.toFixed(2)}, ${p.y.toFixed(2)}) state ${p.state} after ${(t / 60).toFixed(1)} s`);
   }
   console.log(`    rooms ${visited.join(' → ')}, deaths ${deaths}`);
-  assert(completed, `level not completed (rooms ${visited.join(' → ')})`);
-  assert(deaths === 0, `the bot died ${deaths} time(s) — the level got harsher`);
+  assert(completed, `the arena was not reached (rooms ${visited.join(' → ')})`);
+  assert(deaths === 0, `the party was wiped ${deaths} time(s) — the level got harsher`);
 });
 
 done();

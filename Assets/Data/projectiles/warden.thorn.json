@@ -1,0 +1,32 @@
+{
+  "kind": "projectile",
+  "id": "warden.thorn",
+  "w": 0.5,
+  "h": 0.5,
+  "speed": 11,
+  "vy": 0,
+  "angle": 62,
+  "gravity": 22,
+  "lifetime": 150,
+  "pierce": false,
+  "hitInterval": 0,
+  "stopOnWall": true,
+  "pull": 0,
+  "pullRadius": 0,
+  "follow": false,
+  "hit": {
+    "id": "warden.thorn",
+    "frames": 1,
+    "hitboxes": [],
+    "power": 0.9,
+    "knockbackX": 4,
+    "knockbackY": 4,
+    "hitstop": 4,
+    "hitstun": 16,
+    "poiseDamage": 0,
+    "cancelFrom": 1,
+    "next": "",
+    "lunge": 0,
+    "lungeFrames": 0
+  }
+}

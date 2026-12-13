@@ -49,6 +49,9 @@ export class FxDirector extends MonoBehaviour {
   ultimateShake = 0.7;
   perfectColor = new Color(0.55, 0.95, 1, 1);
   breakColor = new Color(1, 0.6, 0.25, 1);
+  /** Boss phase change: shake + the strike effect in the new aura's colour. */
+  phaseShake = 0.9;
+  phaseVfx = 'strike';
 
   /** Sparks per hit (crits × 2). */
   sparkCount = 7;
@@ -124,6 +127,14 @@ export class FxDirector extends MonoBehaviour {
           this.vfx?.play(this.puffVfx, e.x, e.y + 0.7, false, 1.1, null);
           const v = root.viewOf(e.actor);
           if (v) this.vfx?.play(this.puffVfx, v.transform.position.x, e.y + 0.7, false, 1.1, null);
+          break;
+        }
+        case 'phase': {
+          const c = root.auraMarkers?.colorOf(e.text) ?? this.breakColor;
+          this.vfx?.play(this.phaseVfx, e.x, e.y, false, 1.8, c);
+          this.vfx?.play(this.puffVfx, e.x, e.y + 0.4, false, 2.4, c);
+          this.label(e.x, e.y + 3.6, e.text ? e.text.charAt(0).toUpperCase() + e.text.slice(1) + ' awakens' : 'Enraged', c, 1.5);
+          root.cameraRig?.shake(this.phaseShake);
           break;
         }
         case 'ultimate':

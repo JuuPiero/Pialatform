@@ -1,3 +1,5 @@
+import type { PhaseDef } from '../content/types';
+import { SimEvent } from '../core/events';
 import { SIM_DT, approach, sign } from '../core/math';
 import type { World } from '../world/World';
 import type { EnemyActor } from './EnemyActor';
@@ -73,8 +75,76 @@ export class SkeletonBrain implements Brain {
   }
 }
 
+/**
+ * Data-driven boss (enemy `phases`): enters the next phase when its health ratio drops to it (aura change + an
+ * invulnerable enter move), walks toward its target and picks a weighted random attack among those whose range
+ * covers the target's distance.
+ */
+export class BossBrain implements Brain {
+  think(e: EnemyActor, w: World): void {
+    const phases = e.def.phases!;
+    const next = e.phase + 1;
+    if (next < phases.length && e.hp <= phases[next].hpBelow * e.maxHp) {
+      this.enterPhase(e, w, next);
+      return;
+    }
+    const ph = phases[e.phase];
+    const target = w.nearestPlayer(e.x, e.y, e.def.ai.aggroRange);
+    if (!target) {
+      e.vx = approach(e.vx, 0, 30 * SIM_DT);
+      e.setState('idle');
+      return;
+    }
+    const dx = target.x - e.x;
+    const dist = Math.abs(dx);
+    e.facing = sign(dx) || e.facing;
+    if (e.attackCooldown === 0 && e.grounded) {
+      const m = this.pick(ph, dist, w);
+      if (m) {
+        e.attack(w, m);
+        e.attackCooldown = ph.attackCooldown;
+        return;
+      }
+    }
+    if (dist > e.def.ai.attackRange && e.rooted === 0) {
+      e.vx = e.facing * ph.moveSpeed;
+      e.setState('walk');
+    } else {
+      e.vx = approach(e.vx, 0, 30 * SIM_DT);
+      e.setState('idle');
+    }
+  }
+
+  private enterPhase(e: EnemyActor, w: World, i: number): void {
+    const ph = e.def.phases![i];
+    e.phase = i;
+    e.aura = ph.aura;
+    e.auraTicks = ph.aura ? -1 : 0;
+    w.events.emit(new SimEvent('phase', e.id, 0, e.x, e.y, i, 0, ph.aura));
+    if (ph.enterMove) {
+      e.attack(w, ph.enterMove);
+      e.attackCooldown = ph.attackCooldown;
+    }
+  }
+
+  /** Weighted random attack whose range covers `dist`, or '' when none does. */
+  private pick(ph: PhaseDef, dist: number, w: World): string {
+    let total = 0;
+    for (const a of ph.attacks) if (dist >= a.minRange && dist <= a.maxRange) total += a.weight;
+    if (total <= 0) return '';
+    let r = w.rng.range(0, total);
+    for (const a of ph.attacks) {
+      if (dist < a.minRange || dist > a.maxRange) continue;
+      r -= a.weight;
+      if (r < 0) return a.move;
+    }
+    return '';
+  }
+}
+
 export function createBrain(type: string): Brain {
   if (type === 'slime') return new SlimeBrain();
   if (type === 'skeleton') return new SkeletonBrain();
+  if (type === 'boss') return new BossBrain();
   throw new Error(`Unknown enemy ai '${type}'`);
 }

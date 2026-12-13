@@ -1,0 +1,227 @@
+{
+  "kind": "enemy",
+  "id": "enemy.warden",
+  "name": "Hollow Warden",
+  "body": {
+    "w": 1.2,
+    "h": 3
+  },
+  "stats": {
+    "level": 5,
+    "hp": 5200,
+    "atk": 140,
+    "def": 60,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 140
+  },
+  "moveSpeed": 1.6,
+  "gravity": 30,
+  "maxFallSpeed": 18,
+  "contactPower": 0,
+  "contactKnockbackX": 0,
+  "contactKnockbackY": 0,
+  "ai": {
+    "type": "boss",
+    "aggroRange": 18,
+    "attackRange": 2.4,
+    "attackCooldown": 90,
+    "hopInterval": 0,
+    "hopSpeedX": 0,
+    "hopSpeedY": 0,
+    "patrolRange": 0,
+    "attackMove": ""
+  },
+  "moves": [
+    {
+      "id": "warden.cleave",
+      "frames": 72,
+      "hitboxes": [
+        {
+          "from": 36,
+          "to": 46,
+          "x": 1.9,
+          "y": 0.4,
+          "w": 3.4,
+          "h": 2.6
+        }
+      ],
+      "power": 1.8,
+      "knockbackX": 9,
+      "knockbackY": 5,
+      "hitstop": 8,
+      "hitstun": 28,
+      "poiseDamage": 0,
+      "cancelFrom": 72,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0
+    },
+    {
+      "id": "warden.lunge",
+      "frames": 72,
+      "hitboxes": [
+        {
+          "from": 36,
+          "to": 46,
+          "x": 1.9,
+          "y": 0.4,
+          "w": 3.4,
+          "h": 2.6
+        }
+      ],
+      "power": 2,
+      "knockbackX": 9,
+      "knockbackY": 5,
+      "hitstop": 8,
+      "hitstun": 28,
+      "poiseDamage": 0,
+      "cancelFrom": 72,
+      "next": "",
+      "lunge": 9,
+      "lungeFrames": 12
+    },
+    {
+      "id": "warden.slam",
+      "frames": 78,
+      "hitboxes": [
+        {
+          "from": 38,
+          "to": 42,
+          "x": 1.4,
+          "y": 0,
+          "w": 3.2,
+          "h": 1.2
+        }
+      ],
+      "power": 1.4,
+      "knockbackX": 6,
+      "knockbackY": 8,
+      "hitstop": 8,
+      "hitstun": 24,
+      "poiseDamage": 0,
+      "cancelFrom": 78,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "spawns": [
+        {
+          "frame": 39,
+          "projectile": "warden.wave",
+          "x": 1.4,
+          "y": 0.45,
+          "count": 2,
+          "spread": 180
+        }
+      ]
+    },
+    {
+      "id": "warden.thorns",
+      "frames": 64,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 64,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "spawns": [
+        {
+          "frame": 34,
+          "projectile": "warden.thorn",
+          "x": 0.4,
+          "y": 2.8,
+          "count": 5,
+          "spread": 13
+        }
+      ]
+    },
+    {
+      "id": "warden.roar",
+      "frames": 66,
+      "hitboxes": [
+        {
+          "from": 22,
+          "to": 28,
+          "x": 0,
+          "y": 0,
+          "w": 6.5,
+          "h": 3.4
+        }
+      ],
+      "power": 0.4,
+      "knockbackX": 13,
+      "knockbackY": 8,
+      "hitstop": 4,
+      "hitstun": 22,
+      "poiseDamage": 0,
+      "cancelFrom": 66,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 66
+    }
+  ],
+  "corpseTicks": 240,
+  "boss": true,
+  "phases": [
+    {
+      "hpBelow": 1,
+      "aura": "solar",
+      "moveSpeed": 1.6,
+      "attackCooldown": 80,
+      "enterMove": "",
+      "attacks": [
+        {
+          "move": "warden.cleave",
+          "minRange": 0,
+          "maxRange": 3.2,
+          "weight": 3
+        },
+        {
+          "move": "warden.slam",
+          "minRange": 0,
+          "maxRange": 12,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "hpBelow": 0.5,
+      "aura": "tide",
+      "moveSpeed": 2.2,
+      "attackCooldown": 55,
+      "enterMove": "warden.roar",
+      "attacks": [
+        {
+          "move": "warden.cleave",
+          "minRange": 0,
+          "maxRange": 3.2,
+          "weight": 3
+        },
+        {
+          "move": "warden.lunge",
+          "minRange": 3,
+          "maxRange": 8,
+          "weight": 2
+        },
+        {
+          "move": "warden.slam",
+          "minRange": 0,
+          "maxRange": 14,
+          "weight": 2
+        },
+        {
+          "move": "warden.thorns",
+          "minRange": 3,
+          "maxRange": 10,
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

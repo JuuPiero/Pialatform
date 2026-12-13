@@ -25,7 +25,8 @@ export type SimEventType =
   | 'perfectDodge' // actor dodged an attack at the last moment (Focus starts)
   | 'poiseBreak' // target's poise broke (stunned, takes more damage)
   | 'blink' // actor teleported: x / y = from
-  | 'energyFull'; // actor's ultimate is ready
+  | 'energyFull' // actor's ultimate is ready
+  | 'phase'; // boss actor entered a phase: amount = phase index, text = its aura
 
 export const HIT_CRIT = 1;
 export const HIT_KILL = 2;

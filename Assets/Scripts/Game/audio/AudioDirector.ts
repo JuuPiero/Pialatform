@@ -132,7 +132,16 @@ export class AudioDirector extends MonoBehaviour {
       case 'rest':
       case 'levelComplete':
       case 'room':
+      case 'reaction':
+      case 'poiseBreak':
+      case 'phase':
         k.push(e.type);
+        break;
+      case 'switch':
+      case 'skill':
+      case 'ultimate':
+      case 'perfectDodge':
+        if (e.actor === localPlayer) k.push(e.type);
         break;
     }
   }

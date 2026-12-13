@@ -252,6 +252,31 @@ export interface EnemyDef {
   aura?: string;
   /** A boss: its health bar shows on the HUD, it can't be pulled / rooted, it isn't knocked back by flinches. */
   boss?: boolean;
+  /** Boss phases (ai type 'boss'), in order: the next one starts once the health ratio drops to its `hpBelow`. */
+  phases?: PhaseDef[];
+}
+
+/** One phase of a boss: its aura, pace and the attacks it picks from. */
+export interface PhaseDef {
+  /** Health ratio at which the phase starts (the first phase: 1). */
+  hpBelow: number;
+  /** Innate aura during the phase ('' = none). */
+  aura: string;
+  /** Walk speed toward its target. */
+  moveSpeed: number;
+  /** Ticks between two attacks. */
+  attackCooldown: number;
+  /** Move played when the phase starts ('' = none): the boss is invulnerable while it plays. */
+  enterMove: string;
+  attacks: BossAttackDef[];
+}
+
+/** An attack a boss may pick when its target's distance is within [minRange, maxRange] (weighted random). */
+export interface BossAttackDef {
+  move: string;
+  minRange: number;
+  maxRange: number;
+  weight: number;
 }
 
 /** Where an exit of a room leads: the exit with the same digit in another room. */

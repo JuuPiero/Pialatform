@@ -83,6 +83,17 @@ export class ContentDB {
       checkMoveRefs(e.moves, `enemy ${e.id}`, p, this);
       if (e.aura) checkElement(e.aura, `enemy ${e.id}`, p, this);
       if (e.ai.attackMove && !findMove(e.moves, e.ai.attackMove)) p.push(`enemy ${e.id}: ai.attackMove '${e.ai.attackMove}' is not a move`);
+      if (e.ai.type === 'boss' && !e.phases?.length) p.push(`enemy ${e.id}: ai 'boss' needs phases`);
+      let last = 2;
+      for (const ph of e.phases ?? []) {
+        const where = `enemy ${e.id} phase ${ph.hpBelow}`;
+        if (!(ph.hpBelow > 0 && ph.hpBelow < last)) p.push(`${where}: hpBelow must be in (0, 1] and decreasing`);
+        last = ph.hpBelow;
+        if (ph.aura) checkElement(ph.aura, where, p, this);
+        if (ph.enterMove && !findMove(e.moves, ph.enterMove)) p.push(`${where}: enterMove '${ph.enterMove}' is not a move`);
+        if (!ph.attacks.length) p.push(`${where}: no attacks`);
+        for (const a of ph.attacks) if (!findMove(e.moves, a.move)) p.push(`${where}: attack '${a.move}' is not a move`);
+      }
     }
     for (const r of this.rooms.values()) checkRoom(r, this, p);
     const rules = this._rules;

@@ -239,6 +239,13 @@ export class World {
     }
   }
 
+  /** The region is cleared (goal reached or its boss defeated): once per world. */
+  complete(by: number): void {
+    if (this.completed) return;
+    this.completed = true;
+    this.events.emit(new SimEvent('levelComplete', by));
+  }
+
   /** Rest shrine, goal and exits touched by living players. */
   private checkMarkers(): void {
     const room = this.room;
@@ -254,10 +261,7 @@ export class World {
         a.party?.healAll();
         this.events.emit(new SimEvent('rest', a.id, 0, shrine.x, shrine.y));
       }
-      if (!this.completed && room.goal.w > 0 && room.goal.overlaps(_box)) {
-        this.completed = true;
-        this.events.emit(new SimEvent('levelComplete', a.id));
-      }
+      if (room.goal.w > 0 && room.goal.overlaps(_box)) this.complete(a.id);
       if (!this._pendingExit) this._pendingExit = room.exitAt(_box.x, _box.y, _box.x + _box.w, _box.y + _box.h);
     }
   }
