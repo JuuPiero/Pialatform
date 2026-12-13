@@ -4,10 +4,10 @@ Shader "Lumera/Character"
     {
         _MainTex ("Diffuse", 2D) = "white" {}
         _Color ("Tint", Color) = (1, 1, 1, 1)
-        [Header(Echo rim)]
-        _RimColor ("Rim Color", Color) = (0.55, 0.85, 1, 1)
-        _RimStrength ("Rim Strength", Range(0, 2)) = 0.8
-        _RimWidth ("Rim Width (px)", Range(0.5, 3)) = 1.2
+        [Header(Echo outline)]
+        _RimColor ("Outline Color", Color) = (0.55, 0.85, 1, 1)
+        _RimStrength ("Outline Opacity", Range(0, 1)) = 0.9
+        _RimWidth ("Outline Width (px)", Range(1, 3)) = 1
         _HaloStrength ("Outer Halo", Range(0, 1)) = 0.35
         _Pulse ("Pulse Speed", Float) = 2.2
         _Outline ("Rim Amount", Range(0, 1)) = 0
@@ -19,9 +19,9 @@ Shader "Lumera/Character"
     Blend Alpha
 
     GLSLPROGRAM
-    // Lumera's character look: lit by the 2D lights like URP's Sprite-Lit-Default, plus an "Echo" rim drawn
-    // after lighting (it glows in dark rooms), a thin halo outside the silhouette and a white hit flash
-    // (_Flash, set per renderer by ActorView through a MaterialPropertyBlock). The rim and halo show only as much
+    // Lumera's character look: lit by the 2D lights like URP's Sprite-Lit-Default, plus an "Echo" outline drawn
+    // OUTSIDE the silhouette (crisp, unlit: it reads in dark rooms), a soft halo beyond it and a white hit flash
+    // (_Flash, set per renderer by ActorView through a MaterialPropertyBlock). The outline and halo show only as much
     // as _Outline (0 out of combat; ActorView raises it in combat / when the ultimate is ready).
     uniform sampler2D _ShapeLightTexture0;
     uniform sampler2D _ShapeLightTexture1;
@@ -71,18 +71,17 @@ Shader "Lumera/Character"
 
     vec4 frag(vec2 uv) {
         vec4 c = mainTex(uv) * _Color;
-        vec2 n = neighbourAlpha(uv, _RimWidth);
-        float pulse = 0.82 + 0.18 * sin(_Time.y * _Pulse);
-        if (c.a < 0.02) {
+        if (c.a < 0.5) {
             if (_Outline <= 0.001) return vec4(0.0);
-            // outside the silhouette: a soft halo where a neighbour is opaque
-            float halo = n.y * _HaloStrength * pulse * _Outline;
-            return vec4(_RimColor.rgb, halo * 0.6);
+            // outside the silhouette: a crisp outline on the texels next to opaque ones, a soft halo further out
+            float pulse = 0.85 + 0.15 * sin(_Time.y * _Pulse);
+            float line = step(0.5, neighbourAlpha(uv, _RimWidth).y);
+            float halo = neighbourAlpha(uv, _RimWidth + 1.5).y * _HaloStrength * pulse * 0.5;
+            float a = max(line * _RimStrength * pulse, halo) * _Outline;
+            vec3 rgb = mix(_RimColor.rgb, _FlashColor.rgb, clamp(_Flash, 0.0, 1.0));
+            return vec4(rgb, a);
         }
         vec3 rgb = lit2D(c.rgb);
-        // inside, near the edge: the rim (unlit, so it reads in the dark)
-        float edge = clamp(1.0 - n.x, 0.0, 1.0);
-        rgb += _RimColor.rgb * edge * _RimStrength * pulse * _Outline;
         rgb = mix(rgb, _FlashColor.rgb, clamp(_Flash, 0.0, 1.0));
         return vec4(rgb, c.a);
     }
