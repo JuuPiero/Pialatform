@@ -326,13 +326,15 @@ engine (đây cũng là mục tiêu "thử sức engine").
 | **7. Nền tảng** | Mobile (điều khiển cảm ứng, UI co giãn), desktop (Electron / Tauri), 3DS (pia2cpp, giới hạn bộ nhớ), Playable Ad (màn demo 30–60 s) | build chạy trên từng nền tảng | com.pia.mobile, com.pia.desktop, com.pia.3ds, playable |
 | **8. Nội dung + hoàn thiện** | Thêm nhân vật / vùng / quest, cân bằng, hướng dẫn, bản địa hóa (vi / en), phát hành | bản phát hành | toàn bộ |
 
-**Tiến độ**: phase 0–5 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
+**Tiến độ**: phase 0–6 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
 `boss.test.ts` (phase 2), `rpg.test.ts` chuỗi quest mở đầu + `canopy.test.ts` leo giếng tới Canopy Rest (phase 3),
 `chapter1.test.ts` (phase 4: một bot đi hết vùng 2 Drowned Jungle bằng input thật — bơi, leo dây leo, câu đố thùng + bệ
 nhấn, cần gạt, boss Mire Matriarch, rương — rồi dịch chuyển bằng waypoint về nói chuyện với Maren → `chapter1Done`);
 `coop.test.ts` (phase 5: 3 bot đánh thắng Hollow Warden qua mạng giả lập 40–55 ms, dự đoán khớp server); bản build web
 chạy được tới hết phase 5 (9 MB, gồm nhạc vùng 2 dạng WAV 2 MB), co-op qua `DevServer~` đã thử với hai trình duyệt
-(giao thức: Docs/Protocol.md).
+(giao thức: Docs/Protocol.md). Phase 6: backend là dự án riêng `../LumeraBackend` (Node + TS, SQLite, dashboard React; Sim
+chung qua import), kiểm tra bằng `npm test` của nó (hai tài khoản chơi chung một phòng qua WebSocket thật, tiến độ ghi
+vào DB) và bản build web (đăng nhập + co-op qua backend với hai trình duyệt) — phía game: Docs/Backend.md.
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

@@ -10,6 +10,9 @@ const KEY = 'lumera.save.0';
  * old save is read (Profile.fromJSON); this only stores the text.
  */
 export class SaveStore {
+  /** Called after every successful save (GameRoot: the cloud copy, when signed in). */
+  static onSaved: ((profile: Profile) => void) | null = null;
+
   static get exists(): boolean {
     return PlayerPrefs.hasKey(KEY);
   }
@@ -19,6 +22,7 @@ export class SaveStore {
     try {
       PlayerPrefs.setString(KEY, JSON.stringify(profile.toJSON()));
       PlayerPrefs.save();
+      SaveStore.onSaved?.(profile);
       return true;
     } catch (e) {
       console.error(`[Lumera] save failed: ${String(e)}`);

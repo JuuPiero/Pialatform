@@ -72,6 +72,8 @@ Game/  (component Pia)
   input/UiInputSource  action map "UI" (Menu, Cancel, Submit, đổi tab); điều hướng UGUI qua InputSystemUIInputModule
   save/SaveStore  một ô lưu trong PlayerPrefs (`lumera.save.0` = Profile JSON)
   net/WebSocketLink  NetLink trên WebSocket trình duyệt; TitleScreen ▸ Co-op (Host / Join theo mã), view/PlayerTags (P1..P4)
+  net/BackendClient  REST của LumeraBackend (phase 6): tài khoản, nội dung từ server, lưu trên mây, vé vào phòng co-op
+                     (Docs/Backend.md); TitleScreen ▸ nút tài khoản (Sign In / Create Account / Sign Out)
 DevServer~/  server co-op tham chiếu (Node + `ws` + Lobby, `node DevServer~/run.mjs`)
 Editor/  (script editor, không vào bản build)
   LumeraContentWindow  menu Lumera ▸ Content: kiểm tra Data/, nói chuyện thử với NPC trong session sandbox, xem / xoá save

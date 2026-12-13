@@ -14541,6 +14541,42 @@
               "go": "lcoopah8c00d",
               "type": "TextMeshProUGUI",
               "index": 0
+            },
+            "accountButton": {
+              "go": "lacct5232000",
+              "type": "Button",
+              "index": 0
+            },
+            "accountPanel": "lacct5233002",
+            "nameInput": {
+              "go": "lacct5233003",
+              "type": "TMP_InputField",
+              "index": 0
+            },
+            "passwordInput": {
+              "go": "lacct5233007",
+              "type": "TMP_InputField",
+              "index": 0
+            },
+            "signInButton": {
+              "go": "lacct523300b",
+              "type": "Button",
+              "index": 0
+            },
+            "registerButton": {
+              "go": "lacct523300d",
+              "type": "Button",
+              "index": 0
+            },
+            "signOutButton": {
+              "go": "lacct523300f",
+              "type": "Button",
+              "index": 0
+            },
+            "accountBackButton": {
+              "go": "lacct523300h",
+              "type": "Button",
+              "index": 0
             }
           },
           "enabled": true
@@ -15732,6 +15768,996 @@
       ]
     },
     {
+      "id": "lacct5233002",
+      "name": "Account Panel",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -40],
+            "sizeDelta": [440, 328]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 16,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct5233003",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233002",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [0.92, 0.88, 0.8, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          }
+        },
+        {
+          "type": "TMP_InputField",
+          "data": {
+            "textComponent": {
+              "go": "lacct5233006",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "placeholder": {
+              "go": "lacct5233005",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "text": "",
+            "characterLimit": 20,
+            "contentType": "Standard",
+            "lineType": "SingleLine",
+            "interactable": true,
+            "readOnly": false,
+            "richText": false,
+            "caretBlinkRate": 0.85,
+            "caretWidth": 2,
+            "customCaretColor": true,
+            "caretColor": [0.2, 0.15, 0.12, 1],
+            "selectionColor": [1, 0.86, 0.5, 0.75],
+            "onFocusSelectAll": false,
+            "restoreOriginalTextOnEscape": true
+          }
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233004",
+      "name": "Text Area",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233003",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, -16]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233005",
+      "name": "Placeholder",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233004",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Name",
+            "fontSize": 30,
+            "fontStyle": 2,
+            "color": [0.2, 0.15, 0.12, 0.45],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "overflowMode": "Masking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233006",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233004",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "overflowMode": "Masking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233007",
+      "name": "Password",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233002",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [0.92, 0.88, 0.8, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          }
+        },
+        {
+          "type": "TMP_InputField",
+          "data": {
+            "textComponent": {
+              "go": "lacct523300a",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "placeholder": {
+              "go": "lacct5233009",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "text": "",
+            "characterLimit": 128,
+            "contentType": "Password",
+            "lineType": "SingleLine",
+            "interactable": true,
+            "readOnly": false,
+            "richText": false,
+            "caretBlinkRate": 0.85,
+            "caretWidth": 2,
+            "customCaretColor": true,
+            "caretColor": [0.2, 0.15, 0.12, 1],
+            "selectionColor": [1, 0.86, 0.5, 0.75],
+            "onFocusSelectAll": false,
+            "restoreOriginalTextOnEscape": true
+          }
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233008",
+      "name": "Text Area",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233007",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, -16]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct5233009",
+      "name": "Placeholder",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233008",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Password",
+            "fontSize": 30,
+            "fontStyle": 2,
+            "color": [0.2, 0.15, 0.12, 0.45],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "overflowMode": "Masking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacct523300a",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233008",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "overflowMode": "Masking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lacctrow000001",
+      "name": "Account Buttons",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233002",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          }
+        },
+        {
+          "type": "HorizontalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Middle Center",
+            "spacing": 16,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": true,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": 0,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300b",
+      "name": "Sign In",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacctrow000001",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lacct523300b",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": -1,
+            "preferredHeight": 70,
+            "flexibleWidth": 1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300c",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct523300b",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Sign In",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "enableAutoSizing": true,
+            "fontSizeMax": 30,
+            "fontSizeMin": 16
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300d",
+      "name": "Create Account",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacctrow000001",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lacct523300d",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": -1,
+            "preferredHeight": 70,
+            "flexibleWidth": 1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300e",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct523300d",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Create Account",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "enableAutoSizing": true,
+            "fontSizeMax": 30,
+            "fontSizeMin": 16
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300f",
+      "name": "Sign Out",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacctrow000001",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lacct523300f",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": -1,
+            "preferredHeight": 70,
+            "flexibleWidth": 1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300g",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct523300f",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Sign Out",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "enableAutoSizing": true,
+            "fontSizeMax": 30,
+            "fontSizeMin": 16
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300h",
+      "name": "Back",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5233002",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lacct523300h",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct523300i",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct523300h",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Back",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "lcoopah8c00d",
       "name": "Co-op Status",
       "active": true,
@@ -15814,6 +16840,128 @@
             "textWrappingMode": "NoWrap",
             "raycastTarget": false,
             "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct5232000",
+      "name": "Account",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 0],
+            "pivot": [1, 0],
+            "anchoredPosition": [-40, 32],
+            "sizeDelta": [380, 56]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lacct5232000",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": true,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lacct5232001",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lacct5232000",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Sign In",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0,
+            "enableAutoSizing": true,
+            "fontSizeMax": 30,
+            "fontSizeMin": 16
           },
           "enabled": true
         }

@@ -18,8 +18,9 @@ import { SaveStore } from './save/SaveStore';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
+import { BackendClient, BackendError } from './net/BackendClient';
 import { WebSocketLink } from './net/WebSocketLink';
-import { TitleChoice, TitleScreen } from './ui/TitleScreen';
+import { type TitleAccount, TitleChoice, TitleScreen } from './ui/TitleScreen';
 import { playTime } from './ui/rpgText';
 import { AuraMarkers } from './view/AuraMarkers';
 import { PlayerTags } from './view/PlayerTags';
@@ -43,6 +44,9 @@ export class ActorViewBinding {
  * Offline, the Sim waits while a screen is open (menu, dialogue, shop). Co-op: a RemoteSession on a WebSocket to
  * the co-op server (Docs/Protocol.md) — same frame loop; the world never waits. `?coop=host` /
  * `?coop=join&code=ABCD` (+ `&server=ws://…`) in the page URL skip the title screen (tests, invite links).
+ * Signed in to the backend (LumeraBackend, Docs/Backend.md), the content comes from the server, saves are copied
+ * to the cloud and co-op rooms are opened / joined through it (one-time tickets); signed out, co-op uses the dev
+ * server of phase 5.
  */
 export class GameRoot extends MonoBehaviour {
   /** Every content file (Assets/Data/**.json). */
@@ -74,6 +78,8 @@ export class GameRoot extends MonoBehaviour {
   combatRange = 9;
   /** Co-op server ('' = the page's host name on port 5190, the dev server's default). */
   coopServer = '';
+  /** Backend REST address ('' = the page's host name on port 5200; 'off' = no backend). `?backend=` overrides it. */
+  backendUrl = '';
 
   session: Session | null = null;
   private readonly _views = new Map<number, ActorView>();
@@ -86,6 +92,16 @@ export class GameRoot extends MonoBehaviour {
   private _tags: PlayerTags | null = null;
   /** The online session's first snapshot arrived (screens and level are set up). */
   private _began = false;
+  private _backend: BackendClient | null = null;
+  /** Content version from the backend (0 = the game's own files). */
+  private _contentVersion = 0;
+  /** Revision of the cloud save this device last read / wrote. */
+  private _rev = 0;
+  private _pushing = false;
+  private _pending: Profile | null = null;
+  /** Writing the server's save locally (not pushed back). */
+  private _pulling = false;
+  private _account: TitleAccount | null = null;
 
   start(): void {
     const db = new ContentDB();
@@ -104,11 +120,18 @@ export class GameRoot extends MonoBehaviour {
     this._content = db;
     // automation / debugging: the page's scripts can reach the running game
     (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
+    const backend = urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
+    if (backend !== 'off') {
+      this._backend = new BackendClient(backend.replace(/\/+$/, ''));
+      this._account = this.makeAccount(this._backend);
+      SaveStore.onSaved = (p) => this.pushSave(p);
+      if (this._backend.signedIn) void this.resumeAccount();
+    }
     if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
     const coop = urlParam('coop');
     if (coop === 'host' || coop === 'join') {
       this.title?.hide();
-      this.startOnline(new TitleChoice(coop, urlParam('code')));
+      void this.startOnline(new TitleChoice(coop, urlParam('code')));
       return;
     }
     this.showTitle();
@@ -124,35 +147,168 @@ export class GameRoot extends MonoBehaviour {
       this.startSession(null);
       return;
     }
-    const saved = SaveStore.load(db);
-    const info = saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
     title.open(
-      info,
+      this.saveInfo(),
       (c) => {
-        if (c.kind === 'host' || c.kind === 'join') this.startOnline(c);
-        else this.startSession(c.kind === 'continue' ? SaveStore.load(db) : null);
+        if (c.kind === 'host' || c.kind === 'join') void this.startOnline(c);
+        else this.startSession(c.kind === 'continue' ? SaveStore.load(this._content!) : null);
       },
       status,
+      this._account,
     );
   }
 
-  /** Co-op with the saved profile (or a new one): hosts a room or joins one. Screens start with the first snapshot. */
-  private startOnline(c: TitleChoice): void {
+  // ------------------------------------------------------------------ backend account
+
+  private makeAccount(b: BackendClient): TitleAccount {
+    return {
+      get name() {
+        return b.name;
+      },
+      signIn: async (name, password, create) => {
+        try {
+          await b.signIn(name, password, create);
+        } catch (e) {
+          return e instanceof BackendError ? e.message : String(e);
+        }
+        await this.syncAccount();
+        if (!this.session) this.showTitle();
+        return '';
+      },
+      signOut: () => {
+        b.signOut();
+        this._rev = 0;
+      },
+    };
+  }
+
+  /** The saved session of the last run: resumed in the background, then the title shows the online save. */
+  private async resumeAccount(): Promise<void> {
+    if (!(await this._backend!.resume())) return;
+    await this.syncAccount();
+    if (!this.session && this.title?.isOpen) this.showTitle();
+  }
+
+  /** After signing in: the server's content, then its save (or this device's progress for a fresh account). */
+  private async syncAccount(): Promise<void> {
+    await this.syncContent();
+    await this.pullSave(true);
+  }
+
+  /** Uses the server's content when it differs from what the game runs. */
+  private async syncContent(): Promise<void> {
+    const b = this._backend!;
+    try {
+      const v = await b.contentVersion();
+      if (v.version === this._contentVersion) return;
+      const bundle = await b.contentBundle();
+      const db = new ContentDB();
+      for (const [file, json] of Object.entries(bundle.files)) db.add(json, file);
+      db.finish();
+      if (this.session) return; // never swap the content under a running session
+      this._content = db;
+      this._contentVersion = bundle.version;
+      console.log(`[Lumera] content v${bundle.version} from the server (${Object.keys(bundle.files).length} files)`);
+    } catch (e) {
+      console.warn(`[Lumera] server content not used: ${String((e as Error).message ?? e)}`);
+    }
+  }
+
+  /**
+   * The server's save becomes the local one. `adopt`: a fresh server save (never played) takes this device's
+   * progress instead, so playing offline first loses nothing.
+   */
+  private async pullSave(adopt: boolean): Promise<void> {
+    const b = this._backend!;
     const db = this._content!;
+    try {
+      const me = await b.me();
+      const local = SaveStore.load(db);
+      if (adopt && me.rev === 1 && me.profile.playTicks === 0 && local && local.playTicks > 0) {
+        this._rev = await b.save(local.toJSON(), me.rev);
+        console.log('[Lumera] this device\'s progress uploaded to the new account');
+        return;
+      }
+      this._rev = me.rev;
+      this._pulling = true;
+      SaveStore.save(Profile.fromJSON(me.profile, db));
+    } catch (e) {
+      console.warn(`[Lumera] online save not read: ${String((e as Error).message ?? e)}`);
+    } finally {
+      this._pulling = false;
+    }
+  }
+
+  /** Copies a local save to the cloud (one write at a time; the latest profile wins). Co-op rooms save themselves. */
+  private pushSave(p: Profile): void {
+    const b = this._backend;
+    if (!b?.signedIn || this._pulling || this.session instanceof RemoteSession) return;
+    this._pending = p;
+    if (this._pushing) return;
+    this._pushing = true;
+    void (async () => {
+      while (this._pending) {
+        const json = this._pending.toJSON();
+        this._pending = null;
+        try {
+          this._rev = await b.save(json, this._rev);
+        } catch (e) {
+          if (e instanceof BackendError && e.code === 'conflict') {
+            // another device wrote first: this one is being played, its progress wins
+            const cur = e.body.current as { rev: number } | undefined;
+            if (cur) {
+              this._rev = cur.rev;
+              this._pending ??= Profile.fromJSON(json, this._content!);
+            }
+          } else console.warn(`[Lumera] online save failed: ${String((e as Error).message ?? e)}`);
+        }
+      }
+      this._pushing = false;
+    })();
+  }
+
+  /**
+   * Co-op: hosts a room or joins one — through the backend when signed in (the server plays with the account's
+   * save), else on the dev server with the local save. Screens start with the first snapshot.
+   */
+  private async startOnline(c: TitleChoice): Promise<void> {
     this.endSession();
+    this.title?.hide();
+    const b = this._backend;
+    let url = urlParam('server') || this.coopServer || `ws://${pageHost()}:5190`;
+    let code = c.code;
+    if (b?.signedIn && !urlParam('server')) {
+      this.title?.setStatus(c.kind === 'host' ? 'Opening a room…' : `Joining room ${c.code}…`);
+      try {
+        const pass = c.kind === 'host' ? await b.hostRoom(c.code) : await b.joinRoom(c.code);
+        if (pass.contentVersion !== this._contentVersion) await this.syncContent();
+        url = pass.socketUrl;
+        code = pass.code;
+      } catch (e) {
+        this.showTitle(e instanceof BackendError ? e.message : String(e));
+        return;
+      }
+    }
+    const db = this._content!;
     const profile = SaveStore.load(db) ?? Profile.newGame(db);
-    const url = urlParam('server') || this.coopServer || `ws://${pageHost()}:5190`;
     let session: RemoteSession | null = null;
     const link = new WebSocketLink(
       url,
       (d) => session?.receive(d),
       (reason) => session?.closed(reason),
     );
-    session = new RemoteSession(db, link, profile, c.kind === 'host' ? 'host' : 'join', c.code);
+    session = new RemoteSession(db, link, profile, c.kind === 'host' ? 'host' : 'join', code);
     this._link = link;
     this._began = false;
     this.session = session;
-    this.title?.setStatus(c.kind === 'host' ? `Opening a room on ${url}…` : `Joining room ${c.code}…`);
+    this.title?.setStatus(c.kind === 'host' ? 'Opening a room…' : `Joining room ${code}…`);
+  }
+
+  /** What Continue resumes ('' = no save). */
+  private saveInfo(): string {
+    const db = this._content!;
+    const saved = SaveStore.load(db);
+    return saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
   }
 
   private startSession(profile: Profile | null): void {
@@ -166,6 +322,11 @@ export class GameRoot extends MonoBehaviour {
 
   private endSession(): void {
     if (!this.session) return;
+    // a co-op room saved the account's progress on the server: read it back
+    if (this.session instanceof RemoteSession && this._backend?.signedIn)
+      void this.pullSave(false).then(() => {
+        if (!this.session && this.title?.isOpen) this.title.setSaveInfo(this.saveInfo());
+      });
     this.rpg?.end();
     for (const v of this._views.values()) destroy(v.gameObject);
     this._views.clear();
