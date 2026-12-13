@@ -13,6 +13,7 @@ import { Hud } from './ui/Hud';
 import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
+import { RoomDecor } from './view/RoomDecor';
 
 /** Which prefab draws actors of a content id (character / enemy id). */
 @serializable
@@ -31,6 +32,7 @@ export class GameRoot extends MonoBehaviour {
   @field({ type: JsonAsset, array: true }) content: JsonAsset[] = [];
   @field({ type: ActorViewBinding, array: true }) views: ActorViewBinding[] = [];
   @field(LevelView) level: LevelView | null = null;
+  @field(RoomDecor) decor: RoomDecor | null = null;
   @field(CameraRig) cameraRig: CameraRig | null = null;
   @field(PlayerInputSource) input: PlayerInputSource | null = null;
   @field(FxDirector) fx: FxDirector | null = null;
@@ -91,6 +93,7 @@ export class GameRoot extends MonoBehaviour {
     this._roomVersion = s.world.roomVersion;
     const room = s.world.room;
     this.level?.build(room);
+    this.decor?.build(room);
     this.syncViews([]);
     const player = this.viewOf(s.playerId(0));
     this.cameraRig?.follow(player?.transform ?? null);

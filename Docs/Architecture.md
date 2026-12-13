@@ -34,7 +34,8 @@ Game/  (component Pia)
   GameRoot        lắp ráp: nạp ContentDB, tạo Session, bước cố định, tạo / huỷ view
   input/          Input System → InputFrame (bit nút)
   view/           ActorView (sprite + animation tua theo Sim, tự bắn animation event mà thời gian clip đi qua), LevelView (Tilemap), CameraRig (Cinemachine),
-                  ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent)
+                  ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent),
+                  RoomDecor (cỏ / đá rải theo hash của phòng + ô, đạo cụ đặt tay `props` trong JSON phòng)
   fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages)
   audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền,
                   FootstepSounds (animation event `onFootstep` → cue tiếng bước, nhỏ dần theo khoảng cách tới camera)
@@ -80,6 +81,7 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
 - Mọi số tinh chỉnh nằm trong `Data/`; field `@field` trên component chỉ dành cho **tham chiếu asset** và tham số
   hiển thị (màu, độ mượt camera...).
 - Test: `Tests~/*.test.ts` chạy bằng Node (`node Tools~/test.mjs`), Sim test không cần editor.
+  `playthrough.test.ts`: một bot chơi màn Oakwood từ đầu tới đích bằng Sim thật (đổi bố cục làm màn không qua được → test hỏng).
 
 ## 5. Công cụ
 

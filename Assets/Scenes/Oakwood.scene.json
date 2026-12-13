@@ -294,6 +294,110 @@
       ]
     },
     {
+      "id": "lwhfdawhxa006w",
+      "name": "Decor",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2c2b1ml8000a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RoomDecor",
+          "data": {
+            "art": [
+              {
+                "key": "grass1",
+                "sprite": "f8b607c0d78420a09c6faee297e594ce",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "grass2",
+                "sprite": "d909167c355213986e52f2f5d933dc62",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "grass3",
+                "sprite": "1aaabb7ad9ca66c91936239ef2e6deec",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "rock1",
+                "sprite": "6f327f5f81175cf5ff0327ca617fce58",
+                "prefab": null,
+                "sortingOrder": 2
+              },
+              {
+                "key": "rock2",
+                "sprite": "e1e8b1fe390f284c38397a0042d98213",
+                "prefab": null,
+                "sortingOrder": 2
+              },
+              {
+                "key": "rock3",
+                "sprite": "a33327649e606d9758f187df9788ebb1",
+                "prefab": null,
+                "sortingOrder": 2
+              },
+              {
+                "key": "fence1",
+                "sprite": "eb8fdc1d23a6836ea24e2483ef6d41a4",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "fence2",
+                "sprite": "7943f42cface98c00f4d39aef4b02999",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "sign",
+                "sprite": "921c5b80c91e93cd15294872d40f2b48",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "hut",
+                "sprite": "3fc6d156ca19a363c69c2431334b4f15",
+                "prefab": null,
+                "sortingOrder": -1
+              }
+            ],
+            "scatter": [
+              {
+                "tileset": "oakwood",
+                "tufts": [
+                  "grass1",
+                  "grass2",
+                  "grass3"
+                ],
+                "tuftChance": 0.55,
+                "pieces": [
+                  "rock1",
+                  "rock2",
+                  "rock1"
+                ],
+                "pieceChance": 0.07
+              }
+            ],
+            "material": "dd23bfb69b658f1bc6d34fe25608aa4d"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "lu2gjvyknt000b",
       "name": "CM Follow",
       "active": true,
@@ -507,6 +611,11 @@
             "level": {
               "go": "lu2c2b1ml8000a",
               "type": "LevelView",
+              "index": 0
+            },
+            "decor": {
+              "go": "lwhfdawhxa006w",
+              "type": "RoomDecor",
               "index": 0
             },
             "cameraRig": {

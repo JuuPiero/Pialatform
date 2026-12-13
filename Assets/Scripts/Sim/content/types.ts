@@ -163,6 +163,20 @@ export interface RoomDef {
   rows: string[];
   spawns: Record<string, string>;
   exits: Record<string, ExitDef>;
+  /** Hand-placed decoration; presentation only (the Sim ignores it, Game/ maps `key` to art). */
+  props?: PropDef[];
+}
+
+/**
+ * A decoration standing on the bottom of the cell (`col`, `row`) of the room's text rows (row 0 = top line):
+ * usually the empty cell right above the ground. `dx` shifts it sideways (cells), `flip` mirrors it.
+ */
+export interface PropDef {
+  key: string;
+  col: number;
+  row: number;
+  dx?: number;
+  flip?: boolean;
 }
 
 /** Global rules of the Sim (one file). */

@@ -35,5 +35,22 @@
       "room": "oakwood.hollow",
       "exit": "2"
     }
-  }
+  },
+  "props": [
+    {
+      "key": "rock3",
+      "col": 10,
+      "row": 15
+    },
+    {
+      "key": "fence1",
+      "col": 27,
+      "row": 15
+    },
+    {
+      "key": "sign",
+      "col": 72,
+      "row": 12
+    }
+  ]
 }

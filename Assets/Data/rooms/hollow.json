@@ -47,5 +47,23 @@
       "room": "oakwood.canopy",
       "exit": "3"
     }
-  }
+  },
+  "props": [
+    {
+      "key": "sign",
+      "col": 5,
+      "row": 17,
+      "flip": true
+    },
+    {
+      "key": "fence2",
+      "col": 48,
+      "row": 17
+    },
+    {
+      "key": "rock3",
+      "col": 15,
+      "row": 17
+    }
+  ]
 }

@@ -120,4 +120,9 @@ function checkRoom(r: RoomDef, db: ContentDB, p: string[]): void {
     if (!target) p.push(`${where}: exit ${digit} → unknown room '${exit.room}'`);
     else if (!target.rows.join('\n').includes(exit.exit)) p.push(`${where}: exit ${digit} → room ${exit.room} has no exit '${exit.exit}'`);
   }
+  for (const prop of r.props ?? []) {
+    if (!prop.key) p.push(`${where}: a prop has no key`);
+    const line = r.rows[prop.row];
+    if (line === undefined || prop.col < 0 || prop.col >= line.length) p.push(`${where}: prop '${prop.key}' at (${prop.col}, ${prop.row}) is outside the rows`);
+  }
 }
