@@ -81,8 +81,11 @@ export class SimEvent {
 /** Events of the ticks since the last drain. */
 export class EventQueue {
   private _list: SimEvent[] = [];
+  /** Events are dropped while set (a client re-simulating ticks it already showed). */
+  muted = false;
 
   emit(e: SimEvent): void {
+    if (this.muted) return;
     this._list.push(e);
   }
 

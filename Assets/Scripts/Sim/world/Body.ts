@@ -1,3 +1,4 @@
+import type { ByteReader, ByteWriter } from '../net/codec';
 import { CELL_PLATFORM, EPS, isSolidCell, type TileGrid } from './TileGrid';
 
 /** Contact tolerance: a box edge this close to a cell edge touches it. */
@@ -25,6 +26,34 @@ export class Body {
   hitCeiling = false;
   /** Ticks during which one-way platforms are ignored (dropping through). */
   dropThrough = 0;
+
+  /** Writes the whole mutable state (network snapshots: exact doubles). */
+  netWrite(o: ByteWriter): void {
+    o.f64(this.x);
+    o.f64(this.y);
+    o.f64(this.w);
+    o.f64(this.h);
+    o.f64(this.vx);
+    o.f64(this.vy);
+    o.u8((this.grounded ? 1 : 0) | (this.onPlatform ? 2 : 0) | (this.hitCeiling ? 4 : 0));
+    o.f64(this.wallDir);
+    o.f64(this.dropThrough);
+  }
+
+  netRead(i: ByteReader): void {
+    this.x = i.f64();
+    this.y = i.f64();
+    this.w = i.f64();
+    this.h = i.f64();
+    this.vx = i.f64();
+    this.vy = i.f64();
+    const b = i.u8();
+    this.grounded = (b & 1) !== 0;
+    this.onPlatform = (b & 2) !== 0;
+    this.hitCeiling = (b & 4) !== 0;
+    this.wallDir = i.f64();
+    this.dropThrough = i.f64();
+  }
 
   get left(): number {
     return this.x - this.w * 0.5;

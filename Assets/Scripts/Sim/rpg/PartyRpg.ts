@@ -486,7 +486,7 @@ export function waypointFlag(id: string): string {
   return `waypoint:${id}`;
 }
 
-function findNode(def: DialogueDef, id: string): DialogueNodeDef | null {
+export function findNode(def: DialogueDef, id: string): DialogueNodeDef | null {
   if (!id) return null;
   for (const n of def.nodes) if (n.id === id) return n;
   return null;

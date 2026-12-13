@@ -35,7 +35,10 @@ Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (N
              `toJSON` / `fromJSON` có version), PartyRpg (luật: điều kiện / hành động, đối thoại, quest, rương, cửa hàng,
              dùng / trang bị / lên cấp — mọi thay đổi phát sự kiện), Command (lệnh ngoài trận từ UI), stats.ts (chỉ số tính
              lại từ cấp + vũ khí, không lưu chỉ số cuối)
-  session/   Session (giao diện, `command(slot, c)` = lệnh ngoài trận) + LocalSession
+  session/   Session (giao diện, `command(slot, c)` = lệnh ngoài trận) + LocalSession + RemoteSession (co-op: dự đoán đội
+             mình, đối chiếu theo snapshot, nội suy người khác — Docs/Protocol.md)
+  net/       codec nhị phân + delta, protocol (thông điệp), snapshot (World ⇄ byte, WorldReplica), ServerRoom (phòng
+             có thẩm quyền: một đội mỗi người chơi), Lobby (mã phòng, host / join)
             ▲
             │ chỉ đọc trạng thái + gửi input
 Game/  (component Pia)
@@ -68,6 +71,8 @@ Game/  (component Pia)
                   TabStrip, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung theo khoá)
   input/UiInputSource  action map "UI" (Menu, Cancel, Submit, đổi tab); điều hướng UGUI qua InputSystemUIInputModule
   save/SaveStore  một ô lưu trong PlayerPrefs (`lumera.save.0` = Profile JSON)
+  net/WebSocketLink  NetLink trên WebSocket trình duyệt; TitleScreen ▸ Co-op (Host / Join theo mã), view/PlayerTags (P1..P4)
+DevServer~/  server co-op tham chiếu (Node + `ws` + Lobby, `node DevServer~/run.mjs`)
 Editor/  (script editor, không vào bản build)
   LumeraContentWindow  menu Lumera ▸ Content: kiểm tra Data/, nói chuyện thử với NPC trong session sandbox, xem / xoá save
 ```
@@ -99,8 +104,8 @@ Game.update (mỗi frame hiển thị)
   view.sync(actor)  (vị trí, lật, animation = clip + thời gian chuẩn hoá do Sim quyết định)
 ```
 
-Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên server, nhận snapshot + sự kiện; Game/ không
-đổi một dòng.
+Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên server, nhận snapshot + sự kiện; Game/ chỉ chọn
+session (Docs/Protocol.md).
 
 ## 4. Quy ước
 
@@ -116,6 +121,7 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
   "xong" của phase 2). `rpg.test.ts`: hệ thống RPG + chuỗi quest mở đầu từ đầu tới cuối (điều kiện "xong" của phase 3).
   `canopy.test.ts`: một bot leo giếng của Mossy Hollow bằng nhảy tường tới Canopy Rest (rương của quest.shard).
   `chapter1.test.ts`: bot đi hết vùng 2 và kết thúc chương 1 (điều kiện "xong" của phase 4).
+  `coop.test.ts`: lobby, dự đoán, 3 bot đánh boss qua mạng giả lập (điều kiện "xong" của phase 5).
 - UI không đổi Profile trực tiếp: mọi thao tác là một `Command` gửi qua `Session.command` (offline áp dụng ngay, online
   sẽ gửi lên server); màn hình vẽ lại khi có sự kiện đổi hồ sơ.
 

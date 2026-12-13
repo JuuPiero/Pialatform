@@ -4,6 +4,7 @@ import { BTN_SWAP1, InputState } from '../core/input';
 import type { PartyRpg } from '../rpg/PartyRpg';
 import type { Profile } from '../rpg/Profile';
 import { computeStats, seedCount } from '../rpg/stats';
+import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import type { PlayerActor } from './PlayerActor';
 
@@ -32,6 +33,31 @@ export class Party {
     readonly members: PlayerActor[],
   ) {
     for (const m of members) m.party = this;
+  }
+
+  /** Party state + every member's state (network snapshots). */
+  netWrite(o: ByteWriter): void {
+    o.f64(this.active);
+    o.f64(this.buttons);
+    o.f64(this.switchCooldown);
+    o.f64(this.resonance);
+    o.f64(this.resonanceMax);
+    o.f64(this.input.held);
+    o.f64(this.input.prev);
+    o.f64(this._deadTicks);
+    for (const m of this.members) m.netWrite(o);
+  }
+
+  netRead(i: ByteReader): void {
+    this.active = i.f64();
+    this.buttons = i.f64();
+    this.switchCooldown = i.f64();
+    this.resonance = i.f64();
+    this.resonanceMax = i.f64();
+    this.input.held = i.f64();
+    this.input.prev = i.f64();
+    this._deadTicks = i.f64();
+    for (const m of this.members) m.netRead(i);
   }
 
   /** The character on the field. */

@@ -1,6 +1,7 @@
 import type { HitboxDef, MoveDef, StatsDef } from '../content/types';
 import { HIT_BREAK, HIT_KILL, SimEvent } from '../core/events';
 import { Box } from '../core/math';
+import type { ByteReader, ByteWriter } from '../net/codec';
 import { Body } from '../world/Body';
 import type { World } from '../world/World';
 
@@ -56,6 +57,68 @@ export abstract class Actor extends Body {
     super();
     this.hp = stats.hp;
     this.poise = stats.poise;
+  }
+
+  netWrite(o: ByteWriter): void {
+    super.netWrite(o);
+    o.f64(this.facing);
+    o.f64(this.prevX);
+    o.f64(this.prevY);
+    o.f64(this.hp);
+    o.f64(this.poise);
+    o.str(this.state);
+    o.f64(this.stateTick);
+    o.f64(this.freeze);
+    o.f64(this.iframes);
+    o.f64(this.stun);
+    o.str(this.move ? this.move.id : '');
+    o.f64(this.moveFrame);
+    o.u16(this.hitIds.length);
+    for (const id of this.hitIds) o.u32(id);
+    o.u8((this.dead ? 1 : 0) | (this.removed ? 2 : 0) | (this._moveStarted ? 4 : 0));
+    o.str(this.aura);
+    o.f64(this.auraTicks);
+    o.f64(this.shred);
+    o.f64(this.critTaken);
+    o.f64(this.debuffTicks);
+    o.f64(this.rooted);
+    o.f64(this.broken);
+  }
+
+  netRead(i: ByteReader): void {
+    super.netRead(i);
+    this.facing = i.f64();
+    this.prevX = i.f64();
+    this.prevY = i.f64();
+    this.hp = i.f64();
+    this.poise = i.f64();
+    this.state = i.str();
+    this.stateTick = i.f64();
+    this.freeze = i.f64();
+    this.iframes = i.f64();
+    this.stun = i.f64();
+    const move = i.str();
+    this.move = move ? this.netMove(move) : null;
+    this.moveFrame = i.f64();
+    const n = i.u16();
+    this.hitIds.length = 0;
+    for (let k = 0; k < n; k++) this.hitIds.push(i.u32());
+    const b = i.u8();
+    this.dead = (b & 1) !== 0;
+    this.removed = (b & 2) !== 0;
+    this._moveStarted = (b & 4) !== 0;
+    this.aura = i.str();
+    this.auraTicks = i.f64();
+    this.shred = i.f64();
+    this.critTaken = i.f64();
+    this.debuffTicks = i.f64();
+    this.rooted = i.f64();
+    this.broken = i.f64();
+  }
+
+  /** The move of this actor called `id` (network state names moves by id). */
+  protected netMove(_id: string): MoveDef | null {
+    return null;
   }
 
   get maxHp(): number {

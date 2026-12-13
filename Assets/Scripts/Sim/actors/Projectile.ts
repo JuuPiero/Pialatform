@@ -1,5 +1,6 @@
 import type { MoveDef, ProjectileDef } from '../content/types';
 import { SIM_DT } from '../core/math';
+import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 
@@ -47,6 +48,20 @@ export class Projectile extends Actor {
     this.vy = def.speed * Math.sin(rad) + def.vy;
     this.move = hitMoveOf(def);
     this.setState('fly');
+  }
+
+  netWrite(o: ByteWriter): void {
+    super.netWrite(o);
+    o.f64(this.life);
+  }
+
+  netRead(i: ByteReader): void {
+    super.netRead(i);
+    this.life = i.f64();
+  }
+
+  protected netMove(_id: string): MoveDef | null {
+    return hitMoveOf(this.def);
   }
 
   get isProjectile(): boolean {

@@ -8,6 +8,7 @@ import type { SimEvent } from '../Sim/core/events';
 import { SIM_HZ } from '../Sim/core/math';
 import { Profile } from '../Sim/rpg/Profile';
 import { LocalSession } from '../Sim/session/LocalSession';
+import { RemoteSession } from '../Sim/session/RemoteSession';
 import type { Session } from '../Sim/session/Session';
 import { RpgPresenter } from './RpgPresenter';
 import { AudioDirector } from './audio/AudioDirector';
@@ -17,9 +18,11 @@ import { SaveStore } from './save/SaveStore';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
-import { TitleScreen } from './ui/TitleScreen';
+import { WebSocketLink } from './net/WebSocketLink';
+import { TitleChoice, TitleScreen } from './ui/TitleScreen';
 import { playTime } from './ui/rpgText';
 import { AuraMarkers } from './view/AuraMarkers';
+import { PlayerTags } from './view/PlayerTags';
 import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
@@ -37,7 +40,9 @@ export class ActorViewBinding {
  * Composition root of a play session: loads the content, shows the title screen, opens a Session (saved or new
  * profile), and each frame feeds input in, advances the Sim, routes its events to the effects / HUD / RPG screens,
  * and keeps one ActorView per actor in sync. The only place that knows both the Sim and the scene objects.
- * Offline, the Sim waits while a screen is open (menu, dialogue, shop).
+ * Offline, the Sim waits while a screen is open (menu, dialogue, shop). Co-op: a RemoteSession on a WebSocket to
+ * the co-op server (Docs/Protocol.md) — same frame loop; the world never waits. `?coop=host` /
+ * `?coop=join&code=ABCD` (+ `&server=ws://…`) in the page URL skip the title screen (tests, invite links).
  */
 export class GameRoot extends MonoBehaviour {
   /** Every content file (Assets/Data/**.json). */
@@ -67,6 +72,8 @@ export class GameRoot extends MonoBehaviour {
   seed = 0;
   /** Enemies this close (tiles) put the player in combat: the character rim shows. */
   combatRange = 9;
+  /** Co-op server ('' = the page's host name on port 5190, the dev server's default). */
+  coopServer = '';
 
   session: Session | null = null;
   private readonly _views = new Map<number, ActorView>();
@@ -75,6 +82,10 @@ export class GameRoot extends MonoBehaviour {
   private _content: ContentDB | null = null;
   /** Buttons held when a screen closed: ignored until released (Submit on the last line mustn't jump). */
   private _muted = 0;
+  private _link: WebSocketLink | null = null;
+  private _tags: PlayerTags | null = null;
+  /** The online session's first snapshot arrived (screens and level are set up). */
+  private _began = false;
 
   start(): void {
     const db = new ContentDB();
@@ -91,12 +102,20 @@ export class GameRoot extends MonoBehaviour {
       return;
     }
     this._content = db;
+    // automation / debugging: the page's scripts can reach the running game
+    (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
     if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
+    const coop = urlParam('coop');
+    if (coop === 'host' || coop === 'join') {
+      this.title?.hide();
+      this.startOnline(new TitleChoice(coop, urlParam('code')));
+      return;
+    }
     this.showTitle();
   }
 
-  /** Ends the session (if any) and shows the title screen; without one, starts a new game. */
-  private showTitle(): void {
+  /** Ends the session (if any) and shows the title screen; without one, starts a new game. `status`: co-op message. */
+  private showTitle(status = ''): void {
     this.endSession();
     const db = this._content;
     if (!db) return;
@@ -107,10 +126,37 @@ export class GameRoot extends MonoBehaviour {
     }
     const saved = SaveStore.load(db);
     const info = saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
-    title.open(info, (resume) => this.startSession(resume ? SaveStore.load(db) : null));
+    title.open(
+      info,
+      (c) => {
+        if (c.kind === 'host' || c.kind === 'join') this.startOnline(c);
+        else this.startSession(c.kind === 'continue' ? SaveStore.load(db) : null);
+      },
+      status,
+    );
+  }
+
+  /** Co-op with the saved profile (or a new one): hosts a room or joins one. Screens start with the first snapshot. */
+  private startOnline(c: TitleChoice): void {
+    const db = this._content!;
+    this.endSession();
+    const profile = SaveStore.load(db) ?? Profile.newGame(db);
+    const url = urlParam('server') || this.coopServer || `ws://${pageHost()}:5190`;
+    let session: RemoteSession | null = null;
+    const link = new WebSocketLink(
+      url,
+      (d) => session?.receive(d),
+      (reason) => session?.closed(reason),
+    );
+    session = new RemoteSession(db, link, profile, c.kind === 'host' ? 'host' : 'join', c.code);
+    this._link = link;
+    this._began = false;
+    this.session = session;
+    this.title?.setStatus(c.kind === 'host' ? `Opening a room on ${url}…` : `Joining room ${c.code}…`);
   }
 
   private startSession(profile: Profile | null): void {
+    this._began = true;
     const db = this._content!;
     this.session = new LocalSession(db, this.seed || (Date.now() & 0x7fffffff), [profile ?? Profile.newGame(db)]);
     this._roomVersion = -1;
@@ -124,12 +170,32 @@ export class GameRoot extends MonoBehaviour {
     for (const v of this._views.values()) destroy(v.gameObject);
     this._views.clear();
     this.session = null;
+    this._link?.close();
+    this._link = null;
     this._slow = 0;
   }
 
   update(): void {
     const s = this.session;
     if (!s) return;
+    if (s instanceof RemoteSession) {
+      if (s.status === 'error' || s.status === 'closed') {
+        const why = s.error || 'disconnected';
+        console.warn(`[Lumera] co-op: ${why}`);
+        this.showTitle(this._began ? `Connection lost: ${why}` : why);
+        return;
+      }
+      if (!this._began) {
+        s.advance(Time.deltaTime);
+        s.drainEvents();
+        if (!s.ready) return;
+        this._began = true;
+        console.log(`[Lumera] co-op room ${s.code}, player ${s.slot + 1}`);
+        this.rpg?.begin(s);
+        this.syncRoom();
+        return;
+      }
+    }
     const party = s.party(0);
     this.rpg?.handleInput();
     const blocking = this.rpg?.blocking ?? false;
@@ -159,6 +225,11 @@ export class GameRoot extends MonoBehaviour {
     this.audio?.play(events, s.world, me);
     this.hud?.present(s.world, this.localPlayer, events);
     this.auraMarkers?.present(s.world, this);
+    if (s.world.parties.length > 1 || this._tags) {
+      this._tags ??= this.gameObject.addComponent(PlayerTags);
+      this._tags.ownSlot = s instanceof RemoteSession ? s.slot : -1;
+      this._tags.present(s.world, this);
+    }
     this.partyHud?.present(party, this.auraMarkers);
     this.bossBar?.present(s.world, this.auraMarkers);
     this.rpg?.present(events);
@@ -239,6 +310,16 @@ export class GameRoot extends MonoBehaviour {
     view.actorId = a.id;
     return view;
   }
+}
+
+/** A query parameter of the page URL ('' when absent or not in a browser). */
+function urlParam(name: string): string {
+  const search = typeof location !== 'undefined' ? location.search : '';
+  return new URLSearchParams(search).get(name) ?? '';
+}
+
+function pageHost(): string {
+  return typeof location !== 'undefined' && location.hostname ? location.hostname : 'localhost';
 }
 
 function isBoss(a: Actor | null): boolean {

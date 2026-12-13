@@ -1,6 +1,7 @@
 import { findMove } from '../content/ContentDB';
 import type { EnemyDef, MoveDef } from '../content/types';
 import { SIM_DT, approach } from '../core/math';
+import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 import { createBrain, type Brain } from './brains';
@@ -41,6 +42,22 @@ export class EnemyActor extends Actor {
       this.aura = aura;
       this.auraTicks = -1;
     }
+  }
+
+  netWrite(o: ByteWriter): void {
+    super.netWrite(o);
+    o.f64(this.attackCooldown);
+    o.f64(this.phase);
+  }
+
+  netRead(i: ByteReader): void {
+    super.netRead(i);
+    this.attackCooldown = i.f64();
+    this.phase = i.f64();
+  }
+
+  protected netMove(id: string): MoveDef | null {
+    return (findMove(this.def.moves, id) as MoveDef | undefined) ?? null;
   }
 
   get heavy(): boolean {

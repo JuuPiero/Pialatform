@@ -55,6 +55,12 @@ export class World {
   /** Bumped on every room change (the presentation rebuilds the level when it differs). */
   roomVersion = 0;
   completed = false;
+  /**
+   * A client's copy of a server's world (RemoteSession): it only runs its own player's character ahead of the
+   * server (prediction). Everything the server decides — projectiles, crates, respawns, rooms, enemies — arrives in
+   * snapshots, so those calls do nothing here.
+   */
+  replica = false;
   readonly respawn: RespawnPoint;
   private _nextId = 1;
   private _pendingExit: Marker | null = null;
@@ -104,7 +110,8 @@ export class World {
   }
 
   /** Releases projectile `id` from `owner` at (x, y) (its center), turned by `angleOffset` degrees. */
-  spawnProjectile(id: string, owner: Actor, x: number, y: number, angleOffset: number): Projectile {
+  spawnProjectile(id: string, owner: Actor, x: number, y: number, angleOffset: number): Projectile | null {
+    if (this.replica) return null;
     const p = new Projectile(this._nextId++, this.content.projectile(id), owner, x, y, owner.facing, angleOffset);
     this.add(p);
     return p;
@@ -130,8 +137,27 @@ export class World {
 
   /** A command of player `slot` (dialogue, inventory, shop): applied right away. */
   applyCommand(slot: number, c: Command): void {
-    const rpg = this.parties[slot]?.rpg;
+    const rpg = this.party(slot)?.rpg;
     if (rpg) rpg.apply(this, c);
+  }
+
+  /** The party of player slot `slot`, or null. */
+  party(slot: number): Party | null {
+    for (const p of this.parties) if (p.slot === slot) return p;
+    return null;
+  }
+
+  /** A player left (co-op): its party and field character leave the world. */
+  removeParty(party: Party): void {
+    const i = this.parties.indexOf(party);
+    if (i < 0) return;
+    this.parties.splice(i, 1);
+    const f = this.actors.indexOf(party.field);
+    if (f >= 0) {
+      this.actors.splice(f, 1);
+      this.events.emit(new SimEvent('despawn', party.field.id));
+    }
+    this._safe.delete(party.field.id);
   }
 
   /** The closest NPC / chest / lever that the party's field character can use, or null. */
@@ -200,6 +226,7 @@ export class World {
 
   /** Brings a fallen party back at the respawn point (changing room if needed), `p` on the field. */
   respawnPlayer(p: PlayerActor): void {
+    if (this.replica) return;
     const r = this.respawn;
     if (r.room !== this.room.id) this.enterRoom(r.room, null);
     if (p.party) for (const m of p.party.members) if (m !== p) m.revive(r.x, r.y);
@@ -270,6 +297,66 @@ export class World {
     this.updateGates(false);
   }
 
+  // ------------------------------------------------------------------ replica (client of a server)
+
+  /**
+   * Replica: replaces the room by `roomId` with the server's object and crate ids (same order as the room's
+   * markers). Actors other than players leave (the snapshot brings the server's).
+   */
+  replicaEnterRoom(roomId: string, objectIds: number[], crateIds: number[]): void {
+    for (let i = this.actors.length - 1; i >= 0; i--) {
+      if (this.actors[i] instanceof PlayerActor) continue;
+      this.events.emit(new SimEvent('despawn', this.actors[i].id));
+      this.actors.splice(i, 1);
+    }
+    this.room = new Room(this.content.room(roomId));
+    this.roomVersion++;
+    this.events.emit(new SimEvent('room', 0, 0, 0, 0, 0, 0, roomId));
+    const room = this.room;
+    this.objects.length = 0;
+    for (let i = 0; i < room.objects.length; i++) {
+      const m = room.objects[i];
+      const place = `${room.id}@${Math.floor(m.x)},${m.y}`;
+      this.objects.push(new WorldObject(objectIds[i] ?? 0, this.content.objectKind(m.key), m.key, m.x, m.y, place));
+    }
+    this.crates.length = 0;
+    for (let i = 0; i < room.crates.length; i++) {
+      const m = room.crates[i];
+      this.crates.push(new Crate(crateIds[i] ?? 0, Math.floor(m.x), m.y, CELL_EMPTY));
+    }
+    this.platesDown.length = 0;
+    for (let i = 0; i < room.plates.length; i++) this.platesDown.push(false);
+    this.allPlatesDown = false;
+  }
+
+  /** Replica: moves crate `i` to its server cell (the grid follows). */
+  replicaCrate(i: number, cx: number, cy: number, under: number): void {
+    const c = this.crates[i];
+    if (!c || (c.cx === cx && c.cy === cy)) return;
+    const grid = this.room.grid;
+    if (grid.get(c.cx, c.cy) === CELL_CRATE) grid.set(c.cx, c.cy, c.under);
+    c.cx = cx;
+    c.cy = cy;
+    c.under = under;
+    grid.set(cx, cy, CELL_CRATE);
+  }
+
+  /** Replica: plate `i` down / up, gate `i` open / closed as the server has them (the grid follows the gates). */
+  replicaPlate(i: number, down: boolean): void {
+    if (i < this.platesDown.length) this.platesDown[i] = down;
+  }
+
+  replicaGate(i: number, open: boolean): void {
+    const g = this.room.gates[i];
+    if (!g || g.open === open) return;
+    g.open = open;
+    const grid = this.room.grid;
+    for (let k = 0; k < g.cells.length; k += 2) {
+      if (grid.get(g.cells[k], g.cells[k + 1]) === CELL_CRATE) continue;
+      grid.set(g.cells[k], g.cells[k + 1], open ? CELL_EMPTY : CELL_GATE);
+    }
+  }
+
   // ------------------------------------------------------------------ puzzles
 
   /**
@@ -277,6 +364,7 @@ export class World {
    * crate, no actor) and nothing stands on the crate's top... except players (they stay where they are).
    */
   pushCrate(cx: number, cy: number, dir: number): boolean {
+    if (this.replica) return false;
     const c = this.crateAt(cx, cy);
     if (!c) return false;
     const tx = cx + dir;

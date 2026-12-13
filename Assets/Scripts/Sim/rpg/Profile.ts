@@ -135,6 +135,47 @@ export class Profile {
     return true;
   }
 
+  /** Becomes a copy of `p` (keeps this object: screens hold on to it). Used by clients receiving the server's copy. */
+  assign(p: Profile): void {
+    this.members.length = 0;
+    for (const m of p.members) {
+      const c = new MemberProgress(m.id);
+      c.level = m.level;
+      c.exp = m.exp;
+      c.ascension = m.ascension;
+      c.weapon = m.weapon;
+      this.members.push(c);
+    }
+    this.party = p.party.slice();
+    this.items.clear();
+    for (const [k, v] of p.items) this.items.set(k, v);
+    this.weapons.length = 0;
+    for (const w of p.weapons) this.weapons.push(new WeaponItem(w.uid, w.item, w.level));
+    this.gold = p.gold;
+    this.quests.length = 0;
+    for (const q of p.quests) {
+      const c = new QuestProgress(q.id);
+      c.step = q.step;
+      c.count = q.count;
+      c.done = q.done;
+      this.quests.push(c);
+    }
+    this.tracked = p.tracked;
+    this.vars.clear();
+    for (const [k, v] of p.vars) this.vars.set(k, v);
+    this.flags.length = 0;
+    for (const x of p.flags) this.flags.push(x);
+    this.room = p.room;
+    this.x = p.x;
+    this.y = p.y;
+    this.playTicks = p.playTicks;
+    this.visited.length = 0;
+    for (const r of p.visited) this.visited.push(r);
+    this.picked.clear();
+    for (const [k, v] of p.picked) this.picked.set(k, v);
+    this._nextUid = p._nextUid;
+  }
+
   /** Plain JSON (sorted keys for maps, so the same profile always gives the same text). */
   toJSON(): SaveData {
     return {

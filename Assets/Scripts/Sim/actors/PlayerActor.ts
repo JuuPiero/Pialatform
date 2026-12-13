@@ -4,6 +4,7 @@ import { SimEvent } from '../core/events';
 import { BTN_ATTACK, BTN_DASH, BTN_DOWN, BTN_JUMP, BTN_SKILL, BTN_ULTIMATE, BTN_UP, InputState } from '../core/input';
 import { SIM_DT, approach, ticks } from '../core/math';
 import { CELL_CRATE, CELL_SOLID, CELL_VINE, CELL_WATER, EPS } from '../world/TileGrid';
+import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 import type { Party } from './Party';
@@ -88,6 +89,81 @@ export class PlayerActor extends Actor {
     if (this.input.pressed(BTN_ATTACK)) this._attackBuf = w.rules.attackBuffer + 1;
     if (this.input.pressed(BTN_SKILL)) this._skillBuf = w.rules.attackBuffer + 1;
     if (this.input.pressed(BTN_ULTIMATE)) this._ultBuf = w.rules.attackBuffer + 1;
+  }
+
+  // ------------------------------------------------------------------ network state
+
+  netWrite(o: ByteWriter): void {
+    super.netWrite(o);
+    const s = this.stats;
+    o.f64(s.level);
+    o.f64(s.hp);
+    o.f64(s.atk);
+    o.f64(s.def);
+    o.f64(s.critRate);
+    o.f64(s.critDmg);
+    o.f64(s.poise);
+    o.f64(this.input.held);
+    o.f64(this.input.prev);
+    o.f64(this._coyote);
+    o.f64(this._jumpBuf);
+    o.f64(this._attackBuf);
+    o.f64(this._skillBuf);
+    o.f64(this._ultBuf);
+    o.f64(this._dashCd);
+    o.f64(this._dashDir);
+    o.f64(this._airJumps);
+    o.f64(this._airDashes);
+    o.f64(this._wallLock);
+    o.f64(this._ledgeCd);
+    o.f64(this._climbX);
+    o.f64(this._climbY);
+    o.f64(this._push);
+    o.f64(this.energy);
+    o.f64(this.skillCooldown);
+    o.f64(this.focus);
+    o.f64(this.buttons);
+    o.u8((this._dodged ? 1 : 0) | (this._wasGrounded ? 2 : 0) | (this._inWater ? 4 : 0));
+  }
+
+  netRead(i: ByteReader): void {
+    super.netRead(i);
+    const s = this.stats;
+    s.level = i.f64();
+    s.hp = i.f64();
+    s.atk = i.f64();
+    s.def = i.f64();
+    s.critRate = i.f64();
+    s.critDmg = i.f64();
+    s.poise = i.f64();
+    this.input.held = i.f64();
+    this.input.prev = i.f64();
+    this._coyote = i.f64();
+    this._jumpBuf = i.f64();
+    this._attackBuf = i.f64();
+    this._skillBuf = i.f64();
+    this._ultBuf = i.f64();
+    this._dashCd = i.f64();
+    this._dashDir = i.f64();
+    this._airJumps = i.f64();
+    this._airDashes = i.f64();
+    this._wallLock = i.f64();
+    this._ledgeCd = i.f64();
+    this._climbX = i.f64();
+    this._climbY = i.f64();
+    this._push = i.f64();
+    this.energy = i.f64();
+    this.skillCooldown = i.f64();
+    this.focus = i.f64();
+    this.buttons = i.f64();
+    const b = i.u8();
+    this._dodged = (b & 1) !== 0;
+    this._wasGrounded = (b & 2) !== 0;
+    this._inWater = (b & 4) !== 0;
+  }
+
+  protected netMove(id: string): MoveDef | null {
+    return (findMove(this.def.moves, id) as MoveDef | undefined) ?? null;
   }
 
   get maxEnergy(): number {
