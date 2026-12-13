@@ -3,7 +3,9 @@
   "dimension": "2d",
   "version": "0.1.0",
   "scenes": [
-    "Assets/Scenes/Oakwood.scene.json"
+    "Assets/Scenes/World.scene.json",
+    "Assets/Scenes/Regions/Oakwood.scene.json",
+    "Assets/Scenes/Regions/Drowned.scene.json"
   ],
   "physics": {
     "backend2d": "builtin"

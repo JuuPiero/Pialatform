@@ -1,4 +1,4 @@
-import { AudioClip, AudioSource, GameObject, MonoBehaviour, field, serializable } from '@pia/core';
+import { AudioClip, AudioSource, GameObject, MonoBehaviour, Time, field, serializable } from '@pia/core';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
 import { HIT_CRIT, QUEST_DONE, QUEST_START, type SimEvent } from '../../Sim/core/events';
 import type { World } from '../../Sim/world/World';
@@ -14,6 +14,14 @@ export class SoundCue {
   pitchMax = 1.05;
 }
 
+/** The music of a key (RegionDef.music). */
+@serializable
+export class MusicTrack {
+  key = '';
+  @field(AudioClip) clip: AudioClip | null = null;
+  @field({ range: [0, 1] }) volume = 0.5;
+}
+
 /**
  * Sim events → sound effects (presentation only, like FxDirector). Each event maps to a cue key, from the most
  * specific to the most general ('attack:aria.slash2' → 'attack.player' → 'attack'); the first key with a cue plays.
@@ -24,6 +32,9 @@ export class AudioDirector extends MonoBehaviour {
   @field({ type: SoundCue, array: true }) cues: SoundCue[] = [];
   /** Background music (a looping AudioSource; started by its Play On Awake). */
   @field(AudioSource) music: AudioSource | null = null;
+  /** Region music by key: `setMusic` crossfades to it over `musicFade` seconds. */
+  @field({ type: MusicTrack, array: true }) tracks: MusicTrack[] = [];
+  musicFade = 1.8;
   /** Simultaneous one-shots. */
   voices = 8;
   /** Landings slower than this (units / s) make no sound (stepping off a small ledge). */
@@ -34,6 +45,13 @@ export class AudioDirector extends MonoBehaviour {
   private readonly _byKey = new Map<string, SoundCue>();
   private readonly _played = new Set<string>();
   private readonly _keys: string[] = [];
+  /** The music source fading in (a second source is made for crossfades) and the one fading out. */
+  private _musicIn: AudioSource | null = null;
+  private _musicOut: AudioSource | null = null;
+  private _musicKey = '';
+  private _inVolume = 0;
+  private _outVolume = 0;
+  private _fade = 1;
 
   /** The playing director (sounds triggered outside the Sim events: footsteps, UI). */
   static current: AudioDirector | null = null;
@@ -55,6 +73,51 @@ export class AudioDirector extends MonoBehaviour {
       this._pool.push(s);
     }
     this.indexCues();
+    if (this.music) {
+      const other = this.music.gameObject.addComponent(AudioSource);
+      other.loop = true;
+      other.playOnAwake = false;
+      other.volume = 0;
+      this._musicIn = this.music;
+      this._musicOut = other;
+      this._inVolume = this.music.volume;
+    }
+  }
+
+  /** Crossfades to the music of `key` (no change when it already plays; unknown keys keep the current music). */
+  setMusic(key: string): void {
+    if (key === this._musicKey) return;
+    const track = this.tracks.find((t) => t.key === key);
+    if (!track?.clip || !this._musicIn || !this._musicOut) return;
+    const playing = this._musicIn;
+    this._musicKey = key;
+    if (playing.clip === track.clip && playing.isPlaying) {
+      // already this clip (the scene's Play On Awake music): just settle its volume
+      this._inVolume = track.volume;
+      playing.volume = track.volume;
+      return;
+    }
+    // the playing source fades out, the other one takes the new clip
+    this._musicIn = this._musicOut;
+    this._musicOut = playing;
+    this._outVolume = playing.volume;
+    const src = this._musicIn;
+    src.clip = track.clip;
+    src.volume = 0;
+    src.play();
+    this._inVolume = track.volume;
+    this._fade = 0;
+  }
+
+  update(): void {
+    if (this._fade >= 1) return;
+    this._fade = Math.min(1, this._fade + Time.unscaledDeltaTime / Math.max(0.01, this.musicFade));
+    const f = this._fade;
+    if (this._musicIn) this._musicIn.volume = this._inVolume * f;
+    if (this._musicOut) {
+      this._musicOut.volume = this._outVolume * (1 - f);
+      if (f >= 1) this._musicOut.stop();
+    }
   }
 
   /** Rebuilds the key table (call after editing `cues` from code). */

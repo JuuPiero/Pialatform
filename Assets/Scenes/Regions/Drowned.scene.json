@@ -1,0 +1,267 @@
+{
+  "version": 2,
+  "name": "Drowned",
+  "settings": {
+    "pipeline": "2d",
+    "ambientIntensity": 1,
+    "fog": false,
+    "fogColor": [0.5, 0.55, 0.6, 1],
+    "fogNear": 10,
+    "fogFar": 80
+  },
+  "objects": [
+    {
+      "id": "ldrw3b283ce975",
+      "name": "Background",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ldrwcfac98d085",
+      "name": "Sky",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "ldrw3b283ce975",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [0.75, 0.75, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/Swamp/BG_3.png",
+            "color": [0.5, 0.62, 0.68, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [256, 25],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "builtin:Sprites-Default"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -30,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.95,
+            "factorY": 1,
+            "offsetY": 2.2,
+            "copies": 2
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ldrw9bb8f87f64",
+      "name": "Haze",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "ldrw3b283ce975",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [0.75, 0.75, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/Swamp/BG_2.png",
+            "color": [0.75, 0.85, 0.88, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [227.125, 25],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -20,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.82,
+            "factorY": 1,
+            "offsetY": 2.6,
+            "copies": 2
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ldrwad30e3b8d2",
+      "name": "Near Roots",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "ldrw3b283ce975",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [0.75, 0.75, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/Swamp/BG_1.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [241.125, 25],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -10,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.62,
+            "factorY": 1,
+            "offsetY": 2.9,
+            "copies": 2
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ldrw551b1d17f7",
+      "name": "Lighting",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ldrw055b4ffd91",
+      "name": "Global Light 2D",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "ldrw551b1d17f7",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Light2D",
+          "data": {
+            "lightType": "Global",
+            "color": [0.66, 0.86, 0.9, 1],
+            "intensity": 0.78,
+            "pointLightInnerRadius": 0,
+            "pointLightOuterRadius": 1,
+            "pointLightInnerAngle": 360,
+            "pointLightOuterAngle": 360,
+            "shapePath": [
+              [-0.5, -0.5, 0],
+              [0.5, -0.5, 0],
+              [0.5, 0.5, 0],
+              [-0.5, 0.5, 0]
+            ],
+            "shapeLightFalloffSize": 0.5,
+            "lightCookieSprite": "",
+            "falloffIntensity": 0.5,
+            "targetSortingLayers": [0],
+            "blendStyleIndex": 0,
+            "normalMapQuality": "Disabled",
+            "normalMapDistance": 3,
+            "shadowsEnabled": false,
+            "shadowIntensity": 0.75,
+            "lightOrder": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ldrw486702019f",
+      "name": "Global Volume",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "ldrw551b1d17f7",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Volume",
+          "data": {
+            "mode": "Global",
+            "blendDistance": 0,
+            "weight": 1,
+            "priority": 0,
+            "profile": "4a14aa739e12884af8bf8cc5d209ffbd"
+          },
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

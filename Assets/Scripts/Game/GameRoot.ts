@@ -24,6 +24,7 @@ import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
 import { RoomDecor } from './view/RoomDecor';
+import { RegionDirector } from './world/RegionDirector';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -53,6 +54,8 @@ export class GameRoot extends MonoBehaviour {
   @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
   @field(BossBar) bossBar: BossBar | null = null;
   @field(RpgPresenter) rpg: RpgPresenter | null = null;
+  /** Region scenes (backgrounds, lighting) and music. */
+  @field(RegionDirector) regionDirector: RegionDirector | null = null;
   /** Continue / New Game first (off = a new game at once: automated tests). */
   @field(TitleScreen) title: TitleScreen | null = null;
   /** Offline only: the game runs this much slower for `focusSlowTime` seconds after a perfect dodge. */
@@ -180,6 +183,8 @@ export class GameRoot extends MonoBehaviour {
     this.rpg?.roomChanged();
     this.level?.build(room);
     this.decor?.build(room);
+    const region = s.world.content.regions.get(room.def.region);
+    if (region) this.regionDirector?.enter(region);
     this.syncViews([]);
     const player = this.viewOf(s.playerId(0));
     this.cameraRig?.follow(player?.transform ?? null);
