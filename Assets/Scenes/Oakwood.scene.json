@@ -21,7 +21,7 @@
         {
           "type": "Transform",
           "data": {
-            "position": [0, 0, 10],
+            "position": [0, 0.04775, 10],
             "rotation": [0, 0, 0],
             "scale": [1, 1, 1]
           }
@@ -210,7 +210,7 @@
             "sortingLayerID": 0,
             "sortingOrder": 0,
             "material": null,
-            "uvInset": 0
+            "uvInset": 0.5
           },
           "enabled": true
         }
@@ -272,7 +272,7 @@
             "sortingLayerID": 0,
             "sortingOrder": 1,
             "material": null,
-            "uvInset": 0
+            "uvInset": 0.5
           },
           "enabled": true
         }
@@ -351,7 +351,7 @@
               "type": "PolygonCollider2D",
               "index": 0
             },
-            "damping": 0.2,
+            "damping": 0,
             "centerWhenOversized": true
           },
           "enabled": true
@@ -486,6 +486,165 @@
               "index": 0
             },
             "seed": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luh7977ldr002c",
+      "name": "Background",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "luhc3aftyy002d",
+      "name": "Sky",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "luh7977ldr002c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1.15, 1.15, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/OakWoods/background_layer_1.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [64, 12],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "builtin:Sprites-Default"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -30,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.95,
+            "factorY": 1,
+            "offsetY": 0,
+            "copies": 3
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luhc3vz0nh002e",
+      "name": "Far Trees",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "luh7977ldr002c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1.15, 1.15, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/OakWoods/background_layer_2.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [64, 12],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "builtin:Sprites-Default"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -20,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.8,
+            "factorY": 1,
+            "offsetY": 0,
+            "copies": 3
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luhc4gj2mx002f",
+      "name": "Near Trees",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "luh7977ldr002c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1.15, 1.15, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "data": {
+            "sprite": "Assets/Art/Backgrounds/OakWoods/background_layer_3.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Tiled",
+            "size": [64, 12],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "builtin:Sprites-Default"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": -10,
+            "pixelsPerUnit": 100
+          },
+          "enabled": true
+        },
+        {
+          "type": "ParallaxLayer",
+          "data": {
+            "factor": 0.6,
+            "factorY": 1,
+            "offsetY": 0,
+            "copies": 3
           },
           "enabled": true
         }
