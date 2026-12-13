@@ -10204,6 +10204,11 @@
                 "index": 0
               },
               {
+                "go": "lmap028707ed83",
+                "type": "Button",
+                "index": 0
+              },
+              {
                 "go": "lqabd9492ad384",
                 "type": "Button",
                 "index": 0
@@ -10240,7 +10245,12 @@
               "type": "TextMeshProUGUI",
               "index": 0
             },
-            "fadeSpeed": 10
+            "fadeSpeed": 10,
+            "map": {
+              "go": "lmap4e0785c354",
+              "type": "MapPanel",
+              "index": 0
+            }
           },
           "enabled": true
         }
@@ -10973,6 +10983,153 @@
       ]
     },
     {
+      "id": "lmap028707ed83",
+      "name": "Tab Map",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [656, -36],
+            "sizeDelta": [186, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lmap028707ed83",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmapa6df0db4fb",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap028707ed83",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [44, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "1eef6cc6a7474cbf8166a319702ebe3b#World_WaypointLit",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap07a8b8e6cf",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap028707ed83",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [24, 0],
+            "sizeDelta": [-68, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Map",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "lqabd9492ad384",
       "name": "Tab System",
       "active": true,
@@ -10994,7 +11151,7 @@
             "anchorMin": [0, 1],
             "anchorMax": [0, 1],
             "pivot": [0, 1],
-            "anchoredPosition": [656, -36],
+            "anchoredPosition": [856, -36],
             "sizeDelta": [186, 60]
           },
           "enabled": true
@@ -12997,6 +13154,572 @@
             "textWrappingMode": "NoWrap",
             "raycastTarget": false,
             "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap4e0785c354",
+      "name": "Map",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq598573b4f41a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "MapPanel",
+          "enabled": true,
+          "data": {
+            "mapImage": {
+              "go": "lmap1d78dc8ed5",
+              "type": "RawImage",
+              "index": 0
+            },
+            "mapArea": [760, 380],
+            "markerTemplate": "lmapb272bda9bf",
+            "playerMarker": "lmap912af0dff9",
+            "waypointTemplate": "lmap92f332d02a",
+            "regionText": {
+              "go": "lmap5f04617059",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "infoText": {
+              "go": "lmap3e8ceaf95e",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "emptyText": {
+              "go": "lmapb2fb32324f",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lmap75df6d2691",
+      "name": "List",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 640]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 10,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmapb2fb32324f",
+      "name": "No waypoints",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 50]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "No waypoint attuned yet.",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap643f1a42ae",
+      "name": "Divider",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [600, 0],
+            "sizeDelta": [2, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.85, 0.7, 0.48, 0.35],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap5f04617059",
+      "name": "Region",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 56]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 36,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap3e8ceaf95e",
+      "name": "Info",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -64],
+            "sizeDelta": [800, 90]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap92f332d02a",
+      "name": "Waypoint",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap75df6d2691",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 64]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 560,
+            "preferredHeight": 64,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lmap92f332d02a",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmape1b6f9b270",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap92f332d02a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [2, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap4b82677b6c",
+      "name": "Map Area",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4e0785c354",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [1040, -340],
+            "sizeDelta": [800, 420]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [0.35, 0.3, 0.32, 0.55],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap1d78dc8ed5",
+      "name": "Map",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap4b82677b6c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [760, 380]
+          },
+          "enabled": true
+        },
+        {
+          "type": "RawImage",
+          "data": {
+            "texture": "",
+            "color": [1, 1, 1, 1],
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmapb272bda9bf",
+      "name": "Marker",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap1d78dc8ed5",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [16, 32]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "1eef6cc6a7474cbf8166a319702ebe3b#World_WaypointLit",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 1,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmap912af0dff9",
+      "name": "Party",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmap1d78dc8ed5",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 0],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [18, 18]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "1eef6cc6a7474cbf8166a319702ebe3b#World_Seed",
+            "color": [1, 0.85, 0.45, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 1,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
           },
           "enabled": true
         }

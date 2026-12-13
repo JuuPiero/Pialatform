@@ -66,7 +66,7 @@ export class RpgPresenter extends MonoBehaviour {
     this.clearViews();
     const party = session.party(0);
     const rpg = party?.rpg;
-    this._ctx = party && rpg ? { content: session.world.content, profile: rpg.profile, party, art: this.art, send: (c) => this.send(c) } : null;
+    this._ctx = party && rpg ? { content: session.world.content, profile: rpg.profile, party, art: this.art, get room() { return session.world.room.id; }, send: (c) => this.send(c) } : null;
     if (this.menu?.system) {
       this.menu.system.onSave = () => this.save();
       this.menu.system.onTitle = () => {

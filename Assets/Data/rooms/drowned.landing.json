@@ -41,5 +41,9 @@
     "B": "waypoint.landing",
     "A": "pickup.marshHerb",
     "S": "pickup.lumenSeed"
-  }
+  },
+  "map": [
+    0,
+    0
+  ]
 }

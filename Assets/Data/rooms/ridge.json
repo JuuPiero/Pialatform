@@ -68,5 +68,9 @@
   ],
   "objects": {
     "C": "chest.ridgeCache"
-  }
+  },
+  "map": [
+    136,
+    2
+  ]
 }

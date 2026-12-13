@@ -35,5 +35,9 @@
   ],
   "objects": {
     "C": "chest.sunkenShard"
-  }
+  },
+  "map": [
+    144,
+    1
+  ]
 }

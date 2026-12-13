@@ -9,6 +9,8 @@ export interface MenuContext {
   content: ContentDB;
   profile: Profile;
   party: Party;
+  /** The room the party is in. */
+  readonly room: string;
   art: RpgArt | null;
   /** Sends a command (applied by the Sim; the screens re-read the profile afterwards). */
   send(c: Command): void;

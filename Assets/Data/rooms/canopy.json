@@ -50,5 +50,9 @@
   ],
   "objects": {
     "C": "chest.canopyShard"
-  }
+  },
+  "map": [
+    102,
+    24
+  ]
 }

@@ -60,5 +60,9 @@
     "M": "npc.maren",
     "N": "npc.pip",
     "W": "waypoint.gate"
-  }
+  },
+  "map": [
+    0,
+    0
+  ]
 }

@@ -4,6 +4,7 @@ import { AudioDirector } from '../../audio/AudioDirector';
 import { GOLD_COLOR } from '../rpgText';
 import { TabStrip, onClick, select, selectedIn } from '../widgets';
 import { BagPanel } from './BagPanel';
+import { MapPanel } from './MapPanel';
 import type { MenuContext } from './MenuContext';
 import { PartyPanel } from './PartyPanel';
 import { QuestPanel } from './QuestPanel';
@@ -17,7 +18,7 @@ interface Panel {
 }
 
 /**
- * The in-game menu (Docs/GameDesign.md §9): tabs Party / Bag / Quests / System over a framed panel. Opening it pauses
+ * The in-game menu (Docs/GameDesign.md §9): tabs Party / Bag / Quests / Map / System over a framed panel. Opening it pauses
  * the game offline (GameRoot). Tabs switch with their buttons or TabPrev / TabNext (Q / E, shoulder buttons);
  * keyboard / gamepad move between controls through the EventSystem's navigation.
  */
@@ -32,6 +33,7 @@ export class GameMenu extends MonoBehaviour {
   @field(PartyPanel) party: PartyPanel | null = null;
   @field(BagPanel) bag: BagPanel | null = null;
   @field(QuestPanel) quests: QuestPanel | null = null;
+  @field(MapPanel) map: MapPanel | null = null;
   @field(SystemPanel) system: SystemPanel | null = null;
   @field(TextMeshProUGUI) titleText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) goldText: TextMeshProUGUI | null = null;
@@ -48,7 +50,7 @@ export class GameMenu extends MonoBehaviour {
   }
 
   private get panels(): (Panel | null)[] {
-    return [this.party, this.bag, this.quests, this.system];
+    return [this.party, this.bag, this.quests, this.map, this.system];
   }
 
   awake(): void {
@@ -56,6 +58,7 @@ export class GameMenu extends MonoBehaviour {
       const index = i;
       onClick(this.tabs[i], () => this.showTab(index, true));
     }
+    if (this.map) this.map.onTravel = () => this.close();
     this._tabStrip = new TabStrip(this.tabs, this.tabSelectedSprite, this.tabLabelColor, this.tabSelectedLabelColor);
     this.setVisible(false, true);
   }
@@ -118,7 +121,7 @@ export class GameMenu extends MonoBehaviour {
     const ctx = this._ctx;
     if (!ctx) return;
     this.panels[this._tab]?.refresh(ctx);
-    const names = ['Party', 'Bag', 'Quests', 'System'];
+    const names = ['Party', 'Bag', 'Quests', 'Map', 'System'];
     if (this.titleText) this.titleText.text = names[this._tab] ?? '';
     if (this.goldText) this.goldText.text = `<color=${GOLD_COLOR}>${ctx.profile.gold}</color>`;
   }
