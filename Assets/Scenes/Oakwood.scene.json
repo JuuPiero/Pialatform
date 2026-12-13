@@ -518,6 +518,11 @@
               "type": "FxDirector",
               "index": 0
             },
+            "audio": {
+              "go": "lvidabmk4g00di",
+              "type": "AudioDirector",
+              "index": 0
+            },
             "seed": 0
           },
           "enabled": true
@@ -4243,6 +4248,189 @@
             "sortingOrder": 15,
             "texture": "",
             "blendMode": ""
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lvidabmk4g00di",
+      "name": "Audio",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "AudioSource",
+          "data": {
+            "clip": "d874a69fa29e5573f00807a0fe878fbe",
+            "mute": false,
+            "playOnAwake": true,
+            "loop": true,
+            "volume": 0.4,
+            "pitch": 1,
+            "spatialBlend": 0,
+            "minDistance": 1,
+            "maxDistance": 500
+          },
+          "enabled": true
+        },
+        {
+          "type": "AudioDirector",
+          "data": {
+            "cues": [
+              {
+                "key": "attack:aria.slash1",
+                "clips": [
+                  "638555cf9b81d4ccd0b814a95fa0b23c"
+                ],
+                "volume": 0.7,
+                "pitchMin": 0.97,
+                "pitchMax": 1.05
+              },
+              {
+                "key": "attack:aria.slash2",
+                "clips": [
+                  "d765e5debe32a79644bbe8cd7a2ce9a3"
+                ],
+                "volume": 0.7,
+                "pitchMin": 0.97,
+                "pitchMax": 1.05
+              },
+              {
+                "key": "attack:aria.slash3",
+                "clips": [
+                  "72461bb7839d38d99118ce60fe4053cf"
+                ],
+                "volume": 0.8,
+                "pitchMin": 0.95,
+                "pitchMax": 1
+              },
+              {
+                "key": "attack:aria.airSlash",
+                "clips": [
+                  "e3b2db31d35aac1bb31dccc09b5ad7ee"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1.1
+              },
+              {
+                "key": "hit.enemy",
+                "clips": [
+                  "2d22dca7ffdcc1d8206305bcf1142e52"
+                ],
+                "volume": 0.8,
+                "pitchMin": 0.9,
+                "pitchMax": 1.1
+              },
+              {
+                "key": "hit.crit",
+                "clips": [
+                  "1b02e04df1c9d854e1ea268c78e584a6"
+                ],
+                "volume": 0.9,
+                "pitchMin": 0.95,
+                "pitchMax": 1.05
+              },
+              {
+                "key": "hit.player",
+                "clips": [
+                  "187ad77950706a343ad8067b9ef746ad"
+                ],
+                "volume": 0.8,
+                "pitchMin": 0.95,
+                "pitchMax": 1.05
+              },
+              {
+                "key": "death.enemy",
+                "clips": [
+                  "25d67369c2f64881ce3d529b1759ca50"
+                ],
+                "volume": 0.7,
+                "pitchMin": 0.9,
+                "pitchMax": 1.1
+              },
+              {
+                "key": "jump",
+                "clips": [
+                  "a83e12c3f1f3fd6387f8cc73530d209c"
+                ],
+                "volume": 0.45,
+                "pitchMin": 0.95,
+                "pitchMax": 1.1
+              },
+              {
+                "key": "land",
+                "clips": [
+                  "6eafa2379b791a7f690bae140c2c549c"
+                ],
+                "volume": 0.55,
+                "pitchMin": 0.9,
+                "pitchMax": 1.1
+              },
+              {
+                "key": "dash",
+                "clips": [
+                  "eba9e383b8d3ac9f5cb27143d1dfa33d"
+                ],
+                "volume": 0.6,
+                "pitchMin": 0.95,
+                "pitchMax": 1.08
+              },
+              {
+                "key": "ledgeGrab",
+                "clips": [
+                  "c65bce37235a7ba568361efd61f673dc"
+                ],
+                "volume": 0.5,
+                "pitchMin": 0.95,
+                "pitchMax": 1.05
+              },
+              {
+                "key": "rest",
+                "clips": [
+                  "fd542cd09280c3e9206321eca858d59d"
+                ],
+                "volume": 0.6,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "levelComplete",
+                "clips": [
+                  "25fbddac1e733d5d3caef3b82653ad14"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "room",
+                "clips": [
+                  "0c14777245e13952cdb377aa94208523"
+                ],
+                "volume": 0.35,
+                "pitchMin": 1,
+                "pitchMax": 1
+              }
+            ],
+            "music": {
+              "go": "lvidabmk4g00di",
+              "type": "AudioSource",
+              "index": 0
+            },
+            "voices": 8,
+            "landSpeed": 6
           },
           "enabled": true
         }

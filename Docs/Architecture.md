@@ -36,6 +36,7 @@ Game/  (component Pia)
   view/           ActorView (sprite + animation tua theo Sim), LevelView (Tilemap), CameraRig (Cinemachine),
                   ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent)
   fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber)
+  audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền
   ui/             Hud (thanh máu + vệt trễ, tên phòng khi vào phòng)
 ```
 
@@ -83,5 +84,6 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
 - `Tools~/import-prototype.mjs` — chép art từ prototype Unity, sinh `.meta` (sprite sheet, pivot ở chân) và clip
   `.anim.json` theo bảng khai báo trong file. Chạy lại an toàn (GUID cố định theo đường dẫn).
 - `Tools~/test.mjs` — bundle + chạy mọi `Tests~/*.test.ts`.
+- `Tools~/import-audio.mjs` — chép âm thanh của prototype, đổi nhạc WAV → MP3 (ffmpeg), tự tổng hợp các âm thanh tạm còn thiếu (nhảy, chạm đất, lướt, va chạm, chuông...).
 - `PlayerInputSource.replay` — input kịch bản cho chạy thử tự động (`<nút>:<frame>;...`, nút L R U D J A S K I,
   `-` = không bấm). Để trống khi lưu scene.
