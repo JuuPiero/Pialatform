@@ -31,7 +31,11 @@ Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (N
              `MoveDef.spawns`: đánh bằng chỉ số + phe của chủ, xuyên, hút, bám theo)
   combat/    công thức sát thương, giải hitbox (dấu nguyên tố + phản ứng từ `Data/combat/reactions.json`, né hoàn hảo,
              phá giáp, cộng năng lượng / Cộng Hưởng cho đội của người đánh)
-  session/   Session (giao diện) + LocalSession
+  rpg/       Profile (trạng thái lưu: đội, cấp / đột phá, túi đồ, vũ khí, vàng, quest, biến / cờ, phòng tiếp tục;
+             `toJSON` / `fromJSON` có version), PartyRpg (luật: điều kiện / hành động, đối thoại, quest, rương, cửa hàng,
+             dùng / trang bị / lên cấp — mọi thay đổi phát sự kiện), Command (lệnh ngoài trận từ UI), stats.ts (chỉ số tính
+             lại từ cấp + vũ khí, không lưu chỉ số cuối)
+  session/   Session (giao diện, `command(slot, c)` = lệnh ngoài trận) + LocalSession
             ▲
             │ chỉ đọc trạng thái + gửi input
 Game/  (component Pia)
@@ -48,6 +52,15 @@ Game/  (component Pia)
                   PartyHud / PartySlot (đội: máu, năng lượng, hồi skill, thanh Cộng Hưởng), BossBar (máu boss theo màu dấu,
                   vạch chuyển pha), AuraMarkers (biểu tượng nguyên tố trên đầu mục tiêu có dấu — ở view/),
                   ScreenFader (mờ đen bằng com.pia.tween khi chết / hồi sinh / rơi khỏi màn)
+  RpgPresenter    các màn hình RPG: dừng Sim offline khi một màn chặn (menu / thoại / cửa hàng), view NPC / rương /
+                  mảnh (view/ObjectView), tự lưu khi nghỉ / quest / rương / lên cấp; UI gửi `Command`, đọc Profile + sự kiện
+  ui/ (phase 3)   DialogueBox (chữ chạy, chân dung, lựa chọn), menu/GameMenu (tab Party / Bag / Quests / System),
+                  ShopScreen, QuestTracker, Toasts, TitleScreen (Continue khi có save), widgets.ts (TemplateList,
+                  TabStrip, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung theo khoá)
+  input/UiInputSource  action map "UI" (Menu, Cancel, Submit, đổi tab); điều hướng UGUI qua InputSystemUIInputModule
+  save/SaveStore  một ô lưu trong PlayerPrefs (`lumera.save.0` = Profile JSON)
+Editor/  (script editor, không vào bản build)
+  LumeraContentWindow  menu Lumera ▸ Content: kiểm tra Data/, nói chuyện thử với NPC trong session sandbox, xem / xoá save
 ```
 
 Luật:
@@ -91,7 +104,10 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
   `playthrough.test.ts`: một bot dẫn đội khởi đầu đi màn Oakwood từ đầu tới đấu trường boss bằng Sim thật (đổi bố cục
   làm màn không qua được → test hỏng). `party.test.ts`: các cơ chế phase 2 từng cái một. `boss.test.ts`: một bot đánh
   Hollow Warden với cả đội và phải thắng, có đổi người, skill, tuyệt kỹ, phản ứng, né hoàn hảo, phá giáp (điều kiện
-  "xong" của phase 2).
+  "xong" của phase 2). `rpg.test.ts`: hệ thống RPG + chuỗi quest mở đầu từ đầu tới cuối (điều kiện "xong" của phase 3).
+  `canopy.test.ts`: một bot leo giếng của Mossy Hollow bằng nhảy tường tới Canopy Rest (rương của quest.shard).
+- UI không đổi Profile trực tiếp: mọi thao tác là một `Command` gửi qua `Session.command` (offline áp dụng ngay, online
+  sẽ gửi lên server); màn hình vẽ lại khi có sự kiện đổi hồ sơ.
 
 ## 5. Công cụ
 
@@ -99,5 +115,9 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
   `.anim.json` theo bảng khai báo trong file (kể cả animation event: bảng `CLIP_EVENTS`). Chạy lại an toàn (GUID cố định theo đường dẫn).
 - `Tools~/test.mjs` — bundle + chạy mọi `Tests~/*.test.ts`.
 - `Tools~/import-audio.mjs` — chép âm thanh của prototype, đổi nhạc WAV → MP3 (ffmpeg), tự tổng hợp các âm thanh tạm còn thiếu (nhảy, chạm đất, lướt, va chạm, chuông...).
+- `Tools~/import-packs.mjs` — art / âm thanh từ các gói trong `E:\asset` (Pip, chân dung, bộ UI "Fantasy Minimal Pixel
+  Art GUI", âm thanh UI chuyển MP3); `import-prototype.mjs` cũng tạo atlas icon vật phẩm và Maren / rương.
+- Lumera ▸ Content (Ctrl+Shift+K, IMGUI) — kiểm tra toàn bộ `Assets/Data` như game, báo file Data mà
+  `GameRoot.content` thiếu (nút thêm, có Undo), thử đối thoại NPC với luật thật (game mới hoặc bản sao save), xem / xoá save.
 - `PlayerInputSource.replay` — input kịch bản cho chạy thử tự động (`<nút>:<frame>;...`, nút L R U D J A S K I,
   `-` = không bấm). Để trống khi lưu scene.

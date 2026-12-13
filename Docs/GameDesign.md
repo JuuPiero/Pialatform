@@ -177,6 +177,21 @@ khóa bằng quest, bản đồ vùng, thời gian trong ngày (tùy chọn).
 Tiền vàng trong game, vật liệu. **Gacha / thanh toán thật: chưa thiết kế** — quyết định kinh doanh, để phase sau
 (§10).
 
+### 4.8 Chương mở đầu (đã làm ở phase 3)
+- **Chuỗi quest chính**: *The Wayfarer Wakes* (nói với Elder Maren → đuổi 4 slime ở cổng / Mossy Hollow → báo lại) →
+  *A Shard in the Canopy* (leo giếng của Mossy Hollow bằng nhảy tường tới Canopy Rest, mở rương lấy Heart Shard, đưa
+  Maren → kiếm Oakheart, mở đường tới đấu trường) → *The Hollow Warden* (hạ boss, mang Heartwood về → dao Duskfang,
+  cờ `prologueDone`). Phụ: *Peddler's Request* của Pip the Peddler (gom Slime Gel).
+- **NPC**: Maren, Pip (cửa hàng *Pip's Wares* mở từ lựa chọn trong thoại). **Rương**: Mossy Hollow, Thornridge,
+  Canopy Rest (rương canopy chỉ hiện khi quest cần).
+- **Màn hình**: tiêu đề (New Game / Continue), hộp thoại (chữ chạy, chân dung, lựa chọn), menu 4 tab (Party: chỉ số,
+  EXP, lên cấp bằng sách, đột phá, đổi vũ khí · Bag · Quests: theo dõi quest · System: lưu, về tiêu đề), cửa hàng
+  mua / bán, theo dõi quest trên HUD, thông báo nhặt đồ / vàng / lên cấp / quest. Điều khiển được bằng chuột, bàn
+  phím và tay cầm (Esc / Tab / Start mở menu, Q / E hoặc vai trái / phải đổi tab).
+- **Lưu offline**: tự lưu khi nghỉ, xong quest, mở rương, lên cấp; lưu tay trong System. Tiếp tục ở phòng lưu gần nhất.
+- Chưa làm (để phase sau): Ấn Ký, cấp kỹ năng, Cấp Lữ Khách, nhiệm vụ ngày / ủy thác, đánh dấu đích trên bản đồ,
+  lịch sử thoại.
+
 ## 5. Co-op online
 
 ### 5.1 Mô hình (đã chọn)
@@ -281,7 +296,9 @@ Command, Snapshot, Event, Leave...). Tài liệu chi tiết viết ở phase 5 (
 Dùng asset của prototype `D:\sanbox\2D-Action-platformer\Assets` (Knight, Red Hood, Rogue, Heroes99, Skeleton,
 Slime, oak woods, Jungle, FXpack13, Lightling, âm thanh). Trước khi phát hành phải kiểm tra license từng gói (có gói
 kèm file license, ví dụ `Lightling/Frostwindz Asset License Agreement.docx`; oak woods là gói trả phí trên itch) và
-ghi lại trong `Docs/Credits.md`. Thiếu art cho vùng 3, boss, UI, chân dung → dùng placeholder và ghi vào danh sách
+ghi lại trong `Docs/Credits.md`. Phase 3 dùng thêm các gói trong `E:\asset` (qua `Tools~/import-packs.mjs`): Battle
+maid (Pip), Portraits_v1 (chân dung), "Fantasy Minimal Pixel Art GUI" của eta (khung UI, dùng thương mại miễn phí),
+âm thanh UI từ RPG_Essentials_Free — cũng phải kiểm tra license từng gói. Thiếu art cho vùng 3, boss, UI, chân dung → dùng placeholder và ghi vào danh sách
 cần đặt vẽ.
 
 ## 9. Kế hoạch theo phase
@@ -300,6 +317,10 @@ engine (đây cũng là mục tiêu "thử sức engine").
 | **6. Backend** | (dự án riêng) auth, lưu trữ, nội dung từ server, phòng co-op chạy Sim, dashboard | đăng nhập + co-op thật qua backend | fetch / WebSocket thật, bảo mật |
 | **7. Nền tảng** | Mobile (điều khiển cảm ứng, UI co giãn), desktop (Electron / Tauri), 3DS (pia2cpp, giới hạn bộ nhớ), Playable Ad (màn demo 30–60 s) | build chạy trên từng nền tảng | com.pia.mobile, com.pia.desktop, com.pia.3ds, playable |
 | **8. Nội dung + hoàn thiện** | Thêm nhân vật / vùng / quest, cân bằng, hướng dẫn, bản địa hóa (vi / en), phát hành | bản phát hành | toàn bộ |
+
+**Tiến độ**: phase 0–3 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
+`boss.test.ts` (phase 2), `rpg.test.ts` chuỗi quest mở đầu + `canopy.test.ts` leo giếng tới Canopy Rest (phase 3); bản build
+web chạy được tới hết phase 3 (6.2 MB).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

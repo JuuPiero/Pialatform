@@ -21,6 +21,12 @@
       "@pia/editor": [
         "../PiaEngine/packages/editor/src/api.ts"
       ],
+      "react": [
+        "../PiaEngine/node_modules/@types/react"
+      ],
+      "react/*": [
+        "../PiaEngine/node_modules/@types/react/*"
+      ],
       "*": [
         "./Packages/*",
         "../PiaEngine/node_modules/*"
