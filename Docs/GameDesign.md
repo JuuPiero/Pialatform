@@ -339,6 +339,12 @@ Phase 7 đang làm: điều khiển cảm ứng xong (ui/TouchControls: stick g�
 OnScreenStick / OnScreenButton của com.pia.inputsystem lái một Gamepad ảo nên action map Player / UI dùng nguyên —
 trong menu stick điều hướng, JUMP = Submit, DASH = Cancel, MENU mở / đóng; nằm trong Screen.safeArea; hiện trên máy
 cảm ứng, `?touch=1` / `?touch=0` để ép), kiểm tra trên build web bằng chạm giả lập hai ngón trong Chrome headless.
+Desktop xong: `node ../PiaEngine/scripts/pia.mjs build . --target desktop` → `Build/desktop/Lumera-windows-x64/Lumera.exe`
+(Electron, ~370 MB; tên / icon `Assets/Art/Icon/LumeraIcon.png` trong `build.targets.desktop` của pia.project.json),
+menu ▸ System có thêm Quit game (lưu rồi `Application.quit()`), Alt+Enter = toàn màn hình (com.pia.desktop).
+Chạy thử tự động: `Lumera.exe --user-data-dir=<thư mục tạm> --remote-debugging-port=9333
+--disable-backgrounding-occluded-windows --disable-renderer-backgrounding` rồi nối puppeteer (cửa sổ bị che thì Chromium
+coi là ẩn và dừng khung hình nếu thiếu hai cờ cuối).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

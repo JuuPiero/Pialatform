@@ -1,11 +1,12 @@
-import { Button, GameObject, MonoBehaviour, field } from '@pia/core';
+import { Application, Button, GameObject, MonoBehaviour, RuntimePlatform, field, instantiate } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { SIM_HZ } from '../../../Sim/core/math';
 import { DIM_COLOR, GOLD_COLOR, playTime } from '../rpgText';
 import { onClick } from '../widgets';
 import type { MenuContext } from './MenuContext';
 
-/** System tab: save, back to the title screen, and a summary of the save (gold, play time, where it resumes). */
+/**
+ * System tab: save, back to the title screen, quit (desktop builds only: a copy of the title button), and a summary of the save (gold, play time, where it resumes). */
 export class SystemPanel extends MonoBehaviour {
   @field(Button) saveButton: Button | null = null;
   @field(Button) titleButton: Button | null = null;
@@ -25,6 +26,17 @@ export class SystemPanel extends MonoBehaviour {
       if (this._ctx) this.refresh(this._ctx);
     });
     onClick(this.titleButton, () => this.onTitle?.());
+    if (isDesktop() && this.titleButton) {
+      // desktop: Quit game under Back to Title (saves first, like the title button)
+      const go = instantiate(this.titleButton.gameObject, this.titleButton.transform.parent);
+      go.name = 'Quit Button';
+      const label = go.getComponentInChildren(TextMeshProUGUI);
+      if (label) label.text = 'Quit game';
+      onClick(go.getComponent(Button), () => {
+        this.onSave?.();
+        Application.quit();
+      });
+    }
   }
 
   get first(): GameObject | null {
@@ -50,4 +62,9 @@ export class SystemPanel extends MonoBehaviour {
   reset(): void {
     this._status = '';
   }
+}
+
+function isDesktop(): boolean {
+  const p = Application.platform;
+  return p === RuntimePlatform.WindowsPlayer || p === RuntimePlatform.OSXPlayer || p === RuntimePlatform.LinuxPlayer;
 }

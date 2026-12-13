@@ -17,6 +17,11 @@
         "channels": [
           "AppLovin"
         ]
+      },
+      "desktop": {
+        "productName": "Lumera",
+        "identifier": "com.lumera.echoes",
+        "icon": "Assets/Art/Icon/LumeraIcon.png"
       }
     }
   }
