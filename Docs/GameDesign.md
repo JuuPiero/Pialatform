@@ -58,7 +58,7 @@ Nhân vật mở đầu (ánh xạ từ art có sẵn của prototype):
 
 | Tiếng Vọng | Art | Vai trò | Vũ khí | Nguyên tố |
 |---|---|---|---|---|
-| **Aldric**, hiệp sĩ giữ cổng | Knight | tank / phá giáp | kiếm + khiên (đỡ đòn) | Đá (Stone) |
+| **Aria**, nữ hiệp sĩ giữ cổng | Knight | tank / phá giáp | kiếm + khiên (đỡ đòn) | Đá (Stone) |
 | **Rhea**, thợ săn mũ đỏ | Red Hood | tầm xa | cung | Gió (Gale) |
 | **Vex**, kẻ săn bóng | Rogue | sát thương nhanh, cơ động | dao đôi + dao ném | Bóng (Umbra) |
 | **Aero**, thuật sĩ (mở khóa sau) | Heroes99 | hỗ trợ / phép | trượng | Sét (Volt) |

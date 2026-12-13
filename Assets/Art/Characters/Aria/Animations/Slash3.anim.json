@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Slash3",
+  "length": 0.75,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.41667,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.58333,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.66667,
+          "v": 8,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#897f18ebc4a6",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#365bc71ebdcc",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#d17bf49a0985",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#f4f78232ccb7",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#ee2b0403fb8f",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#5aa225031570",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#17f16f38b4a5",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#f0a52189b006",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#b165d6aec440"
+      ]
+    }
+  ],
+  "events": []
+}

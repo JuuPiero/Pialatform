@@ -15,7 +15,7 @@ const CLIP_OF_STATE: Record<string, string> = { dead: 'Death' };
  * blink, corpse fade. Holds no game state of its own.
  *
  * Clip convention (Tools~/import-prototype.mjs): the clip of a state is the state's name in PascalCase; attack
- * clips are named after the move id's last part (aldric.slash1 → Slash1). Missing clips fall back to Idle.
+ * clips are named after the move id's last part (aria.slash1 → Slash1). Missing clips fall back to Idle.
  */
 export class ActorView extends MonoBehaviour {
   /** True when the art looks to the right (flipped when the actor faces left). */

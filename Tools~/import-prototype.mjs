@@ -6,7 +6,7 @@
 // Safe to re-run: GUIDs and sprite ids are derived from paths / names, so references stay valid.
 // Clip naming convention (Game/view/ActorView.ts relies on it): one clip per Sim state, named like the state in
 // PascalCase (Idle, Run, Jump, Fall, Dash, Hurt, Death, LedgeHang, LedgeClimb, WallSlide...); attack clips are named
-// after the move id's last part (aldric.slash1 → Slash1).
+// after the move id's last part (aria.slash1 → Slash1).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -165,7 +165,7 @@ async function frameFiles(dir, name, files, ppu, pivot, fps, loop) {
 // ---------------------------------------------------------------------------------------------------- the art
 
 const FEET = { x: 0.49, y: 0 };
-await character('Aldric', 'Knight_player', 100, 64, 32, FEET, [
+await character('Aria', 'Knight_player', 100, 64, 32, FEET, [
   ['Idle', 'Idle_KG_1.png', 4, 7, true],
   ['Run', 'Walking_KG_1.png', 7, 12, true],
   ['Jump', 'Jump_KG_1.png', 6, 14, false],

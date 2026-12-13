@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "Slash2",
+  "length": 0.5,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.41667,
+          "v": 5,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#b671925cfd80",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#d0f64b1e3f3a",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#a0562e9f1aa3",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#50744194d967",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#17fe6019172f",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#cee0664fe150"
+      ]
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Dash",
+  "length": 0.16667,
+  "loop": false,
+  "frameRate": 24,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.04167,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#0c0a794e5573",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#bd8d6f6126cf",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#99a37cd172ae",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#788fc905177a"
+      ]
+    }
+  ],
+  "events": []
+}

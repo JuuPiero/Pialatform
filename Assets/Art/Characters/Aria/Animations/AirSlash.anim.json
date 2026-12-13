@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "AirSlash",
+  "length": 0.41667,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#7f2c94da1c5e",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#9e70b4be3a23",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#83c9dd5cc4af",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#d68935a71caa",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#a5ebe6080976"
+      ]
+    }
+  ],
+  "events": []
+}

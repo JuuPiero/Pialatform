@@ -48,7 +48,7 @@ function run(s: LocalSession, n: number, buttons = 0): SimEvent[] {
   return events;
 }
 
-const move = content.character('char.aldric').movement;
+const move = content.character('char.aria').movement;
 
 test('content: every file valid, test rooms accepted', () => {
   assert(content.rooms.size >= 4 + ROOMS.length, 'rooms loaded');
@@ -146,7 +146,7 @@ test('ground combo chains 3 slashes and hurts the skeleton', () => {
   const ev: SimEvent[] = [];
   for (let i = 0; i < 100; i++) ev.push(...run(s, 1, i % 6 < 3 ? BTN_ATTACK : 0));
   const moves = ev.filter((e) => e.type === 'attack' && e.actor === s.playerId(0)).map((e) => e.text);
-  assert(moves.slice(0, 3).join() === 'aldric.slash1,aldric.slash2,aldric.slash3', `combo order: ${moves.join()}`);
+  assert(moves.slice(0, 3).join() === 'aria.slash1,aria.slash2,aria.slash3', `combo order: ${moves.join()}`);
   const hits = ev.filter((e) => e.type === 'hit' && e.target === sk.id);
   assert(hits.length >= 3, `3 hits landed, got ${hits.length}`);
   assert(sk.hp < hp0, 'skeleton lost HP');
@@ -175,7 +175,7 @@ test('death → respawn at the respawn point with full HP', () => {
   run(s, 5);
   const p = player(s);
   p.die(s.world);
-  run(s, content.character('char.aldric').respawnDelay + 5);
+  run(s, content.character('char.aria').respawnDelay + 5);
   assert(!p.dead && p.hp === p.maxHp, 'alive again');
   near(p.x, 3.5, 1e-6, 'at the start marker');
 });

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "LedgeHang",
+  "length": 0.5,
+  "loop": true,
+  "frameRate": 6,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 2,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#1659c39f57d9",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#385718c20760",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#623cd5974ff3"
+      ]
+    }
+  ],
+  "events": []
+}

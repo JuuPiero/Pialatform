@@ -34,7 +34,8 @@ class OakWoodsRules implements TilesetRules {
     if (!left) return down ? t(0, 1) : t(0, 3);
     if (!right) return down ? t(3, 1) : t(3, 3);
     if (!down) return t(1 + alt, 3);
-    return t(1 + alt, 12);
+    // plain earth: (1, 12) / (2, 12) are pieces of a bigger rock block (stones at their corners), not a fill tile
+    return t(1, 1);
   }
 }
 

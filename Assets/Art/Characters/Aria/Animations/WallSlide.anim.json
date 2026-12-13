@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "WallSlide",
+  "length": 0.33333,
+  "loop": true,
+  "frameRate": 6,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 1,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#fbc55dcda096",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#735d52db8c92"
+      ]
+    }
+  ],
+  "events": []
+}
