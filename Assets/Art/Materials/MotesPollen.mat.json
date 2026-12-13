@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "type": "Material",
+  "data": {
+    "shader": "b246f3629efe9849e2344ecf3e852af3",
+    "properties": {
+      "_Parallax": 0.35,
+      "_CellSize": 2.6,
+      "_Density": 0.42,
+      "_Size": 1.4,
+      "_Seed": 7,
+      "_ColorA": [1, 0.86, 0.5, 1],
+      "_ColorB": [0.85, 1, 0.55, 1],
+      "_Intensity": 1.1
+    }
+  }
+}
