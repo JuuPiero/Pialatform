@@ -298,9 +298,12 @@ export interface ExitDef {
  * One room of the world (metroidvania-style: rooms connected by exits on their borders), as text rows, top row
  * first. Fixed grammar:
  *   '#' ground   '=' one-way platform   '^' spikes   '.' or ' ' empty
+ *   '~' water    '!' vine (climbable)   '_' pressure plate (lies on the floor below it)   '@' pushable crate
  *   'P' new-game start   'R' rest shrine (heal + respawn point)   'G' goal (completes the region)
  *   '1'..'9' exit cells (on the border; `exits` says where each leads)
  *   lowercase letters: enemies, mapped by `spawns` to enemy ids
+ *   uppercase letters: `objects` (NPCs, chests, waypoints, levers, pickups)
+ *   any key of `gates` (punctuation such as '%' '$' '&'): gate cells, solid while the gate is closed
  */
 export interface RoomDef {
   kind: 'room';
@@ -313,10 +316,65 @@ export interface RoomDef {
   rows: string[];
   spawns: Record<string, string>;
   exits: Record<string, ExitDef>;
-  /** NPCs and chests by uppercase letter (not P / R / G) → npc or chest id. */
+  /** NPCs, chests, waypoints, levers and pickups by uppercase letter (not P / R / G) → their id. */
   objects?: Record<string, string>;
+  /** Gates by cell character: closed (solid) until `if` holds; a closed gate can close again. */
+  gates?: Record<string, GateDef>;
+  /** Where the room sits on its region's map (tiles, bottom-left corner; y up). Rooms without it aren't drawn. */
+  map?: number[];
   /** Hand-placed decoration; presentation only (the Sim ignores it, Game/ maps `key` to art). */
   props?: PropDef[];
+}
+
+/**
+ * A gate of a room. Conditions are the profile ones (see ConditionDef) plus `plates` (every pressure plate of the
+ * room is held down by a player or a crate). With several players a gate opens when any party satisfies it.
+ */
+export interface GateDef {
+  if: ConditionDef[];
+}
+
+/** A region of the world: name, music, map frame (rooms name it in `region`). */
+export interface RegionDef {
+  kind: 'region';
+  id: string;
+  name: string;
+  /** Presentation key of the music (Game/ maps it to a clip). */
+  music: string;
+  /** Presentation key of the ambience loop ('' = none). */
+  ambience: string;
+}
+
+/** A waypoint (room `objects` letter): touching it attunes it (a respawn point that heals); fast travel targets it. */
+export interface WaypointDef {
+  kind: 'waypoint';
+  id: string;
+  name: string;
+  art: string;
+}
+
+/**
+ * A lever (room `objects` letter): interacting toggles the profile variable `var` between 0 and 1 (gates and
+ * dialogues read it); `once` = stays at 1 after the first pull.
+ */
+export interface LeverDef {
+  kind: 'lever';
+  id: string;
+  art: string;
+  var: string;
+  once: boolean;
+}
+
+/**
+ * Something picked up by walking over it (room `objects` letter): herbs, ores, Lumen Seeds. Runs `actions`; comes
+ * back `respawn` seconds of play later (0 = never: each placement is collected once per profile).
+ */
+export interface PickupDef {
+  kind: 'pickup';
+  id: string;
+  art: string;
+  actions: ActionDef[];
+  respawn: number;
 }
 
 /**
@@ -369,6 +427,19 @@ export interface RulesDef {
   hazardDamage: number;
   /** Ticks of attack input buffering (pressed slightly early still chains). */
   attackBuffer: number;
+  /** Swimming: gravity and run speed multipliers, slowest sink speed (tiles / s), stroke speed (× jump speed). */
+  waterGravity: number;
+  waterSpeed: number;
+  waterMaxFall: number;
+  waterStroke: number;
+  /** Climbing vines (tiles / s). */
+  climbSpeed: number;
+  /** Ticks a player pushes against a crate before it moves one cell; ticks per cell of a falling crate. */
+  cratePushTicks: number;
+  crateFallTicks: number;
+  /** Item whose count raises every member's max HP by `seedHpBonus` (fraction of their HP) each. */
+  seedItem: string;
+  seedHpBonus: number;
 }
 
 // ====================================================================== RPG (phase 3)

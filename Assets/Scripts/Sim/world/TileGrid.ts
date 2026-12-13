@@ -5,6 +5,19 @@ export const CELL_SOLID = 1;
 export const CELL_PLATFORM = 2;
 /** Spikes: not solid, hurts on touch. */
 export const CELL_HAZARD = 3;
+/** Water: not solid; bodies inside swim (slow fall, strokes instead of jumps). */
+export const CELL_WATER = 4;
+/** Vines / ladders: not solid; players can climb them. */
+export const CELL_VINE = 5;
+/** A closed gate (room `gates`): solid until its conditions hold, then the cell becomes empty. */
+export const CELL_GATE = 6;
+/** A pushable crate: solid; the World moves it cell by cell. */
+export const CELL_CRATE = 7;
+
+/** Cells that block movement from every side. */
+export function isSolidCell(c: number): boolean {
+  return c === CELL_SOLID || c === CELL_GATE || c === CELL_CRATE;
+}
 
 /**
  * The collision grid of a level. Cell (cx, cy) covers world [cx, cx + 1) × [cy, cy + 1), y up, (0, 0) = bottom-left.
@@ -32,7 +45,7 @@ export class TileGrid {
   }
 
   isSolid(cx: number, cy: number): boolean {
-    return this.get(cx, cy) === CELL_SOLID;
+    return isSolidCell(this.get(cx, cy));
   }
 
   /** True if any solid cell overlaps the box (edges touching don't count). */

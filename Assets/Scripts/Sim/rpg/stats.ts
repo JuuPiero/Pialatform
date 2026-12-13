@@ -4,9 +4,10 @@ import type { MemberProgress, Profile, WeaponItem } from './Profile';
 
 /**
  * A character's final stats (Docs/GameDesign.md §4.1): the level-1 stats of its CharacterDef scaled by level and
- * ascensions, plus its weapon (ATK + substat). Written into `out` (no allocation).
+ * ascensions, plus its weapon (ATK + substat), plus the Lumen Seeds found (`seeds` × rules.seedHpBonus of HP).
+ * Written into `out` (no allocation).
  */
-export function computeStats(content: ContentDB, m: MemberProgress, weapon: WeaponItem | null, out: StatsDef): StatsDef {
+export function computeStats(content: ContentDB, m: MemberProgress, weapon: WeaponItem | null, out: StatsDef, seeds = 0): StatsDef {
   const base = content.character(m.id).stats;
   const pr = content.progression;
   const scale = 1 + pr.statPerLevel * (m.level - 1) + pr.statPerAscension * m.ascension;
@@ -39,6 +40,7 @@ export function computeStats(content: ContentDB, m: MemberProgress, weapon: Weap
         break;
     }
   }
+  if (seeds > 0) out.hp = Math.round(out.hp * (1 + seeds * content.rules.seedHpBonus));
   return out;
 }
 
@@ -81,5 +83,11 @@ export function addExp(content: ContentDB, m: MemberProgress, amount: number): n
 export function memberStats(content: ContentDB, profile: Profile, id: string): StatsDef {
   const m = profile.member(id);
   if (!m) throw new Error(`memberStats: '${id}' isn't in the roster`);
-  return computeStats(content, m, profile.weapon(m.weapon), { level: 1, hp: 0, atk: 0, def: 0, critRate: 0, critDmg: 0, poise: 0 });
+  return computeStats(content, m, profile.weapon(m.weapon), { level: 1, hp: 0, atk: 0, def: 0, critRate: 0, critDmg: 0, poise: 0 }, seedCount(content, profile));
+}
+
+/** Lumen Seeds the profile holds (0 when the rules name no seed item). */
+export function seedCount(content: ContentDB, profile: Profile): number {
+  const id = content.rules.seedItem;
+  return id ? profile.count(id) : 0;
 }

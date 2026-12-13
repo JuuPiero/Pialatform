@@ -13,6 +13,7 @@
  *   ascend      member
  *   setParty    party = character ids (outside combat only: at a rest shrine)
  *   track       item = quest id ('' = none)
+ *   travel      item = waypoint id (attuned): the party goes there
  */
 export class Command {
   constructor(

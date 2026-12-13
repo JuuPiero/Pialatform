@@ -1,6 +1,6 @@
-import type { RoomDef } from '../content/types';
+import type { ConditionDef, GateDef, RoomDef } from '../content/types';
 import { Box } from '../core/math';
-import { CELL_EMPTY, CELL_HAZARD, CELL_PLATFORM, CELL_SOLID, TileGrid } from './TileGrid';
+import { CELL_CRATE, CELL_EMPTY, CELL_GATE, CELL_HAZARD, CELL_PLATFORM, CELL_SOLID, CELL_VINE, CELL_WATER, TileGrid } from './TileGrid';
 
 /** A marked cell of a room: a spawn, the shrine, an exit... `x` / `y` = feet position (bottom center of the cell). */
 export class Marker {
@@ -19,6 +19,34 @@ export class Marker {
   readonly area = new Box();
 }
 
+/**
+ * A gate of the room: its cells are CELL_GATE while closed, CELL_EMPTY while open. Conditions are split once: the
+ * room-local `plates` test (the World answers it) and the profile tests (any party may satisfy them).
+ */
+export class Gate {
+  /** Cell coordinates, x / y pairs. */
+  readonly cells: number[] = [];
+  open = false;
+  readonly needsPlates: boolean;
+  readonly profileConds: ConditionDef[];
+  /** Bounds of the cells (presentation, events). */
+  readonly area = new Box();
+
+  constructor(
+    readonly key: string,
+    readonly def: GateDef,
+  ) {
+    let plates = false;
+    const rest: ConditionDef[] = [];
+    for (const c of def.if) {
+      if (c.type === 'plates') plates = true;
+      else rest.push(c);
+    }
+    this.needsPlates = plates;
+    this.profileConds = rest;
+  }
+}
+
 /** A room parsed from its text rows: the collision grid and its markers. */
 export class Room {
   readonly grid: TileGrid;
@@ -26,8 +54,13 @@ export class Room {
   readonly shrine: Marker | null = null;
   readonly enemies: Marker[] = [];
   readonly exits: Marker[] = [];
-  /** NPCs and chests (key = npc / chest id). */
+  /** NPCs, chests, waypoints, levers, pickups (key = their id). */
   readonly objects: Marker[] = [];
+  /** Pressure plates: the cell a plate lies in (x / y = feet position, like every marker). */
+  readonly plates: Marker[] = [];
+  /** Crates where the room starts them (the World tracks where they go). */
+  readonly crates: Marker[] = [];
+  readonly gates: Gate[] = [];
   /** Touching it completes the region (empty box when there is none). */
   readonly goal = new Box();
 
@@ -42,9 +75,13 @@ export class Room {
       const text = rows[row];
       for (let cx = 0; cx < text.length; cx++) {
         const ch = text.charAt(cx);
-        this.grid.set(cx, cy, cellOf(ch));
+        const gateDef = def.gates?.[ch];
+        this.grid.set(cx, cy, gateDef ? CELL_GATE : cellOf(ch));
         const m = new Marker('', cx + 0.5, cy);
-        if (ch === 'P') this.start = m;
+        if (gateDef) this.addGateCell(ch, gateDef, cx, cy);
+        else if (ch === '_') this.plates.push(m);
+        else if (ch === '@') this.crates.push(m);
+        else if (ch === 'P') this.start = m;
         else if (ch === 'R') this.shrine = m;
         else if (ch === 'G') this.goal.set(cx, cy, 1, 2);
         else if (ch >= '1' && ch <= '9') this.addExitCell(ch, cx, cy, row, w, h);
@@ -57,6 +94,20 @@ export class Room {
         }
       }
     }
+  }
+
+  private addGateCell(key: string, def: GateDef, cx: number, cy: number): void {
+    let g: Gate | null = null;
+    for (const x of this.gates) if (x.key === key) g = x;
+    if (!g) {
+      g = new Gate(key, def);
+      g.area.set(cx, cy, 1, 1);
+      this.gates.push(g);
+    }
+    g.cells.push(cx, cy);
+    const a = g.area;
+    const x0 = Math.min(a.x, cx), y0 = Math.min(a.y, cy);
+    a.set(x0, y0, Math.max(a.x + a.w, cx + 1) - x0, Math.max(a.y + a.h, cy + 1) - y0);
   }
 
   get id(): string {
@@ -106,5 +157,8 @@ function cellOf(ch: string): number {
   if (ch === '#') return CELL_SOLID;
   if (ch === '=') return CELL_PLATFORM;
   if (ch === '^') return CELL_HAZARD;
+  if (ch === '~') return CELL_WATER;
+  if (ch === '!') return CELL_VINE;
+  if (ch === '@') return CELL_CRATE;
   return CELL_EMPTY;
 }

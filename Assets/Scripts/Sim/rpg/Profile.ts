@@ -60,6 +60,10 @@ export class Profile {
   y = 0;
   /** Ticks played. */
   playTicks = 0;
+  /** Rooms entered at least once (the map shows them), in order of discovery. */
+  readonly visited: string[] = [];
+  /** Collected pickups by placement (WorldObject.place) → playTicks when picked. */
+  readonly picked = new Map<string, number>();
   private _nextUid = 1;
 
   /** A fresh game: the start party with their start weapons, the start items and gold. */
@@ -124,6 +128,13 @@ export class Profile {
     if (!this.hasFlag(id)) this.flags.push(id);
   }
 
+  /** Records a room as discovered (true the first time). */
+  visit(room: string): boolean {
+    if (this.visited.indexOf(room) >= 0) return false;
+    this.visited.push(room);
+    return true;
+  }
+
   /** Plain JSON (sorted keys for maps, so the same profile always gives the same text). */
   toJSON(): SaveData {
     return {
@@ -142,6 +153,8 @@ export class Profile {
       y: this.y,
       playTicks: this.playTicks,
       nextUid: this._nextUid,
+      visited: this.visited.slice(),
+      picked: sortedEntries(this.picked),
     };
   }
 
@@ -191,6 +204,8 @@ export class Profile {
     p.x = num(json.x, 0);
     p.y = num(json.y, 0);
     p.playTicks = num(json.playTicks, 0);
+    for (const r of arr(json.visited)) if (typeof r === 'string' && content.rooms.has(r)) p.visit(r);
+    for (const e of arr(json.picked)) if (typeof e[0] === 'string') p.picked.set(e[0], num(e[1], 0));
     return p;
   }
 }
@@ -212,6 +227,9 @@ export interface SaveData {
   y: number;
   playTicks: number;
   nextUid: number;
+  /** Since phase 4 (absent in older saves). */
+  visited?: string[];
+  picked?: [string, number][];
 }
 
 function sortedEntries(m: Map<string, number>): [string, number][] {

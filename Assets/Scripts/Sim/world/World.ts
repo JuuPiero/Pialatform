@@ -13,9 +13,9 @@ import { Rng } from '../core/rng';
 import type { Command } from '../rpg/Command';
 import { PartyRpg } from '../rpg/PartyRpg';
 import type { Profile } from '../rpg/Profile';
-import { Room, type Marker } from './Room';
-import { CELL_HAZARD } from './TileGrid';
-import { WorldObject } from './WorldObject';
+import { type Gate, Room, type Marker } from './Room';
+import { CELL_CRATE, CELL_EMPTY, CELL_GATE, CELL_HAZARD, CELL_VINE, CELL_WATER } from './TileGrid';
+import { Crate, WorldObject } from './WorldObject';
 
 const _box = new Box();
 /** Arrival position inside a room: this far in from the exit cell (tiles). */
@@ -38,8 +38,14 @@ export class RespawnPoint {
 export class World {
   readonly events = new EventQueue();
   readonly actors: Actor[] = [];
-  /** NPCs and chests of the current room. */
+  /** NPCs, chests, waypoints, levers and pickups of the current room. */
   readonly objects: WorldObject[] = [];
+  /** Crates of the current room (back at their start cells on every entry). */
+  readonly crates: Crate[] = [];
+  /** Which pressure plates of the room are down (same order as room.plates). */
+  readonly platesDown: boolean[] = [];
+  /** Every plate of the room is down (and the room has plates). */
+  allPlatesDown = false;
   /** One party per player slot; its field character is in `actors`, the others wait off-field. */
   readonly parties: Party[] = [];
   readonly rng: Rng;
@@ -88,6 +94,7 @@ export class World {
     }
     // a new game: its first quest
     if (profile.quests.length === 0 && this.rules.startQuest) party.rpg.startQuest(this, this.rules.startQuest);
+    if (profile.visit(this.room.id)) this.events.emit(new SimEvent('discover', 0, 0, 0, 0, 0, 0, this.room.id));
     const p = party.field;
     p.x = this.respawn.x;
     p.y = this.respawn.y;
@@ -127,7 +134,7 @@ export class World {
     if (rpg) rpg.apply(this, c);
   }
 
-  /** The closest NPC / chest that the party's field character can use, or null. */
+  /** The closest NPC / chest / lever that the party's field character can use, or null. */
   objectNear(party: Party): WorldObject | null {
     const rpg = party.rpg;
     const p = party.field;
@@ -135,6 +142,7 @@ export class World {
     let best: WorldObject | null = null;
     let bestD = this.rules.interactRange;
     for (const o of this.objects) {
+      if (o.kind === 'waypoint' || o.kind === 'pickup') continue;
       const d = Math.abs(o.x - p.x);
       if (d <= bestD && Math.abs(o.y - p.y) < 1.5 && rpg.objectVisible(o, this.content)) {
         bestD = d;
@@ -222,15 +230,168 @@ export class World {
       for (const a of this.actors) if (a instanceof PlayerActor) placeAtExit(a, exit);
     }
     this.spawnRoomEnemies();
-    for (const party of this.parties) party.rpg?.progress(this, 'enter', roomId);
+    for (const party of this.parties) {
+      const rpg = party.rpg;
+      if (!rpg) continue;
+      if (rpg.profile.visit(roomId)) this.events.emit(new SimEvent('discover', party.field.id, 0, 0, 0, 0, 0, roomId));
+      rpg.progress(this, 'enter', roomId);
+    }
+  }
+
+  /** Fast travel of a party (and so of the world: one room at a time) to an attuned waypoint. */
+  travel(party: Party, waypoint: string): void {
+    const place = this.content.waypointPlace(waypoint);
+    if (place.room !== this.room.id) this.enterRoom(place.room, null);
+    for (const p of this.parties) {
+      const f = p.field;
+      f.x = f.prevX = place.x;
+      f.y = f.prevY = place.y;
+      f.vx = f.vy = 0;
+    }
+    this.setRespawn(place.x, place.y);
+    party.healAll();
+    this.events.emit(new SimEvent('travel', party.field.id, 0, place.x, place.y, 0, 0, waypoint));
   }
 
   private spawnRoomEnemies(): void {
-    for (const m of this.room.enemies) this.spawnEnemy(m.key, m.x, m.y);
+    const room = this.room;
+    for (const m of room.enemies) this.spawnEnemy(m.key, m.x, m.y);
     this.objects.length = 0;
-    for (const m of this.room.objects) {
-      const kind = this.content.npcs.has(m.key) ? 'npc' : 'chest';
-      this.objects.push(new WorldObject(this._nextId++, kind, m.key, m.x, m.y));
+    for (const m of room.objects) {
+      const place = `${room.id}@${Math.floor(m.x)},${m.y}`;
+      this.objects.push(new WorldObject(this._nextId++, this.content.objectKind(m.key), m.key, m.x, m.y, place));
+    }
+    this.crates.length = 0;
+    for (const m of room.crates) this.crates.push(new Crate(this._nextId++, Math.floor(m.x), m.y, CELL_EMPTY));
+    this.platesDown.length = 0;
+    for (let i = 0; i < room.plates.length; i++) this.platesDown.push(false);
+    this.allPlatesDown = false;
+    this.updatePlates(false);
+    this.updateGates(false);
+  }
+
+  // ------------------------------------------------------------------ puzzles
+
+  /**
+   * A player pushes the crate in cell (cx, cy) toward `dir`: it moves one cell if that cell is free (no wall, no
+   * crate, no actor) and nothing stands on the crate's top... except players (they stay where they are).
+   */
+  pushCrate(cx: number, cy: number, dir: number): boolean {
+    const c = this.crateAt(cx, cy);
+    if (!c) return false;
+    const tx = cx + dir;
+    if (!crateCanEnter(this.room.grid.get(tx, cy)) || this.room.grid.get(cx, cy + 1) === CELL_CRATE) return false;
+    if (this.actorIn(tx, cy)) return false;
+    this.moveCrate(c, tx, cy, 0);
+    return true;
+  }
+
+  crateAt(cx: number, cy: number): Crate | null {
+    for (const c of this.crates) if (c.cx === cx && c.cy === cy) return c;
+    return null;
+  }
+
+  private moveCrate(c: Crate, tx: number, ty: number, flags: number): void {
+    const grid = this.room.grid;
+    grid.set(c.cx, c.cy, c.under);
+    c.under = grid.get(tx, ty);
+    grid.set(tx, ty, CELL_CRATE);
+    c.cx = tx;
+    c.cy = ty;
+    c.fall = 0;
+    this.events.emit(new SimEvent('crate', 0, c.id, tx + 0.5, ty, 0, flags));
+  }
+
+  /** Unsupported crates drop one cell every `crateFallTicks` (never out of the room's bottom row). */
+  private updateCrates(): void {
+    const grid = this.room.grid;
+    for (const c of this.crates) {
+      const below = c.cy - 1;
+      if (below < 0 || !crateCanEnter(grid.get(c.cx, below)) || this.actorIn(c.cx, below)) {
+        c.fall = 0;
+        continue;
+      }
+      if (++c.fall >= this.rules.crateFallTicks) this.moveCrate(c, c.cx, below, 1);
+    }
+  }
+
+  /** True if a living non-projectile actor overlaps cell (cx, cy). */
+  private actorIn(cx: number, cy: number): boolean {
+    for (const a of this.actors) {
+      if (a.dead || a.isProjectile) continue;
+      if (a.right > cx && a.left < cx + 1 && a.top > cy && a.y < cy + 1) return true;
+    }
+    return false;
+  }
+
+  /** Plates are down while a crate sits in their cell or a living player stands in it. */
+  private updatePlates(emit: boolean): void {
+    const plates = this.room.plates;
+    let all = plates.length > 0;
+    for (let i = 0; i < plates.length; i++) {
+      const m = plates[i];
+      const cx = Math.floor(m.x), cy = m.y;
+      let down = this.room.grid.get(cx, cy) === CELL_CRATE;
+      if (!down) {
+        for (const a of this.actors) {
+          if (!(a instanceof PlayerActor) || a.dead) continue;
+          if (a.right > cx && a.left < cx + 1 && a.y >= cy && a.y < cy + 0.5) {
+            down = true;
+            break;
+          }
+        }
+      }
+      if (down !== this.platesDown[i]) {
+        this.platesDown[i] = down;
+        if (emit) this.events.emit(new SimEvent('plate', 0, 0, m.x, m.y, 0, down ? 1 : 0));
+      }
+      if (!down) all = false;
+    }
+    this.allPlatesDown = all;
+  }
+
+  /** True if the gate's conditions hold: its plates, and its profile conditions for any party. */
+  gateWanted(g: Gate): boolean {
+    if (g.needsPlates && !this.allPlatesDown) return false;
+    if (g.profileConds.length === 0) return true;
+    for (const p of this.parties) if (p.rpg && p.rpg.test(g.profileConds, this.content)) return true;
+    return false;
+  }
+
+  /** Opens / closes gates whose conditions changed (a gate never closes on someone: it waits). */
+  private updateGates(emit: boolean): void {
+    const grid = this.room.grid;
+    for (const g of this.room.gates) {
+      const want = this.gateWanted(g);
+      if (want === g.open) continue;
+      const cells = g.cells;
+      if (!want) {
+        let blocked = false;
+        for (let i = 0; i < cells.length && !blocked; i += 2) blocked = this.actorIn(cells[i], cells[i + 1]) || grid.get(cells[i], cells[i + 1]) === CELL_CRATE;
+        if (blocked) continue;
+      }
+      g.open = want;
+      for (let i = 0; i < cells.length; i += 2) {
+        if (grid.get(cells[i], cells[i + 1]) === CELL_CRATE) continue;
+        grid.set(cells[i], cells[i + 1], want ? CELL_EMPTY : CELL_GATE);
+      }
+      if (emit) this.events.emit(new SimEvent('gate', 0, 0, g.area.x + g.area.w * 0.5, g.area.y, 0, want ? 1 : 0, g.key));
+    }
+  }
+
+  /** Waypoints (attune + rest) and pickups (collect) touched by living players. */
+  private touchObjects(p: PlayerActor): void {
+    const rpg = p.party?.rpg;
+    if (!rpg) return;
+    for (const o of this.objects) {
+      if (o.kind !== 'waypoint' && o.kind !== 'pickup') continue;
+      if (Math.abs(p.x - o.x) > 0.8 || p.y > o.y + 1.2 || p.top < o.y) continue;
+      if (o.kind === 'pickup') {
+        rpg.pickUp(this, o);
+        continue;
+      }
+      rpg.attune(this, o);
+      if (!this.isRespawnAt(o.x, o.y)) this.rest(p, o.x, o.y);
     }
   }
 
@@ -262,6 +423,9 @@ export class World {
     }
     resolveHits(this);
     for (let i = 0; i < actors.length; i++) this.applyHazards(actors[i]);
+    this.updateCrates();
+    this.updatePlates(true);
+    this.updateGates(true);
     this.checkMarkers();
     for (let i = actors.length - 1; i >= 0; i--) {
       if (!actors[i].removed) continue;
@@ -326,20 +490,8 @@ export class World {
       if (!(a instanceof PlayerActor) || a.dead) continue;
       a.hurtbox(_box);
       const shrine = room.shrine;
-      if (shrine && Math.abs(a.x - shrine.x) < 0.8 && Math.abs(a.y - shrine.y) < 1 && !this.isRespawnAt(shrine)) {
-        this.respawn.room = room.id;
-        this.respawn.x = shrine.x;
-        this.respawn.y = shrine.y;
-        const prof = a.party?.rpg?.profile;
-        if (prof) {
-          prof.room = room.id;
-          prof.x = shrine.x;
-          prof.y = shrine.y;
-        }
-        a.hp = a.maxHp;
-        a.party?.healAll();
-        this.events.emit(new SimEvent('rest', a.id, 0, shrine.x, shrine.y));
-      }
+      if (shrine && Math.abs(a.x - shrine.x) < 0.8 && Math.abs(a.y - shrine.y) < 1 && !this.isRespawnAt(shrine.x, shrine.y)) this.rest(a, shrine.x, shrine.y);
+      this.touchObjects(a);
       if (room.goal.w > 0 && room.goal.overlaps(_box)) this.complete(a.id);
       if (!this._pendingExit) {
         const exit = room.exitAt(_box.x, _box.y, _box.x + _box.w, _box.y + _box.h);
@@ -363,10 +515,37 @@ export class World {
     this.events.emit(new SimEvent('blocked', p.id, 0, p.x, p.y, 0, 0, this.room.def.exits[exit.key].blocked ?? ''));
   }
 
-  private isRespawnAt(m: Marker): boolean {
+  private isRespawnAt(x: number, y: number): boolean {
     const r = this.respawn;
-    return r.room === this.room.id && r.x === m.x && r.y === m.y;
+    return r.room === this.room.id && r.x === x && r.y === y;
   }
+
+  /** A rest point (shrine, waypoint): respawn point + saved rest place, the party healed. */
+  private rest(a: PlayerActor, x: number, y: number): void {
+    this.setRespawn(x, y);
+    a.hp = a.maxHp;
+    a.party?.healAll();
+    this.events.emit(new SimEvent('rest', a.id, 0, x, y));
+  }
+
+  private setRespawn(x: number, y: number): void {
+    const room = this.room.id;
+    this.respawn.room = room;
+    this.respawn.x = x;
+    this.respawn.y = y;
+    for (const p of this.parties) {
+      const prof = p.rpg?.profile;
+      if (!prof) continue;
+      prof.room = room;
+      prof.x = x;
+      prof.y = y;
+    }
+  }
+}
+
+/** Cells a crate may move into (it covers them; spikes and water come back when it leaves). */
+function crateCanEnter(c: number): boolean {
+  return c === CELL_EMPTY || c === CELL_WATER || c === CELL_VINE || c === CELL_HAZARD;
 }
 
 /** Puts a player just inside a room, next to the exit it arrives through, keeping its momentum. */

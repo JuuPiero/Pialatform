@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.lumenSeed",
+  "name": "Lumen Seed",
+  "category": "quest",
+  "rarity": 4,
+  "description": "A seed of light that fell from the Heartlight. Every one you carry strengthens your Echoes.",
+  "icon": "lumenSeed",
+  "value": 0
+}

@@ -1,6 +1,5 @@
 import type { MoveDef, ProjectileDef } from '../content/types';
 import { SIM_DT } from '../core/math';
-import { CELL_SOLID } from '../world/TileGrid';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 
@@ -70,7 +69,7 @@ export class Projectile extends Actor {
       this.vy -= d.gravity * SIM_DT;
       this.x += this.vx * SIM_DT;
       this.y += this.vy * SIM_DT;
-      if (d.stopOnWall && w.room.grid.get(Math.floor(this.x), Math.floor(this.y + d.h * 0.5)) === CELL_SOLID) {
+      if (d.stopOnWall && w.room.grid.isSolid(Math.floor(this.x), Math.floor(this.y + d.h * 0.5))) {
         this.removed = true;
         return;
       }

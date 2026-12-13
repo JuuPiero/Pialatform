@@ -3,7 +3,7 @@ import type { CharacterDef, MoveDef } from '../content/types';
 import { SimEvent } from '../core/events';
 import { BTN_ATTACK, BTN_DASH, BTN_DOWN, BTN_JUMP, BTN_SKILL, BTN_ULTIMATE, BTN_UP, InputState } from '../core/input';
 import { SIM_DT, approach, ticks } from '../core/math';
-import { CELL_SOLID } from '../world/TileGrid';
+import { CELL_CRATE, CELL_SOLID, CELL_VINE, CELL_WATER, EPS } from '../world/TileGrid';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 import type { Party } from './Party';
@@ -18,7 +18,9 @@ const HANG_DROP = 0.1;
  * jumps, dash with i-frames, wall slide / jump, ledge grab / climb, one-way platform drop) plus the combo state
  * machine. Every number comes from its CharacterDef.
  *
- * States: idle, run, jump, fall, wallSlide, dash, ledgeHang, ledgeClimb, attack, hurt, dead.
+ * States: idle, run, jump, fall, wallSlide, dash, ledgeHang, ledgeClimb, attack, hurt, dead, swim, climb.
+ *
+ * Phase 4: water ('swim': slow sinking, strokes instead of jumps), vines ('climb'), pushing crates.
  *
  * Phase 2: an elemental skill (cooldown), an ultimate (energy from hits), Focus after a perfect dodge, and the party
  * hooks (taking over the field from the previous character, intro move, off-field cooldowns).
@@ -54,6 +56,10 @@ export class PlayerActor extends Actor {
   private _climbX = 0;
   private _climbY = 0;
   private _wasGrounded = false;
+  /** In water last tick (splash events on change). */
+  private _inWater = false;
+  /** Ticks spent pushing against a crate. */
+  private _push = 0;
 
   constructor(
     id: number,
@@ -115,6 +121,9 @@ export class PlayerActor extends Actor {
       case 'attack':
         this.tickAttack(w);
         break;
+      case 'climb':
+        this.tickClimb(w);
+        break;
       default:
         this.tickFree(w);
     }
@@ -136,24 +145,55 @@ export class PlayerActor extends Actor {
     else if (this._coyote > 0) this._coyote--;
   }
 
-  /** idle / run / jump / fall / wallSlide: the free-movement states. */
+  /** True if the body's middle is in a cell of `kind`. */
+  private midIn(w: World, kind: number): boolean {
+    return w.room.grid.get(Math.floor(this.x), Math.floor(this.y + this.h * 0.5)) === kind;
+  }
+
+  /** Water enter / leave: splash events, air resources back while swimming. */
+  private updateWater(w: World): boolean {
+    const inWater = this.midIn(w, CELL_WATER);
+    if (inWater !== this._inWater) {
+      this._inWater = inWater;
+      w.events.emit(new SimEvent('splash', this.id, 0, this.x, this.y + this.h * 0.5, 0, inWater ? 1 : 0));
+    }
+    if (inWater) {
+      this._airJumps = this.def.movement.airJumps;
+      this._airDashes = this.def.movement.airDashes;
+    }
+    return inWater;
+  }
+
+  get inWater(): boolean {
+    return this._inWater;
+  }
+
+  /** idle / run / jump / fall / wallSlide / swim: the free-movement states. */
   private tickFree(w: World): void {
     const m = this.def.movement;
     const dir = this._wallLock > 0 ? 0 : this.input.moveX;
     if (dir !== 0) this.facing = dir;
+    const swim = this.updateWater(w);
+    if (this.tryClimb(w)) return;
 
     if (this.grounded && this.onPlatform && this.input.down(BTN_DOWN) && this._jumpBuf > 0) {
       this._jumpBuf = 0;
       this.dropThrough = 10;
     }
     if (this.tryDash(w) || this.tryUltimate(w) || this.trySkill(w) || this.tryAttack(w)) return;
-    this.tryJump(w);
+    if (swim && !this.grounded && this._jumpBuf > 0) this.stroke(w);
+    else this.tryJump(w);
 
-    if (this._wallLock === 0) this.vx = approach(this.vx, dir * m.runSpeed, (this.grounded ? m.groundAccel : m.airAccel) * SIM_DT);
-    this.applyGravity(this.state === 'wallSlide');
+    const speed = swim ? m.runSpeed * w.rules.waterSpeed : m.runSpeed;
+    if (this._wallLock === 0) this.vx = approach(this.vx, dir * speed, (this.grounded ? m.groundAccel : m.airAccel) * SIM_DT);
+    if (swim) this.fall(this.gravity * w.rules.waterGravity, w.rules.waterMaxFall, SIM_DT);
+    else this.applyGravity(this.state === 'wallSlide');
     this.moveAndLand(w);
+    this.tryPush(w, dir);
     if (this.grounded) {
       this.setState(dir !== 0 ? 'run' : 'idle');
+    } else if (swim) {
+      this.setState('swim');
     } else if (this.tryLedgeGrab(w)) {
       return;
     } else if (this.vy <= 0 && this.wallDir !== 0 && dir === this.wallDir) {
@@ -161,6 +201,77 @@ export class PlayerActor extends Actor {
     } else {
       this.setState(this.vy > 0 ? 'jump' : 'fall');
     }
+  }
+
+  /** A swim stroke: upward push (out of the water at the surface: a small jump). */
+  private stroke(w: World): void {
+    this._jumpBuf = 0;
+    this.vy = this.jumpSpeed * w.rules.waterStroke;
+    w.events.emit(new SimEvent('jump', this.id, 0, this.x, this.y, 0, 2));
+  }
+
+  /** Grabs a vine: up held (or down while airborne) with the body's middle on a vine cell. */
+  private tryClimb(w: World): boolean {
+    if (!this.midIn(w, CELL_VINE)) return false;
+    const up = this.input.down(BTN_UP), downKey = this.input.down(BTN_DOWN);
+    if (!up && !(downKey && !this.grounded)) return false;
+    this.x = Math.floor(this.x) + 0.5;
+    this.vx = 0;
+    this.vy = 0;
+    this._airJumps = this.def.movement.airJumps;
+    this._airDashes = this.def.movement.airDashes;
+    this.setState('climb');
+    w.events.emit(new SimEvent('climb', this.id, 0, this.x, this.y));
+    return true;
+  }
+
+  /** On a vine: up / down at climbSpeed, jump to let go (sideways with the stick), off the top = a hop up. */
+  private tickClimb(w: World): void {
+    if (this._jumpBuf > 0) {
+      this._jumpBuf = 0;
+      const dir = this.input.moveX;
+      if (dir !== 0) this.facing = dir;
+      this.vx = dir * this.def.movement.runSpeed;
+      this.vy = this.jumpSpeed * 0.85;
+      this.setState('jump');
+      w.events.emit(new SimEvent('jump', this.id, 0, this.x, this.y));
+      return;
+    }
+    if (this.tryDash(w)) return;
+    const v = (this.input.down(BTN_UP) ? 1 : 0) - (this.input.down(BTN_DOWN) ? 1 : 0);
+    this.vx = 0;
+    this.vy = v * w.rules.climbSpeed;
+    this.moveAndLand(w);
+    // held while the middle or the feet are on the vine: the feet reach its top cell before letting go
+    if (this.midIn(w, CELL_VINE) || w.room.grid.get(Math.floor(this.x), Math.floor(this.y + EPS)) === CELL_VINE) {
+      if (this.grounded && v < 0) this.setState('idle');
+      return;
+    }
+    // left the vine: over its top = a small hop onto what is above, below its bottom = falling
+    if (v > 0) {
+      this.vy = this.jumpSpeed * 0.8;
+      const dir = this.input.moveX;
+      if (dir !== 0) {
+        this.facing = dir;
+        this.vx = dir * this.def.movement.runSpeed;
+      }
+    }
+    this.setState(this.grounded ? 'idle' : this.vy > 0 ? 'jump' : 'fall');
+  }
+
+  /** Walking into a crate on the ground for cratePushTicks moves it one cell. */
+  private tryPush(w: World, dir: number): void {
+    if (!this.grounded || dir === 0 || this.wallDir !== dir) {
+      this._push = 0;
+      return;
+    }
+    const col = dir > 0 ? Math.round(this.right) : Math.round(this.left) - 1;
+    const row = Math.floor(this.y + EPS);
+    if (w.room.grid.get(col, row) !== CELL_CRATE) {
+      this._push = 0;
+      return;
+    }
+    if (++this._push >= w.rules.cratePushTicks && w.pushCrate(col, row, dir)) this._push = 0;
   }
 
   private tickAttack(w: World): void {
@@ -399,7 +510,7 @@ export class PlayerActor extends Actor {
     const dir = this.wallDir;
     const col = dir > 0 ? Math.round(this.right) : Math.round(this.left) - 1;
     const row = Math.floor(this.top - 0.01);
-    if (grid.get(col, row) !== CELL_SOLID || grid.get(col, row + 1) === CELL_SOLID) return false;
+    if (grid.get(col, row) !== CELL_SOLID || grid.isSolid(col, row + 1)) return false;
     const ledgeTop = row + 1;
     if (ledgeTop - this.top > LEDGE_REACH) return false;
     const tx = dir > 0 ? col + this.w * 0.5 + 0.05 : col + 1 - this.w * 0.5 - 0.05;

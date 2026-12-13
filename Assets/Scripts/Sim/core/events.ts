@@ -39,6 +39,17 @@ export type SimEventType =
   | 'chest' // a chest was opened: target = object id, text = chest id
   | 'shop' // a shop opened: text = shop id
   | 'blocked' // a closed exit was touched: text = message
+  // world (phase 4)
+  | 'splash' // actor entered (flags 1) / left (0) water
+  | 'climb' // actor grabbed a vine
+  | 'crate' // crate target moved to the cell at x / y (feet position): flags 0 = pushed, 1 = fell
+  | 'plate' // a pressure plate at x / y went down (flags 1) / up (0)
+  | 'gate' // gate text opened (flags 1) / closed (0); x / y = center of its cells
+  | 'lever' // lever object target pulled: amount = its variable's new value, text = lever id
+  | 'pickup' // a party collected pickup object target: text = pickup id
+  | 'attune' // a waypoint was attuned (first touch): target = object id, text = waypoint id
+  | 'travel' // the party travelled to waypoint text
+  | 'discover' // a room was entered for the first time by this party: text = room id
   | 'denied'; // a command was refused: text = reason
 
 export const QUEST_START = 1;

@@ -3,7 +3,7 @@ import { SWITCH_DEATH, SWITCH_RESONANCE, SimEvent } from '../core/events';
 import { BTN_SWAP1, InputState } from '../core/input';
 import type { PartyRpg } from '../rpg/PartyRpg';
 import type { Profile } from '../rpg/Profile';
-import { computeStats } from '../rpg/stats';
+import { computeStats, seedCount } from '../rpg/stats';
 import type { World } from '../world/World';
 import type { PlayerActor } from './PlayerActor';
 
@@ -108,7 +108,7 @@ export class Party {
       const m = profile.member(a.def.id);
       if (!m) continue;
       const ratio = a.maxHp > 0 ? a.hp / a.maxHp : 1;
-      computeStats(content, m, profile.weapon(m.weapon), a.stats);
+      computeStats(content, m, profile.weapon(m.weapon), a.stats, seedCount(content, profile));
       if (!a.dead) a.hp = Math.max(1, Math.round(a.stats.hp * ratio));
     }
   }

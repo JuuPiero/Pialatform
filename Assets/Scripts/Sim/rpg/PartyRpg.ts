@@ -7,6 +7,7 @@ import type { WorldObject } from '../world/WorldObject';
 import type { Command } from './Command';
 import { type Profile, QuestProgress } from './Profile';
 import { addExp, levelCap } from './stats';
+import { isPickedUp, pickedKey } from './world';
 
 /** The dialogue a party is in: the line shown and the choices offered (filtered by their conditions). */
 export class DialogueState {
@@ -143,6 +144,7 @@ export class PartyRpg {
     const def = w.content.item(item);
     if (def.weapon) for (let i = 0; i < count; i++) this.profile.addWeapon(item);
     else this.profile.items.set(item, this.profile.count(item) + count);
+    if (item === w.content.rules.seedItem) this.party.refreshStats(w.content, this.profile);
     this.emit(w, 'loot', count, 0, 0, item);
     this.progress(w, 'collect', item, 0);
   }
@@ -251,14 +253,48 @@ export class PartyRpg {
 
   /** Whether `o` exists for this player (chests: not opened yet and their conditions hold). */
   objectVisible(o: WorldObject, content: ContentDB): boolean {
+    if (o.kind === 'pickup') return !isPickedUp(this.profile, o, content.pickup(o.defId));
     if (o.kind !== 'chest') return true;
     if (this.profile.hasFlag(chestFlag(o.defId))) return false;
     return this.test(content.chest(o.defId).if, content);
   }
 
+  /** Walked over a pickup: its actions run, the placement is marked collected. */
+  pickUp(w: World, o: WorldObject): void {
+    if (this.busy || !this.objectVisible(o, w.content)) return;
+    const def = w.content.pickup(o.defId);
+    this.profile.picked.set(pickedKey(o), this.profile.playTicks);
+    this.emit(w, 'pickup', 0, 0, o.id, def.id, o.x, o.y);
+    this.run(def.actions, w);
+  }
+
+  /** First touch of a waypoint: it becomes a fast-travel target. True if it was new. */
+  attune(w: World, o: WorldObject): boolean {
+    const flag = waypointFlag(o.defId);
+    if (this.profile.hasFlag(flag)) return false;
+    this.profile.setFlag(flag);
+    this.emit(w, 'attune', 0, 0, o.id, o.defId, o.x, o.y);
+    return true;
+  }
+
+  isAttuned(waypoint: string): boolean {
+    return this.profile.hasFlag(waypointFlag(waypoint));
+  }
+
   /** Talks to an NPC / opens a chest. */
   interact(w: World, o: WorldObject): void {
     if (this.busy || !this.objectVisible(o, w.content)) return;
+    if (o.kind === 'lever') {
+      const def = w.content.lever(o.defId);
+      const cur = this.profile.vars.get(def.var) ?? 0;
+      if (def.once && cur >= 1) return;
+      const next = cur >= 1 ? 0 : 1;
+      this.profile.vars.set(def.var, next);
+      this.emit(w, 'lever', next, 0, o.id, def.id, o.x, o.y);
+      this.progress(w, 'interact', def.id);
+      return;
+    }
+    if (o.kind === 'waypoint' || o.kind === 'pickup') return;
     if (o.kind === 'chest') {
       const def = w.content.chest(o.defId);
       this.profile.setFlag(chestFlag(def.id));
@@ -349,6 +385,11 @@ export class PartyRpg {
       case 'track':
         if (c.item === '' || this.profile.quest(c.item)) this.profile.tracked = c.item;
         return;
+      case 'travel':
+        if (this.busy) return this.deny(w, 'busy');
+        if (!w.content.waypoints.has(c.item) || !this.isAttuned(c.item)) return this.deny(w, 'waypoint not attuned');
+        w.travel(this.party, c.item);
+        return;
     }
     this.deny(w, `unknown command '${c.type}'`);
   }
@@ -431,7 +472,7 @@ export class PartyRpg {
 
   // ------------------------------------------------------------------ helpers
 
-  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
+  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied' | 'lever' | 'pickup' | 'attune', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
     const f = this.party.field;
     w.events.emit(new SimEvent(type, f.id, target, x || f.x, y || f.y, amount, flags, text));
   }
@@ -439,6 +480,10 @@ export class PartyRpg {
 
 export function chestFlag(id: string): string {
   return `opened:${id}`;
+}
+
+export function waypointFlag(id: string): string {
+  return `waypoint:${id}`;
 }
 
 function findNode(def: DialogueDef, id: string): DialogueNodeDef | null {

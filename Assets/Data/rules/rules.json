@@ -29,5 +29,14 @@
   ],
   "startGold": 100,
   "startQuest": "quest.wake",
-  "interactRange": 1.4
+  "interactRange": 1.4,
+  "waterGravity": 0.3,
+  "waterSpeed": 0.65,
+  "waterMaxFall": 2.5,
+  "waterStroke": 0.55,
+  "climbSpeed": 4,
+  "cratePushTicks": 14,
+  "crateFallTicks": 4,
+  "seedItem": "item.lumenSeed",
+  "seedHpBonus": 0.05
 }

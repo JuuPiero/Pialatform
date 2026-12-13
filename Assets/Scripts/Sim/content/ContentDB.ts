@@ -6,17 +6,21 @@ import type {
   DialogueDef,
   EnemyDef,
   ItemDef,
+  LeverDef,
   LootDef,
   MoveDef,
   NpcDef,
+  PickupDef,
   ProgressionDef,
   ProjectileDef,
   QuestDef,
   ReactionDef,
   ReactionsDef,
+  RegionDef,
   RoomDef,
   RulesDef,
   ShopDef,
+  WaypointDef,
 } from './types';
 import { SHAPES, checkShape } from './validate';
 
@@ -43,6 +47,12 @@ export class ContentDB {
   readonly dialogues = new Map<string, DialogueDef>();
   readonly quests = new Map<string, QuestDef>();
   readonly shops = new Map<string, ShopDef>();
+  readonly regions = new Map<string, RegionDef>();
+  readonly waypoints = new Map<string, WaypointDef>();
+  readonly levers = new Map<string, LeverDef>();
+  readonly pickups = new Map<string, PickupDef>();
+  /** Where each waypoint is placed (found in the rooms by `finish`). */
+  readonly waypointPlaces = new Map<string, WaypointPlace>();
   private _rules: RulesDef | null = null;
   private _progression: ProgressionDef | null = null;
   private _reactions: ReactionsDef | null = null;
@@ -97,8 +107,26 @@ export class ContentDB {
         return this.quests;
       case 'shop':
         return this.shops;
+      case 'region':
+        return this.regions;
+      case 'waypoint':
+        return this.waypoints;
+      case 'lever':
+        return this.levers;
+      case 'pickup':
+        return this.pickups;
     }
     return null;
+  }
+
+  /** What a room `objects` id is: 'npc' / 'chest' / 'waypoint' / 'lever' / 'pickup' ('' = unknown). */
+  objectKind(id: string): string {
+    if (this.npcs.has(id)) return 'npc';
+    if (this.chests.has(id)) return 'chest';
+    if (this.waypoints.has(id)) return 'waypoint';
+    if (this.levers.has(id)) return 'lever';
+    if (this.pickups.has(id)) return 'pickup';
+    return '';
   }
 
   /** Cross-checks references between files; throws a ContentError listing every problem. */
@@ -150,6 +178,7 @@ export class ContentDB {
       }
     }
     for (const r of this.rooms.values()) checkRoom(r, this, p);
+    findWaypoints(this, p);
     const rules = this._rules;
     if (rules) {
       if (!this.rooms.has(rules.startRoom)) p.push(`rules: startRoom '${rules.startRoom}' doesn't exist`);
@@ -241,8 +270,56 @@ export class ContentDB {
   loot(id: string): LootDef {
     return required(this.loots.get(id), 'loot', id);
   }
+
+  region(id: string): RegionDef {
+    return required(this.regions.get(id), 'region', id);
+  }
+
+  waypoint(id: string): WaypointDef {
+    return required(this.waypoints.get(id), 'waypoint', id);
+  }
+
+  lever(id: string): LeverDef {
+    return required(this.levers.get(id), 'lever', id);
+  }
+
+  pickup(id: string): PickupDef {
+    return required(this.pickups.get(id), 'pickup', id);
+  }
+
+  /** Where waypoint `id` stands. */
+  waypointPlace(id: string): WaypointPlace {
+    return required(this.waypointPlaces.get(id), 'waypoint place', id);
+  }
 }
 
+
+/** A waypoint's room and feet position. */
+export class WaypointPlace {
+  constructor(
+    readonly room: string,
+    readonly x: number,
+    readonly y: number,
+  ) {}
+}
+
+/** Every waypoint is placed exactly once; fills `waypointPlaces`. */
+function findWaypoints(db: ContentDB, p: string[]): void {
+  for (const r of db.rooms.values()) {
+    const h = r.rows.length;
+    for (const letter of Object.keys(r.objects ?? {})) {
+      const id = r.objects![letter];
+      if (!db.waypoints.has(id)) continue;
+      for (let row = 0; row < h; row++) {
+        const col = r.rows[row].indexOf(letter);
+        if (col < 0) continue;
+        if (db.waypointPlaces.has(id)) p.push(`waypoint ${id}: placed more than once`);
+        else db.waypointPlaces.set(id, new WaypointPlace(r.id, col + 0.5, h - 1 - row));
+      }
+    }
+  }
+  for (const id of db.waypoints.keys()) if (!db.waypointPlaces.has(id)) p.push(`waypoint ${id}: not placed in any room`);
+}
 
 export function findMove(moves: MoveDef[], id: string): MoveDef | null {
   for (const m of moves) if (m.id === id) return m;
@@ -286,6 +363,14 @@ function checkRoom(r: RoomDef, db: ContentDB, p: string[]): void {
     if (!db.enemies.has(r.spawns[letter])) p.push(`${where}: spawn '${letter}' → unknown enemy '${r.spawns[letter]}'`);
   }
   const text = r.rows.join('\n');
+  if (db.regions.size > 0 && !db.regions.has(r.region)) p.push(`${where}: unknown region '${r.region}'`);
+  if (r.map && r.map.length !== 2) p.push(`${where}: map must be [x, y]`);
+  for (const key of Object.keys(r.gates ?? {})) {
+    if (key.length !== 1 || /[A-Za-z0-9#=^~!_@.PRG ]/.test(key)) p.push(`${where}: gate key '${key}' must be one punctuation character not used by the grammar`);
+    if (!text.includes(key)) p.push(`${where}: gate '${key}' isn't placed in the rows`);
+    checkConditions(r.gates![key].if, `${where} gate ${key}`, p, db, true);
+    if (r.gates![key].if.some((c) => c.type === 'plates') && !text.includes('_')) p.push(`${where}: gate '${key}' needs plates but the room has none`);
+  }
   for (let d = 1; d <= 9; d++) {
     const digit = String(d);
     const used = text.includes(digit);
@@ -313,8 +398,9 @@ function checkItem(id: string | undefined, where: string, p: string[], db: Conte
   if (!id || !db.items.has(id)) p.push(`${where}: unknown item '${id ?? ''}'`);
 }
 
-function checkConditions(list: ConditionDef[] | undefined, where: string, p: string[], db: ContentDB): void {
+function checkConditions(list: ConditionDef[] | undefined, where: string, p: string[], db: ContentDB, gate = false): void {
   for (const c of list ?? []) {
+    if (gate && c.type === 'plates') continue;
     if (!CONDITIONS.includes(c.type)) p.push(`${where}: unknown condition '${c.type}'`);
     else if (c.type === 'questActive' || c.type === 'questDone' || c.type === 'questStep') {
       if (!c.id || !db.quests.has(c.id)) p.push(`${where}: condition ${c.type} → unknown quest '${c.id ?? ''}'`);
@@ -405,13 +491,20 @@ function checkRpg(db: ContentDB, p: string[]): void {
     });
   }
   for (const s of db.shops.values()) for (const it of s.stock) checkItem(it.item, `shop ${s.id}`, p, db);
+  for (const pk of db.pickups.values()) {
+    checkActions(pk.actions, `pickup ${pk.id}`, p, db);
+    if (pk.respawn < 0) p.push(`pickup ${pk.id}: respawn must be >= 0`);
+  }
+  for (const l of db.levers.values()) if (!l.var) p.push(`lever ${l.id}: needs a var`);
+  const rules = db.rules;
+  if (rules.seedItem && !db.items.has(rules.seedItem)) p.push(`rules: seedItem '${rules.seedItem}' doesn't exist`);
   for (const r of db.rooms.values()) {
     const where = `room ${r.id}`;
     const text = r.rows.join('\n');
     for (const letter of Object.keys(r.objects ?? {})) {
       const id = r.objects![letter];
       if (letter.length !== 1 || letter < 'A' || letter > 'Z' || 'PRG'.includes(letter)) p.push(`${where}: object key '${letter}' must be an uppercase letter other than P / R / G`);
-      if (!db.npcs.has(id) && !db.chests.has(id)) p.push(`${where}: object '${letter}' → no npc / chest '${id}'`);
+      if (!db.objectKind(id)) p.push(`${where}: object '${letter}' → no npc / chest / waypoint / lever / pickup '${id}'`);
       if (!text.includes(letter)) p.push(`${where}: object '${letter}' isn't placed in the rows`);
     }
     for (const key of Object.keys(r.exits)) {

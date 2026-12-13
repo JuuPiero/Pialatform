@@ -1,4 +1,4 @@
-import { CELL_PLATFORM, CELL_SOLID, EPS, type TileGrid } from './TileGrid';
+import { CELL_PLATFORM, EPS, isSolidCell, type TileGrid } from './TileGrid';
 
 /** Contact tolerance: a box edge this close to a cell edge touches it. */
 const TOUCH = 2e-3;
@@ -60,7 +60,7 @@ export class Body {
     if (Math.abs(this.y - ry) < TOUCH && this.vy <= 0) {
       for (let cx = cx0; cx <= cx1; cx++) {
         const c = grid.get(cx, ry - 1);
-        if (c === CELL_SOLID) this.grounded = true;
+        if (isSolidCell(c)) this.grounded = true;
         else if (c === CELL_PLATFORM && this.dropThrough === 0) {
           this.grounded = true;
           this.onPlatform = true;
@@ -122,7 +122,7 @@ export class Body {
       const above = this.y >= row + 1 - TOUCH;
       for (let cx = cx0; cx <= cx1; cx++) {
         const c = grid.get(cx, row);
-        if (c === CELL_SOLID || (c === CELL_PLATFORM && above && this.dropThrough === 0)) {
+        if (isSolidCell(c) || (c === CELL_PLATFORM && above && this.dropThrough === 0)) {
           this.y = row + 1;
           this.vy = 0;
           return;
