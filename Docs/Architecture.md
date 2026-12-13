@@ -69,6 +69,9 @@ Game/  (component Pia)
                   do `Tools~/layout-map.mjs` tính; chọn waypoint đã kích hoạt để dịch chuyển),
                   ShopScreen, QuestTracker, Toasts, TitleScreen (Continue khi có save), widgets.ts (TemplateList,
                   TabStrip, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung theo khoá)
+  ui/TouchControls (phase 7)  stick + nút cảm ứng trên Canvas riêng (dựng lúc chạy, chỉ trên máy cảm ứng / `?touch=1`):
+                  OnScreenStick / OnScreenButton của com.pia.inputsystem → Gamepad ảo, nên input không đổi gì;
+                  GameRoot gọi `present(đang chơi, cỡ đội)` mỗi frame (ẩn ở màn hình tiêu đề), lề theo Screen.safeArea
   input/UiInputSource  action map "UI" (Menu, Cancel, Submit, đổi tab); điều hướng UGUI qua InputSystemUIInputModule
   save/SaveStore  một ô lưu trong PlayerPrefs (`lumera.save.0` = Profile JSON)
   net/WebSocketLink  NetLink trên WebSocket trình duyệt; TitleScreen ▸ Co-op (Host / Join theo mã), view/PlayerTags (P1..P4)

@@ -335,6 +335,10 @@ chạy được tới hết phase 5 (9 MB, gồm nhạc vùng 2 dạng WAV 2 MB)
 (giao thức: Docs/Protocol.md). Phase 6: backend là dự án riêng `../LumeraBackend` (Node + TS, SQLite, dashboard React; Sim
 chung qua import), kiểm tra bằng `npm test` của nó (hai tài khoản chơi chung một phòng qua WebSocket thật, tiến độ ghi
 vào DB) và bản build web (đăng nhập + co-op qua backend với hai trình duyệt) — phía game: Docs/Backend.md.
+Phase 7 đang làm: điều khiển cảm ứng xong (ui/TouchControls: stick gốc động + nút kiểu tay cầm dựng lúc chạy, là
+OnScreenStick / OnScreenButton của com.pia.inputsystem lái một Gamepad ảo nên action map Player / UI dùng nguyên —
+trong menu stick điều hướng, JUMP = Submit, DASH = Cancel, MENU mở / đóng; nằm trong Screen.safeArea; hiện trên máy
+cảm ứng, `?touch=1` / `?touch=0` để ép), kiểm tra trên build web bằng chạm giả lập hai ngón trong Chrome headless.
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

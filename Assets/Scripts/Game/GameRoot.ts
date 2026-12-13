@@ -22,6 +22,7 @@ import { BackendClient, BackendError } from './net/BackendClient';
 import { WebSocketLink } from './net/WebSocketLink';
 import { type TitleAccount, TitleChoice, TitleScreen } from './ui/TitleScreen';
 import { playTime } from './ui/rpgText';
+import { TouchControls } from './ui/TouchControls';
 import { AuraMarkers } from './view/AuraMarkers';
 import { PlayerTags } from './view/PlayerTags';
 import { ActorView } from './view/ActorView';
@@ -102,6 +103,8 @@ export class GameRoot extends MonoBehaviour {
   /** Writing the server's save locally (not pushed back). */
   private _pulling = false;
   private _account: TitleAccount | null = null;
+  /** On-screen stick + buttons (touch devices only). */
+  private _touch: TouchControls | null = null;
 
   start(): void {
     const db = new ContentDB();
@@ -128,6 +131,7 @@ export class GameRoot extends MonoBehaviour {
       if (this._backend.signedIn) void this.resumeAccount();
     }
     if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
+    if (TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
     const coop = urlParam('coop');
     if (coop === 'host' || coop === 'join') {
       this.title?.hide();
@@ -338,6 +342,10 @@ export class GameRoot extends MonoBehaviour {
 
   update(): void {
     const s = this.session;
+    if (this._touch) {
+      const playing = !!s && !(this.title?.isOpen ?? false) && (!(s instanceof RemoteSession) || this._began);
+      this._touch.present(playing, (s && s.party(0)?.members.length) || 1);
+    }
     if (!s) return;
     if (s instanceof RemoteSession) {
       if (s.status === 'error' || s.status === 'closed') {
