@@ -1,3 +1,4 @@
+import type { Party } from '../actors/Party';
 import type { ContentDB } from '../content/ContentDB';
 import type { SimEvent } from '../core/events';
 import type { World } from '../world/World';
@@ -15,6 +16,8 @@ export interface Session {
   readonly world: World;
   /** Actor id of each local player slot (0 when the slot has no actor). */
   playerId(slot: number): number;
+  /** The party of a local player slot. */
+  party(slot: number): Party | null;
   setInput(slot: number, buttons: number): void;
   /** Runs the fixed ticks that fit in `dt` seconds; returns how many ran. */
   advance(dt: number): number;

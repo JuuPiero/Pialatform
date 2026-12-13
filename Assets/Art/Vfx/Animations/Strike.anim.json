@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Strike",
+  "length": 0.3125,
+  "loop": false,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1875,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 4,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "5b8e1dedbc59d3bd0f395cfcbb6b8c98#5416b92d4be5",
+        "5b8e1dedbc59d3bd0f395cfcbb6b8c98#79f399b9c24c",
+        "5b8e1dedbc59d3bd0f395cfcbb6b8c98#ba9630a049e4",
+        "5b8e1dedbc59d3bd0f395cfcbb6b8c98#d7eabb00f5a0",
+        "5b8e1dedbc59d3bd0f395cfcbb6b8c98#ce28a04008c5"
+      ]
+    }
+  ],
+  "events": []
+}

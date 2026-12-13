@@ -89,7 +89,7 @@ class Bot {
 
 test('the bot plays Oakwood from the start to the goal', () => {
   const content = loadContent();
-  const s = new LocalSession(content, 7, [content.rules.startCharacter]);
+  const s = new LocalSession(content, 7, [['char.aria']]);
   const bot = new Bot(s);
   const visited: string[] = [s.world.room.id];
   let completed = false;

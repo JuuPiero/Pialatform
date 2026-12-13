@@ -2,8 +2,23 @@
   "kind": "rules",
   "id": "rules",
   "startRoom": "oakwood.gate",
-  "startCharacter": "char.aria",
+  "startParty": [
+    "char.aria",
+    "char.rhea",
+    "char.vex"
+  ],
   "killPlaneY": -4,
   "hazardDamage": 0.15,
-  "attackBuffer": 10
+  "attackBuffer": 10,
+  "switchCooldown": 60,
+  "deathSwitchDelay": 45,
+  "benchEnergyShare": 0.4,
+  "energyPerHit": 3,
+  "resonanceMax": 100,
+  "resonancePerHit": 6,
+  "perfectDodgeWindow": 9,
+  "focusTicks": 90,
+  "focusDamageBonus": 0.3,
+  "breakTicks": 120,
+  "breakDamageBonus": 1.25
 }

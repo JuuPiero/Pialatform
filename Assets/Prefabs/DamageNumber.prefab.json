@@ -13,21 +13,9 @@
         {
           "type": "Transform",
           "data": {
-            "position": [
-              0,
-              0,
-              0
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ],
-            "scale": [
-              1,
-              1,
-              1
-            ]
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
           }
         },
         {
@@ -36,20 +24,9 @@
             "text": "0",
             "fontSize": 6.5,
             "fontStyle": 1,
-            "color": [
-              1,
-              1,
-              1,
-              1
-            ],
-            "rectSize": [
-              4,
-              1
-            ],
-            "pivot": [
-              0.5,
-              0.5
-            ],
+            "color": [1, 1, 1, 1],
+            "rectSize": [4, 1],
+            "pivot": [0.5, 0.5],
             "horizontalAlignment": "Center",
             "verticalAlignment": "Middle",
             "textWrappingMode": "NoWrap",

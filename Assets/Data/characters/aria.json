@@ -3,8 +3,19 @@
   "id": "char.aria",
   "name": "Aria",
   "element": "stone",
-  "body": { "w": 0.6, "h": 1.6 },
-  "stats": { "level": 1, "hp": 600, "atk": 60, "def": 60, "critRate": 0.05, "critDmg": 0.5, "poise": 0 },
+  "body": {
+    "w": 0.6,
+    "h": 1.6
+  },
+  "stats": {
+    "level": 1,
+    "hp": 600,
+    "atk": 60,
+    "def": 60,
+    "critRate": 0.05,
+    "critDmg": 0.5,
+    "poise": 0
+  },
   "movement": {
     "runSpeed": 7.5,
     "groundAccel": 80,
@@ -30,34 +41,186 @@
     {
       "id": "aria.slash1",
       "frames": 22,
-      "hitboxes": [{ "from": 5, "to": 9, "x": 0.85, "y": 0.3, "w": 1.3, "h": 1.2 }],
-      "power": 0.9, "knockbackX": 3, "knockbackY": 0, "hitstop": 4, "hitstun": 16, "poiseDamage": 10,
-      "cancelFrom": 11, "next": "aria.slash2", "lunge": 2.5, "lungeFrames": 5
+      "hitboxes": [
+        {
+          "from": 5,
+          "to": 9,
+          "x": 0.85,
+          "y": 0.3,
+          "w": 1.3,
+          "h": 1.2
+        }
+      ],
+      "power": 0.9,
+      "knockbackX": 3,
+      "knockbackY": 0,
+      "hitstop": 4,
+      "hitstun": 16,
+      "poiseDamage": 10,
+      "cancelFrom": 11,
+      "next": "aria.slash2",
+      "lunge": 2.5,
+      "lungeFrames": 5
     },
     {
       "id": "aria.slash2",
       "frames": 24,
-      "hitboxes": [{ "from": 7, "to": 11, "x": 0.85, "y": 0.2, "w": 1.5, "h": 1.3 }],
-      "power": 1.0, "knockbackX": 3, "knockbackY": 0, "hitstop": 5, "hitstun": 18, "poiseDamage": 12,
-      "cancelFrom": 13, "next": "aria.slash3", "lunge": 3, "lungeFrames": 6
+      "hitboxes": [
+        {
+          "from": 7,
+          "to": 11,
+          "x": 0.85,
+          "y": 0.2,
+          "w": 1.5,
+          "h": 1.3
+        }
+      ],
+      "power": 1,
+      "knockbackX": 3,
+      "knockbackY": 0,
+      "hitstop": 5,
+      "hitstun": 18,
+      "poiseDamage": 12,
+      "cancelFrom": 13,
+      "next": "aria.slash3",
+      "lunge": 3,
+      "lungeFrames": 6
     },
     {
       "id": "aria.slash3",
       "frames": 34,
-      "hitboxes": [{ "from": 12, "to": 20, "x": 0.5, "y": 0, "w": 2.4, "h": 1.5 }],
-      "power": 1.6, "knockbackX": 7, "knockbackY": 4, "hitstop": 8, "hitstun": 28, "poiseDamage": 30,
-      "cancelFrom": 26, "next": "", "lunge": 4, "lungeFrames": 8
+      "hitboxes": [
+        {
+          "from": 12,
+          "to": 20,
+          "x": 0.5,
+          "y": 0,
+          "w": 2.4,
+          "h": 1.5
+        }
+      ],
+      "power": 1.6,
+      "knockbackX": 7,
+      "knockbackY": 4,
+      "hitstop": 8,
+      "hitstun": 28,
+      "poiseDamage": 30,
+      "cancelFrom": 26,
+      "next": "",
+      "lunge": 4,
+      "lungeFrames": 8
     },
     {
       "id": "aria.airSlash",
       "frames": 20,
-      "hitboxes": [{ "from": 4, "to": 10, "x": 0.2, "y": 0, "w": 2.4, "h": 1.6 }],
-      "power": 0.8, "knockbackX": 3, "knockbackY": 2, "hitstop": 4, "hitstun": 14, "poiseDamage": 8,
-      "cancelFrom": 14, "next": "", "lunge": 0, "lungeFrames": 0
+      "hitboxes": [
+        {
+          "from": 4,
+          "to": 10,
+          "x": 0.2,
+          "y": 0,
+          "w": 2.4,
+          "h": 1.6
+        }
+      ],
+      "power": 0.8,
+      "knockbackX": 3,
+      "knockbackY": 2,
+      "hitstop": 4,
+      "hitstun": 14,
+      "poiseDamage": 8,
+      "cancelFrom": 14,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0
+    },
+    {
+      "id": "aria.shieldBash",
+      "frames": 30,
+      "hitboxes": [
+        {
+          "from": 5,
+          "to": 13,
+          "x": 0.7,
+          "y": 0.1,
+          "w": 1.4,
+          "h": 1.4
+        }
+      ],
+      "power": 1.8,
+      "knockbackX": 7,
+      "knockbackY": 3,
+      "hitstop": 7,
+      "hitstun": 26,
+      "poiseDamage": 45,
+      "cancelFrom": 22,
+      "next": "",
+      "lunge": 9,
+      "lungeFrames": 9,
+      "element": "stone",
+      "energy": 8,
+      "iframes": 12
+    },
+    {
+      "id": "aria.quake",
+      "frames": 54,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 46,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 44,
+      "spawns": [
+        {
+          "frame": 30,
+          "projectile": "aria.quake",
+          "x": 0,
+          "y": 0.8
+        }
+      ]
+    },
+    {
+      "id": "aria.intro",
+      "frames": 32,
+      "hitboxes": [
+        {
+          "from": 10,
+          "to": 18,
+          "x": 0.5,
+          "y": 0,
+          "w": 2.6,
+          "h": 1.6
+        }
+      ],
+      "power": 1.5,
+      "knockbackX": 6,
+      "knockbackY": 4,
+      "hitstop": 7,
+      "hitstun": 26,
+      "poiseDamage": 30,
+      "cancelFrom": 24,
+      "next": "",
+      "lunge": 6,
+      "lungeFrames": 8,
+      "element": "stone",
+      "energy": 4,
+      "iframes": 20
     }
   ],
   "groundCombo": "aria.slash1",
   "airAttack": "aria.airSlash",
   "hurtIframes": 50,
-  "respawnDelay": 120
+  "respawnDelay": 120,
+  "skill": "aria.shieldBash",
+  "skillCooldown": 300,
+  "ultimate": "aria.quake",
+  "energyCost": 60,
+  "intro": "aria.intro",
+  "outro": "aria.outro"
 }

@@ -1,6 +1,8 @@
 import type { Actor } from '../actors/Actor';
 import { EnemyActor } from '../actors/EnemyActor';
+import { Party } from '../actors/Party';
 import { PlayerActor } from '../actors/PlayerActor';
+import { Projectile } from '../actors/Projectile';
 import { resolveHits } from '../combat/hits';
 import type { ContentDB } from '../content/ContentDB';
 import type { RulesDef } from '../content/types';
@@ -31,6 +33,8 @@ export class RespawnPoint {
 export class World {
   readonly events = new EventQueue();
   readonly actors: Actor[] = [];
+  /** One party per player slot; its field character is in `actors`, the others wait off-field. */
+  readonly parties: Party[] = [];
   readonly rng: Rng;
   readonly rules: RulesDef;
   room: Room;
@@ -59,12 +63,35 @@ export class World {
 
   // ------------------------------------------------------------------ actors
 
-  spawnPlayer(characterId: string, slot: number): PlayerActor {
-    const p = new PlayerActor(this._nextId++, this.content.character(characterId), slot);
+  /** A player's party at the respawn point, the first character on the field. */
+  spawnParty(characterIds: string[], slot: number): Party {
+    const members = characterIds.map((id) => new PlayerActor(this._nextId++, this.content.character(id), slot));
+    const party = new Party(slot, members);
+    const p = party.field;
     p.x = this.respawn.x;
     p.y = this.respawn.y;
+    this.parties.push(party);
+    this.add(p);
+    return party;
+  }
+
+  /** Releases projectile `id` from `owner` at (x, y) (its center), turned by `angleOffset` degrees. */
+  spawnProjectile(id: string, owner: Actor, x: number, y: number, angleOffset: number): Projectile {
+    const p = new Projectile(this._nextId++, this.content.projectile(id), owner, x, y, owner.facing, angleOffset);
     this.add(p);
     return p;
+  }
+
+  /** Puts `inc` where `out` is in the actor list (party switch); `out` leaves the world. */
+  replaceActor(out: Actor, inc: Actor): void {
+    const i = this.actors.indexOf(out);
+    if (i < 0) throw new Error(`replaceActor: actor ${out.id} isn't in the world`);
+    this.actors[i] = inc;
+    const safe = this._safe.get(out.id);
+    if (safe) this._safe.set(inc.id, safe);
+    this._safe.delete(out.id);
+    this.events.emit(new SimEvent('despawn', out.id));
+    this.events.emit(new SimEvent('spawn', inc.id, 0, inc.x, inc.y));
   }
 
   spawnEnemy(enemyId: string, x: number, y: number): EnemyActor {
@@ -104,10 +131,11 @@ export class World {
     } else this._safe.set(p.id, [p.x, p.y]);
   }
 
-  /** Brings a dead player back at the respawn point (changing room if needed). */
+  /** Brings a fallen party back at the respawn point (changing room if needed), `p` on the field. */
   respawnPlayer(p: PlayerActor): void {
     const r = this.respawn;
     if (r.room !== this.room.id) this.enterRoom(r.room, null);
+    if (p.party) for (const m of p.party.members) if (m !== p) m.revive(r.x, r.y);
     p.revive(r.x, r.y);
     this._safe.delete(p.id);
     this.events.emit(new SimEvent('spawn', p.id, 0, p.x, p.y));
@@ -146,10 +174,12 @@ export class World {
   step(): void {
     this.tick++;
     const actors = this.actors;
+    for (let i = 0; i < this.parties.length; i++) this.parties[i].preTick(this);
     for (let i = 0; i < actors.length; i++) {
       const a = actors[i];
       a.prevX = a.x;
       a.prevY = a.y;
+      a.tickStatus();
       a.preTick(this);
     }
     for (let i = 0; i < actors.length; i++) {
@@ -180,7 +210,7 @@ export class World {
 
   /** Spikes and falling out of the room. */
   private applyHazards(a: Actor): void {
-    if (a.dead) return;
+    if (a.dead || a.isProjectile) return;
     const out = a.y < this.rules.killPlaneY;
     const spikes = !out && a.iframes === 0 && this.room.grid.boxTouches(CELL_HAZARD, a.left, a.y, a.right, a.top);
     if (!out && !spikes) return;
@@ -221,6 +251,7 @@ export class World {
         this.respawn.x = shrine.x;
         this.respawn.y = shrine.y;
         a.hp = a.maxHp;
+        a.party?.healAll();
         this.events.emit(new SimEvent('rest', a.id, 0, shrine.x, shrine.y));
       }
       if (!this.completed && room.goal.w > 0 && room.goal.overlaps(_box)) {

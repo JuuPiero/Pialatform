@@ -1,0 +1,38 @@
+{
+  "kind": "enemy",
+  "id": "enemy.emberSlime",
+  "name": "Ember Slime",
+  "body": {
+    "w": 0.9,
+    "h": 0.6
+  },
+  "stats": {
+    "level": 1,
+    "hp": 160,
+    "atk": 90,
+    "def": 20,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 0
+  },
+  "moveSpeed": 0,
+  "gravity": 25,
+  "maxFallSpeed": 15,
+  "contactPower": 1,
+  "contactKnockbackX": 6,
+  "contactKnockbackY": 5,
+  "ai": {
+    "type": "slime",
+    "aggroRange": 6,
+    "attackRange": 0,
+    "attackCooldown": 0,
+    "hopInterval": 50,
+    "hopSpeedX": 3,
+    "hopSpeedY": 7,
+    "patrolRange": 2,
+    "attackMove": ""
+  },
+  "moves": [],
+  "corpseTicks": 45,
+  "aura": "solar"
+}

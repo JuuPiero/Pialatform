@@ -34,6 +34,14 @@ export class EnemyActor extends Actor {
     // no attack the instant a player shows up: the first one comes after a full cooldown
     this.attackCooldown = def.ai.attackCooldown;
     this.brain = createBrain(def.ai.type);
+    if (def.aura) {
+      this.aura = def.aura;
+      this.auraTicks = -1;
+    }
+  }
+
+  get heavy(): boolean {
+    return this.def.boss === true;
   }
 
   tick(w: World): void {
@@ -51,10 +59,11 @@ export class EnemyActor extends Actor {
         break;
       case 'attack':
         this.friction();
-        if (this.advanceMove()) this.setState('idle');
+        if (this.advanceMove(w)) this.setState('idle');
         break;
       default:
         this.brain.think(this, w);
+        if (this.rooted > 0 && this.grounded) this.vx = 0;
     }
     this.fall(this.def.gravity, this.def.maxFallSpeed, SIM_DT);
     this.sweep(w.room.grid, SIM_DT);

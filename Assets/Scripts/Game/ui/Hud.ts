@@ -54,7 +54,8 @@ export class Hud extends MonoBehaviour {
     const me = player?.id ?? -1;
     for (const e of events) {
       if (e.type === 'levelComplete') this.showBanner(regionTitle(world.room.def.region), this.completeTitle, this.bannerHold * 2);
-      else if (e.type === 'death' && e.actor === me) this.fader?.fadeOut(1.2, 0.6);
+      // the screen goes dark only when the whole party is down (otherwise the next character comes in)
+      else if (e.type === 'death' && e.actor === me && (player?.party?.allDead ?? true)) this.fader?.fadeOut(1.2, 0.6);
       else if (e.type === 'spawn' && e.actor === me) this.fader?.fadeIn(0.7, 0.1);
       else if (e.type === 'hit' && e.actor === 0 && e.target === me && e.text === 'fall' && !(e.flags & HIT_KILL)) this.fader?.dip();
     }

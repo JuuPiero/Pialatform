@@ -1,0 +1,99 @@
+{
+  "guid": "991a8bfde4c5ee4c616316db3700bc79",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 24,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "162064f9ae35",
+        "name": "Smoke_0",
+        "x": 0,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9e4ee173f38a",
+        "name": "Smoke_1",
+        "x": 48,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "85bf81ac5716",
+        "name": "Smoke_2",
+        "x": 96,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f139019382e6",
+        "name": "Smoke_3",
+        "x": 144,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "338d3e4b5fcf",
+        "name": "Smoke_4",
+        "x": 192,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c4605206b2f8",
+        "name": "Smoke_5",
+        "x": 240,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "387ffe760e8c",
+        "name": "Smoke_6",
+        "x": 288,
+        "y": 0,
+        "width": 48,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

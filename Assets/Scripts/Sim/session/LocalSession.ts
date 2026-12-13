@@ -1,4 +1,4 @@
-import type { PlayerActor } from '../actors/PlayerActor';
+import type { Party } from '../actors/Party';
 import type { ContentDB } from '../content/ContentDB';
 import type { SimEvent } from '../core/events';
 import { SIM_DT } from '../core/math';
@@ -11,26 +11,30 @@ const MAX_TICKS_PER_ADVANCE = 8;
 /** Offline play: the Sim runs in-process, the world here is authoritative. */
 export class LocalSession implements Session {
   readonly world: World;
-  private readonly _players: PlayerActor[] = [];
+  private readonly _parties: Party[] = [];
   private _acc = 0;
 
   constructor(
     readonly content: ContentDB,
     seed: number,
-    /** Character of each local player slot. */
-    characters: string[] = [content.rules.startCharacter],
+    /** Party (character ids) of each local player slot. */
+    parties: string[][] = [content.rules.startParty],
     roomId = content.rules.startRoom,
   ) {
     this.world = new World(content, seed, roomId);
-    for (let i = 0; i < characters.length; i++) this._players.push(this.world.spawnPlayer(characters[i], i));
+    for (let i = 0; i < parties.length; i++) this._parties.push(this.world.spawnParty(parties[i], i));
   }
 
   playerId(slot: number): number {
-    return slot < this._players.length ? this._players[slot].id : 0;
+    return slot < this._parties.length ? this._parties[slot].field.id : 0;
+  }
+
+  party(slot: number): Party | null {
+    return this._parties[slot] ?? null;
   }
 
   setInput(slot: number, buttons: number): void {
-    if (slot < this._players.length) this._players[slot].buttons = buttons;
+    if (slot < this._parties.length) this._parties[slot].buttons = buttons;
   }
 
   advance(dt: number): number {

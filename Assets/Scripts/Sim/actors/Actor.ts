@@ -35,6 +35,17 @@ export abstract class Actor extends Body {
   dead = false;
   /** Set when the actor must leave the world at the end of the tick. */
   removed = false;
+  /** Element mark left by elemental hits ('' = none) and its ticks left (-1 = innate, never fades). */
+  aura = '';
+  auraTicks = 0;
+  /** Reaction debuffs: defense lowered by `shred`, extra crit damage taken, for `debuffTicks`. */
+  shred = 0;
+  critTaken = 0;
+  debuffTicks = 0;
+  /** Ticks it can't walk (Undertow). */
+  rooted = 0;
+  /** Ticks left of a poise break (stunned, takes more damage). */
+  broken = 0;
   private _moveStarted = false;
 
   constructor(
@@ -49,6 +60,27 @@ export abstract class Actor extends Body {
 
   get maxHp(): number {
     return this.stats.hp;
+  }
+
+  /** Projectiles hit but are never hit. */
+  get isProjectile(): boolean {
+    return false;
+  }
+
+  /** Bosses ignore knockback, pulls and roots. */
+  get heavy(): boolean {
+    return false;
+  }
+
+  /** Counts down marks, debuffs and breaks (every tick, even during hitstop). */
+  tickStatus(): void {
+    if (this.auraTicks > 0 && --this.auraTicks === 0) this.aura = '';
+    if (this.debuffTicks > 0 && --this.debuffTicks === 0) {
+      this.shred = 0;
+      this.critTaken = 0;
+    }
+    if (this.rooted > 0) this.rooted--;
+    if (this.broken > 0) this.broken--;
   }
 
   /** Called every tick before `tick`, even during hitstop (input sampling must not miss presses). */
@@ -91,13 +123,17 @@ export abstract class Actor extends Body {
     this.moveFrame = 0;
     this._moveStarted = true;
     this.hitIds.length = 0;
+    if (m.iframes) this.iframes = Math.max(this.iframes, m.iframes);
     this.setState('attack');
     this.stateTick = 0;
     w.events.emit(new SimEvent('attack', this.id, 0, this.x, this.y, 0, 0, m.id));
   }
 
-  /** Advances the current move by one frame; returns true when it has ended (move cleared). */
-  protected advanceMove(): boolean {
+  /**
+   * Advances the current move by one frame — releasing its projectiles and teleports of that frame — and returns
+   * true when it has ended (move cleared).
+   */
+  protected advanceMove(w: World): boolean {
     const m = this.move;
     if (!m) return true;
     if (this._moveStarted) this._moveStarted = false;
@@ -106,34 +142,63 @@ export abstract class Actor extends Body {
       this.move = null;
       return true;
     }
+    const f = this.moveFrame;
+    if (m.spawns) {
+      for (const s of m.spawns) {
+        if (s.frame !== f) continue;
+        const n = s.count ?? 1;
+        const spread = s.spread ?? 0;
+        for (let i = 0; i < n; i++) w.spawnProjectile(s.projectile, this, this.x + this.facing * s.x, this.y + s.y, (i - (n - 1) * 0.5) * spread);
+      }
+    }
+    if (m.blink && m.blink.frame === f) this.blink(w, m.blink.distance);
     return false;
+  }
+
+  /** Teleports up to `distance` tiles forward, in small steps that stop before a wall. */
+  private blink(w: World, distance: number): void {
+    const grid = w.room.grid;
+    const fromX = this.x;
+    const step = 0.25 * this.facing;
+    for (let d = 0; d < distance; d += 0.25) {
+      const nx = this.x + step;
+      if (!this.fitsAt(grid, nx, this.y)) break;
+      this.x = nx;
+    }
+    this.prevX = this.x;
+    w.events.emit(new SimEvent('blink', this.id, 0, fromX, this.y));
   }
 
   /**
    * Applies a hit: damage, poise, knockback (toward `dir`), hitstun. Returns HIT_* flags. Callers have already
    * checked team and invulnerability.
    */
-  takeHit(w: World, damage: number, dir: number, m: MoveDef): number {
+  takeHit(w: World, damage: number, dir: number, m: MoveDef, poiseDamage = m.poiseDamage): number {
     let flags = 0;
     this.hp = Math.max(0, this.hp - damage);
     if (this.hp === 0) {
       this.die(w);
       return HIT_KILL;
     }
-    let flinch = this.stats.poise === 0;
-    if (!flinch) {
-      this.poise -= m.poiseDamage;
+    let flinch = this.stats.poise === 0 || this.broken > 0;
+    let stun = m.hitstun;
+    if (this.stats.poise > 0 && this.broken === 0) {
+      this.poise -= poiseDamage;
       if (this.poise <= 0) {
         this.poise = this.stats.poise;
         flinch = true;
         flags |= HIT_BREAK;
+        this.broken = w.rules.breakTicks;
+        stun = Math.max(stun, w.rules.breakTicks);
       }
     }
-    if (flinch && m.hitstun > 0) {
+    if (flinch && stun > 0) {
       this.move = null;
-      this.stun = m.hitstun;
-      this.vx = dir * m.knockbackX;
-      this.vy = m.knockbackY;
+      this.stun = Math.max(this.stun, stun);
+      if (!this.heavy) {
+        this.vx = dir * m.knockbackX;
+        this.vy = m.knockbackY;
+      }
       this.setState('hurt');
       this.stateTick = 0;
       this.enterHurt(w);

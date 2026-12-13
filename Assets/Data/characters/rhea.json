@@ -1,0 +1,222 @@
+{
+  "kind": "character",
+  "id": "char.rhea",
+  "name": "Rhea",
+  "element": "gale",
+  "body": {
+    "w": 0.6,
+    "h": 1.4
+  },
+  "stats": {
+    "level": 1,
+    "hp": 520,
+    "atk": 66,
+    "def": 45,
+    "critRate": 0.08,
+    "critDmg": 0.5,
+    "poise": 0
+  },
+  "movement": {
+    "runSpeed": 7.8,
+    "groundAccel": 80,
+    "airAccel": 45,
+    "jumpHeight": 3.3,
+    "timeToApex": 0.36,
+    "fallGravityScale": 1.7,
+    "jumpCutGravityScale": 3,
+    "maxFallSpeed": 20,
+    "coyoteTime": 0.1,
+    "jumpBuffer": 0.12,
+    "airJumps": 1,
+    "dashSpeed": 18,
+    "dashTime": 0.16,
+    "dashCooldown": 0.45,
+    "airDashes": 1,
+    "wallSlideSpeed": 3,
+    "wallJumpSpeedX": 9,
+    "wallJumpLock": 0.15,
+    "ledgeClimbTime": 0.3
+  },
+  "moves": [
+    {
+      "id": "rhea.shot1",
+      "frames": 20,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 12,
+      "next": "rhea.shot2",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "spawns": [
+        {
+          "frame": 9,
+          "projectile": "rhea.arrow",
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "rhea.shot2",
+      "frames": 20,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 12,
+      "next": "rhea.gust",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "spawns": [
+        {
+          "frame": 9,
+          "projectile": "rhea.arrow",
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "rhea.gust",
+      "frames": 28,
+      "hitboxes": [
+        {
+          "from": 8,
+          "to": 14,
+          "x": 0.4,
+          "y": 0,
+          "w": 2.4,
+          "h": 1.5
+        }
+      ],
+      "power": 1.1,
+      "knockbackX": 6,
+      "knockbackY": 3,
+      "hitstop": 5,
+      "hitstun": 22,
+      "poiseDamage": 15,
+      "cancelFrom": 20,
+      "next": "",
+      "lunge": 3,
+      "lungeFrames": 6,
+      "element": "gale",
+      "energy": 4
+    },
+    {
+      "id": "rhea.airShot",
+      "frames": 18,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 12,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "spawns": [
+        {
+          "frame": 7,
+          "projectile": "rhea.arrow",
+          "x": 0.5,
+          "y": 0.7
+        }
+      ]
+    },
+    {
+      "id": "rhea.galeCutter",
+      "frames": 32,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 24,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 10,
+      "spawns": [
+        {
+          "frame": 14,
+          "projectile": "rhea.galeBlade",
+          "x": 0.7,
+          "y": 0.75
+        }
+      ]
+    },
+    {
+      "id": "rhea.tempest",
+      "frames": 60,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 52,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 50,
+      "spawns": [
+        {
+          "frame": 38,
+          "projectile": "rhea.tempest",
+          "x": 2.2,
+          "y": 1.4
+        }
+      ]
+    },
+    {
+      "id": "rhea.intro",
+      "frames": 28,
+      "hitboxes": [
+        {
+          "from": 6,
+          "to": 12,
+          "x": 0.6,
+          "y": 0,
+          "w": 2.2,
+          "h": 1.4
+        }
+      ],
+      "power": 1.2,
+      "knockbackX": 5,
+      "knockbackY": 2,
+      "hitstop": 5,
+      "hitstun": 20,
+      "poiseDamage": 15,
+      "cancelFrom": 18,
+      "next": "",
+      "lunge": 7,
+      "lungeFrames": 7,
+      "element": "gale",
+      "energy": 4,
+      "iframes": 15
+    }
+  ],
+  "groundCombo": "rhea.shot1",
+  "airAttack": "rhea.airShot",
+  "hurtIframes": 50,
+  "respawnDelay": 120,
+  "skill": "rhea.galeCutter",
+  "skillCooldown": 360,
+  "ultimate": "rhea.tempest",
+  "energyCost": 70,
+  "intro": "rhea.intro",
+  "outro": "rhea.outro"
+}

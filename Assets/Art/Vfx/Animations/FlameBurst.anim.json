@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "name": "FlameBurst",
+  "length": 0.66667,
+  "loop": false,
+  "frameRate": 30,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.03333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.06667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.13333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.23333,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.26667,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.36667,
+          "v": 11,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 12,
+          "i": "constant"
+        },
+        {
+          "t": 0.43333,
+          "v": 13,
+          "i": "constant"
+        },
+        {
+          "t": 0.46667,
+          "v": 14,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 15,
+          "i": "constant"
+        },
+        {
+          "t": 0.53333,
+          "v": 16,
+          "i": "constant"
+        },
+        {
+          "t": 0.56667,
+          "v": 17,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 18,
+          "i": "constant"
+        },
+        {
+          "t": 0.63333,
+          "v": 19,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "38a9f8b22254d94134ffafdbd02b14cf#731298833c88",
+        "38a9f8b22254d94134ffafdbd02b14cf#4135bda299d1",
+        "38a9f8b22254d94134ffafdbd02b14cf#06bbb1978378",
+        "38a9f8b22254d94134ffafdbd02b14cf#11e9a36a1f0b",
+        "38a9f8b22254d94134ffafdbd02b14cf#cb5a3704341e",
+        "38a9f8b22254d94134ffafdbd02b14cf#b789afeda6c5",
+        "38a9f8b22254d94134ffafdbd02b14cf#c843308a121f",
+        "38a9f8b22254d94134ffafdbd02b14cf#e0c93e84643b",
+        "38a9f8b22254d94134ffafdbd02b14cf#14cf0ad50852",
+        "38a9f8b22254d94134ffafdbd02b14cf#27fd8808f8c4",
+        "38a9f8b22254d94134ffafdbd02b14cf#42940074455c",
+        "38a9f8b22254d94134ffafdbd02b14cf#327ff456b465",
+        "38a9f8b22254d94134ffafdbd02b14cf#186388e41b82",
+        "38a9f8b22254d94134ffafdbd02b14cf#05bab68bc3b8",
+        "38a9f8b22254d94134ffafdbd02b14cf#df1b7eb81911",
+        "38a9f8b22254d94134ffafdbd02b14cf#27f2384147b2",
+        "38a9f8b22254d94134ffafdbd02b14cf#96168ef47dcd",
+        "38a9f8b22254d94134ffafdbd02b14cf#7f8cc05f1dc6",
+        "38a9f8b22254d94134ffafdbd02b14cf#2095a090a1d1",
+        "38a9f8b22254d94134ffafdbd02b14cf#dfb18c2acb57"
+      ]
+    }
+  ],
+  "events": []
+}

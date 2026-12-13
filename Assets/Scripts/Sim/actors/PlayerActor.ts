@@ -1,11 +1,12 @@
 import { findMove } from '../content/ContentDB';
 import type { CharacterDef, MoveDef } from '../content/types';
 import { SimEvent } from '../core/events';
-import { BTN_ATTACK, BTN_DASH, BTN_DOWN, BTN_JUMP, BTN_UP, InputState } from '../core/input';
+import { BTN_ATTACK, BTN_DASH, BTN_DOWN, BTN_JUMP, BTN_SKILL, BTN_ULTIMATE, BTN_UP, InputState } from '../core/input';
 import { SIM_DT, approach, ticks } from '../core/math';
 import { CELL_SOLID } from '../world/TileGrid';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
+import type { Party } from './Party';
 
 /** How far below a ledge's top the body's top may be for a grab (tiles). */
 const LEDGE_REACH = 0.5;
@@ -18,6 +19,9 @@ const HANG_DROP = 0.1;
  * machine. Every number comes from its CharacterDef.
  *
  * States: idle, run, jump, fall, wallSlide, dash, ledgeHang, ledgeClimb, attack, hurt, dead.
+ *
+ * Phase 2: an elemental skill (cooldown), an ultimate (energy from hits), Focus after a perfect dodge, and the party
+ * hooks (taking over the field from the previous character, intro move, off-field cooldowns).
  */
 export class PlayerActor extends Actor {
   readonly input = new InputState();
@@ -25,10 +29,22 @@ export class PlayerActor extends Actor {
   buttons = 0;
   readonly gravity: number;
   readonly jumpSpeed: number;
+  /** The party it belongs to (set by Party). */
+  party: Party | null = null;
+  /** Energy toward the ultimate (0..def.energyCost). */
+  energy = 0;
+  /** Ticks before the skill is ready. */
+  skillCooldown = 0;
+  /** Focus left (ticks): after a perfect dodge, hits deal more damage. */
+  focus = 0;
 
   private _coyote = 0;
   private _jumpBuf = 0;
   private _attackBuf = 0;
+  private _skillBuf = 0;
+  private _ultBuf = 0;
+  /** The current dash already earned a perfect dodge. */
+  private _dodged = false;
   private _dashCd = 0;
   private _dashDir = 1;
   private _airJumps = 0;
@@ -63,6 +79,16 @@ export class PlayerActor extends Actor {
     this.input.feed(this.buttons);
     if (this.input.pressed(BTN_JUMP)) this._jumpBuf = ticks(this.def.movement.jumpBuffer) + 1;
     if (this.input.pressed(BTN_ATTACK)) this._attackBuf = w.rules.attackBuffer + 1;
+    if (this.input.pressed(BTN_SKILL)) this._skillBuf = w.rules.attackBuffer + 1;
+    if (this.input.pressed(BTN_ULTIMATE)) this._ultBuf = w.rules.attackBuffer + 1;
+  }
+
+  get maxEnergy(): number {
+    return this.def.energyCost;
+  }
+
+  get ultimateReady(): boolean {
+    return this.def.ultimate !== '' && this.energy >= this.def.energyCost;
   }
 
   // ------------------------------------------------------------------ tick
@@ -97,6 +123,10 @@ export class PlayerActor extends Actor {
   private countDown(): void {
     if (this._jumpBuf > 0) this._jumpBuf--;
     if (this._attackBuf > 0) this._attackBuf--;
+    if (this._skillBuf > 0) this._skillBuf--;
+    if (this._ultBuf > 0) this._ultBuf--;
+    if (this.skillCooldown > 0) this.skillCooldown--;
+    if (this.focus > 0) this.focus--;
     if (this._dashCd > 0) this._dashCd--;
     if (this._wallLock > 0) this._wallLock--;
     if (this._ledgeCd > 0) this._ledgeCd--;
@@ -115,7 +145,7 @@ export class PlayerActor extends Actor {
       this._jumpBuf = 0;
       this.dropThrough = 10;
     }
-    if (this.tryDash(w) || this.tryAttack(w)) return;
+    if (this.tryDash(w) || this.tryUltimate(w) || this.trySkill(w) || this.tryAttack(w)) return;
     this.tryJump(w);
 
     if (this._wallLock === 0) this.vx = approach(this.vx, dir * m.runSpeed, (this.grounded ? m.groundAccel : m.airAccel) * SIM_DT);
@@ -137,7 +167,9 @@ export class PlayerActor extends Actor {
     if (!mv) return this.toNeutral();
     const m = this.def.movement;
     if (this.moveFrame >= mv.cancelFrom) {
-      if (this._attackBuf > 0 && mv.next) {
+      if (this.tryUltimate(w) || this.trySkill(w)) {
+        // started
+      } else if (this._attackBuf > 0 && mv.next) {
         this._attackBuf = 0;
         this.faceInput();
         this.startMove(w, this.moveOf(mv.next));
@@ -146,6 +178,13 @@ export class PlayerActor extends Actor {
       }
     }
     const cur = this.move as MoveDef;
+    if (cur.hover) {
+      this.vx = this.moveFrame < cur.lungeFrames ? this.facing * cur.lunge : 0;
+      this.vy = 0;
+      this.moveAndLand(w);
+      if (this.advanceMove(w)) this.toNeutral();
+      return;
+    }
     if (this.grounded) {
       this.vx = this.moveFrame < cur.lungeFrames ? this.facing * cur.lunge : approach(this.vx, 0, m.groundAccel * SIM_DT);
     } else {
@@ -153,7 +192,7 @@ export class PlayerActor extends Actor {
     }
     this.applyGravity(false);
     this.moveAndLand(w);
-    if (this.advanceMove()) this.toNeutral();
+    if (this.advanceMove(w)) this.toNeutral();
   }
 
   private tickDash(w: World): void {
@@ -178,7 +217,8 @@ export class PlayerActor extends Actor {
   private tickDead(w: World): void {
     this.applyGravity(false);
     this.moveAndLand(w);
-    if (this.stateTick >= this.def.respawnDelay) w.respawnPlayer(this);
+    // the party brings the next character in; the respawn point only when everyone fell
+    if (this.stateTick >= this.def.respawnDelay && (!this.party || this.party.allDead)) w.respawnPlayer(this);
   }
 
   private tickLedgeHang(w: World): void {
@@ -254,6 +294,7 @@ export class PlayerActor extends Actor {
     this.faceInput();
     this._dashDir = this.facing;
     this._dashCd = ticks(m.dashCooldown);
+    this._dodged = false;
     this.iframes = Math.max(this.iframes, ticks(m.dashTime));
     this.move = null;
     this.setState('dash');
@@ -270,6 +311,84 @@ export class PlayerActor extends Actor {
     this.faceInput();
     this.startMove(w, this.moveOf(id));
     return true;
+  }
+
+  private trySkill(w: World): boolean {
+    if (this._skillBuf === 0 || this.skillCooldown > 0 || !this.def.skill) return false;
+    this._skillBuf = 0;
+    this.skillCooldown = this.def.skillCooldown;
+    this.faceInput();
+    this.startMove(w, this.moveOf(this.def.skill));
+    w.events.emit(new SimEvent('skill', this.id, 0, this.x, this.y, 0, 0, this.def.skill));
+    return true;
+  }
+
+  private tryUltimate(w: World): boolean {
+    if (this._ultBuf === 0 || !this.ultimateReady) return false;
+    this._ultBuf = 0;
+    this.energy = 0;
+    this.faceInput();
+    this.startMove(w, this.moveOf(this.def.ultimate));
+    w.events.emit(new SimEvent('ultimate', this.id, 0, this.x, this.y, 0, 0, this.def.ultimate));
+    return true;
+  }
+
+  /** Adds energy toward the ultimate (announces when it becomes ready). */
+  gainEnergy(w: World, amount: number): void {
+    if (!this.def.ultimate || this.energy >= this.def.energyCost || this.dead) return;
+    this.energy = Math.min(this.def.energyCost, this.energy + amount);
+    if (this.energy >= this.def.energyCost) w.events.emit(new SimEvent('energyFull', this.id));
+  }
+
+  /**
+   * An attack would have hit during the first ticks of a dash: Focus (once per dash). True if it counted.
+   */
+  tryPerfectDodge(w: World, attacker: Actor): boolean {
+    if (this.state !== 'dash' || this._dodged || this.stateTick > w.rules.perfectDodgeWindow) return false;
+    this._dodged = true;
+    this.focus = w.rules.focusTicks;
+    w.events.emit(new SimEvent('perfectDodge', this.id, attacker.id, this.x, this.y));
+    return true;
+  }
+
+  // ------------------------------------------------------------------ party
+
+  /** Off-field tick: cooldowns keep running, Focus ends. */
+  tickOffField(): void {
+    if (this.skillCooldown > 0) this.skillCooldown--;
+    this.focus = 0;
+  }
+
+  /** Comes onto the field where `prev` stands, keeping its motion and held input (no phantom presses). */
+  takeOver(prev: PlayerActor): void {
+    this.x = prev.x;
+    this.y = prev.y;
+    this.prevX = prev.prevX;
+    this.prevY = prev.prevY;
+    this.vx = prev.vx;
+    this.vy = prev.vy;
+    this.facing = prev.facing;
+    this.grounded = prev.grounded;
+    this.onPlatform = prev.onPlatform;
+    this.wallDir = prev.wallDir;
+    this.dropThrough = prev.dropThrough;
+    this.input.held = prev.input.held;
+    this.input.prev = prev.input.held;
+    this.buttons = prev.buttons;
+    this.move = null;
+    this.stun = 0;
+    this.freeze = 0;
+    this._attackBuf = this._skillBuf = this._ultBuf = this._jumpBuf = 0;
+    this._wasGrounded = this.grounded;
+    this.iframes = Math.max(this.iframes, 12);
+    this.setState(this.grounded ? 'idle' : this.vy > 0 ? 'jump' : 'fall');
+  }
+
+  /** The intro move (switch at full Resonance). */
+  playIntro(w: World): void {
+    if (!this.def.intro) return;
+    this.faceInput();
+    this.startMove(w, this.moveOf(this.def.intro));
   }
 
   /** Grabs a ledge in front of a falling body touching a wall while holding toward it. */
@@ -354,6 +473,7 @@ export class PlayerActor extends Actor {
     this.vx = 0;
     this.vy = 0;
     this.move = null;
+    this.focus = 0;
     this.iframes = 90;
     this.setState('idle');
   }

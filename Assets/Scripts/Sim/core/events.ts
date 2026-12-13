@@ -16,11 +16,25 @@ export type SimEventType =
   | 'attack' // actor started a move (text = move id)
   | 'rest' // a player touched a rest shrine (respawn point set, healed)
   | 'room' // the world entered another room (text = room id)
-  | 'levelComplete';
+  | 'levelComplete'
+  | 'switch' // a party changed its field character: actor = in, target = out, flags = SWITCH_*
+  | 'skill' // actor used its skill (text = move id)
+  | 'ultimate' // actor used its ultimate (text = move id)
+  | 'aura' // target got an element mark (text = element)
+  | 'reaction' // an element hit a marked target: actor = attacker, target, text = reaction id, x / y = where
+  | 'perfectDodge' // actor dodged an attack at the last moment (Focus starts)
+  | 'poiseBreak' // target's poise broke (stunned, takes more damage)
+  | 'blink' // actor teleported: x / y = from
+  | 'energyFull'; // actor's ultimate is ready
 
 export const HIT_CRIT = 1;
 export const HIT_KILL = 2;
 export const HIT_BREAK = 4; // poise broken
+export const HIT_REACTION = 8; // the hit triggered a reaction
+export const HIT_FOCUS = 16; // dealt during Focus
+
+export const SWITCH_RESONANCE = 1; // full Resonance: outro + intro played
+export const SWITCH_DEATH = 2; // the previous field character fell
 
 export class SimEvent {
   constructor(

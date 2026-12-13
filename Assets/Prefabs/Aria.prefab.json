@@ -56,7 +56,10 @@
               "Assets/Art/Characters/Aria/Animations/Death.anim.json",
               "Assets/Art/Characters/Aria/Animations/LedgeHang.anim.json",
               "Assets/Art/Characters/Aria/Animations/LedgeClimb.anim.json",
-              "Assets/Art/Characters/Aria/Animations/WallSlide.anim.json"
+              "Assets/Art/Characters/Aria/Animations/WallSlide.anim.json",
+              "Assets/Art/Characters/Aria/Animations/ShieldBash.anim.json",
+              "Assets/Art/Characters/Aria/Animations/Quake.anim.json",
+              "Assets/Art/Characters/Aria/Animations/Intro.anim.json"
             ],
             "defaultClip": "",
             "playAutomatically": false,

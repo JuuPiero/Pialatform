@@ -327,4 +327,43 @@ await frameFiles('Assets/Art/Props/Portal', 'Portal', [1, 2, 3, 4, 5, 6, 7].map(
   await sharp(px, { raw: { width: S, height: S, channels: 4 } }).png().toFile(path.join(root, rel));
   textureMeta(rel, 24, null, { x: 0.5, y: 0.5 });
 }
+// VFX strips (one-shot / looping effects drawn by Game/fx): wind slash (Slash pack), dust smoke, lightning strike
+// (Lightling VFX3), flame burst (FXpack13 Effect2, every 3rd frame).
+{
+  const CENTER = { x: 0.5, y: 0.5 };
+  await frameFiles('Assets/Art/Vfx', 'WindSlash', range(1, 9).map((i) => `Slash/Slash_color5_frame${i}.png`), 48, CENTER, 18, false);
+  await frameFiles('Assets/Art/Vfx', 'FlameBurst', range(0, 19).map((i) => `FXpack13/Effect2/${1 + i * 3}.png`), 32, CENTER, 30, false);
+  /** A one-row sheet cut in `count` frames. */
+  const strip = async (name, file, fw, fh, count, ppu, pivot, fps, loop) => {
+    const rel = `Assets/Art/Vfx/${name}.png`;
+    fs.copyFileSync(path.join(src, file), path.join(root, rel));
+    const sprites = range(0, count - 1).map((i) => ({ id: spriteId(`${name}_${i}`), name: `${name}_${i}`, x: i * fw, y: 0, width: fw, height: fh, pivot }));
+    const guid = textureMeta(rel, ppu, sprites, pivot);
+    clip('Assets/Art/Vfx/Animations', name, sprites.map((sp) => `${guid}#${sp.id}`), fps, loop);
+    console.log(`${name}: ${count} frames`);
+  };
+  await strip('Smoke', 'Smoke Effect 01/Smoke VFX 1.png', 48, 32, 7, 24, CENTER, 16, false);
+  await strip('Strike', 'Lightling/VFX3/Sprite-sheet/Sprite-sheet.png', 128, 256, 5, 48, { x: 0.5, y: 0.1 }, 16, false);
+}
+// Element marks (9 x 9 diamonds): over marked enemies and on the HUD.
+{
+  const COLORS = { solar: [255, 123, 46], tide: [58, 160, 255], volt: [255, 217, 58], umbra: [155, 92, 255], gale: [111, 227, 180], stone: [201, 162, 107] };
+  const S = 9, dir = 'Assets/Art/UI/Elements';
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+  for (const [el, [r, g, b]] of Object.entries(COLORS)) {
+    const px = Buffer.alloc(S * S * 4);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const d = Math.abs(x - 4) + Math.abs(y - 4);
+      if (d > 4) continue;
+      const i = (y * S + x) * 4;
+      const edge = d === 4, lit = x + y < 7 && d < 3;
+      const k = edge ? 0.35 : lit ? 1.25 : 1;
+      px[i] = Math.min(255, r * k); px[i + 1] = Math.min(255, g * k); px[i + 2] = Math.min(255, b * k); px[i + 3] = 255;
+    }
+    const rel = `${dir}/${el}.png`;
+    await sharp(px, { raw: { width: S, height: S, channels: 4 } }).png().toFile(path.join(root, rel));
+    textureMeta(rel, 24, null, { x: 0.5, y: 0.5 });
+  }
+  console.log('element icons');
+}
 console.log('done');

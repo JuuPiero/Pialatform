@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "name": "GaleBlade",
+  "objects": [
+    {
+      "id": "lu87992bd76514",
+      "name": "GaleBlade",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1.3, 1.5, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "data": {
+            "sprite": "9aeeadccdf0e39af26ff9b397524bb25#WindSlash_0",
+            "color": [0.7, 1, 0.85, 0.95],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Simple",
+            "size": [1, 1],
+            "maskInteraction": "None",
+            "sharedMaterials": [],
+            "sortingLayerID": 0,
+            "sortingOrder": 12,
+            "pixelsPerUnit": 100
+          }
+        },
+        {
+          "type": "Animator",
+          "enabled": true,
+          "data": {
+            "runtimeAnimatorController": "",
+            "clips": [
+              "Assets/Art/Vfx/Animations/WindSlash.anim.json"
+            ],
+            "defaultClip": "",
+            "playAutomatically": false,
+            "speed": 1,
+            "wrapMode": "Default",
+            "avatar": "",
+            "useBakedAnimation": false,
+            "bakeFrameRate": 30
+          }
+        },
+        {
+          "type": "ActorView",
+          "enabled": true,
+          "data": {
+            "artFacesRight": true,
+            "flashColor": [1, 0.4, 0.4, 1],
+            "tint": [0.7, 1, 0.85, 0.95],
+            "fallbackClip": "WindSlash",
+            "alignToVelocity": false,
+            "spinSpeed": 0,
+            "actorId": 0
+          }
+        }
+      ]
+    }
+  ]
+}

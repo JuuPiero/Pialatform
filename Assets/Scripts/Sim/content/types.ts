@@ -83,6 +83,108 @@ export interface MoveDef {
   /** Forward speed during the first `lungeFrames` ticks. */
   lunge: number;
   lungeFrames: number;
+  /** Element the hits apply ('' / absent = physical). See ReactionsDef. */
+  element?: string;
+  /** Energy the attacker's party gains per target hit (absent = rules.energyPerHit). */
+  energy?: number;
+  /** Invulnerable for the first N ticks of the move (skills, intros). */
+  iframes?: number;
+  /** Projectiles released during the move. */
+  spawns?: SpawnDef[];
+  /** Instant forward teleport at a frame (stops at walls). */
+  blink?: BlinkDef;
+  /** The actor ignores gravity and keeps still in the air while the move lasts (aerial skills). */
+  hover?: boolean;
+}
+
+/** A projectile released on frame `frame` of a move, at (x, y) from the feet center (x toward the facing). */
+export interface SpawnDef {
+  frame: number;
+  projectile: string;
+  x: number;
+  y: number;
+  /** Several projectiles fanned `spread` degrees apart around the projectile's own angle. */
+  count?: number;
+  spread?: number;
+}
+
+export interface BlinkDef {
+  frame: number;
+  /** Tiles forward. */
+  distance: number;
+}
+
+/**
+ * Something released by a move: an arrow, a thrown knife, a wind blade, an area that hits for a while (quakes,
+ * vortices, outros). Hits like a move whose hitbox is the projectile's box, with its owner's stats.
+ */
+export interface ProjectileDef {
+  kind: 'projectile';
+  id: string;
+  /** Box (tiles), centered on the projectile. */
+  w: number;
+  h: number;
+  /** Speed along the shooter's facing (tiles / s) and upward. */
+  speed: number;
+  vy: number;
+  /** Launch angle (degrees above the facing direction); fans add their spread to it. */
+  angle: number;
+  gravity: number;
+  /** Ticks before it vanishes. */
+  lifetime: number;
+  /** Keeps flying after hitting (else it disappears on its first hit). */
+  pierce: boolean;
+  /** Ticks between two hits on the same target (0 = once per target). */
+  hitInterval: number;
+  /** Vanishes on touching solid ground / walls. */
+  stopOnWall: boolean;
+  /** Pull toward its center (tiles / s) on enemies within `pullRadius` (vortices). */
+  pull: number;
+  pullRadius: number;
+  /** Stays where its owner is (moves with it): auras around the character. */
+  follow: boolean;
+  /** The hit, as a move (frames / hitboxes / cancelFrom / next are ignored). */
+  hit: MoveDef;
+}
+
+/**
+ * Elemental reactions (Docs/GameDesign.md §3.3): an element hitting a target marked by another element's aura.
+ * `a` = the aura, `b` = the incoming element, or the reverse; '*' = any reactive element.
+ */
+export interface ReactionDef {
+  id: string;
+  name: string;
+  a: string;
+  b: string;
+  /** Damage multiplier of the triggering hit. */
+  multiplier: number;
+  /** Extra hit on every enemy around the target (0 = none): radius (tiles), power (× ATK), knockback. */
+  radius: number;
+  aoePower: number;
+  knockback: number;
+  /** Swirl: spreads the aura on the target to the enemies in `radius`. */
+  spread: boolean;
+  /** Conduct: hits enemies in `radius` marked by the same aura. */
+  chain: boolean;
+  /** Defense lowered by this fraction for `debuffTicks`. */
+  shred: number;
+  /** Extra crit damage taken during `debuffTicks`. */
+  critTaken: number;
+  /** Can't walk for this many ticks. */
+  rootTicks: number;
+  debuffTicks: number;
+  /** Poise damage multiplier of the triggering hit. */
+  poiseMultiplier: number;
+}
+
+export interface ReactionsDef {
+  kind: 'reactions';
+  id: string;
+  /** Elements that leave an aura and react (Stone and Gale don't leave one). */
+  auraElements: string[];
+  /** Ticks an aura lasts. */
+  auraTicks: number;
+  reactions: ReactionDef[];
 }
 
 export interface CharacterDef {
@@ -101,6 +203,16 @@ export interface CharacterDef {
   hurtIframes: number;
   /** Ticks from death to respawn. */
   respawnDelay: number;
+  /** Elemental skill: move id and cooldown (ticks). */
+  skill: string;
+  skillCooldown: number;
+  /** Ultimate: move id and the energy it needs (energy fills from hits). */
+  ultimate: string;
+  energyCost: number;
+  /** Move played when the character comes in with a full Resonance bar ('' = none). */
+  intro: string;
+  /** Projectile left behind when the character leaves with a full Resonance bar ('' = none). */
+  outro: string;
 }
 
 export interface AiDef {
@@ -136,6 +248,10 @@ export interface EnemyDef {
   moves: MoveDef[];
   /** Ticks the corpse stays before it is removed. */
   corpseTicks: number;
+  /** Element the enemy always carries as an aura ('' = none): reactions trigger on it without consuming it. */
+  aura?: string;
+  /** A boss: its health bar shows on the HUD, it can't be pulled / rooted, it isn't knocked back by flinches. */
+  boss?: boolean;
 }
 
 /** Where an exit of a room leads: the exit with the same digit in another room. */
@@ -183,9 +299,27 @@ export interface PropDef {
 export interface RulesDef {
   kind: 'rules';
   id: string;
-  /** Room and character of a new game. */
+  /** Room and party (character ids, first = on the field) of a new game. */
   startRoom: string;
-  startCharacter: string;
+  startParty: string[];
+  /** Ticks between two switches. */
+  switchCooldown: number;
+  /** Ticks after the field character dies before the next one comes in. */
+  deathSwitchDelay: number;
+  /** Share of the energy gained by the field character that goes to the others. */
+  benchEnergyShare: number;
+  energyPerHit: number;
+  /** Resonance bar: full value, gain per hit landed. A switch at full plays the outro / intro. */
+  resonanceMax: number;
+  resonancePerHit: number;
+  /** A dash whose i-frames start at most this many ticks before an attack would hit = perfect dodge → Focus. */
+  perfectDodgeWindow: number;
+  focusTicks: number;
+  /** Damage bonus during Focus (0.3 = +30 %). */
+  focusDamageBonus: number;
+  /** Poise broken: stun (ticks) and damage taken multiplier while it lasts. */
+  breakTicks: number;
+  breakDamageBonus: number;
   /** Below this y an actor is out of the level. */
   killPlaneY: number;
   /** Fraction of max HP lost by falling out / touching spikes. */

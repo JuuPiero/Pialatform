@@ -2,6 +2,7 @@ import { GameObject, JsonAsset, MonoBehaviour, Time, destroy, field, instantiate
 import type { Actor } from '../Sim/actors/Actor';
 import { EnemyActor } from '../Sim/actors/EnemyActor';
 import { PlayerActor } from '../Sim/actors/PlayerActor';
+import { Projectile } from '../Sim/actors/Projectile';
 import { ContentDB } from '../Sim/content/ContentDB';
 import type { SimEvent } from '../Sim/core/events';
 import { LocalSession } from '../Sim/session/LocalSession';
@@ -10,12 +11,14 @@ import { AudioDirector } from './audio/AudioDirector';
 import { FxDirector } from './fx/FxDirector';
 import { PlayerInputSource } from './input/PlayerInputSource';
 import { Hud } from './ui/Hud';
+import { PartyHud } from './ui/PartyHud';
+import { AuraMarkers } from './view/AuraMarkers';
 import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
 import { RoomDecor } from './view/RoomDecor';
 
-/** Which prefab draws actors of a content id (character / enemy id). */
+/** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
 export class ActorViewBinding {
   id = '';
@@ -38,12 +41,18 @@ export class GameRoot extends MonoBehaviour {
   @field(FxDirector) fx: FxDirector | null = null;
   @field(AudioDirector) audio: AudioDirector | null = null;
   @field(Hud) hud: Hud | null = null;
+  @field(PartyHud) partyHud: PartyHud | null = null;
+  @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
+  /** Offline only: the game runs this much slower for `focusSlowTime` seconds after a perfect dodge. */
+  focusSlowScale = 0.3;
+  focusSlowTime = 0.45;
   /** Seed of the session's random numbers (0 = from the clock). */
   seed = 0;
 
   session: Session | null = null;
   private readonly _views = new Map<number, ActorView>();
   private _roomVersion = -1;
+  private _slow = 0;
 
   start(): void {
     const db = new ContentDB();
@@ -66,14 +75,28 @@ export class GameRoot extends MonoBehaviour {
   update(): void {
     const s = this.session;
     if (!s) return;
-    s.setInput(0, this.input?.read() ?? 0);
-    s.advance(Time.deltaTime);
+    const party = s.party(0);
+    s.setInput(0, this.input?.read(party?.active ?? 0, party?.members.length ?? 1) ?? 0);
+    const dt = Time.deltaTime;
+    let simDt = dt;
+    if (this._slow > 0) {
+      this._slow -= dt;
+      simDt *= this.focusSlowScale;
+    }
+    s.advance(simDt);
     const events = s.drainEvents();
     if (s.world.roomVersion !== this._roomVersion) this.syncRoom();
     this.syncViews(events);
+    const me = s.playerId(0);
+    for (const e of events) {
+      if (e.type === 'switch' && e.actor === me) this.cameraRig?.follow(this.viewOf(me)?.transform ?? null);
+      else if (e.type === 'perfectDodge' && e.actor === me && s instanceof LocalSession) this._slow = this.focusSlowTime;
+    }
     this.fx?.play(events, this);
-    this.audio?.play(events, s.world, s.playerId(0));
+    this.audio?.play(events, s.world, me);
     this.hud?.present(s.world, this.localPlayer, events);
+    this.auraMarkers?.present(s.world, this);
+    this.partyHud?.present(party, this.auraMarkers);
   }
 
   /** The view of an actor (null when it has none). */
@@ -123,7 +146,7 @@ export class GameRoot extends MonoBehaviour {
   }
 
   private createView(a: Actor): ActorView | null {
-    const id = a instanceof PlayerActor ? a.def.id : a instanceof EnemyActor ? a.def.id : '';
+    const id = a instanceof PlayerActor || a instanceof EnemyActor || a instanceof Projectile ? a.def.id : '';
     const prefab = this.views.find((b) => b.id === id)?.prefab;
     if (!prefab) {
       console.warn(`[Lumera] no view prefab for '${id}'`);

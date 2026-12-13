@@ -1,0 +1,33 @@
+{
+  "kind": "projectile",
+  "id": "rhea.arrow",
+  "w": 0.6,
+  "h": 0.25,
+  "speed": 24,
+  "vy": 0,
+  "angle": 0,
+  "gravity": 4,
+  "lifetime": 40,
+  "pierce": false,
+  "hitInterval": 0,
+  "stopOnWall": true,
+  "pull": 0,
+  "pullRadius": 0,
+  "follow": false,
+  "hit": {
+    "id": "rhea.arrow",
+    "frames": 1,
+    "hitboxes": [],
+    "power": 0.55,
+    "knockbackX": 2,
+    "knockbackY": 0,
+    "hitstop": 2,
+    "hitstun": 10,
+    "poiseDamage": 6,
+    "cancelFrom": 1,
+    "next": "",
+    "lunge": 0,
+    "lungeFrames": 0,
+    "energy": 2
+  }
+}

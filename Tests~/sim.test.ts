@@ -30,7 +30,7 @@ const ROOMS = [
 const content = loadContent(ROOMS);
 
 function session(roomId: string, seed = 1): LocalSession {
-  return new LocalSession(content, seed, [content.rules.startCharacter], roomId);
+  return new LocalSession(content, seed, [['char.aria']], roomId);
 }
 
 function player(s: LocalSession): PlayerActor {

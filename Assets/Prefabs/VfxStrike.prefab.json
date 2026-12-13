@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "name": "VfxStrike",
+  "objects": [
+    {
+      "id": "lu779defbd9f1a",
+      "name": "VfxStrike",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "data": {
+            "sprite": "5b8e1dedbc59d3bd0f395cfcbb6b8c98#Strike_0",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Simple",
+            "size": [1, 1],
+            "maskInteraction": "None",
+            "sharedMaterials": [],
+            "sortingLayerID": 0,
+            "sortingOrder": 20,
+            "pixelsPerUnit": 100
+          }
+        },
+        {
+          "type": "Animator",
+          "enabled": true,
+          "data": {
+            "runtimeAnimatorController": "",
+            "clips": [
+              "Assets/Art/Vfx/Animations/Strike.anim.json"
+            ],
+            "defaultClip": "",
+            "playAutomatically": false,
+            "speed": 1,
+            "wrapMode": "Default",
+            "avatar": "",
+            "useBakedAnimation": false,
+            "bakeFrameRate": 30
+          }
+        },
+        {
+          "type": "OneShotVfx",
+          "enabled": true,
+          "data": {
+            "speed": 1,
+            "fadeTail": 0.35
+          }
+        }
+      ]
+    }
+  ]
+}

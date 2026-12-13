@@ -1,0 +1,111 @@
+import { SWITCH_DEATH, SWITCH_RESONANCE, SimEvent } from '../core/events';
+import { BTN_SWAP1, InputState } from '../core/input';
+import type { World } from '../world/World';
+import type { PlayerActor } from './PlayerActor';
+
+/**
+ * The Echoes one player carries (Docs/GameDesign.md §3.2): up to three characters, one on the field. Only the field
+ * character is in the world's actor list; the others wait off-field (their skill cooldowns keep running, they get
+ * a share of the energy). Owns the switch rules: cooldown, the Resonance bar (a switch at full plays the leaving
+ * character's outro and the incoming one's intro), and the automatic switch when the field character falls.
+ */
+export class Party {
+  /** Index of the field character in `members`. */
+  active = 0;
+  /** Held buttons of the player for the next tick (written by the Session). */
+  buttons = 0;
+  /** Ticks before the next switch is allowed. */
+  switchCooldown = 0;
+  resonance = 0;
+  readonly input = new InputState();
+  private _deadTicks = 0;
+
+  constructor(
+    /** Player slot (0 = first player of the session). */
+    readonly slot: number,
+    readonly members: PlayerActor[],
+  ) {
+    for (const m of members) m.party = this;
+  }
+
+  /** The character on the field. */
+  get field(): PlayerActor {
+    return this.members[this.active];
+  }
+
+  get resonanceFull(): boolean {
+    return this.resonance >= this.resonanceMax;
+  }
+
+  resonanceMax = 100;
+
+  /** Before the actors tick: hands the input to the field character, runs switches and off-field cooldowns. */
+  preTick(w: World): void {
+    this.resonanceMax = w.rules.resonanceMax;
+    this.input.feed(this.buttons);
+    this.field.buttons = this.buttons;
+    if (this.switchCooldown > 0) this.switchCooldown--;
+    for (let i = 0; i < this.members.length; i++) if (i !== this.active) this.members[i].tickOffField();
+    const f = this.field;
+    if (f.dead) {
+      if (++this._deadTicks >= w.rules.deathSwitchDelay) {
+        const next = this.nextAlive();
+        if (next >= 0) this.switchTo(w, next, SWITCH_DEATH);
+      }
+      return;
+    }
+    this._deadTicks = 0;
+    for (let i = 0; i < 3; i++) if (this.input.pressed(BTN_SWAP1 << i)) this.trySwitch(w, i);
+  }
+
+  /** Switches to member `i` if the rules allow it now. */
+  trySwitch(w: World, i: number): boolean {
+    if (i === this.active || i >= this.members.length || this.switchCooldown > 0) return false;
+    const f = this.field;
+    if (f.dead || this.members[i].dead || f.state === 'ledgeClimb') return false;
+    this.switchTo(w, i, this.resonanceFull ? SWITCH_RESONANCE : 0);
+    return true;
+  }
+
+  /** Credits a hit landed by `by` (energy, Resonance). */
+  onHitLanded(w: World, by: PlayerActor, energy: number): void {
+    by.gainEnergy(w, energy);
+    const share = energy * w.rules.benchEnergyShare;
+    for (const m of this.members) if (m !== by) m.gainEnergy(w, share);
+    if (this.resonance < this.resonanceMax) this.resonance = Math.min(this.resonanceMax, this.resonance + w.rules.resonancePerHit);
+  }
+
+  /** Full health for everyone (rest shrines). */
+  healAll(): void {
+    for (const m of this.members) if (!m.dead) m.hp = m.maxHp;
+  }
+
+  get allDead(): boolean {
+    for (const m of this.members) if (!m.dead) return false;
+    return true;
+  }
+
+  private nextAlive(): number {
+    const n = this.members.length;
+    for (let k = 1; k < n; k++) {
+      const i = (this.active + k) % n;
+      if (!this.members[i].dead) return i;
+    }
+    return -1;
+  }
+
+  private switchTo(w: World, i: number, flags: number): void {
+    const out = this.field;
+    const inc = this.members[i];
+    inc.takeOver(out);
+    if (flags & SWITCH_RESONANCE) {
+      if (out.def.outro) w.spawnProjectile(out.def.outro, out, out.x, out.y + out.h * 0.5, 0);
+      this.resonance = 0;
+    }
+    this.active = i;
+    this.switchCooldown = w.rules.switchCooldown;
+    w.replaceActor(out, inc);
+    w.events.emit(new SimEvent('switch', inc.id, out.id, inc.x, inc.y, 0, flags, inc.def.id));
+    if (flags & SWITCH_RESONANCE) inc.playIntro(w);
+  }
+}

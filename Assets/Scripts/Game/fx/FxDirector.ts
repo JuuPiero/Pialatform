@@ -1,8 +1,18 @@
-import { Color, GameObject, MonoBehaviour, ParticleSystem, SpriteRenderer, Time, Vector3, field, instantiate } from '@pia/core';
-import { HIT_CRIT, HIT_KILL, type SimEvent } from '../../Sim/core/events';
+import { Color, GameObject, MonoBehaviour, ParticleSystem, SpriteRenderer, Time, Vector3, field, instantiate, serializable } from '@pia/core';
+import { HIT_CRIT, HIT_KILL, SWITCH_RESONANCE, type SimEvent } from '../../Sim/core/events';
 import type { GameRoot } from '../GameRoot';
 import { Afterimages } from './Afterimages';
 import { DamageNumber } from './DamageNumber';
+import { VfxPool } from './VfxPool';
+
+/** How a reaction looks: a VfxPool effect, its size and color, and the color of its name. */
+@serializable
+export class ReactionLook {
+  reaction = '';
+  vfx = '';
+  scale = 1;
+  color = new Color(1, 1, 1, 1);
+}
 
 /**
  * Turns Sim events into feedback: hit flash, sparks, damage numbers, dust, camera shake (stronger on crits / kills
@@ -28,6 +38,17 @@ export class FxDirector extends MonoBehaviour {
   @field(Afterimages) afterimages: Afterimages | null = null;
   /** Seconds between two afterimages. */
   afterimageInterval = 0.035;
+
+  /** One-shot sprite effects (reactions, switches, blinks). */
+  @field(VfxPool) vfx: VfxPool | null = null;
+  @field({ type: ReactionLook, array: true }) reactions: ReactionLook[] = [];
+  /** Smoke puff effect key (switches, blinks, breaks). */
+  puffVfx = 'smoke';
+  /** Big flash of a Resonance switch / an ultimate. */
+  burstVfx = 'windSlash';
+  ultimateShake = 0.7;
+  perfectColor = new Color(0.55, 0.95, 1, 1);
+  breakColor = new Color(1, 0.6, 0.25, 1);
 
   /** Sparks per hit (crits × 2). */
   sparkCount = 7;
@@ -75,6 +96,40 @@ export class FxDirector extends MonoBehaviour {
         case 'land':
           if (e.amount >= this.landDustSpeed) this.emitAt(this.dust, e.x, e.y, Math.min(12, Math.round(e.amount / 2)));
           break;
+        case 'reaction': {
+          const look = this.reactions.find((r) => r.reaction === e.text);
+          const def = root.session?.content.reactions.reactions.find((r) => r.id === e.text);
+          if (look?.vfx) this.vfx?.play(look.vfx, e.x, e.y, false, look.scale, look.color);
+          this.label(e.x, e.y + this.numberHeight + 0.5, def?.name ?? e.text, look?.color ?? this.damageColor, 1.2);
+          root.cameraRig?.shake(this.hitShake * 1.6);
+          break;
+        }
+        case 'perfectDodge':
+          this.vfx?.play(this.puffVfx, e.x, e.y + 0.6, false, 1.2, this.perfectColor);
+          this.label(e.x, e.y + this.numberHeight + 0.4, 'Perfect!', this.perfectColor, 1.3);
+          break;
+        case 'poiseBreak':
+          this.vfx?.play(this.puffVfx, e.x, e.y - 0.6, false, 1.4, this.breakColor);
+          this.label(e.x, e.y + 0.6, 'Break!', this.breakColor, 1.3);
+          root.cameraRig?.shake(this.killShake);
+          break;
+        case 'switch':
+          this.vfx?.play(this.puffVfx, e.x, e.y + 0.7, false, 1.3, null);
+          if (e.flags & SWITCH_RESONANCE) {
+            this.vfx?.play(this.burstVfx, e.x, e.y + 0.8, false, 2.2, this.perfectColor);
+            root.cameraRig?.shake(this.killShake);
+          }
+          break;
+        case 'blink': {
+          this.vfx?.play(this.puffVfx, e.x, e.y + 0.7, false, 1.1, null);
+          const v = root.viewOf(e.actor);
+          if (v) this.vfx?.play(this.puffVfx, v.transform.position.x, e.y + 0.7, false, 1.1, null);
+          break;
+        }
+        case 'ultimate':
+          this.vfx?.play(this.burstVfx, e.x, e.y + 0.8, false, 2.6, null);
+          root.cameraRig?.shake(this.ultimateShake);
+          break;
       }
     }
     this.trail(root);
@@ -106,6 +161,11 @@ export class FxDirector extends MonoBehaviour {
     if (!n) return;
     this._drift = -this._drift;
     n.show(x, y, amount, color, crit, this._drift * 0.6);
+  }
+
+  private label(x: number, y: number, text: string, color: Color, scale: number): void {
+    const n = this.takeNumber();
+    if (n) n.showText(x, y, text, color, scale, 0);
   }
 
   private takeNumber(): DamageNumber | null {

@@ -27,16 +27,21 @@ export class DamageNumber extends MonoBehaviour {
 
   /** Shows `amount` at (x, y); `drift` = sideways speed (alternate signs so stacked numbers don't overlap). */
   show(x: number, y: number, amount: number, color: Color, crit: boolean, drift: number): void {
+    this.showText(x, y, crit ? `${Math.round(amount)}!` : `${Math.round(amount)}`, color, crit ? this.critScale : 1, drift);
+  }
+
+  /** Shows a word (reaction names, "Perfect!") the same way. */
+  showText(x: number, y: number, label: string, color: Color, scale: number, drift: number): void {
     this._t = 0;
     this._vx = drift;
-    this._scale = crit ? this.critScale : 1;
+    this._scale = scale;
     this._pos.set(x, y, 0);
     this.transform.position = this._pos;
     this._color.r = color.r;
     this._color.g = color.g;
     this._color.b = color.b;
     const text = this._text;
-    if (text) text.text = crit ? `${Math.round(amount)}!` : `${Math.round(amount)}`;
+    if (text) text.text = label;
     this.gameObject.setActive(true);
     this.apply();
   }

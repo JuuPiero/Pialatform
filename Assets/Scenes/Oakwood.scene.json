@@ -556,7 +556,56 @@
             "landDustSpeed": 9,
             "damageColor": [1, 0.95, 0.85, 1],
             "critColor": [1, 0.75, 0.2, 1],
-            "hurtColor": [1, 0.35, 0.35, 1]
+            "hurtColor": [1, 0.35, 0.35, 1],
+            "vfx": {
+              "go": "lz6b70f6375ea6",
+              "type": "VfxPool",
+              "index": 0
+            },
+            "reactions": [
+              {
+                "reaction": "steam",
+                "vfx": "smoke",
+                "scale": 2.2,
+                "color": [0.92, 0.95, 1, 0.9]
+              },
+              {
+                "reaction": "overload",
+                "vfx": "flameBurst",
+                "scale": 3.2,
+                "color": [1, 0.85, 0.6, 1]
+              },
+              {
+                "reaction": "conduct",
+                "vfx": "strike",
+                "scale": 1.2,
+                "color": [0.7, 0.85, 1, 1]
+              },
+              {
+                "reaction": "swirl",
+                "vfx": "windSlash",
+                "scale": 2.6,
+                "color": [0.6, 1, 0.82, 0.95]
+              },
+              {
+                "reaction": "eclipse",
+                "vfx": "smoke",
+                "scale": 2.4,
+                "color": [0.85, 0.4, 0.9, 0.95]
+              },
+              {
+                "reaction": "undertow",
+                "vfx": "smoke",
+                "scale": 2.4,
+                "color": [0.4, 0.45, 1, 0.95]
+              },
+              {
+                "reaction": "fracture",
+                "vfx": "strike",
+                "scale": 1,
+                "color": [0.8, 0.55, 1, 1]
+              }
+            ]
           },
           "enabled": true
         },
@@ -592,7 +641,21 @@
               "fdf2cfc82b6e4b8abceb89a59ae13061",
               "35526a53a9be74805967691005dfd162",
               "534fab2f16f598b2861a57e1193a4f46",
-              "c7b86fac785f982fa29d6c2195f69069"
+              "c7b86fac785f982fa29d6c2195f69069",
+              "df379fa2a900c690947fdf36af976ead",
+              "db62c619644e8621ca69b48824cdbafe",
+              "7c416e75b8e9ef01173c5bb4a709e8f5",
+              "b9e4caebf2c2038e5fdd664291369f6e",
+              "2398a1006d5e82d9d3eb1c567f7a2ee0",
+              "f49541ce43b3af88679bab57ab17baae",
+              "c65cf3fd3fc2983b8575e8b528536980",
+              "2a94699cf433d46e1ee02efd6d991f58",
+              "9831283695e41c9e6f8448fdb83ba6ae",
+              "26b22a34042f04e0bedbc76ee05f2045",
+              "88f2975ea684abd58b506e7553dfe6db",
+              "0bd04ff73de7102f6d482e213c5b5665",
+              "fd8938f0f481a22ed77f032c72d1ddf6",
+              "e063fd05f41c1c6a5eeb390d31d5430a"
             ],
             "views": [
               {
@@ -606,6 +669,58 @@
               {
                 "id": "enemy.slime",
                 "prefab": "b0a747b2fb22ef21c520f1b20e86be2a"
+              },
+              {
+                "id": "char.rhea",
+                "prefab": "a4bfbb85fec2b400b5a9ac657b778aa9"
+              },
+              {
+                "id": "char.vex",
+                "prefab": "83dfdbb6ff7fae2f377e9a9787e0e19d"
+              },
+              {
+                "id": "enemy.emberSlime",
+                "prefab": "da2260ded4c212de5edfbac4f8ca8030"
+              },
+              {
+                "id": "enemy.mireSlime",
+                "prefab": "cab58e8c099ab4a1e197d3c6c2c0d04f"
+              },
+              {
+                "id": "rhea.arrow",
+                "prefab": "88aa18b467f03bbc7bb516163e824b38"
+              },
+              {
+                "id": "rhea.galeBlade",
+                "prefab": "24f9a57e1ab7189e3df12f8118a54eba"
+              },
+              {
+                "id": "rhea.tempest",
+                "prefab": "bbdb8216e9547a7189210445d2eab396"
+              },
+              {
+                "id": "rhea.outro",
+                "prefab": "a1389e44dd1361ee14a7914097f0e1c0"
+              },
+              {
+                "id": "vex.knife",
+                "prefab": "6053bc2c8664049b614ba7b4d956c609"
+              },
+              {
+                "id": "vex.shadowKnife",
+                "prefab": "ec276905df740e6099a7eea125dbe536"
+              },
+              {
+                "id": "vex.outro",
+                "prefab": "335d7f1e84d8294363164367231a76ee"
+              },
+              {
+                "id": "aria.quake",
+                "prefab": "3ec1bef1637bc54561e995f32c267a3e"
+              },
+              {
+                "id": "aria.outro",
+                "prefab": "75d462ca2851d860bc66f10a08759435"
               }
             ],
             "level": {
@@ -643,7 +758,17 @@
               "type": "Hud",
               "index": 0
             },
-            "seed": 0
+            "seed": 0,
+            "partyHud": {
+              "go": "lzca3c6a55cf50",
+              "type": "PartyHud",
+              "index": 0
+            },
+            "auraMarkers": {
+              "go": "lzebd54e84ed83",
+              "type": "AuraMarkers",
+              "index": 0
+            }
           },
           "enabled": true
         }
@@ -5589,6 +5714,1660 @@
             "weight": 1,
             "priority": 0,
             "profile": "4a14aa739e12884af8bf8cc5d209ffbd"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz6b70f6375ea6",
+      "name": "Vfx",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "VfxPool",
+          "data": {
+            "effects": [
+              {
+                "key": "smoke",
+                "prefab": "9e4b4826ecd054e67668b79a641da7bf"
+              },
+              {
+                "key": "windSlash",
+                "prefab": "877fbd640d4a927c5fcb898fc7981cba"
+              },
+              {
+                "key": "strike",
+                "prefab": "76864f36257f40e0493979f94faa1153"
+              },
+              {
+                "key": "flameBurst",
+                "prefab": "5d0d51f9a277093688ac622ba676888e"
+              }
+            ]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzebd54e84ed83",
+      "name": "Aura Marks",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "AuraMarkers",
+          "data": {
+            "elements": [
+              {
+                "element": "solar",
+                "icon": "Assets/Art/UI/Elements/solar.png",
+                "color": [1, 0.55, 0.25, 1]
+              },
+              {
+                "element": "tide",
+                "icon": "Assets/Art/UI/Elements/tide.png",
+                "color": [0.35, 0.68, 1, 1]
+              },
+              {
+                "element": "volt",
+                "icon": "Assets/Art/UI/Elements/volt.png",
+                "color": [1, 0.86, 0.3, 1]
+              },
+              {
+                "element": "umbra",
+                "icon": "Assets/Art/UI/Elements/umbra.png",
+                "color": [0.7, 0.45, 1, 1]
+              },
+              {
+                "element": "gale",
+                "icon": "Assets/Art/UI/Elements/gale.png",
+                "color": [0.5, 0.95, 0.75, 1]
+              },
+              {
+                "element": "stone",
+                "icon": "Assets/Art/UI/Elements/stone.png",
+                "color": [0.85, 0.7, 0.48, 1]
+              }
+            ]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz5f04184eb43a",
+      "name": "Resonance",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [56, -126],
+            "sizeDelta": [440, 8]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.07, 0.05, 0.09, 0.85],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lza428aefcd8dd",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz5f04184eb43a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.65, 0.55, 1, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzca3c6a55cf50",
+      "name": "Party",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-40, -40],
+            "sizeDelta": [300, 276]
+          },
+          "enabled": true
+        },
+        {
+          "type": "PartyHud",
+          "enabled": true,
+          "data": {
+            "slots": [
+              {
+                "go": "lz613461ca8eb4",
+                "type": "PartySlot",
+                "index": 0
+              },
+              {
+                "go": "lzd5a932e41984",
+                "type": "PartySlot",
+                "index": 0
+              },
+              {
+                "go": "lzda24bec76f9a",
+                "type": "PartySlot",
+                "index": 0
+              }
+            ],
+            "resonanceFill": {
+              "go": "lza428aefcd8dd",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "resonanceImage": {
+              "go": "lza428aefcd8dd",
+              "type": "Image",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz613461ca8eb4",
+      "name": "Slot 1",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzca3c6a55cf50",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 80]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.07, 0.05, 0.09, 0.72],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 1,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "PartySlot",
+          "enabled": true,
+          "data": {
+            "keyText": {
+              "go": "lzd4d1fb05ca2d",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "nameText": {
+              "go": "lz2413aed7b244",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "elementIcon": {
+              "go": "lzf4f394a2a197",
+              "type": "Image",
+              "index": 0
+            },
+            "hpFill": {
+              "go": "lz0e4202a543f5",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyFill": {
+              "go": "lz4cac53170c68",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyImage": {
+              "go": "lz4cac53170c68",
+              "type": "Image",
+              "index": 0
+            },
+            "skillText": {
+              "go": "lzf07d8cd4a449",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "group": {
+              "go": "lz613461ca8eb4",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "highlight": {
+              "go": "lz26cf55246c1a",
+              "type": "RectTransform",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz26cf55246c1a",
+      "name": "Highlight",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.88, 0.6, 0.14],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Outline",
+          "data": {
+            "effectColor": [0.95, 0.85, 0.6, 0.9],
+            "effectDistance": [2, -2],
+            "useGraphicAlpha": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzd4d1fb05ca2d",
+      "name": "Key",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [10, 0],
+            "sizeDelta": [28, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "1",
+            "fontSize": 28,
+            "fontStyle": 1,
+            "color": [0.95, 0.85, 0.6, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzf4f394a2a197",
+      "name": "Element",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [46, -12],
+            "sizeDelta": [24, 24]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Elements/stone.png",
+            "color": [1, 1, 1, 1],
+            "cornerRadius": 0,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz2413aed7b244",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -6],
+            "sizeDelta": [160, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Aria",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [0.98, 0.93, 0.82, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzf07d8cd4a449",
+      "name": "Skill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-12, -6],
+            "sizeDelta": [50, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [0.75, 0.85, 1, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzeb722e1f0fc5",
+      "name": "HP",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -46],
+            "sizeDelta": [-92, 10]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz0e4202a543f5",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzeb722e1f0fc5",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.86, 0.27, 0.32, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz5e949825de14",
+      "name": "Energy",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz613461ca8eb4",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -62],
+            "sizeDelta": [-92, 7]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz4cac53170c68",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz5e949825de14",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.45, 0.8, 1, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzd5a932e41984",
+      "name": "Slot 2",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzca3c6a55cf50",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -92],
+            "sizeDelta": [0, 80]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.07, 0.05, 0.09, 0.72],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 1,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "PartySlot",
+          "enabled": true,
+          "data": {
+            "keyText": {
+              "go": "lz7045a4614edd",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "nameText": {
+              "go": "lzd02670f7489c",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "elementIcon": {
+              "go": "lzb31e3a8520c3",
+              "type": "Image",
+              "index": 0
+            },
+            "hpFill": {
+              "go": "lz1c30165e4ad2",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyFill": {
+              "go": "lz6d6c16f72e18",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyImage": {
+              "go": "lz6d6c16f72e18",
+              "type": "Image",
+              "index": 0
+            },
+            "skillText": {
+              "go": "lz7df5af8cb078",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "group": {
+              "go": "lzd5a932e41984",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "highlight": {
+              "go": "lz03a5e675ed2a",
+              "type": "RectTransform",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz03a5e675ed2a",
+      "name": "Highlight",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.88, 0.6, 0.14],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Outline",
+          "data": {
+            "effectColor": [0.95, 0.85, 0.6, 0.9],
+            "effectDistance": [2, -2],
+            "useGraphicAlpha": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz7045a4614edd",
+      "name": "Key",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [10, 0],
+            "sizeDelta": [28, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "2",
+            "fontSize": 28,
+            "fontStyle": 1,
+            "color": [0.95, 0.85, 0.6, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzb31e3a8520c3",
+      "name": "Element",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [46, -12],
+            "sizeDelta": [24, 24]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Elements/gale.png",
+            "color": [1, 1, 1, 1],
+            "cornerRadius": 0,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzd02670f7489c",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -6],
+            "sizeDelta": [160, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Rhea",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [0.98, 0.93, 0.82, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz7df5af8cb078",
+      "name": "Skill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-12, -6],
+            "sizeDelta": [50, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [0.75, 0.85, 1, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz2740d561b722",
+      "name": "HP",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -46],
+            "sizeDelta": [-92, 10]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz1c30165e4ad2",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz2740d561b722",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.86, 0.27, 0.32, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lze02544b8837a",
+      "name": "Energy",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzd5a932e41984",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -62],
+            "sizeDelta": [-92, 7]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz6d6c16f72e18",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lze02544b8837a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.45, 0.8, 1, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzda24bec76f9a",
+      "name": "Slot 3",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzca3c6a55cf50",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -184],
+            "sizeDelta": [0, 80]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.07, 0.05, 0.09, 0.72],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 1,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "PartySlot",
+          "enabled": true,
+          "data": {
+            "keyText": {
+              "go": "lz03e035b3a54d",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "nameText": {
+              "go": "lzccc5dde2b14d",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "elementIcon": {
+              "go": "lza6c88b76cb82",
+              "type": "Image",
+              "index": 0
+            },
+            "hpFill": {
+              "go": "lz3858ab17d3b5",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyFill": {
+              "go": "lz394d45084118",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "energyImage": {
+              "go": "lz394d45084118",
+              "type": "Image",
+              "index": 0
+            },
+            "skillText": {
+              "go": "lz56485de5a187",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "group": {
+              "go": "lzda24bec76f9a",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "highlight": {
+              "go": "lz1b0de954dce8",
+              "type": "RectTransform",
+              "index": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz1b0de954dce8",
+      "name": "Highlight",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.88, 0.6, 0.14],
+            "cornerRadius": 6,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Outline",
+          "data": {
+            "effectColor": [0.95, 0.85, 0.6, 0.9],
+            "effectDistance": [2, -2],
+            "useGraphicAlpha": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz03e035b3a54d",
+      "name": "Key",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [10, 0],
+            "sizeDelta": [28, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "3",
+            "fontSize": 28,
+            "fontStyle": 1,
+            "color": [0.95, 0.85, 0.6, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lza6c88b76cb82",
+      "name": "Element",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [46, -12],
+            "sizeDelta": [24, 24]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Elements/umbra.png",
+            "color": [1, 1, 1, 1],
+            "cornerRadius": 0,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lzccc5dde2b14d",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -6],
+            "sizeDelta": [160, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Vex",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [0.98, 0.93, 0.82, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz56485de5a187",
+      "name": "Skill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-12, -6],
+            "sizeDelta": [50, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [0.75, 0.85, 1, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz96292ac29cf3",
+      "name": "HP",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -46],
+            "sizeDelta": [-92, 10]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz3858ab17d3b5",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz96292ac29cf3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.86, 0.27, 0.32, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz0a847b2210b3",
+      "name": "Energy",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lzda24bec76f9a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [78, -62],
+            "sizeDelta": [-92, 7]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.02, 0.03, 0.9],
+            "cornerRadius": 3,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lz394d45084118",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lz0a847b2210b3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.45, 0.8, 1, 1],
+            "cornerRadius": 3,
+            "raycastTarget": false
           },
           "enabled": true
         }

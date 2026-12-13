@@ -1,6 +1,20 @@
 import { MonoBehaviour, Vector2, field } from '@pia/core';
 import { InputActionAsset, type InputAction } from 'com.pia.inputsystem';
-import { BTN_ATTACK, BTN_DASH, BTN_DOWN, BTN_INTERACT, BTN_JUMP, BTN_LEFT, BTN_RIGHT, BTN_SKILL, BTN_UP } from '../../Sim/core/input';
+import {
+  BTN_ATTACK,
+  BTN_DASH,
+  BTN_DOWN,
+  BTN_INTERACT,
+  BTN_JUMP,
+  BTN_LEFT,
+  BTN_RIGHT,
+  BTN_SKILL,
+  BTN_SWAP1,
+  BTN_SWAP2,
+  BTN_SWAP3,
+  BTN_ULTIMATE,
+  BTN_UP,
+} from '../../Sim/core/input';
 
 /** Stick / d-pad deflection that counts as a direction. */
 const DEADZONE = 0.4;
@@ -13,7 +27,8 @@ export class PlayerInputSource extends MonoBehaviour {
   @field(InputActionAsset) actions: InputActionAsset | null = null;
   /**
    * Scripted input for automated play tests (overrides the devices while non-empty): steps `<buttons>:<frames>`
-   * separated by ';', buttons = letters L R U D J A S (dash) K (skill) I, '-' = none. E.g. "R:40;A:6;-:4;A:6".
+   * separated by ';', buttons = letters L R U D J A S (dash) K (skill) Q (ultimate) I 1 2 3 (switch), '-' = none.
+   * E.g. "R:40;A:6;-:4;A:6".
    */
   replay = '';
 
@@ -22,6 +37,8 @@ export class PlayerInputSource extends MonoBehaviour {
   private _replayFrame = 0;
 
   private _move: InputAction | null = null;
+  /** "Next character" (gamepad): becomes the switch bit of the member after the field one. */
+  private _next: InputAction | null = null;
   private _buttons: [InputAction | null, number][] = [];
   private readonly _v = new Vector2();
 
@@ -37,8 +54,13 @@ export class PlayerInputSource extends MonoBehaviour {
       [a.findAction('Player/Attack'), BTN_ATTACK],
       [a.findAction('Player/Dash'), BTN_DASH],
       [a.findAction('Player/Skill'), BTN_SKILL],
+      [a.findAction('Player/Ultimate'), BTN_ULTIMATE],
       [a.findAction('Player/Interact'), BTN_INTERACT],
+      [a.findAction('Player/Switch1'), BTN_SWAP1],
+      [a.findAction('Player/Switch2'), BTN_SWAP2],
+      [a.findAction('Player/Switch3'), BTN_SWAP3],
     ];
+    this._next = a.findAction('Player/SwitchNext');
   }
 
   onEnable(): void {
@@ -49,8 +71,8 @@ export class PlayerInputSource extends MonoBehaviour {
     this.actions?.disable();
   }
 
-  /** The held buttons right now. */
-  read(): number {
+  /** The held buttons right now; `active` / `partySize` turn "next character" into a switch bit. */
+  read(active = 0, partySize = 1): number {
     if (this.replay) return this.readReplay();
     let bits = 0;
     if (this._move) {
@@ -61,6 +83,7 @@ export class PlayerInputSource extends MonoBehaviour {
       else if (v.y < -DEADZONE) bits |= BTN_DOWN;
     }
     for (const [action, bit] of this._buttons) if (action?.isPressed()) bits |= bit;
+    if (partySize > 1 && this._next?.isPressed()) bits |= BTN_SWAP1 << (active + 1) % partySize;
     return bits;
   }
 
@@ -75,7 +98,21 @@ export class PlayerInputSource extends MonoBehaviour {
   }
 }
 
-const REPLAY_BITS: Record<string, number> = { L: BTN_LEFT, R: BTN_RIGHT, U: BTN_UP, D: BTN_DOWN, J: BTN_JUMP, A: BTN_ATTACK, S: BTN_DASH, K: BTN_SKILL, I: BTN_INTERACT };
+const REPLAY_BITS: Record<string, number> = {
+  L: BTN_LEFT,
+  R: BTN_RIGHT,
+  U: BTN_UP,
+  D: BTN_DOWN,
+  J: BTN_JUMP,
+  A: BTN_ATTACK,
+  S: BTN_DASH,
+  K: BTN_SKILL,
+  Q: BTN_ULTIMATE,
+  I: BTN_INTERACT,
+  '1': BTN_SWAP1,
+  '2': BTN_SWAP2,
+  '3': BTN_SWAP3,
+};
 
 /** One entry of held bits per frame. */
 function parseReplay(text: string): number[] {

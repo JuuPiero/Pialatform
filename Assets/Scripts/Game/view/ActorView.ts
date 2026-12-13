@@ -3,10 +3,11 @@ import type { AnimationEventData } from '@pia/core';
 import type { Actor } from '../../Sim/actors/Actor';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
+import { Projectile } from '../../Sim/actors/Projectile';
 import { SIM_HZ, ticks } from '../../Sim/core/math';
 
 /** States whose clip loops; every other state's clip plays once and holds its last frame. */
-const LOOPING = new Set(['idle', 'run', 'walk', 'fall', 'wallSlide', 'ledgeHang']);
+const LOOPING = new Set(['idle', 'run', 'walk', 'fall', 'wallSlide', 'ledgeHang', 'fly']);
 /** Sim state → clip name, where the PascalCase rule doesn't fit. */
 const CLIP_OF_STATE: Record<string, string> = { dead: 'Death' };
 const NO_EVENTS: readonly AnimationEventData[] = [];
@@ -24,6 +25,14 @@ export class ActorView extends MonoBehaviour {
   artFacesRight = true;
   /** Tint while flashing after a hit (a white flash shader comes with the effects pass). */
   flashColor = new Color(1, 0.4, 0.4, 1);
+  /** Color multiplied into the sprite (elemental variants of an enemy, projectile colors). */
+  tint = new Color(1, 1, 1, 1);
+  /** Clip used when the state has none (projectiles: their flight loop). */
+  fallbackClip = 'Idle';
+  /** Rotate the sprite along the velocity instead of flipping it (arrows). */
+  alignToVelocity = false;
+  /** Degrees per second the sprite turns (spinning blades, vortices); negative = clockwise when facing right. */
+  spinSpeed = 0;
 
   actorId = 0;
   private _anim: Animator | null = null;
@@ -36,6 +45,8 @@ export class ActorView extends MonoBehaviour {
   private _lastClip = '';
   private _lastTime = -1;
   private _lastTick = -1;
+  private _angle = 0;
+  private readonly _euler = new Vector3();
 
   awake(): void {
     this._anim = this.getComponent(Animator);
@@ -57,22 +68,36 @@ export class ActorView extends MonoBehaviour {
     const t = frozen ? 1 : alpha;
     this._pos.set(a.prevX + (a.x - a.prevX) * t, a.prevY + (a.y - a.prevY) * t, 0);
     this.transform.position = this._pos;
+    this.orient(a, dt);
     const sprite = this._sprite;
     if (sprite) {
-      sprite.flipX = (a.facing < 0) === this.artFacesRight;
+      if (!this.alignToVelocity) sprite.flipX = (a.facing < 0) === this.artFacesRight;
       this._flash = Math.max(0, this._flash - dt);
       const f = this._flash > 0 ? 1 : 0;
       const c = this._color;
-      c.r = f ? this.flashColor.r : 1;
-      c.g = f ? this.flashColor.g : 1;
-      c.b = f ? this.flashColor.b : 1;
-      c.a = this.opacity(a);
+      const tint = this.tint;
+      c.r = f ? this.flashColor.r : tint.r;
+      c.g = f ? this.flashColor.g : tint.g;
+      c.b = f ? this.flashColor.b : tint.b;
+      c.a = this.opacity(a) * tint.a;
       sprite.color = c;
     }
     this.animate(a, frozen ? 0 : alpha);
   }
 
+  /** Rotation of projectiles: along the velocity, or spinning. */
+  private orient(a: Actor, dt: number): void {
+    if (this.alignToVelocity) {
+      if (a.vx !== 0 || a.vy !== 0) this._angle = (Math.atan2(a.vy, a.vx) * 180) / Math.PI;
+    } else if (this.spinSpeed !== 0) {
+      this._angle += this.spinSpeed * dt * (a.facing < 0 ? -1 : 1);
+    } else return;
+    this._euler.set(0, 0, this._angle);
+    this.transform.eulerAngles = this._euler;
+  }
+
   private opacity(a: Actor): number {
+    if (a instanceof Projectile) return Math.min(1, (a.def.lifetime - a.life) / 8);
     if (a.dead && a instanceof EnemyActor) {
       const left = a.def.corpseTicks - a.stateTick;
       return Math.min(1, Math.max(0, left / 20));
@@ -85,7 +110,7 @@ export class ActorView extends MonoBehaviour {
     const anim = this._anim;
     if (!anim) return;
     let clip = clipName(a);
-    if (!anim.hasClip(clip)) clip = 'Idle';
+    if (!anim.hasClip(clip)) clip = this.fallbackClip;
     const len = anim.getClipLength(clip);
     if (len <= 0) return;
     let nt: number;
