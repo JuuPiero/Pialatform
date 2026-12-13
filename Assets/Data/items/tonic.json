@@ -1,0 +1,15 @@
+{
+  "kind": "item",
+  "id": "item.tonic",
+  "name": "Revival Tonic",
+  "category": "consumable",
+  "rarity": 3,
+  "description": "Calls a fallen Echo back with half of its HP.",
+  "icon": "tonic",
+  "value": 60,
+  "consumable": {
+    "heal": 0.5,
+    "healFlat": 0,
+    "revive": true
+  }
+}

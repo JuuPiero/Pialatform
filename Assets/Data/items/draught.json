@@ -1,0 +1,15 @@
+{
+  "kind": "item",
+  "id": "item.draught",
+  "name": "Healing Draught",
+  "category": "consumable",
+  "rarity": 1,
+  "description": "A bitter green brew from the shrine's herbs. Restores 35% HP + 40.",
+  "icon": "draught",
+  "value": 15,
+  "consumable": {
+    "heal": 0.35,
+    "healFlat": 40,
+    "revive": false
+  }
+}

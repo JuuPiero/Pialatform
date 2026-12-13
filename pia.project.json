@@ -7,5 +7,15 @@
   ],
   "physics": {
     "backend2d": "builtin"
+  },
+  "build": {
+    "target": "playable",
+    "targets": {
+      "playable": {
+        "channels": [
+          "AppLovin"
+        ]
+      }
+    }
   }
 }

@@ -8,6 +8,7 @@
     "com.pia.desktop": "file:../PiaEngine/pia-packages/com.pia.desktop",
     "com.pia.inputsystem": "file:../PiaEngine/pia-packages/com.pia.inputsystem",
     "com.pia.mobile": "file:../PiaEngine/pia-packages/com.pia.mobile",
+    "com.pia.playable": "file:../PiaEngine/pia-packages/com.pia.playable",
     "com.pia.textmeshpro": "file:../PiaEngine/pia-packages/com.pia.textmeshpro",
     "com.pia.tilemap": "file:../PiaEngine/pia-packages/com.pia.tilemap",
     "com.pia.tween": "file:../PiaEngine/pia-packages/com.pia.tween",

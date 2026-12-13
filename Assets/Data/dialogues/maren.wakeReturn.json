@@ -1,0 +1,22 @@
+{
+  "kind": "dialogue",
+  "id": "maren.wakeReturn",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Back in one piece — the Echoes trust you already.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "Something glows in the canopy above the Hollow. A piece of the Heartlight, maybe. Will you fetch it?",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "text": "Climb out of the Hollow through its high gap, to Canopy Rest. Here — notes from the last traveller who tried.",
+      "next": ""
+    }
+  ]
+}

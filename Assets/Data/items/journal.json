@@ -1,0 +1,11 @@
+{
+  "kind": "item",
+  "id": "item.journal",
+  "name": "Hero's Journal",
+  "category": "material",
+  "rarity": 3,
+  "description": "A hero long gone wrote everything down. Gives 2500 EXP.",
+  "icon": "journal",
+  "value": 40,
+  "exp": 2500
+}

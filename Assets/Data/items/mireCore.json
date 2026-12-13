@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.mireCore",
+  "name": "Mire Core",
+  "category": "material",
+  "rarity": 2,
+  "description": "Cold and damp. Left by Mire Slimes.",
+  "icon": "mireCore",
+  "value": 12
+}

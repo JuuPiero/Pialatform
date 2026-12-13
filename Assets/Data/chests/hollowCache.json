@@ -1,0 +1,22 @@
+{
+  "kind": "chest",
+  "id": "chest.hollowCache",
+  "art": "chest",
+  "if": [],
+  "actions": [
+    {
+      "type": "gold",
+      "value": 120
+    },
+    {
+      "type": "give",
+      "id": "item.draught",
+      "value": 2
+    },
+    {
+      "type": "give",
+      "id": "item.notes",
+      "value": 1
+    }
+  ]
+}

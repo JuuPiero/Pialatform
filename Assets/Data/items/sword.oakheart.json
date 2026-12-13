@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.sword.oakheart",
+  "name": "Oakheart Blade",
+  "category": "weapon",
+  "rarity": 3,
+  "description": "Maren's old sword. Its oak grip is warm, as if it remembered the sun.",
+  "icon": "sword.oakheart",
+  "value": 0,
+  "weapon": {
+    "type": "sword",
+    "atk": 22,
+    "atkPerLevel": 2.4,
+    "substat": "defPct",
+    "substatValue": 0.12
+  }
+}

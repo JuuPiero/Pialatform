@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.wardenHint",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "The Warden changes its nature when wounded: fire first, then water.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "Strike it with your Echoes' elements — Umbra on its fire, wind to spread it. And dash through its swings at the last moment.",
+      "next": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "npc",
+  "id": "npc.pip",
+  "name": "Pip the Peddler",
+  "art": "pip",
+  "dialogues": [
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.gel"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.gel",
+          "value": 1
+        }
+      ],
+      "dialogue": "pip.gelReturn"
+    },
+    {
+      "if": [],
+      "dialogue": "pip.hello"
+    }
+  ]
+}

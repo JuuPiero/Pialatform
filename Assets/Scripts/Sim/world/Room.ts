@@ -26,6 +26,8 @@ export class Room {
   readonly shrine: Marker | null = null;
   readonly enemies: Marker[] = [];
   readonly exits: Marker[] = [];
+  /** NPCs and chests (key = npc / chest id). */
+  readonly objects: Marker[] = [];
   /** Touching it completes the region (empty box when there is none). */
   readonly goal = new Box();
 
@@ -46,7 +48,10 @@ export class Room {
         else if (ch === 'R') this.shrine = m;
         else if (ch === 'G') this.goal.set(cx, cy, 1, 2);
         else if (ch >= '1' && ch <= '9') this.addExitCell(ch, cx, cy, row, w, h);
-        else if (ch >= 'a' && ch <= 'z' && def.spawns[ch] !== undefined) {
+        else if (ch >= 'A' && ch <= 'Z' && def.objects?.[ch] !== undefined) {
+          m.key = def.objects[ch];
+          this.objects.push(m);
+        } else if (ch >= 'a' && ch <= 'z' && def.spawns[ch] !== undefined) {
           m.key = def.spawns[ch];
           this.enemies.push(m);
         }

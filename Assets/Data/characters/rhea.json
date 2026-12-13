@@ -218,5 +218,7 @@
   "ultimate": "rhea.tempest",
   "energyCost": 70,
   "intro": "rhea.intro",
-  "outro": "rhea.outro"
+  "outro": "rhea.outro",
+  "weaponType": "bow",
+  "startWeapon": "item.bow.hunter"
 }

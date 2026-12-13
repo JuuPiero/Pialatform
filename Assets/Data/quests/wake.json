@@ -1,0 +1,64 @@
+{
+  "kind": "quest",
+  "id": "quest.wake",
+  "name": "The Wayfarer Wakes",
+  "category": "main",
+  "description": "The Veil left you at the Forest Gate with three Echoes. Elder Maren keeps the shrine there.",
+  "steps": [
+    {
+      "text": "Speak with Elder Maren by the shrine",
+      "objective": {
+        "type": "talk",
+        "targets": [
+          "npc.maren"
+        ],
+        "count": 1
+      },
+      "onComplete": [
+        {
+          "type": "give",
+          "id": "item.draught",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "text": "Drive back the slimes swarming the forest",
+      "objective": {
+        "type": "kill",
+        "targets": [
+          "enemy.slime",
+          "enemy.emberSlime",
+          "enemy.mireSlime"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "text": "Return to Elder Maren",
+      "objective": {
+        "type": "talk",
+        "targets": [
+          "npc.maren"
+        ],
+        "count": 1
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "type": "exp",
+      "value": 800
+    },
+    {
+      "type": "gold",
+      "value": 200
+    },
+    {
+      "type": "give",
+      "id": "item.notes",
+      "value": 2
+    }
+  ],
+  "next": "quest.shard"
+}

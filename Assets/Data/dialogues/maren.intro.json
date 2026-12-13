@@ -1,0 +1,47 @@
+{
+  "kind": "dialogue",
+  "id": "maren.intro",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Ah... you're awake. The Veil spat you out at our gate, Wayfarer — and three Echoes with you.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "Aria, Rhea, Vex. Old heroes, bound to the shard of Heartlight you carry. They fight through you.",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "text": "Call them with 1, 2, 3 or Tab. E for their skill — Q once their power is full.",
+      "next": "d"
+    },
+    {
+      "id": "d",
+      "text": "Slimes have swarmed Mossy Hollow, east of the gate. Drive them out — and take these draughts.",
+      "next": "",
+      "choices": [
+        {
+          "text": "I'll handle it.",
+          "next": "go"
+        },
+        {
+          "text": "Who are you?",
+          "next": "who"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "text": "Maren. I've kept this shrine since before the Heartlight broke. Rest by it when you're hurt — it remembers you.",
+      "next": "d"
+    },
+    {
+      "id": "go",
+      "text": "Go with the light.",
+      "next": ""
+    }
+  ]
+}

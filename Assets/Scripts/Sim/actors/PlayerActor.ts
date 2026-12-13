@@ -61,7 +61,8 @@ export class PlayerActor extends Actor {
     /** Player slot (0 = first player of the session). */
     readonly slot: number,
   ) {
-    super(id, 'players', def.stats);
+    // own copy: levels and weapons change it (Party.refreshStats)
+    super(id, 'players', { ...def.stats });
     this.w = def.body.w;
     this.h = def.body.h;
     const m = def.movement;

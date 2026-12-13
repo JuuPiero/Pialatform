@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.sword.training",
+  "name": "Training Sword",
+  "category": "weapon",
+  "rarity": 1,
+  "description": "A dull practice blade from the Gate armoury. Better than bare hands.",
+  "icon": "sword.training",
+  "value": 0,
+  "weapon": {
+    "type": "sword",
+    "atk": 10,
+    "atkPerLevel": 1.5,
+    "substat": "",
+    "substatValue": 0
+  }
+}

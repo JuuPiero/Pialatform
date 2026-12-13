@@ -1,0 +1,22 @@
+{
+  "kind": "chest",
+  "id": "chest.ridgeCache",
+  "art": "chest",
+  "if": [],
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.notes",
+      "value": 2
+    },
+    {
+      "type": "give",
+      "id": "item.tonic",
+      "value": 1
+    },
+    {
+      "type": "gold",
+      "value": 200
+    }
+  ]
+}

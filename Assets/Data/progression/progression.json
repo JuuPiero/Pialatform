@@ -1,0 +1,57 @@
+{
+  "kind": "progression",
+  "id": "progression",
+  "maxLevel": 40,
+  "expBase": 400,
+  "expGrowth": 1.12,
+  "statPerLevel": 0.07,
+  "statPerAscension": 0.12,
+  "ascensions": [
+    {
+      "level": 10,
+      "gold": 2000,
+      "items": [
+        {
+          "item": "item.slimeGel",
+          "count": 6
+        },
+        {
+          "item": "item.boneShard",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "gold": 6000,
+      "items": [
+        {
+          "item": "item.wardenHeart",
+          "count": 1
+        },
+        {
+          "item": "item.emberCore",
+          "count": 3
+        },
+        {
+          "item": "item.mireCore",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "gold": 15000,
+      "items": [
+        {
+          "item": "item.wardenHeart",
+          "count": 3
+        },
+        {
+          "item": "item.boneShard",
+          "count": 12
+        }
+      ]
+    }
+  ]
+}

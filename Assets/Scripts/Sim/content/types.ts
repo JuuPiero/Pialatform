@@ -213,6 +213,9 @@ export interface CharacterDef {
   intro: string;
   /** Projectile left behind when the character leaves with a full Resonance bar ('' = none). */
   outro: string;
+  /** Weapons it can hold (WeaponDef.type) and the one it starts with (item id). */
+  weaponType: string;
+  startWeapon: string;
 }
 
 export interface AiDef {
@@ -252,6 +255,9 @@ export interface EnemyDef {
   aura?: string;
   /** A boss: its health bar shows on the HUD, it can't be pulled / rooted, it isn't knocked back by flinches. */
   boss?: boolean;
+  /** Experience each party member gets when it dies, and its loot table ('' = none). */
+  exp?: number;
+  loot?: string;
   /** Boss phases (ai type 'boss'), in order: the next one starts once the health ratio drops to its `hpBelow`. */
   phases?: PhaseDef[];
 }
@@ -283,6 +289,9 @@ export interface BossAttackDef {
 export interface ExitDef {
   room: string;
   exit: string;
+  /** The exit stays closed until these hold; `blocked` is the message shown meanwhile. */
+  requires?: ConditionDef[];
+  blocked?: string;
 }
 
 /**
@@ -304,6 +313,8 @@ export interface RoomDef {
   rows: string[];
   spawns: Record<string, string>;
   exits: Record<string, ExitDef>;
+  /** NPCs and chests by uppercase letter (not P / R / G) → npc or chest id. */
+  objects?: Record<string, string>;
   /** Hand-placed decoration; presentation only (the Sim ignores it, Game/ maps `key` to art). */
   props?: PropDef[];
 }
@@ -327,6 +338,13 @@ export interface RulesDef {
   /** Room and party (character ids, first = on the field) of a new game. */
   startRoom: string;
   startParty: string[];
+  /** Inventory and gold of a new game. */
+  startItems: ItemCountDef[];
+  startGold: number;
+  /** Quest started with a new game ('' = none). */
+  startQuest: string;
+  /** Distance (tiles) at which the player can talk to an NPC / open a chest. */
+  interactRange: number;
   /** Ticks between two switches. */
   switchCooldown: number;
   /** Ticks after the field character dies before the next one comes in. */
@@ -351,4 +369,223 @@ export interface RulesDef {
   hazardDamage: number;
   /** Ticks of attack input buffering (pressed slightly early still chains). */
   attackBuffer: number;
+}
+
+// ====================================================================== RPG (phase 3)
+
+/**
+ * A test on the player's profile (dialogue branches, NPC dialogue choice, locked exits, chest visibility).
+ *   questActive id      quest started and not finished      questDone id         quest finished
+ *   questStep id value  quest active at step >= value       item id value        owns >= value (default 1)
+ *   var id value        variable >= value                   flag id              flag set
+ *   gold value          gold >= value                       level value          highest member level >= value
+ * `not` inverts the result.
+ */
+export interface ConditionDef {
+  type: string;
+  id?: string;
+  value?: number;
+  not?: boolean;
+}
+
+/**
+ * Something that changes the profile (dialogue nodes, quest steps / rewards, chests).
+ *   give id value / take id value     items (value = count, default 1)       gold value      exp value (each member)
+ *   setVar id value / addVar id value  setFlag id                             startQuest id   shop id (opens it)
+ *   heal                               the whole party back to full health
+ */
+export interface ActionDef {
+  type: string;
+  id?: string;
+  value?: number;
+}
+
+/** Restores health when used from the inventory (`heal` = fraction of max HP, plus `healFlat`). */
+export interface ConsumableDef {
+  heal: number;
+  healFlat: number;
+  /** Also works on a fallen member (brings it back with the heal). */
+  revive: boolean;
+}
+
+export interface WeaponDef {
+  /** Who can hold it: matches CharacterDef.weaponType. */
+  type: string;
+  /** ATK added at level 1, and per level after that. */
+  atk: number;
+  atkPerLevel: number;
+  /** Second stat ('' = none): critRate / critDmg (added), atkPct / hpPct / defPct (fractions of the base). */
+  substat: string;
+  substatValue: number;
+}
+
+/**
+ * Anything that goes into the inventory. Weapons are separate instances (Profile.weapons, own level), everything
+ * else stacks by id.
+ */
+export interface ItemDef {
+  kind: 'item';
+  id: string;
+  name: string;
+  /** weapon / material / consumable / quest */
+  category: string;
+  /** 1..5 (stars). */
+  rarity: number;
+  description: string;
+  /** Presentation key of the icon (Game/ maps it to a sprite). */
+  icon: string;
+  /** Gold received when sold (0 = can't be sold). */
+  value: number;
+  /** Experience given to a character when used as a book (materials). */
+  exp?: number;
+  consumable?: ConsumableDef;
+  weapon?: WeaponDef;
+}
+
+export interface LootRollDef {
+  item: string;
+  /** 0..1 */
+  chance: number;
+  min: number;
+  max: number;
+}
+
+/** What an enemy leaves when it dies (credited straight to every party in the world). */
+export interface LootDef {
+  kind: 'loot';
+  id: string;
+  gold: number[];
+  rolls: LootRollDef[];
+}
+
+export interface AscensionDef {
+  /** Level cap this ascension lifts (the character must have reached it). */
+  level: number;
+  gold: number;
+  items: ItemCountDef[];
+}
+
+export interface ItemCountDef {
+  item: string;
+  count: number;
+}
+
+/** Character levels, experience curve, stat growth and ascensions (one file). */
+export interface ProgressionDef {
+  kind: 'progression';
+  id: string;
+  maxLevel: number;
+  /** Experience from level L to L + 1 = round(expBase × expGrowth^(L - 1)). */
+  expBase: number;
+  expGrowth: number;
+  /** HP / ATK / DEF multiplier gained per level and per ascension (of the level-1 stats). */
+  statPerLevel: number;
+  statPerAscension: number;
+  ascensions: AscensionDef[];
+}
+
+/** A dialogue an NPC opens when its conditions hold (the first matching entry wins). */
+export interface NpcDialogueDef {
+  if: ConditionDef[];
+  dialogue: string;
+}
+
+/** Someone the player can talk to (room `objects` letter). */
+export interface NpcDef {
+  kind: 'npc';
+  id: string;
+  name: string;
+  /** Presentation key of its art. */
+  art: string;
+  dialogues: NpcDialogueDef[];
+}
+
+/** A chest (room `objects` letter): opened once per profile, runs its actions. */
+export interface ChestDef {
+  kind: 'chest';
+  id: string;
+  art: string;
+  /** Shown only while these hold (e.g. a quest step); always when empty. */
+  if: ConditionDef[];
+  actions: ActionDef[];
+}
+
+export interface DialogueChoiceDef {
+  text: string;
+  /** Node id to go to ('' = end the dialogue). */
+  next: string;
+  /** Offered only while these hold. */
+  if?: ConditionDef[];
+}
+
+export interface DialogueBranchDef {
+  if: ConditionDef[];
+  next: string;
+}
+
+/**
+ * One node of a dialogue. With text: a line said by `speaker` (the dialogue's default when ''), then its choices
+ * (if any are offered) or `next`. Without text: a silent jump (first matching branch, else `next`). `actions` run
+ * when the node is entered.
+ */
+export interface DialogueNodeDef {
+  id: string;
+  speaker?: string;
+  text: string;
+  next: string;
+  choices?: DialogueChoiceDef[];
+  branches?: DialogueBranchDef[];
+  actions?: ActionDef[];
+}
+
+export interface DialogueDef {
+  kind: 'dialogue';
+  id: string;
+  speaker: string;
+  /** First node: nodes[0]. */
+  nodes: DialogueNodeDef[];
+}
+
+/**
+ * What finishes a quest step.
+ *   talk     a dialogue with one of `targets` (NPC ids) ended        kill     `count` enemies of `targets` (enemy ids)
+ *   collect  owns `count` of item targets[0]                         enter    entered one of `targets` (room ids)
+ *   interact opened / used one of `targets` (chest ids)
+ */
+export interface ObjectiveDef {
+  type: string;
+  targets: string[];
+  count: number;
+}
+
+export interface QuestStepDef {
+  /** What the tracker shows. */
+  text: string;
+  objective: ObjectiveDef;
+  onComplete?: ActionDef[];
+}
+
+export interface QuestDef {
+  kind: 'quest';
+  id: string;
+  name: string;
+  /** main / side */
+  category: string;
+  description: string;
+  steps: QuestStepDef[];
+  rewards: ActionDef[];
+  /** Quest started when this one is finished ('' = none). */
+  next: string;
+}
+
+export interface ShopItemDef {
+  item: string;
+  price: number;
+}
+
+export interface ShopDef {
+  kind: 'shop';
+  id: string;
+  name: string;
+  stock: ShopItemDef[];
 }

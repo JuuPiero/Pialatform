@@ -1,0 +1,95 @@
+{
+  "kind": "npc",
+  "id": "npc.maren",
+  "name": "Elder Maren",
+  "art": "maren",
+  "dialogues": [
+    {
+      "if": [
+        {
+          "type": "questDone",
+          "id": "quest.warden"
+        }
+      ],
+      "dialogue": "maren.after"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.warden"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.warden",
+          "value": 1
+        }
+      ],
+      "dialogue": "maren.wardenDone"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.warden"
+        }
+      ],
+      "dialogue": "maren.wardenHint"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.shard"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.shard",
+          "value": 1
+        }
+      ],
+      "dialogue": "maren.shardReturn"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.shard"
+        }
+      ],
+      "dialogue": "maren.shardHint"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.wake"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.wake",
+          "value": 2
+        }
+      ],
+      "dialogue": "maren.wakeReturn"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.wake"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.wake",
+          "value": 1
+        }
+      ],
+      "dialogue": "maren.wakeHint"
+    },
+    {
+      "if": [],
+      "dialogue": "maren.intro"
+    }
+  ]
+}

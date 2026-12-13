@@ -1,0 +1,22 @@
+{
+  "kind": "loot",
+  "id": "loot.emberSlime",
+  "gold": [
+    5,
+    10
+  ],
+  "rolls": [
+    {
+      "item": "item.slimeGel",
+      "chance": 0.5,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "item.emberCore",
+      "chance": 0.35,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

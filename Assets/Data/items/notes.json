@@ -1,0 +1,11 @@
+{
+  "kind": "item",
+  "id": "item.notes",
+  "name": "Wayfarer's Notes",
+  "category": "material",
+  "rarity": 2,
+  "description": "Scribbled advice from an earlier traveller. Gives 600 EXP.",
+  "icon": "notes",
+  "value": 10,
+  "exp": 600
+}

@@ -1,5 +1,9 @@
+import type { ContentDB } from '../content/ContentDB';
 import { SWITCH_DEATH, SWITCH_RESONANCE, SimEvent } from '../core/events';
 import { BTN_SWAP1, InputState } from '../core/input';
+import type { PartyRpg } from '../rpg/PartyRpg';
+import type { Profile } from '../rpg/Profile';
+import { computeStats } from '../rpg/stats';
 import type { World } from '../world/World';
 import type { PlayerActor } from './PlayerActor';
 
@@ -18,6 +22,8 @@ export class Party {
   switchCooldown = 0;
   resonance = 0;
   readonly input = new InputState();
+  /** Profile, quests, dialogue, inventory (set by World.spawnParty). */
+  rpg: PartyRpg | null = null;
   private _deadTicks = 0;
 
   constructor(
@@ -42,8 +48,11 @@ export class Party {
   /** Before the actors tick: hands the input to the field character, runs switches and off-field cooldowns. */
   preTick(w: World): void {
     this.resonanceMax = w.rules.resonanceMax;
-    this.input.feed(this.buttons);
-    this.field.buttons = this.buttons;
+    // in a dialogue / shop: no control, no damage (the world keeps running in co-op)
+    const busy = this.rpg?.busy === true;
+    this.input.feed(busy ? 0 : this.buttons);
+    if (busy) this.field.iframes = Math.max(this.field.iframes, 2);
+    this.field.buttons = busy ? 0 : this.buttons;
     if (this.switchCooldown > 0) this.switchCooldown--;
     for (let i = 0; i < this.members.length; i++) if (i !== this.active) this.members[i].tickOffField();
     const f = this.field;
@@ -73,6 +82,35 @@ export class Party {
     const share = energy * w.rules.benchEnergyShare;
     for (const m of this.members) if (m !== by) m.gainEnergy(w, share);
     if (this.resonance < this.resonanceMax) this.resonance = Math.min(this.resonanceMax, this.resonance + w.rules.resonancePerHit);
+  }
+
+  memberById(id: string): PlayerActor | null {
+    for (const m of this.members) if (m.def.id === id) return m;
+    return null;
+  }
+
+  /** Heals a member (a fallen off-field member comes back with that much health). */
+  heal(w: World, m: PlayerActor, amount: number): void {
+    if (m.dead) {
+      if (m === this.field) return;
+      m.dead = false;
+      m.setState('idle');
+      m.hp = 0;
+    }
+    const before = m.hp;
+    m.hp = Math.min(m.maxHp, m.hp + amount);
+    w.events.emit(new SimEvent('heal', m.id, 0, m.x, m.y, m.hp - before, 0, m.def.id));
+  }
+
+  /** Recomputes every member's stats from the profile (level / weapon changed); health keeps its ratio. */
+  refreshStats(content: ContentDB, profile: Profile): void {
+    for (const a of this.members) {
+      const m = profile.member(a.def.id);
+      if (!m) continue;
+      const ratio = a.maxHp > 0 ? a.hp / a.maxHp : 1;
+      computeStats(content, m, profile.weapon(m.weapon), a.stats);
+      if (!a.dead) a.hp = Math.max(1, Math.round(a.stats.hp * ratio));
+    }
   }
 
   /** Full health for everyone (rest shrines). */

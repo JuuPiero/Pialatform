@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.emberCore",
+  "name": "Ember Core",
+  "category": "material",
+  "rarity": 2,
+  "description": "Still warm. Left by Ember Slimes.",
+  "icon": "emberCore",
+  "value": 12
+}

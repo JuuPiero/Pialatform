@@ -1,0 +1,18 @@
+{
+  "kind": "chest",
+  "id": "chest.canopyShard",
+  "art": "shard",
+  "if": [
+    {
+      "type": "questActive",
+      "id": "quest.shard"
+    }
+  ],
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.heartShard",
+      "value": 1
+    }
+  ]
+}

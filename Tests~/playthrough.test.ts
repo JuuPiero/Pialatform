@@ -6,6 +6,7 @@ import { EnemyActor } from '../Assets/Scripts/Sim/actors/EnemyActor';
 import type { PlayerActor } from '../Assets/Scripts/Sim/actors/PlayerActor';
 import type { SimEvent } from '../Assets/Scripts/Sim/core/events';
 import { BTN_ATTACK, BTN_DASH, BTN_JUMP, BTN_LEFT, BTN_RIGHT } from '../Assets/Scripts/Sim/core/input';
+import { Profile } from '../Assets/Scripts/Sim/rpg/Profile';
 import { LocalSession } from '../Assets/Scripts/Sim/session/LocalSession';
 import { CELL_HAZARD, CELL_PLATFORM, CELL_SOLID } from '../Assets/Scripts/Sim/world/TileGrid';
 import { assert, done, loadContent, test } from './harness';
@@ -91,7 +92,10 @@ class Bot {
 
 test('the bot plays Oakwood from the start to the boss arena', () => {
   const content = loadContent();
-  const s = new LocalSession(content, 7);
+  // Thornridge's exit to the arena opens with the main quest (quest.test.ts plays that part)
+  const profile = Profile.newGame(content);
+  profile.setFlag('wardenPath');
+  const s = new LocalSession(content, 7, [profile]);
   const bot = new Bot(s);
   const visited: string[] = [s.world.room.id];
   let completed = false;

@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.boneShard",
+  "name": "Bone Shard",
+  "category": "material",
+  "rarity": 1,
+  "description": "A splinter of a Hollow skeleton. Used in ascensions.",
+  "icon": "boneShard",
+  "value": 5
+}

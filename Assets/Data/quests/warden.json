@@ -1,0 +1,54 @@
+{
+  "kind": "quest",
+  "id": "quest.warden",
+  "name": "The Hollow Warden",
+  "category": "main",
+  "description": "With the shard, Maren parted Thornridge's brambles. Beyond them waits the thing that keeps the Veil rising.",
+  "steps": [
+    {
+      "text": "Defeat the Hollow Warden beyond Thornridge",
+      "objective": {
+        "type": "kill",
+        "targets": [
+          "enemy.warden"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "text": "Tell Maren the path is clear",
+      "objective": {
+        "type": "talk",
+        "targets": [
+          "npc.maren"
+        ],
+        "count": 1
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give",
+      "id": "item.dagger.duskfang",
+      "value": 1
+    },
+    {
+      "type": "give",
+      "id": "item.journal",
+      "value": 2
+    },
+    {
+      "type": "gold",
+      "value": 1000
+    },
+    {
+      "type": "exp",
+      "value": 3000
+    },
+    {
+      "type": "setFlag",
+      "id": "prologueDone"
+    }
+  ],
+  "next": ""
+}

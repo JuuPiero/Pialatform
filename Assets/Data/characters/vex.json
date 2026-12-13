@@ -250,5 +250,7 @@
   "ultimate": "vex.knifeFan",
   "energyCost": 50,
   "intro": "vex.intro",
-  "outro": "vex.outro"
+  "outro": "vex.outro",
+  "weaponType": "dagger",
+  "startWeapon": "item.dagger.twin"
 }

@@ -22,7 +22,37 @@ const MOVE_SHAPE = {
 const STATS_SHAPE = { level: 0, hp: 0, atk: 0, def: 0, critRate: 0, critDmg: 0, poise: 0 };
 const BODY_SHAPE = { w: 0, h: 0 };
 
+const ITEM_COUNT_SHAPE = { item: '', count: 0 };
+const CONDITION_SHAPE = { type: '' };
+const ACTION_SHAPE = { type: '' };
+
 export const SHAPES: Record<string, unknown> = {
+  item: { kind: '', id: '', name: '', category: '', rarity: 0, description: '', icon: '', value: 0 },
+  loot: { kind: '', id: '', gold: [0], rolls: [{ item: '', chance: 0, min: 0, max: 0 }] },
+  progression: {
+    kind: '',
+    id: '',
+    maxLevel: 0,
+    expBase: 0,
+    expGrowth: 0,
+    statPerLevel: 0,
+    statPerAscension: 0,
+    ascensions: [{ level: 0, gold: 0, items: [ITEM_COUNT_SHAPE] }],
+  },
+  npc: { kind: '', id: '', name: '', art: '', dialogues: [{ if: [CONDITION_SHAPE], dialogue: '' }] },
+  chest: { kind: '', id: '', art: '', if: [CONDITION_SHAPE], actions: [ACTION_SHAPE] },
+  dialogue: { kind: '', id: '', speaker: '', nodes: [{ id: '', text: '', next: '' }] },
+  quest: {
+    kind: '',
+    id: '',
+    name: '',
+    category: '',
+    description: '',
+    steps: [{ text: '', objective: { type: '', targets: [''], count: 0 } }],
+    rewards: [ACTION_SHAPE],
+    next: '',
+  },
+  shop: { kind: '', id: '', name: '', stock: [{ item: '', price: 0 }] },
   character: {
     kind: '',
     id: '',
@@ -62,6 +92,8 @@ export const SHAPES: Record<string, unknown> = {
     energyCost: 0,
     intro: '',
     outro: '',
+    weaponType: '',
+    startWeapon: '',
   },
   enemy: {
     kind: '',
@@ -95,6 +127,10 @@ export const SHAPES: Record<string, unknown> = {
     id: '',
     startRoom: '',
     startParty: [''],
+    startItems: [ITEM_COUNT_SHAPE],
+    startGold: 0,
+    startQuest: '',
+    interactRange: 0,
     killPlaneY: 0,
     hazardDamage: 0,
     attackBuffer: 0,

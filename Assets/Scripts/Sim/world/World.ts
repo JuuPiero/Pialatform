@@ -8,9 +8,14 @@ import type { ContentDB } from '../content/ContentDB';
 import type { RulesDef } from '../content/types';
 import { EventQueue, HIT_KILL, SimEvent } from '../core/events';
 import { Box } from '../core/math';
+import { BTN_INTERACT } from '../core/input';
 import { Rng } from '../core/rng';
+import type { Command } from '../rpg/Command';
+import { PartyRpg } from '../rpg/PartyRpg';
+import type { Profile } from '../rpg/Profile';
 import { Room, type Marker } from './Room';
 import { CELL_HAZARD } from './TileGrid';
+import { WorldObject } from './WorldObject';
 
 const _box = new Box();
 /** Arrival position inside a room: this far in from the exit cell (tiles). */
@@ -33,6 +38,8 @@ export class RespawnPoint {
 export class World {
   readonly events = new EventQueue();
   readonly actors: Actor[] = [];
+  /** NPCs and chests of the current room. */
+  readonly objects: WorldObject[] = [];
   /** One party per player slot; its field character is in `actors`, the others wait off-field. */
   readonly parties: Party[] = [];
   readonly rng: Rng;
@@ -45,6 +52,7 @@ export class World {
   readonly respawn: RespawnPoint;
   private _nextId = 1;
   private _pendingExit: Marker | null = null;
+  private _blockedTick = -1000;
   /** Last safe ground position per player id (after falling out). */
   private readonly _safe = new Map<number, number[]>();
 
@@ -63,10 +71,23 @@ export class World {
 
   // ------------------------------------------------------------------ actors
 
-  /** A player's party at the respawn point, the first character on the field. */
-  spawnParty(characterIds: string[], slot: number): Party {
-    const members = characterIds.map((id) => new PlayerActor(this._nextId++, this.content.character(id), slot));
+  /**
+   * A player's party (its profile's active party, stats from levels / weapons) at the respawn point, the first
+   * character on the field. The first party's saved rest point becomes the world's respawn point.
+   */
+  spawnParty(profile: Profile, slot: number): Party {
+    const members = profile.party.map((id) => new PlayerActor(this._nextId++, this.content.character(id), slot));
     const party = new Party(slot, members);
+    party.rpg = new PartyRpg(party, profile);
+    party.refreshStats(this.content, profile);
+    for (const m of members) m.hp = m.maxHp;
+    if (this.parties.length === 0 && profile.room === this.room.id && (profile.x !== 0 || profile.y !== 0)) {
+      this.respawn.room = profile.room;
+      this.respawn.x = profile.x;
+      this.respawn.y = profile.y;
+    }
+    // a new game: its first quest
+    if (profile.quests.length === 0 && this.rules.startQuest) party.rpg.startQuest(this, this.rules.startQuest);
     const p = party.field;
     p.x = this.respawn.x;
     p.y = this.respawn.y;
@@ -98,6 +119,44 @@ export class World {
     const e = new EnemyActor(this._nextId++, this.content.enemy(enemyId), x, y);
     this.add(e);
     return e;
+  }
+
+  /** A command of player `slot` (dialogue, inventory, shop): applied right away. */
+  applyCommand(slot: number, c: Command): void {
+    const rpg = this.parties[slot]?.rpg;
+    if (rpg) rpg.apply(this, c);
+  }
+
+  /** The closest NPC / chest that the party's field character can use, or null. */
+  objectNear(party: Party): WorldObject | null {
+    const rpg = party.rpg;
+    const p = party.field;
+    if (!rpg || p.dead) return null;
+    let best: WorldObject | null = null;
+    let bestD = this.rules.interactRange;
+    for (const o of this.objects) {
+      const d = Math.abs(o.x - p.x);
+      if (d <= bestD && Math.abs(o.y - p.y) < 1.5 && rpg.objectVisible(o, this.content)) {
+        bestD = d;
+        best = o;
+      }
+    }
+    return best;
+  }
+
+  /** An enemy died: every party gets its experience, loot and quest credit. */
+  enemyKilled(e: EnemyActor): void {
+    const def = e.def;
+    const loot = def.loot ? this.content.loot(def.loot) : null;
+    for (const party of this.parties) {
+      const rpg = party.rpg;
+      if (!rpg) continue;
+      rpg.progress(this, 'kill', def.id);
+      if (def.exp) rpg.grantExp(this, def.exp);
+      if (!loot) continue;
+      if (loot.gold[1] > 0) rpg.addGold(this, this.rng.int(loot.gold[0], loot.gold[1]));
+      for (const r of loot.rolls) if (this.rng.chance(r.chance)) rpg.give(this, r.item, this.rng.int(r.min, r.max));
+    }
   }
 
   actor(id: number): Actor | null {
@@ -163,10 +222,16 @@ export class World {
       for (const a of this.actors) if (a instanceof PlayerActor) placeAtExit(a, exit);
     }
     this.spawnRoomEnemies();
+    for (const party of this.parties) party.rpg?.progress(this, 'enter', roomId);
   }
 
   private spawnRoomEnemies(): void {
     for (const m of this.room.enemies) this.spawnEnemy(m.key, m.x, m.y);
+    this.objects.length = 0;
+    for (const m of this.room.objects) {
+      const kind = this.content.npcs.has(m.key) ? 'npc' : 'chest';
+      this.objects.push(new WorldObject(this._nextId++, kind, m.key, m.x, m.y));
+    }
   }
 
   // ------------------------------------------------------------------ tick
@@ -174,7 +239,15 @@ export class World {
   step(): void {
     this.tick++;
     const actors = this.actors;
-    for (let i = 0; i < this.parties.length; i++) this.parties[i].preTick(this);
+    for (let i = 0; i < this.parties.length; i++) {
+      const party = this.parties[i];
+      party.preTick(this);
+      if (party.rpg) party.rpg.profile.playTicks++;
+      if (party.input.pressed(BTN_INTERACT) && party.rpg && !party.rpg.busy) {
+        const o = this.objectNear(party);
+        if (o) party.rpg.interact(this, o);
+      }
+    }
     for (let i = 0; i < actors.length; i++) {
       const a = actors[i];
       a.prevX = a.x;
@@ -257,13 +330,37 @@ export class World {
         this.respawn.room = room.id;
         this.respawn.x = shrine.x;
         this.respawn.y = shrine.y;
+        const prof = a.party?.rpg?.profile;
+        if (prof) {
+          prof.room = room.id;
+          prof.x = shrine.x;
+          prof.y = shrine.y;
+        }
         a.hp = a.maxHp;
         a.party?.healAll();
         this.events.emit(new SimEvent('rest', a.id, 0, shrine.x, shrine.y));
       }
       if (room.goal.w > 0 && room.goal.overlaps(_box)) this.complete(a.id);
-      if (!this._pendingExit) this._pendingExit = room.exitAt(_box.x, _box.y, _box.x + _box.w, _box.y + _box.h);
+      if (!this._pendingExit) {
+        const exit = room.exitAt(_box.x, _box.y, _box.x + _box.w, _box.y + _box.h);
+        if (exit && !this.exitOpen(a, exit)) this.blockExit(a, exit);
+        else this._pendingExit = exit;
+      }
     }
+  }
+
+  private exitOpen(p: PlayerActor, exit: Marker): boolean {
+    const req = this.room.def.exits[exit.key].requires;
+    return !req || !p.party?.rpg || p.party.rpg.test(req, this.content);
+  }
+
+  /** A closed exit: the player is put back inside (like a wall) and told why, at most once a second. */
+  private blockExit(p: PlayerActor, exit: Marker): void {
+    placeAtExit(p, exit);
+    p.vx = 0;
+    if (this.tick - this._blockedTick < 60) return;
+    this._blockedTick = this.tick;
+    this.events.emit(new SimEvent('blocked', p.id, 0, p.x, p.y, 0, 0, this.room.def.exits[exit.key].blocked ?? ''));
   }
 
   private isRespawnAt(m: Marker): boolean {

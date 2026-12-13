@@ -1,0 +1,56 @@
+{
+  "kind": "quest",
+  "id": "quest.shard",
+  "name": "A Shard in the Canopy",
+  "category": "main",
+  "description": "Something glows in Canopy Rest, above the Hollow — like a piece of the Heartlight.",
+  "steps": [
+    {
+      "text": "Find the glowing cache in Canopy Rest",
+      "objective": {
+        "type": "interact",
+        "targets": [
+          "chest.canopyShard"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "text": "Bring the Heartlight Shard to Maren",
+      "objective": {
+        "type": "talk",
+        "targets": [
+          "npc.maren"
+        ],
+        "count": 1
+      },
+      "onComplete": [
+        {
+          "type": "take",
+          "id": "item.heartShard",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give",
+      "id": "item.sword.oakheart",
+      "value": 1
+    },
+    {
+      "type": "exp",
+      "value": 1200
+    },
+    {
+      "type": "gold",
+      "value": 300
+    },
+    {
+      "type": "setFlag",
+      "id": "wardenPath"
+    }
+  ],
+  "next": "quest.warden"
+}

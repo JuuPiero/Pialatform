@@ -1,0 +1,12 @@
+{
+  "kind": "dialogue",
+  "id": "maren.after",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Oakwood is quiet for the first time in years. Thank you, Wayfarer.",
+      "next": ""
+    }
+  ]
+}

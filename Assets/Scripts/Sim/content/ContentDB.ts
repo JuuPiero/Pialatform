@@ -1,4 +1,23 @@
-import type { CharacterDef, EnemyDef, MoveDef, ProjectileDef, ReactionDef, ReactionsDef, RoomDef, RulesDef } from './types';
+import type {
+  ActionDef,
+  CharacterDef,
+  ChestDef,
+  ConditionDef,
+  DialogueDef,
+  EnemyDef,
+  ItemDef,
+  LootDef,
+  MoveDef,
+  NpcDef,
+  ProgressionDef,
+  ProjectileDef,
+  QuestDef,
+  ReactionDef,
+  ReactionsDef,
+  RoomDef,
+  RulesDef,
+  ShopDef,
+} from './types';
 import { SHAPES, checkShape } from './validate';
 
 /** Thrown when content fails validation: lists every problem found. */
@@ -17,7 +36,15 @@ export class ContentDB {
   readonly enemies = new Map<string, EnemyDef>();
   readonly rooms = new Map<string, RoomDef>();
   readonly projectiles = new Map<string, ProjectileDef>();
+  readonly items = new Map<string, ItemDef>();
+  readonly loots = new Map<string, LootDef>();
+  readonly npcs = new Map<string, NpcDef>();
+  readonly chests = new Map<string, ChestDef>();
+  readonly dialogues = new Map<string, DialogueDef>();
+  readonly quests = new Map<string, QuestDef>();
+  readonly shops = new Map<string, ShopDef>();
   private _rules: RulesDef | null = null;
+  private _progression: ProgressionDef | null = null;
   private _reactions: ReactionsDef | null = null;
   private _problems: string[] = [];
 
@@ -33,16 +60,7 @@ export class ContentDB {
     checkShape(json, shape, source, this._problems);
     if (this._problems.length > before) return;
     const def = json as { id: string };
-    const table: Map<string, unknown> | null =
-      kind === 'character'
-        ? this.characters
-        : kind === 'enemy'
-          ? this.enemies
-          : kind === 'room'
-            ? this.rooms
-            : kind === 'projectile'
-              ? this.projectiles
-              : null;
+    const table = this.tableOf(kind as string);
     if (table) {
       if (table.has(def.id)) this._problems.push(`${source}: duplicate ${kind} id '${def.id}'`);
       table.set(def.id, json);
@@ -50,7 +68,37 @@ export class ContentDB {
       this._rules = json as RulesDef;
     } else if (kind === 'reactions') {
       this._reactions = json as ReactionsDef;
+    } else if (kind === 'progression') {
+      this._progression = json as ProgressionDef;
     }
+  }
+
+  private tableOf(kind: string): Map<string, unknown> | null {
+    switch (kind) {
+      case 'character':
+        return this.characters;
+      case 'enemy':
+        return this.enemies;
+      case 'room':
+        return this.rooms;
+      case 'projectile':
+        return this.projectiles;
+      case 'item':
+        return this.items;
+      case 'loot':
+        return this.loots;
+      case 'npc':
+        return this.npcs;
+      case 'chest':
+        return this.chests;
+      case 'dialogue':
+        return this.dialogues;
+      case 'quest':
+        return this.quests;
+      case 'shop':
+        return this.shops;
+    }
+    return null;
   }
 
   /** Cross-checks references between files; throws a ContentError listing every problem. */
@@ -58,6 +106,7 @@ export class ContentDB {
     const p = this._problems;
     if (!this._rules) p.push('rules: no file of kind "rules"');
     if (!this._reactions) p.push('reactions: no file of kind "reactions"');
+    if (!this._progression) p.push('progression: no file of kind "progression"');
     for (const c of this.characters.values()) {
       const owner = `character ${c.id}`;
       checkMoveRefs(c.moves, owner, p, this);
@@ -67,7 +116,11 @@ export class ContentDB {
       }
       if (c.outro && !this.projectiles.has(c.outro)) p.push(`${owner}: outro '${c.outro}' is not a projectile`);
       if (c.ultimate && c.energyCost <= 0) p.push(`${owner}: energyCost must be > 0`);
+      const w = this.items.get(c.startWeapon)?.weapon;
+      if (!w) p.push(`${owner}: startWeapon '${c.startWeapon}' is not a weapon item`);
+      else if (w.type !== c.weaponType) p.push(`${owner}: startWeapon is a ${w.type}, the character holds ${c.weaponType}`);
     }
+    checkRpg(this, p);
     for (const pr of this.projectiles.values()) {
       if (pr.lifetime <= 0) p.push(`projectile ${pr.id}: lifetime must be > 0`);
       checkElement(pr.hit.element, `projectile ${pr.id}`, p, this);
@@ -83,6 +136,7 @@ export class ContentDB {
       checkMoveRefs(e.moves, `enemy ${e.id}`, p, this);
       if (e.aura) checkElement(e.aura, `enemy ${e.id}`, p, this);
       if (e.ai.attackMove && !findMove(e.moves, e.ai.attackMove)) p.push(`enemy ${e.id}: ai.attackMove '${e.ai.attackMove}' is not a move`);
+      if (e.loot && !this.loots.has(e.loot)) p.push(`enemy ${e.id}: unknown loot '${e.loot}'`);
       if (e.ai.type === 'boss' && !e.phases?.length) p.push(`enemy ${e.id}: ai 'boss' needs phases`);
       let last = 2;
       for (const ph of e.phases ?? []) {
@@ -102,6 +156,8 @@ export class ContentDB {
       else if (!this.rooms.get(rules.startRoom)!.rows.some((row) => row.includes('P'))) p.push(`rules: startRoom has no 'P'`);
       if (rules.startParty.length === 0) p.push('rules: startParty is empty');
       for (const id of rules.startParty) if (!this.characters.has(id)) p.push(`rules: startParty '${id}' doesn't exist`);
+      for (const c of rules.startItems) checkItem(c.item, 'rules: startItems', p, this);
+      if (rules.startQuest && !this.quests.has(rules.startQuest)) p.push(`rules: startQuest '${rules.startQuest}' doesn't exist`);
     }
     if (p.length) throw new ContentError(p);
     return this;
@@ -149,7 +205,44 @@ export class ContentDB {
   room(id: string): RoomDef {
     return required(this.rooms.get(id), 'room', id);
   }
+  get hasProgression(): boolean {
+    return this._progression !== null;
+  }
+
+  get progression(): ProgressionDef {
+    if (!this._progression) throw new Error('ContentDB: progression not loaded');
+    return this._progression;
+  }
+
+  item(id: string): ItemDef {
+    return required(this.items.get(id), 'item', id);
+  }
+
+  npc(id: string): NpcDef {
+    return required(this.npcs.get(id), 'npc', id);
+  }
+
+  chest(id: string): ChestDef {
+    return required(this.chests.get(id), 'chest', id);
+  }
+
+  dialogue(id: string): DialogueDef {
+    return required(this.dialogues.get(id), 'dialogue', id);
+  }
+
+  quest(id: string): QuestDef {
+    return required(this.quests.get(id), 'quest', id);
+  }
+
+  shop(id: string): ShopDef {
+    return required(this.shops.get(id), 'shop', id);
+  }
+
+  loot(id: string): LootDef {
+    return required(this.loots.get(id), 'loot', id);
+  }
 }
+
 
 export function findMove(moves: MoveDef[], id: string): MoveDef | null {
   for (const m of moves) if (m.id === id) return m;
@@ -208,5 +301,121 @@ function checkRoom(r: RoomDef, db: ContentDB, p: string[]): void {
     if (!prop.key) p.push(`${where}: a prop has no key`);
     const line = r.rows[prop.row];
     if (line === undefined || prop.col < 0 || prop.col >= line.length) p.push(`${where}: prop '${prop.key}' at (${prop.col}, ${prop.row}) is outside the rows`);
+  }
+}
+
+const CONDITIONS = ['questActive', 'questDone', 'questStep', 'item', 'var', 'flag', 'gold', 'level'];
+const ACTIONS = ['give', 'take', 'gold', 'exp', 'setVar', 'addVar', 'setFlag', 'startQuest', 'shop', 'heal'];
+const OBJECTIVES = ['talk', 'kill', 'collect', 'enter', 'interact'];
+const CATEGORIES = ['weapon', 'material', 'consumable', 'quest'];
+
+function checkItem(id: string | undefined, where: string, p: string[], db: ContentDB): void {
+  if (!id || !db.items.has(id)) p.push(`${where}: unknown item '${id ?? ''}'`);
+}
+
+function checkConditions(list: ConditionDef[] | undefined, where: string, p: string[], db: ContentDB): void {
+  for (const c of list ?? []) {
+    if (!CONDITIONS.includes(c.type)) p.push(`${where}: unknown condition '${c.type}'`);
+    else if (c.type === 'questActive' || c.type === 'questDone' || c.type === 'questStep') {
+      if (!c.id || !db.quests.has(c.id)) p.push(`${where}: condition ${c.type} → unknown quest '${c.id ?? ''}'`);
+    } else if (c.type === 'item') checkItem(c.id, `${where}: condition item`, p, db);
+    else if ((c.type === 'var' || c.type === 'flag') && !c.id) p.push(`${where}: condition ${c.type} needs an id`);
+  }
+}
+
+function checkActions(list: ActionDef[] | undefined, where: string, p: string[], db: ContentDB): void {
+  for (const a of list ?? []) {
+    if (!ACTIONS.includes(a.type)) p.push(`${where}: unknown action '${a.type}'`);
+    else if (a.type === 'give' || a.type === 'take') checkItem(a.id, `${where}: action ${a.type}`, p, db);
+    else if (a.type === 'startQuest' && (!a.id || !db.quests.has(a.id))) p.push(`${where}: startQuest → unknown quest '${a.id ?? ''}'`);
+    else if (a.type === 'shop' && (!a.id || !db.shops.has(a.id))) p.push(`${where}: shop → unknown shop '${a.id ?? ''}'`);
+    else if ((a.type === 'setVar' || a.type === 'addVar' || a.type === 'setFlag') && !a.id) p.push(`${where}: ${a.type} needs an id`);
+  }
+}
+
+/** Items, loot, progression, NPCs, chests, dialogues, quests, shops and the RPG parts of rooms. */
+function checkRpg(db: ContentDB, p: string[]): void {
+  for (const it of db.items.values()) {
+    const where = `item ${it.id}`;
+    if (!CATEGORIES.includes(it.category)) p.push(`${where}: unknown category '${it.category}'`);
+    if ((it.category === 'weapon') !== (it.weapon !== undefined)) p.push(`${where}: weapons (and only them) have a 'weapon' block`);
+    if (it.category === 'consumable' && !it.consumable) p.push(`${where}: a consumable needs a 'consumable' block`);
+  }
+  for (const l of db.loots.values()) {
+    if (l.gold.length !== 2 || l.gold[0] > l.gold[1]) p.push(`loot ${l.id}: gold must be [min, max]`);
+    for (const r of l.rolls) checkItem(r.item, `loot ${l.id}`, p, db);
+  }
+  const pr = db.hasProgression ? db.progression : null;
+  if (pr) {
+    let last = 0;
+    for (const a of pr.ascensions) {
+      if (a.level <= last || a.level >= pr.maxLevel) p.push(`progression: ascension levels must increase and stay below maxLevel`);
+      last = a.level;
+      for (const c of a.items) checkItem(c.item, `progression: ascension ${a.level}`, p, db);
+    }
+  }
+  for (const n of db.npcs.values()) {
+    if (n.dialogues.length === 0) p.push(`npc ${n.id}: no dialogue`);
+    for (const d of n.dialogues) {
+      if (!db.dialogues.has(d.dialogue)) p.push(`npc ${n.id}: unknown dialogue '${d.dialogue}'`);
+      checkConditions(d.if, `npc ${n.id}`, p, db);
+    }
+  }
+  for (const c of db.chests.values()) {
+    checkConditions(c.if, `chest ${c.id}`, p, db);
+    checkActions(c.actions, `chest ${c.id}`, p, db);
+  }
+  for (const d of db.dialogues.values()) {
+    const where = `dialogue ${d.id}`;
+    const ids = new Set(d.nodes.map((n) => n.id));
+    if (ids.size !== d.nodes.length) p.push(`${where}: duplicate node ids`);
+    if (d.nodes.length === 0) p.push(`${where}: no nodes`);
+    const ref = (next: string, from: string): void => {
+      if (next && !ids.has(next)) p.push(`${where}: ${from} → unknown node '${next}'`);
+    };
+    for (const n of d.nodes) {
+      ref(n.next, n.id);
+      for (const c of n.choices ?? []) {
+        ref(c.next, `${n.id} choice`);
+        checkConditions(c.if, `${where} ${n.id}`, p, db);
+      }
+      for (const b of n.branches ?? []) {
+        ref(b.next, `${n.id} branch`);
+        checkConditions(b.if, `${where} ${n.id}`, p, db);
+      }
+      checkActions(n.actions, `${where} ${n.id}`, p, db);
+      if (!n.text && n.choices?.length) p.push(`${where}: ${n.id} has choices but no text`);
+    }
+  }
+  for (const q of db.quests.values()) {
+    const where = `quest ${q.id}`;
+    if (q.steps.length === 0) p.push(`${where}: no steps`);
+    if (q.next && !db.quests.has(q.next)) p.push(`${where}: next → unknown quest '${q.next}'`);
+    checkActions(q.rewards, where, p, db);
+    q.steps.forEach((s, i) => {
+      const o = s.objective;
+      const at = `${where} step ${i}`;
+      checkActions(s.onComplete, at, p, db);
+      if (!OBJECTIVES.includes(o.type)) p.push(`${at}: unknown objective '${o.type}'`);
+      if (o.count < 1) p.push(`${at}: count must be >= 1`);
+      if (o.targets.length === 0) p.push(`${at}: no targets`);
+      const table: Map<string, unknown> | null =
+        o.type === 'talk' ? db.npcs : o.type === 'kill' ? db.enemies : o.type === 'collect' ? db.items : o.type === 'enter' ? db.rooms : o.type === 'interact' ? db.chests : null;
+      if (table) for (const t of o.targets) if (!table.has(t)) p.push(`${at}: unknown ${o.type} target '${t}'`);
+    });
+  }
+  for (const s of db.shops.values()) for (const it of s.stock) checkItem(it.item, `shop ${s.id}`, p, db);
+  for (const r of db.rooms.values()) {
+    const where = `room ${r.id}`;
+    const text = r.rows.join('\n');
+    for (const letter of Object.keys(r.objects ?? {})) {
+      const id = r.objects![letter];
+      if (letter.length !== 1 || letter < 'A' || letter > 'Z' || 'PRG'.includes(letter)) p.push(`${where}: object key '${letter}' must be an uppercase letter other than P / R / G`);
+      if (!db.npcs.has(id) && !db.chests.has(id)) p.push(`${where}: object '${letter}' → no npc / chest '${id}'`);
+      if (!text.includes(letter)) p.push(`${where}: object '${letter}' isn't placed in the rows`);
+    }
+    for (const key of Object.keys(r.exits)) {
+      checkConditions(r.exits[key].requires, `${where} exit ${key}`, p, db);
+    }
   }
 }

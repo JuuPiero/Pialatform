@@ -22,5 +22,7 @@
     "attackMove": ""
   },
   "moves": [],
+  "exp": 30,
+  "loot": "loot.slime",
   "corpseTicks": 45
 }

@@ -30,5 +30,7 @@
       "cancelFrom": 65, "next": "", "lunge": 0, "lungeFrames": 0
     }
   ],
+  "exp": 80,
+  "loot": "loot.skeleton",
   "corpseTicks": 90
 }

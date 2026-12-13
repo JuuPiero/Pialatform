@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.bow.hunter",
+  "name": "Hunter's Bow",
+  "category": "weapon",
+  "rarity": 2,
+  "description": "A plain yew bow with a red ribbon tied at the grip.",
+  "icon": "bow.hunter",
+  "value": 0,
+  "weapon": {
+    "type": "bow",
+    "atk": 12,
+    "atkPerLevel": 1.6,
+    "substat": "critRate",
+    "substatValue": 0.04
+  }
+}

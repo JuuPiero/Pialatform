@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.wardenHeart",
+  "name": "Warden Heartwood",
+  "category": "material",
+  "rarity": 4,
+  "description": "The living core of the Hollow Warden. Needed to ascend past level 20.",
+  "icon": "wardenHeart",
+  "value": 50
+}

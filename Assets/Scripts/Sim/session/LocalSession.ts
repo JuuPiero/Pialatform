@@ -1,6 +1,8 @@
 import type { Party } from '../actors/Party';
 import type { ContentDB } from '../content/ContentDB';
 import type { SimEvent } from '../core/events';
+import type { Command } from '../rpg/Command';
+import { Profile } from '../rpg/Profile';
 import { SIM_DT } from '../core/math';
 import { World } from '../world/World';
 import type { Session } from './Session';
@@ -17,12 +19,18 @@ export class LocalSession implements Session {
   constructor(
     readonly content: ContentDB,
     seed: number,
-    /** Party (character ids) of each local player slot. */
-    parties: string[][] = [content.rules.startParty],
-    roomId = content.rules.startRoom,
+    /** Each local player slot: a saved profile, or character ids for a new game with that party. */
+    parties: (string[] | Profile)[] = [content.rules.startParty],
+    /** Start room (default: the first profile's rest room, else the rules' start room). */
+    roomId = '',
   ) {
-    this.world = new World(content, seed, roomId);
-    for (let i = 0; i < parties.length; i++) this._parties.push(this.world.spawnParty(parties[i], i));
+    const profiles = parties.map((p) => (p instanceof Profile ? p : Profile.newGame(content, p)));
+    this.world = new World(content, seed, roomId || profiles[0]?.room || content.rules.startRoom);
+    for (let i = 0; i < profiles.length; i++) this._parties.push(this.world.spawnParty(profiles[i], i));
+  }
+
+  command(slot: number, c: Command): void {
+    this.world.applyCommand(slot, c);
   }
 
   playerId(slot: number): number {

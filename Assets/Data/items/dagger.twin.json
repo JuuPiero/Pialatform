@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.dagger.twin",
+  "name": "Twin Fangs",
+  "category": "weapon",
+  "rarity": 2,
+  "description": "Two short knives, never far from each other.",
+  "icon": "dagger.twin",
+  "value": 0,
+  "weapon": {
+    "type": "dagger",
+    "atk": 12,
+    "atkPerLevel": 1.6,
+    "substat": "critDmg",
+    "substatValue": 0.12
+  }
+}

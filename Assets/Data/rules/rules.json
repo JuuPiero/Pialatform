@@ -20,5 +20,14 @@
   "focusTicks": 90,
   "focusDamageBonus": 0.3,
   "breakTicks": 120,
-  "breakDamageBonus": 1.25
+  "breakDamageBonus": 1.25,
+  "startItems": [
+    {
+      "item": "item.draught",
+      "count": 2
+    }
+  ],
+  "startGold": 100,
+  "startQuest": "quest.wake",
+  "interactRange": 1.4
 }

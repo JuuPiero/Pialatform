@@ -1,0 +1,48 @@
+{
+  "kind": "quest",
+  "id": "quest.gel",
+  "name": "Peddler's Request",
+  "category": "side",
+  "description": "Pip the peddler wants slime gel. He did not say what for.",
+  "steps": [
+    {
+      "text": "Gather Slime Gel",
+      "objective": {
+        "type": "collect",
+        "targets": [
+          "item.slimeGel"
+        ],
+        "count": 5
+      }
+    },
+    {
+      "text": "Bring the gel to Pip",
+      "objective": {
+        "type": "talk",
+        "targets": [
+          "npc.pip"
+        ],
+        "count": 1
+      },
+      "onComplete": [
+        {
+          "type": "take",
+          "id": "item.slimeGel",
+          "value": 5
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gold",
+      "value": 250
+    },
+    {
+      "type": "give",
+      "id": "item.tonic",
+      "value": 1
+    }
+  ],
+  "next": ""
+}

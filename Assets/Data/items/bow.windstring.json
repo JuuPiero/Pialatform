@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.bow.windstring",
+  "name": "Windstring",
+  "category": "weapon",
+  "rarity": 3,
+  "description": "Its string hums before the wind turns. Sold by Pip, who will not say where he found it.",
+  "icon": "bow.windstring",
+  "value": 0,
+  "weapon": {
+    "type": "bow",
+    "atk": 22,
+    "atkPerLevel": 2.4,
+    "substat": "critRate",
+    "substatValue": 0.08
+  }
+}

@@ -26,7 +26,24 @@ export type SimEventType =
   | 'poiseBreak' // target's poise broke (stunned, takes more damage)
   | 'blink' // actor teleported: x / y = from
   | 'energyFull' // actor's ultimate is ready
-  | 'phase'; // boss actor entered a phase: amount = phase index, text = its aura
+  | 'phase' // boss actor entered a phase: amount = phase index, text = its aura
+  // RPG (actor = the party's field character unless noted)
+  | 'heal' // actor healed: amount = health restored, text = character id
+  | 'loot' // items gained: text = item id, amount = count
+  | 'itemLost' // items taken / used: text = item id, amount = count
+  | 'gold' // gold changed: amount = delta
+  | 'exp' // the party gained experience: amount = per member
+  | 'levelUp' // a member levelled up / ascended: text = character id, amount = new level, flags = 1 for an ascension
+  | 'quest' // quest progress: text = quest id, amount = step, flags = QUEST_*
+  | 'dialogue' // a dialogue opened (flags 1) / moved on (0) / closed (2): text = dialogue id, target = npc object id
+  | 'chest' // a chest was opened: target = object id, text = chest id
+  | 'shop' // a shop opened: text = shop id
+  | 'blocked' // a closed exit was touched: text = message
+  | 'denied'; // a command was refused: text = reason
+
+export const QUEST_START = 1;
+export const QUEST_STEP = 2;
+export const QUEST_DONE = 4;
 
 export const HIT_CRIT = 1;
 export const HIT_KILL = 2;

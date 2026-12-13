@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.slimeGel",
+  "name": "Slime Gel",
+  "category": "material",
+  "rarity": 1,
+  "description": "Sticky, faintly glowing. Pip pays for it.",
+  "icon": "slimeGel",
+  "value": 3
+}

@@ -222,5 +222,7 @@
   "ultimate": "aria.quake",
   "energyCost": 60,
   "intro": "aria.intro",
-  "outro": "aria.outro"
+  "outro": "aria.outro",
+  "weaponType": "sword",
+  "startWeapon": "item.sword.training"
 }

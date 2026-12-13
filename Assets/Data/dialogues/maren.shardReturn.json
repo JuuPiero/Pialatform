@@ -1,0 +1,22 @@
+{
+  "kind": "dialogue",
+  "id": "maren.shardReturn",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "A true shard... warm as a hearth.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "With this I can part the brambles of Thornridge. Beyond them waits the Hollow Warden — the thing that keeps the Veil rising here.",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "text": "Take my old blade for Aria. It has outlived three wardens. Equip it from the menu.",
+      "next": ""
+    }
+  ]
+}

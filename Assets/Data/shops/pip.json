@@ -1,0 +1,27 @@
+{
+  "kind": "shop",
+  "id": "shop.pip",
+  "name": "Pip's Wares",
+  "stock": [
+    {
+      "item": "item.draught",
+      "price": 30
+    },
+    {
+      "item": "item.tonic",
+      "price": 120
+    },
+    {
+      "item": "item.notes",
+      "price": 80
+    },
+    {
+      "item": "item.journal",
+      "price": 300
+    },
+    {
+      "item": "item.bow.windstring",
+      "price": 900
+    }
+  ]
+}

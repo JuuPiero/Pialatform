@@ -1,0 +1,75 @@
+{
+  "kind": "dialogue",
+  "id": "pip.hello",
+  "speaker": "Pip",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Pip's wares! Draughts, notes, the odd bow. Coin first, questions later.",
+      "next": "",
+      "choices": [
+        {
+          "text": "Show me your wares.",
+          "next": "shop"
+        },
+        {
+          "text": "Need any help?",
+          "next": "help",
+          "if": [
+            {
+              "type": "questActive",
+              "id": "quest.gel",
+              "not": true
+            },
+            {
+              "type": "questDone",
+              "id": "quest.gel",
+              "not": true
+            }
+          ]
+        },
+        {
+          "text": "Goodbye.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "text": "Have a look.",
+      "next": "",
+      "actions": [
+        {
+          "type": "shop",
+          "id": "shop.pip"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "text": "Slime gel! Five globs of it and I'll make it worth your while. Don't ask what for.",
+      "next": "",
+      "choices": [
+        {
+          "text": "Deal.",
+          "next": "deal"
+        },
+        {
+          "text": "Not now.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "deal",
+      "text": "Splendid! The Hollow is full of the stuff.",
+      "next": "",
+      "actions": [
+        {
+          "type": "startQuest",
+          "id": "quest.gel"
+        }
+      ]
+    }
+  ]
+}

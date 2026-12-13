@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.heartShard",
+  "name": "Heartlight Shard",
+  "category": "quest",
+  "rarity": 5,
+  "description": "A sliver of the broken sun. It hums when you hold it.",
+  "icon": "heartShard",
+  "value": 0
+}

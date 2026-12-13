@@ -96,6 +96,7 @@ export class EnemyActor extends Actor {
   protected enterHurt(_w: World): void {}
 
   protected enterDead(w: World): void {
+    w.enemyKilled(this);
     // the region's boss down: cleared (unless another boss of the room still stands)
     if (!this.def.boss) return;
     for (const a of w.actors) if (a !== this && a instanceof EnemyActor && a.def.boss && !a.dead) return;

@@ -34,5 +34,7 @@
   },
   "moves": [],
   "corpseTicks": 45,
-  "aura": "solar"
+  "aura": "solar",
+  "exp": 50,
+  "loot": "loot.emberSlime"
 }

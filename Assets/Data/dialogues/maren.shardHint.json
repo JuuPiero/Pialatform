@@ -1,0 +1,12 @@
+{
+  "kind": "dialogue",
+  "id": "maren.shardHint",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Canopy Rest is above the Hollow's high gap. Look for the cache that glows.",
+      "next": ""
+    }
+  ]
+}

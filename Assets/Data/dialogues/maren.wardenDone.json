@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.wardenDone",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "The mist is thinning... you did it. Oakwood breathes again.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "This is only the first shard, Wayfarer. But tonight, rest. Take these — you have earned them.",
+      "next": ""
+    }
+  ]
+}

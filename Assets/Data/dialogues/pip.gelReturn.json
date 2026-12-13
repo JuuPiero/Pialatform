@@ -1,0 +1,33 @@
+{
+  "kind": "dialogue",
+  "id": "pip.gelReturn",
+  "speaker": "Pip",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Five globs! Beautiful. Here's your pay — and a tonic, on the house.",
+      "next": "",
+      "choices": [
+        {
+          "text": "Show me your wares.",
+          "next": "shop"
+        },
+        {
+          "text": "Goodbye.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "text": "Have a look.",
+      "next": "",
+      "actions": [
+        {
+          "type": "shop",
+          "id": "shop.pip"
+        }
+      ]
+    }
+  ]
+}

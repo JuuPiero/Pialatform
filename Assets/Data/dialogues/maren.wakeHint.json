@@ -1,0 +1,12 @@
+{
+  "kind": "dialogue",
+  "id": "maren.wakeHint",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "The Hollow lies east, past the gate. Four slimes should teach the rest to keep away.",
+      "next": ""
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.dagger.duskfang",
+  "name": "Duskfang",
+  "category": "weapon",
+  "rarity": 3,
+  "description": "Carved from the Warden's bone. It drinks the light around it.",
+  "icon": "dagger.duskfang",
+  "value": 0,
+  "weapon": {
+    "type": "dagger",
+    "atk": 24,
+    "atkPerLevel": 2.6,
+    "substat": "critDmg",
+    "substatValue": 0.24
+  }
+}
