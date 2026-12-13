@@ -75,7 +75,7 @@
           "type": "ActorView",
           "enabled": true,
           "data": {
-            "artFacesRight": true,
+            "artFacesRight": false,
             "flashColor": [1, 0.4, 0.4, 1],
             "tint": [1, 1, 1, 1],
             "fallbackClip": "Idle",
