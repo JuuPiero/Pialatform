@@ -22,6 +22,18 @@
         "productName": "Lumera",
         "identifier": "com.lumera.echoes",
         "icon": "Assets/Art/Icon/LumeraIcon.png"
+      },
+      "android": {
+        "productName": "Lumera",
+        "identifier": "com.lumera.echoes",
+        "icon": "Assets/Art/Icon/LumeraIcon.png",
+        "orientation": "autoRotation",
+        "autorotate": [
+          "landscapeLeft",
+          "landscapeRight"
+        ],
+        "keepAwake": true,
+        "iconBackground": "#1B1437"
       }
     }
   }

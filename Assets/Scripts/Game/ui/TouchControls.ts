@@ -23,7 +23,7 @@ const BUTTONS: ButtonSpec[] = [
   { name: 'Skill', path: '<Gamepad>/buttonNorth', label: 'SKILL', ax: 1, ay: 0, x: -310, y: 400, size: 140, tint: new Color(0.85, 0.7, 1, 1) },
   { name: 'Ultimate', path: '<Gamepad>/rightTrigger', label: 'ULT', ax: 1, ay: 0, x: -130, y: 500, size: 130, tint: new Color(1, 0.85, 0.4, 1) },
   { name: 'Interact', path: '<Gamepad>/leftShoulder', label: 'USE', ax: 1, ay: 0, x: -500, y: 330, size: 110, tint: new Color(1, 1, 1, 1) },
-  { name: 'Switch', path: '<Gamepad>/leftTrigger', label: 'SWAP', ax: 1, ay: 1, x: -430, y: -90, size: 100, tint: new Color(1, 1, 1, 1) },
+  { name: 'Switch', path: '<Gamepad>/leftTrigger', label: 'SWAP', ax: 1, ay: 1, x: -480, y: -90, size: 100, tint: new Color(1, 1, 1, 1) },
   { name: 'Menu', path: '<Gamepad>/start', label: 'MENU', ax: 0, ay: 1, x: 590, y: -80, size: 100, tint: new Color(1, 1, 1, 1) },
 ];
 

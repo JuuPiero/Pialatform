@@ -345,6 +345,8 @@ menu ▸ System có thêm Quit game (lưu rồi `Application.quit()`), Alt+Enter
 Chạy thử tự động: `Lumera.exe --user-data-dir=<thư mục tạm> --remote-debugging-port=9333
 --disable-backgrounding-occluded-windows --disable-renderer-backgrounding` rồi nối puppeteer (cửa sổ bị che thì Chromium
 coi là ẩn và dừng khung hình nếu thiếu hai cờ cuối).
+Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape, giữ màn hình sáng, immersive, icon chung),
+đã chạy trên emulator API 35 (AVD tạm ở E:, `ANDROID_USER_HOME` / `ANDROID_AVD_HOME`): tiêu đề → New Game → điều khiển cảm ứng tự bật.
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.
