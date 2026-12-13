@@ -57,5 +57,14 @@
       ]
     }
   ],
-  "events": []
+  "events": [
+    {
+      "time": 0.08333,
+      "function": "onFootstep"
+    },
+    {
+      "time": 0.41667,
+      "function": "onFootstep"
+    }
+  ]
 }

@@ -35,9 +35,26 @@ function textureMeta(rel, ppu, sprites, pivot = { x: 0.5, y: 0 }) {
   return guidOf(rel);
 }
 
-/** A sprite clip: one reference curve on the SpriteRenderer of the animated object itself. */
+/**
+ * Animation events per clip (key = "<folder>/<clip>", frame index → method sent to the actor view's object by
+ * ActorView when the Sim-driven animation crosses it). Footsteps: the frames a foot touches the ground.
+ */
+const CLIP_EVENTS = {
+  'Characters/Aria/Run': [
+    { frame: 1, function: 'onFootstep' },
+    { frame: 5, function: 'onFootstep' },
+  ],
+  'Enemies/Skeleton/Walk': [
+    { frame: 2, function: 'onFootstep' },
+    { frame: 8, function: 'onFootstep' },
+  ],
+};
+
+/** A sprite clip: one reference curve on the SpriteRenderer of the animated object itself (+ its CLIP_EVENTS). */
 function clip(dir, name, refs, fps, loop) {
   const rel = `${dir}/${name}.anim.json`;
+  const key = `${dir.replace(/^Assets\/Art\//, '').replace(/\/Animations$/, '')}/${name}`;
+  const events = (CLIP_EVENTS[key] ?? []).map((e) => ({ time: +(e.frame / fps).toFixed(5), function: e.function }));
   writeJson(rel, {
     version: 1,
     name,
@@ -53,7 +70,7 @@ function clip(dir, name, refs, fps, loop) {
         refs,
       },
     ],
-    events: [],
+    events,
   });
   writeJson(`${rel}.meta`, { guid: guidOf(rel), importer: {} });
 }

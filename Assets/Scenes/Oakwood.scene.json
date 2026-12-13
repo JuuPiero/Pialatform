@@ -4433,6 +4433,25 @@
                 "volume": 0.35,
                 "pitchMin": 1,
                 "pitchMax": 1
+              },
+              {
+                "key": "footstep.player",
+                "clips": [
+                  "b1c888a1422da56161c436f0cc22e768",
+                  "603984931f519bd707a49d17eec8a5bc"
+                ],
+                "volume": 0.3,
+                "pitchMin": 0.88,
+                "pitchMax": 1.12
+              },
+              {
+                "key": "footstep.enemy",
+                "clips": [
+                  "ae3ca98d1f83fd6fec83951b12e6bcb4"
+                ],
+                "volume": 0.35,
+                "pitchMin": 0.85,
+                "pitchMax": 1.15
               }
             ],
             "music": {
@@ -4440,7 +4459,7 @@
               "type": "AudioSource",
               "index": 0
             },
-            "voices": 8,
+            "voices": 10,
             "landSpeed": 6
           },
           "enabled": true

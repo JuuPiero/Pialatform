@@ -33,10 +33,11 @@ Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (N
 Game/  (component Pia)
   GameRoot        lắp ráp: nạp ContentDB, tạo Session, bước cố định, tạo / huỷ view
   input/          Input System → InputFrame (bit nút)
-  view/           ActorView (sprite + animation tua theo Sim), LevelView (Tilemap), CameraRig (Cinemachine),
+  view/           ActorView (sprite + animation tua theo Sim, tự bắn animation event mà thời gian clip đi qua), LevelView (Tilemap), CameraRig (Cinemachine),
                   ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent)
   fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages)
-  audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền
+  audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền,
+                  FootstepSounds (animation event `onFootstep` → cue tiếng bước, nhỏ dần theo khoảng cách tới camera)
   ui/             Hud (thanh máu + vệt trễ, tên phòng, "Path Cleared"; GameRoot đẩy trạng thái vào `present`),
                   ScreenFader (mờ đen bằng com.pia.tween khi chết / hồi sinh / rơi khỏi màn)
 ```
@@ -83,7 +84,7 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
 ## 5. Công cụ
 
 - `Tools~/import-prototype.mjs` — chép art từ prototype Unity, sinh `.meta` (sprite sheet, pivot ở chân) và clip
-  `.anim.json` theo bảng khai báo trong file. Chạy lại an toàn (GUID cố định theo đường dẫn).
+  `.anim.json` theo bảng khai báo trong file (kể cả animation event: bảng `CLIP_EVENTS`). Chạy lại an toàn (GUID cố định theo đường dẫn).
 - `Tools~/test.mjs` — bundle + chạy mọi `Tests~/*.test.ts`.
 - `Tools~/import-audio.mjs` — chép âm thanh của prototype, đổi nhạc WAV → MP3 (ffmpeg), tự tổng hợp các âm thanh tạm còn thiếu (nhảy, chạm đất, lướt, va chạm, chuông...).
 - `PlayerInputSource.replay` — input kịch bản cho chạy thử tự động (`<nút>:<frame>;...`, nút L R U D J A S K I,

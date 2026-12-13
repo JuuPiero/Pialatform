@@ -108,6 +108,23 @@ const env = (t, attack, decay) => (t < attack ? t / attack : Math.exp(-(t - atta
   const lp = lowpass(), osc = sweep();
   wav('Assets/Audio/Sfx/Land.wav', 0.16, (t) => (osc(110 - 260 * t) * 0.8 + lp(noise(), 600) * 0.9) * env(t, 0.002, 0.04), 0.6);
 }
+// footsteps on the forest floor: a soft thud + a short crunch of leaves, two takes so runs don't sound looped
+for (const [name, thudHz, crunchHz, crunchDecay] of [['Step1', 95, 2600, 0.022], ['Step2', 80, 3400, 0.03]]) {
+  const lp = lowpass(), lp2 = lowpass(), osc = sweep();
+  wav(`Assets/Audio/Sfx/${name}.wav`, 0.12, (t) => {
+    const thud = osc(thudHz - 200 * t) * env(t, 0.002, 0.025);
+    const crunch = (lp(noise(), crunchHz) - lp2(noise(), 500)) * env(t, 0.004, crunchDecay);
+    return thud * 0.7 + crunch;
+  }, 0.5);
+}
+{
+  // skeleton steps: a dry bony clack
+  const lp = lowpass(), osc = sweep();
+  wav('Assets/Audio/Sfx/StepBone.wav', 0.1, (t) => {
+    const clack = osc(900 - 2500 * t) * env(t, 0.0005, 0.012);
+    return clack * 0.8 + lp(noise(), 5000) * env(t, 0.0005, 0.008);
+  }, 0.5);
+}
 {
   const lp = lowpass(), lp2 = lowpass();
   wav('Assets/Audio/Sfx/Dash.wav', 0.26, (t) => {

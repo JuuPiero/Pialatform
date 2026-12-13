@@ -66,6 +66,15 @@
             "actorId": 0
           },
           "enabled": true
+        },
+        {
+          "type": "FootstepSounds",
+          "data": {
+            "key": "footstep.enemy",
+            "volume": 0.6,
+            "audibleDistance": 10
+          },
+          "enabled": true
         }
       ]
     }

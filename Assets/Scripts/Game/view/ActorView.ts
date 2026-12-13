@@ -1,4 +1,5 @@
-import { Animator, Color, MonoBehaviour, SpriteRenderer, Vector3 } from '@pia/core';
+import { AnimationClip, Animator, Color, MonoBehaviour, SpriteRenderer, Vector3 } from '@pia/core';
+import type { AnimationEventData } from '@pia/core';
 import type { Actor } from '../../Sim/actors/Actor';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
@@ -8,6 +9,7 @@ import { SIM_HZ, ticks } from '../../Sim/core/math';
 const LOOPING = new Set(['idle', 'run', 'walk', 'fall', 'wallSlide', 'ledgeHang']);
 /** Sim state → clip name, where the PascalCase rule doesn't fit. */
 const CLIP_OF_STATE: Record<string, string> = { dead: 'Death' };
+const NO_EVENTS: readonly AnimationEventData[] = [];
 
 /**
  * Draws one Sim actor: position (interpolated between ticks), facing, the sprite clip of its state at the time the
@@ -29,6 +31,11 @@ export class ActorView extends MonoBehaviour {
   private _flash = 0;
   private readonly _pos = new Vector3();
   private readonly _color = new Color(1, 1, 1, 1);
+  /** Clip events by clip name (sampleClip doesn't fire them: the view fires the ones its time crosses). */
+  private readonly _events = new Map<string, readonly AnimationEventData[]>();
+  private _lastClip = '';
+  private _lastTime = -1;
+  private _lastTick = -1;
 
   awake(): void {
     this._anim = this.getComponent(Animator);
@@ -88,7 +95,49 @@ export class ActorView extends MonoBehaviour {
       const seconds = (a.stateTick + alpha) / SIM_HZ;
       nt = LOOPING.has(a.state) ? (seconds / len) % 1 : Math.min(seconds / len, 0.999);
     }
-    anim.sampleClip(clip, nt * len);
+    const time = nt * len;
+    anim.sampleClip(clip, time);
+    this.fireEvents(anim, clip, time, len, a.stateTick);
+  }
+
+  /**
+   * Fires the clip events in (last time, time] like Unity's Animator does while a clip plays forward. A new clip
+   * (or the state starting over) begins at its own start, so an event at 0 fires; a looping clip that wrapped fires
+   * the tail and the head. Time standing still (hit-stop) fires nothing.
+   */
+  private fireEvents(anim: Animator, clip: string, time: number, len: number, tick: number): void {
+    const events = this.eventsOf(anim, clip);
+    const restarted = clip !== this._lastClip || tick < this._lastTick;
+    const from = restarted ? -1e-6 : this._lastTime;
+    this._lastClip = clip;
+    this._lastTime = time;
+    this._lastTick = tick;
+    if (events.length === 0 || time === from) return;
+    if (time > from) this.fireRange(events, from, time);
+    else {
+      this.fireRange(events, from, len);
+      this.fireRange(events, -1e-6, time);
+    }
+  }
+
+  private fireRange(events: readonly AnimationEventData[], from: number, to: number): void {
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.time > from && e.time <= to) this.gameObject.sendMessage(e.function, e.argument);
+    }
+  }
+
+  private eventsOf(anim: Animator, clip: string): readonly AnimationEventData[] {
+    const known = this._events.get(clip);
+    if (known) return known;
+    for (const ref of anim.clips) {
+      const c = AnimationClip.fromRef(ref);
+      if (c && c.name === clip) {
+        this._events.set(clip, c.events);
+        return c.events;
+      }
+    }
+    return NO_EVENTS; // not cached: the clip may still be loading
   }
 }
 

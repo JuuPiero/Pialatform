@@ -35,6 +35,17 @@ export class AudioDirector extends MonoBehaviour {
   private readonly _played = new Set<string>();
   private readonly _keys: string[] = [];
 
+  /** The playing director (sounds triggered outside the Sim events: footsteps, UI). */
+  static current: AudioDirector | null = null;
+
+  onEnable(): void {
+    AudioDirector.current = this;
+  }
+
+  onDisable(): void {
+    if (AudioDirector.current === this) AudioDirector.current = null;
+  }
+
   awake(): void {
     const holder = new GameObject('SFX Voices');
     holder.transform.setParent(this.transform, false);
@@ -68,13 +79,13 @@ export class AudioDirector extends MonoBehaviour {
     }
   }
 
-  /** Plays a cue by key (UI sounds, scripted moments). */
-  playKey(key: string): void {
+  /** Plays a cue by key (footsteps, UI sounds, scripted moments); `gain` scales the cue's volume. */
+  playKey(key: string, gain = 1): void {
     const cue = this._byKey.get(key);
-    if (cue) this.playCue(cue);
+    if (cue) this.playCue(cue, gain);
   }
 
-  private playCue(cue: SoundCue): void {
+  private playCue(cue: SoundCue, gain = 1): void {
     const n = cue.clips.length;
     if (!n || !this._pool.length) return;
     const clip = cue.clips[n === 1 ? 0 : Math.floor(Math.random() * n)];
@@ -83,7 +94,7 @@ export class AudioDirector extends MonoBehaviour {
     this._next = (this._next + 1) % this._pool.length;
     src.stop();
     src.pitch = cue.pitchMin + Math.random() * (cue.pitchMax - cue.pitchMin);
-    src.volume = cue.volume;
+    src.volume = cue.volume * gain;
     src.playOneShot(clip);
   }
 
