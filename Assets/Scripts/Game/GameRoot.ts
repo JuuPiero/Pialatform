@@ -9,6 +9,7 @@ import type { Session } from '../Sim/session/Session';
 import { AudioDirector } from './audio/AudioDirector';
 import { FxDirector } from './fx/FxDirector';
 import { PlayerInputSource } from './input/PlayerInputSource';
+import { Hud } from './ui/Hud';
 import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
@@ -34,6 +35,7 @@ export class GameRoot extends MonoBehaviour {
   @field(PlayerInputSource) input: PlayerInputSource | null = null;
   @field(FxDirector) fx: FxDirector | null = null;
   @field(AudioDirector) audio: AudioDirector | null = null;
+  @field(Hud) hud: Hud | null = null;
   /** Seed of the session's random numbers (0 = from the clock). */
   seed = 0;
 
@@ -69,6 +71,7 @@ export class GameRoot extends MonoBehaviour {
     this.syncViews(events);
     this.fx?.play(events, this);
     this.audio?.play(events, s.world, s.playerId(0));
+    this.hud?.present(s.world, this.localPlayer, events);
   }
 
   /** The view of an actor (null when it has none). */

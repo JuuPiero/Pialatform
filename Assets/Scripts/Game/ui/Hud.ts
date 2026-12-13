@@ -1,14 +1,17 @@
 import { CanvasGroup, MonoBehaviour, RectTransform, Time, Vector2, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
-import { GameRoot } from '../GameRoot';
+import type { PlayerActor } from '../../Sim/actors/PlayerActor';
+import type { SimEvent } from '../../Sim/core/events';
+import { HIT_KILL } from '../../Sim/core/events';
+import type { World } from '../../Sim/world/World';
+import { ScreenFader } from './ScreenFader';
 
 /**
- * The in-game HUD: the local player's HP bar (fill + a delayed trail showing the damage just taken) and a banner
- * with the room's name each time a room is entered. Reads the Sim through GameRoot; never writes to it.
+ * The in-game HUD: the local player's HP bar (fill + a delayed trail showing the damage just taken), a banner with
+ * the room's name each time a room is entered (and on level completion), and the screen fades around deaths and
+ * teleports. GameRoot pushes the state every frame (`present`); the HUD never writes to the Sim.
  */
 export class Hud extends MonoBehaviour {
-  @field(GameRoot) root: GameRoot | null = null;
-
   /** HP bar: the fill and the trail are stretched children of the bar; their right anchor = the ratio. */
   @field(RectTransform) hpFill: RectTransform | null = null;
   @field(RectTransform) hpTrail: RectTransform | null = null;
@@ -24,6 +27,10 @@ export class Hud extends MonoBehaviour {
   bannerFadeIn = 0.4;
   bannerHold = 2.2;
   bannerFadeOut = 0.8;
+  /** Banner title when the region's goal is reached. */
+  completeTitle = 'Path Cleared';
+
+  @field(ScreenFader) fader: ScreenFader | null = null;
 
   private _ratio = 1;
   private _trail = 1;
@@ -32,38 +39,51 @@ export class Hud extends MonoBehaviour {
   private _maxHp = -1;
   private _roomVersion = -1;
   private _bannerTime = -1;
+  private _bannerHold = 0;
 
-  update(): void {
-    const world = this.root?.session?.world;
-    const player = this.root?.localPlayer;
-    if (!world) return;
+  /** Called by GameRoot once per frame with the frame's Sim events. */
+  present(world: World, player: PlayerActor | null, events: readonly SimEvent[]): void {
     const dt = Time.deltaTime;
-
-    if (player) {
-      if (player.hp !== this._hp || player.maxHp !== this._maxHp) {
-        const ratio = player.maxHp > 0 ? player.hp / player.maxHp : 0;
-        if (ratio < this._ratio) this._trailWait = this.trailDelay;
-        this._ratio = ratio;
-        this._hp = player.hp;
-        this._maxHp = player.maxHp;
-        if (this.hpText) this.hpText.text = `${player.hp} / ${player.maxHp}`;
-        if (this.nameText && this.nameText.text !== player.def.name) this.nameText.text = player.def.name;
-      }
-      if (this._trail < this._ratio) this._trail = this._ratio; // healing: no trail
-      else if (this._trailWait > 0) this._trailWait -= dt;
-      else this._trail = Math.max(this._ratio, this._trail - this.trailSpeed * dt);
-      setRight(this.hpFill, this._ratio);
-      setRight(this.hpTrail, this._trail);
-    }
+    if (player) this.presentHp(player, dt);
 
     if (world.roomVersion !== this._roomVersion) {
       this._roomVersion = world.roomVersion;
       const def = world.room.def;
-      if (this.roomName) this.roomName.text = def.name;
-      if (this.roomRegion) this.roomRegion.text = regionTitle(def.region);
-      this._bannerTime = 0;
+      this.showBanner(regionTitle(def.region), def.name, this.bannerHold);
+    }
+    const me = player?.id ?? -1;
+    for (const e of events) {
+      if (e.type === 'levelComplete') this.showBanner(regionTitle(world.room.def.region), this.completeTitle, this.bannerHold * 2);
+      else if (e.type === 'death' && e.actor === me) this.fader?.fadeOut(1.2, 0.6);
+      else if (e.type === 'spawn' && e.actor === me) this.fader?.fadeIn(0.7, 0.1);
+      else if (e.type === 'hit' && e.actor === 0 && e.target === me && e.text === 'fall' && !(e.flags & HIT_KILL)) this.fader?.dip();
     }
     this.updateBanner(dt);
+  }
+
+  /** Shows the banner (fade in, hold, fade out). */
+  showBanner(region: string, title: string, hold: number): void {
+    if (this.roomName) this.roomName.text = title;
+    if (this.roomRegion) this.roomRegion.text = region;
+    this._bannerTime = 0;
+    this._bannerHold = hold;
+  }
+
+  private presentHp(player: PlayerActor, dt: number): void {
+    if (player.hp !== this._hp || player.maxHp !== this._maxHp) {
+      const ratio = player.maxHp > 0 ? player.hp / player.maxHp : 0;
+      if (ratio < this._ratio) this._trailWait = this.trailDelay;
+      this._ratio = ratio;
+      this._hp = player.hp;
+      this._maxHp = player.maxHp;
+      if (this.hpText) this.hpText.text = `${player.hp} / ${player.maxHp}`;
+      if (this.nameText && this.nameText.text !== player.def.name) this.nameText.text = player.def.name;
+    }
+    if (this._trail < this._ratio) this._trail = this._ratio; // healing: no trail
+    else if (this._trailWait > 0) this._trailWait -= dt;
+    else this._trail = Math.max(this._ratio, this._trail - this.trailSpeed * dt);
+    setRight(this.hpFill, this._ratio);
+    setRight(this.hpTrail, this._trail);
   }
 
   private updateBanner(dt: number): void {
@@ -74,7 +94,7 @@ export class Hud extends MonoBehaviour {
       return;
     }
     const t = (this._bannerTime += dt);
-    const inEnd = this.bannerFadeIn, holdEnd = inEnd + this.bannerHold, end = holdEnd + this.bannerFadeOut;
+    const inEnd = this.bannerFadeIn, holdEnd = inEnd + this._bannerHold, end = holdEnd + this.bannerFadeOut;
     g.alpha = t < inEnd ? t / inEnd : t < holdEnd ? 1 : t < end ? 1 - (t - holdEnd) / this.bannerFadeOut : 0;
     if (t >= end) this._bannerTime = -1;
   }

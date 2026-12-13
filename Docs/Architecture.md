@@ -35,9 +35,10 @@ Game/  (component Pia)
   input/          Input System → InputFrame (bit nút)
   view/           ActorView (sprite + animation tua theo Sim), LevelView (Tilemap), CameraRig (Cinemachine),
                   ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent)
-  fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber)
+  fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages)
   audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền
-  ui/             Hud (thanh máu + vệt trễ, tên phòng khi vào phòng)
+  ui/             Hud (thanh máu + vệt trễ, tên phòng, "Path Cleared"; GameRoot đẩy trạng thái vào `present`),
+                  ScreenFader (mờ đen bằng com.pia.tween khi chết / hồi sinh / rơi khỏi màn)
 ```
 
 Luật:

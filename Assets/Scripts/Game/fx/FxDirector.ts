@@ -1,6 +1,7 @@
-import { Color, GameObject, MonoBehaviour, ParticleSystem, Vector3, field, instantiate } from '@pia/core';
+import { Color, GameObject, MonoBehaviour, ParticleSystem, SpriteRenderer, Time, Vector3, field, instantiate } from '@pia/core';
 import { HIT_CRIT, HIT_KILL, type SimEvent } from '../../Sim/core/events';
 import type { GameRoot } from '../GameRoot';
+import { Afterimages } from './Afterimages';
 import { DamageNumber } from './DamageNumber';
 
 /**
@@ -23,6 +24,10 @@ export class FxDirector extends MonoBehaviour {
   @field(ParticleSystem) dust: ParticleSystem | null = null;
   /** Prefab with a TextMeshPro + DamageNumber. */
   @field('gameObject') damageNumberPrefab: GameObject | null = null;
+  /** Ghost trail of dashing actors. */
+  @field(Afterimages) afterimages: Afterimages | null = null;
+  /** Seconds between two afterimages. */
+  afterimageInterval = 0.035;
 
   /** Sparks per hit (crits × 2). */
   sparkCount = 7;
@@ -36,6 +41,7 @@ export class FxDirector extends MonoBehaviour {
   private readonly _numbers: DamageNumber[] = [];
   private _drift = 1;
   private readonly _at = new Vector3();
+  private _ghostTimer = 0;
 
   play(events: SimEvent[], root: GameRoot): void {
     const playerId = root.localPlayer?.id ?? -1;
@@ -54,15 +60,37 @@ export class FxDirector extends MonoBehaviour {
           if (e.amount > 0) this.number(e.x, e.y + this.numberHeight, e.amount, hurt ? this.hurtColor : crit ? this.critColor : this.damageColor, crit);
           break;
         }
+        case 'dash': {
+          // the first ghost right away (a short dash may span few frames at a low frame rate)
+          const sprite = root.viewOf(e.actor)?.getComponent(SpriteRenderer);
+          if (sprite) this.afterimages?.spawn(sprite);
+          this._ghostTimer = this.afterimageInterval;
+          this.emitAt(this.dust, e.x, e.y, 5);
+          break;
+        }
         case 'jump':
         case 'wallJump':
-        case 'dash':
           this.emitAt(this.dust, e.x, e.y, 5);
           break;
         case 'land':
           if (e.amount >= this.landDustSpeed) this.emitAt(this.dust, e.x, e.y, Math.min(12, Math.round(e.amount / 2)));
           break;
       }
+    }
+    this.trail(root);
+  }
+
+  /** Afterimages behind every dashing actor, one every `afterimageInterval` seconds. */
+  private trail(root: GameRoot): void {
+    const world = root.session?.world;
+    if (!this.afterimages || !world) return;
+    this._ghostTimer -= Time.deltaTime;
+    if (this._ghostTimer > 0) return;
+    this._ghostTimer = Math.max(0, this._ghostTimer + this.afterimageInterval);
+    for (const a of world.actors) {
+      if (a.state !== 'dash') continue;
+      const sprite = root.viewOf(a.id)?.getComponent(SpriteRenderer);
+      if (sprite) this.afterimages.spawn(sprite);
     }
   }
 

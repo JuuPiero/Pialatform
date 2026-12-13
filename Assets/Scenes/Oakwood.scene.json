@@ -442,6 +442,12 @@
               "index": 0
             },
             "damageNumberPrefab": "d75cf7c7ebec16c2a9c2b6701cf393aa",
+            "afterimages": {
+              "go": "lvp2j40imh0011",
+              "type": "Afterimages",
+              "index": 0
+            },
+            "afterimageInterval": 0.035,
             "sparkCount": 7,
             "landDustSpeed": 9,
             "damageColor": [1, 0.95, 0.85, 1],
@@ -521,6 +527,11 @@
             "audio": {
               "go": "lvidabmk4g00di",
               "type": "AudioDirector",
+              "index": 0
+            },
+            "hud": {
+              "go": "luyknsq1r20059",
+              "type": "Hud",
               "index": 0
             },
             "seed": 0
@@ -4437,6 +4448,33 @@
       ]
     },
     {
+      "id": "lvp2j40imh0011",
+      "name": "Afterimages",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Afterimages",
+          "data": {
+            "color": [0.55, 0.8, 1, 0.55],
+            "lifetime": 0.28,
+            "orderOffset": -1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "luh7977ldr002c",
       "name": "Background",
       "active": true,
@@ -4638,11 +4676,6 @@
         {
           "type": "Hud",
           "data": {
-            "root": {
-              "go": "lu2lr3htqr000g",
-              "type": "GameRoot",
-              "index": 0
-            },
             "hpFill": {
               "go": "luytx4en44005e",
               "type": "RectTransform",
@@ -4682,7 +4715,76 @@
             },
             "bannerFadeIn": 0.4,
             "bannerHold": 2.2,
-            "bannerFadeOut": 0.8
+            "bannerFadeOut": 0.8,
+            "completeTitle": "Path Cleared",
+            "fader": {
+              "go": "lvp2g3sojq0010",
+              "type": "ScreenFader",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lvp2g3sojq0010",
+      "name": "Screen Fade",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.01, 0.03, 1],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 0,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "ScreenFader",
+          "data": {
+            "group": null
           },
           "enabled": true
         }
