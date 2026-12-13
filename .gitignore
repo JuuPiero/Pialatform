@@ -1,0 +1,5 @@
+Build/
+node_modules/
+.pia/
+Assembly-CSharp.csproj
+obj/

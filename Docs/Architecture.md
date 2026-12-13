@@ -1,0 +1,83 @@
+# Lumera — Kiến trúc code
+
+Tài liệu này là **luật** của codebase. Mục tiêu: logic game sạch, test được không cần engine, dùng chung với
+backend (co-op server-authoritative), và tránh các lỗi thiết kế của prototype Unity cũ.
+
+## 1. Nguyên tắc (theo cách các game thực tế làm)
+
+Code thiết kế mới hoàn toàn, chỉ dùng lại **art** của prototype.
+
+| Nguyên tắc | Game tham chiếu | Ở Lumera |
+|---|---|---|
+| Luật chơi tách khỏi hiển thị, mô phỏng bước cố định | game hành động có netcode (fighting game, co-op server-authoritative) | toàn bộ luật chơi ở `Sim/` (TS thuần, 60 Hz); component Pia chỉ **hiển thị** và **đọc input** |
+| Controller platformer viết tay, không rigidbody | Celeste, Hollow Knight | AABB ↔ lưới tile; coyote time, jump buffer, nhảy biến thiên, rơi nhanh, ledge grab, wall jump — số trong dữ liệu |
+| Frame data cho mọi đòn | fighting game, Genshin / Wuthering Waves (hitstop, poise) | `MoveDef`: tổng frame, hitbox theo khoảng tick, hitstop, hitstun, poise, cửa sổ cancel; animation chỉ **tua theo** Sim |
+| Dữ liệu thiết kế tách khỏi trạng thái | data-driven RPG (bảng nội dung do dashboard sửa) | **định nghĩa** = JSON bất biến trong `Data/`; **trạng thái** = object trong `Sim` (save / snapshot riêng) |
+| Client gửi input, server quyết định | co-op online | input là bit nút giữ mỗi tick; server trả snapshot + sự kiện |
+| Không singleton ẩn | — | phụ thuộc truyền qua constructor; một gốc duy nhất `GameRoot` lắp ráp |
+
+## 2. Các lớp và chiều phụ thuộc
+
+```
+            ┌────────────── Data/ (JSON nội dung, bất biến) ──────────────┐
+            ▼                                                             ▼
+Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (Node) dùng lại Sim/
+  core/      math, rng có seed, sự kiện
+  content/   kiểu dữ liệu nội dung + ContentDB (load + kiểm tra)
+  world/     lưới tile, va chạm AABB, World (tick), màn chơi
+  actors/    Actor, PlayerActor (state machine), EnemyActor + ai/
+  combat/    công thức sát thương, giải hitbox
+  session/   Session (giao diện) + LocalSession
+            ▲
+            │ chỉ đọc trạng thái + gửi input
+Game/  (component Pia)
+  GameRoot        lắp ráp: nạp ContentDB, tạo Session, bước cố định, tạo / huỷ view
+  input/          Input System → InputFrame (bit nút)
+  view/           ActorView (sprite + animation tua theo Sim), LevelView (Tilemap), CameraRig, Fx
+  ui/             HUD
+```
+
+Luật:
+1. `Sim/**` không import gì ngoài `Sim/**` (test `Tests~/layering.test.ts` kiểm tra).
+2. `Game/**` không chứa luật chơi: không tính sát thương, không quyết định va chạm, không đổi trạng thái actor.
+   Nó chỉ đọc `world.actors`, `world.events` và gửi `InputFrame` vào `Session`.
+3. Sim **xác định** (deterministic): bước cố định `SIM_DT = 1/60`, không `Math.random` / `Date.now` (dùng `Rng`),
+   không phụ thuộc thứ tự duyệt `Map` ngoài thứ tự chèn.
+4. Đơn vị đo trong Sim: **tile = 1 đơn vị**, thời gian tính bằng **tick** (frame 60 Hz) cho mọi thứ của combat
+   (startup / active / recovery, hitstop), giây cho vật lý (tốc độ đơn vị/giây).
+5. Dữ liệu nội dung là JSON thuần (`kind` + `id`), có kiểm tra khi nạp; code không chứa số cân bằng (máu, sát
+   thương, tốc độ...) — tất cả ở `Assets/Data/`.
+6. Trạng thái và định nghĩa tách biệt: `PlayerActor` giữ tham chiếu `CharacterDef` (chỉ đọc) + trạng thái của nó.
+7. Giao tiếp Sim → hiển thị **chỉ qua sự kiện** (`SimEvent`: trúng đòn, chết, nhảy, chạm đất, lướt...) và trạng
+   thái đọc được; Sim không gọi callback vào Game.
+8. Tập con TypeScript mà pia2cpp hỗ trợ (để có thể lên 3DS): class, mảng, `Map`, không `any` động, không union
+   kiểu object (sự kiện là một class có trường `type`).
+
+## 3. Luồng một frame
+
+```
+Game.update (mỗi frame hiển thị)
+  input/PlayerInputSource  → InputFrame (bit nút giữ)
+  session.pushInput(local, frame)
+  accumulator += dt;  while (acc >= SIM_DT) session.step()      ← World.tick: actors → combat → dọn dẹp
+  events = session.drainEvents()  → Fx / HUD / camera rung / âm thanh
+  view.sync(actor)  (vị trí, lật, animation = clip + thời gian chuẩn hoá do Sim quyết định)
+```
+
+Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên server, nhận snapshot + sự kiện; Game/ không
+đổi một dòng.
+
+## 4. Quy ước
+
+- File: `PascalCase.ts` cho class chính của file (component Pia bắt buộc), `camelCase.ts` cho module hàm.
+- Comment / tên trong code: tiếng Anh. Tài liệu cho người: tiếng Việt.
+- Không export component trừu tượng (mọi component export đều vào menu Add Component).
+- Mọi số tinh chỉnh nằm trong `Data/`; field `@field` trên component chỉ dành cho **tham chiếu asset** và tham số
+  hiển thị (màu, độ mượt camera...).
+- Test: `Tests~/*.test.ts` chạy bằng Node (`node Tools~/test.mjs`), Sim test không cần editor.
+
+## 5. Công cụ
+
+- `Tools~/import-prototype.mjs` — chép art từ prototype Unity, sinh `.meta` (sprite sheet, pivot ở chân) và clip
+  `.anim.json` theo bảng khai báo trong file. Chạy lại an toàn (GUID cố định theo đường dẫn).
+- `Tools~/test.mjs` — bundle + chạy mọi `Tests~/*.test.ts`.

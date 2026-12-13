@@ -1,0 +1,290 @@
+# Lumera: Echoes of the Veil — Tài liệu thiết kế (bản 0.1)
+
+> Tên tạm (working title) — kiểm tra trùng tên / thương hiệu trước khi phát hành.
+> Action RPG 2D màn ngang, co-op online, nhiều nền tảng, làm bằng PiaEngine.
+> Học **cơ chế** của các action RPG thế giới mở (đổi nhân vật trong đội, nguyên tố phản ứng, né hoàn hảo,
+> kỹ năng vào / ra sân khi đổi người); thế giới, nhân vật, tên gọi và hình ảnh đều là của riêng game này.
+
+## Mục lục
+1. [Tổng quan](#1-tổng-quan)
+2. [Thế giới](#2-thế-giới)
+3. [Gameplay lõi](#3-gameplay-lõi)
+4. [Hệ thống RPG](#4-hệ-thống-rpg)
+5. [Co-op online](#5-co-op-online)
+6. [Kiến trúc kỹ thuật](#6-kiến-trúc-kỹ-thuật)
+7. [Hợp đồng với backend](#7-hợp-đồng-với-backend-sơ-bộ)
+8. [Asset và license](#8-asset-và-license)
+9. [Kế hoạch theo phase](#9-kế-hoạch-theo-phase)
+10. [Rủi ro và câu hỏi còn mở](#10-rủi-ro-và-câu-hỏi-còn-mở)
+
+---
+
+## 1. Tổng quan
+
+| | |
+|---|---|
+| Thể loại | Action RPG 2D màn ngang (platformer + combat combo), khám phá theo vùng, cốt truyện qua quest |
+| Người chơi | 1 người (offline được) hoặc co-op 2–4 người qua server |
+| Nền tảng | Web + desktop trước; sau đó mobile (cảm ứng), Nintendo 3DS, bản demo Playable Ad |
+| Điều khiển | Bàn phím + chuột, tay cầm, cảm ứng (phase sau) |
+| Online | Backend riêng của chủ dự án: tài khoản, dữ liệu người chơi, lobby, **realtime co-op**, dashboard quản lý |
+| Trụ cột | 1) Combat đã tay: combo, né hoàn hảo, đổi người liên tục · 2) Đội 3 nhân vật + phản ứng nguyên tố · 3) Khám phá vùng đất, quest, đối thoại · 4) Chơi cùng bạn bè |
+
+Vòng chơi một phiên: vào vùng → đi cảnh / mở rương / giải đố → đánh quái, dùng phản ứng nguyên tố → làm quest, nói
+chuyện NPC → nhận vật phẩm → nâng cấp nhân vật / trang bị → mở vùng mới. Co-op: mời bạn vào thế giới của mình hoặc
+vào phòng chung (domain / boss).
+
+## 2. Thế giới
+
+**Lumera** là một quần đảo bay lơ lửng trên **Màn Sương (the Veil)** — biển sương nuốt chửng mọi thứ rơi xuống.
+Xưa kia **Tâm Quang (Heartlight)**, mặt trời pha lê ở trung tâm quần đảo, giữ các đảo bay và soi sáng Màn Sương.
+Tâm Quang vỡ; các mảnh rơi khắp nơi. Sương dâng lên, mang theo **Hollow** — những sinh vật rỗng được nặn từ ký ức
+bị Màn Sương nuốt.
+
+Người chơi là một **Lữ Khách (Wayfarer)**, người hiếm hoi có thể **cộng hưởng (Resonate)** với **Tiếng Vọng
+(Echo)** — ký ức của các anh hùng xưa còn đọng trong mảnh Tâm Quang. Lữ Khách mang theo ba Tiếng Vọng và thay nhau
+hiện thân thành họ trong trận đánh: đó là lý do câu chuyện cho việc **đổi nhân vật trong đội**. Ở co-op, mỗi người
+chơi là một Lữ Khách với đội Tiếng Vọng của riêng mình.
+
+Vùng đất (mỗi vùng = một bộ tile / nhạc / quái riêng, mở dần theo cốt truyện):
+
+| Vùng | Chất liệu | Ghi chú |
+|---|---|---|
+| Rừng Sồi Thắp (Kindled Oakwood) | tile oak woods của prototype | vùng mở đầu, hướng dẫn |
+| Rừng Rậm Ngập (Drowned Jungle) | tile Jungle của prototype | vùng 2, nước / leo trèo |
+| Pháo Đài Sương (Veil Bastion) | (cần thêm art) | vùng 3, hầm ngục + boss |
+
+Nhân vật mở đầu (ánh xạ từ art có sẵn của prototype):
+
+| Tiếng Vọng | Art | Vai trò | Vũ khí | Nguyên tố |
+|---|---|---|---|---|
+| **Aldric**, hiệp sĩ giữ cổng | Knight | tank / phá giáp | kiếm + khiên (đỡ đòn) | Đá (Stone) |
+| **Rhea**, thợ săn mũ đỏ | Red Hood | tầm xa | cung | Gió (Gale) |
+| **Vex**, kẻ săn bóng | Rogue | sát thương nhanh, cơ động | dao đôi + dao ném | Bóng (Umbra) |
+| **Aero**, thuật sĩ (mở khóa sau) | Heroes99 | hỗ trợ / phép | trượng | Sét (Volt) |
+
+## 3. Gameplay lõi
+
+### 3.1 Di chuyển
+Chạy, nhảy (giữ nút = nhảy cao hơn, coyote time + jump buffer), nhảy đôi (mở khóa), lướt (dash, có i-frame), bám
+mép (ledge grab), trượt tường + nhảy tường, lướt bay (glide, tốn thể lực), đẩy vật. **Thể lực (Stamina)** dùng
+chung cho chạy nhanh, lướt bay, leo tường, né liên tiếp.
+
+Vật lý nhân vật là **controller động học viết tay** (AABB va chạm với lưới tile + vài collider khối), không dùng
+rigidbody: cảm giác platformer chính xác, chạy giống hệt nhau trên client và trên server (xem §6).
+
+### 3.2 Combat
+- **Đánh thường**: combo 3–4 đòn (mỗi đòn có hitbox theo frame, hitstop, đẩy lùi); đòn trên không; đòn nặng
+  (giữ nút); đòn bổ xuống (plunge).
+- **Kỹ năng (Skill)**: có hồi chiêu, gây nguyên tố.
+- **Tuyệt kỹ (Ultimate)**: cần đầy **Năng lượng**, nhận từ đánh trúng và hạt năng lượng quái rơi.
+- **Né (Dodge)**: i-frame; **né hoàn hảo** (trong ~0.15 s trước khi bị trúng) → trạng thái **Tập Trung** 1.5 s
+  (đòn đánh nhanh hơn, phản công đặc biệt). Ở offline có làm chậm thời gian; ở co-op **không** làm chậm thời gian của
+  thế giới (người khác đang chơi), chỉ buff riêng người né.
+- **Đỡ / phản đòn (Parry)**: riêng nhân vật cầm khiên.
+- **Thanh Cộng Hưởng (Resonance)**: đầy dần khi đánh. Đổi người lúc thanh đầy → người rời sân tung **Outro**
+  (một đòn / hiệu ứng để lại), người vào sân tung **Intro** (đòn vào sân). Đổi người khi thanh chưa đầy thì chỉ đổi
+  thường (hồi đổi 1 s).
+- **Choáng / giáp (Poise)**: quái có thanh giáp; phá giáp → choáng, nhận thêm sát thương.
+- Chết: nhân vật gục → tự đổi sang người còn sống; cả đội gục → hồi sinh ở điểm dịch chuyển gần nhất.
+
+### 3.3 Nguyên tố và phản ứng
+Năm nguyên tố **Lửa (Solar)**, **Nước (Tide)**, **Gió (Gale)**, **Sét (Volt)**, **Bóng (Umbra)**, cộng **Đá
+(Stone)** cho sát thương vật lý nặng / phá giáp (không phản ứng). Đòn có nguyên tố để lại **dấu (aura)** trên mục
+tiêu trong vài giây; đòn nguyên tố khác chạm vào dấu → **phản ứng**:
+
+| Dấu + đòn | Phản ứng | Hiệu ứng |
+|---|---|---|
+| Lửa + Nước | Hơi Nước (Steam) | sát thương ×1.5, làm mờ tầm nhìn quái |
+| Lửa + Sét | Quá Tải (Overload) | nổ diện rộng, đẩy văng |
+| Nước + Sét | Dẫn Điện (Conduct) | sét lan sang các mục tiêu ướt gần đó |
+| Gió + (Lửa / Nước / Sét / Bóng) | Cuốn (Swirl) | lan dấu nguyên tố đó ra xung quanh, hút quái nhẹ |
+| Bóng + Lửa | Nhật Thực (Eclipse) | bỏ qua 30 % phòng thủ trong 4 s |
+| Bóng + Nước | Chìm (Undertow) | trói chân ngắn |
+| Bóng + Sét | Đứt Gãy (Fracture) | giảm giáp, tăng sát thương chí mạng nhận vào |
+
+Mọi hệ số nằm trong dữ liệu (`Data/combat/reactions.json`), chỉnh được từ dashboard.
+
+### 3.4 Công thức sát thương
+```
+dmg = ATK × hệ số kỹ năng × (1 + %tăng sát thương) × chí mạng × hệ số phòng thủ × hệ số kháng × hệ số phản ứng
+hệ số phòng thủ = (cấp tấn công + 100) / (cấp tấn công + 100 + DEF mục tiêu)
+```
+Một hàm thuần trong `Sim/combat/damage.ts`, dùng cho cả client (offline) và server (co-op).
+
+## 4. Hệ thống RPG
+
+### 4.1 Nhân vật và tiến triển
+- **Cấp nhân vật** 1–60 (kinh nghiệm từ sách / quái), mỗi 10 cấp cần **đột phá** (vật liệu vùng + vật liệu boss).
+- **Cấp kỹ năng** (đánh thường / skill / tuyệt kỹ) 1–10, nâng bằng vật liệu.
+- **Chỉ số**: HP, ATK, DEF, Tỉ lệ / Sát thương chí mạng, Tăng sát thương nguyên tố, Hồi năng lượng, Tinh thông
+  phản ứng, Giáp (Poise), Tốc chạy.
+- **Cấp Lữ Khách** (cấp tài khoản): mở vùng, quest, độ khó quái.
+- **Chòm sao / trùng ký (Echo Bond)**: bản sao nhân vật mở thêm hiệu ứng (chỉ khi có hệ nhận nhân vật trùng).
+
+### 4.2 Trang bị
+- **Vũ khí**: một cái / nhân vật, theo loại (kiếm, cung, dao, trượng), cấp + tinh luyện, chỉ số chính + phụ, hiệu ứng.
+- **Ấn Ký (Sigil)**: 3 ô / nhân vật, chỉ số chính ngẫu nhiên theo ô, 2–4 chỉ số phụ, **bộ** 2 / 3 món cho hiệu ứng.
+- Chỉ số được tính bởi `Sim/stats` (chỉ số gốc theo cấp + vũ khí + ấn ký + buff), không lưu chỉ số cuối vào save.
+
+### 4.3 Túi đồ (Inventory)
+Tab: Vũ khí · Ấn Ký · Vật liệu nâng cấp · Đồ dùng (thuốc, đồ ăn) · Nhiệm vụ · Tiền tệ. Vật phẩm xếp chồng (theo
+`itemId`) hoặc đơn chiếc (vũ khí / ấn ký có `uid`, khóa / bỏ khóa). Thao tác (thêm, dùng, trang bị, nâng cấp, bán)
+là hàm thuần trong `Sim/inventory`: offline chạy trên máy, online gửi lệnh lên server để server áp dụng và trả kết quả.
+
+### 4.4 Quest
+- Loại: Chính tuyến, Phụ, Nhiệm vụ ngày, Ủy thác vùng, Sự kiện, Khám phá.
+- Một quest = danh sách **bước**; mỗi bước có **mục tiêu** (đi tới vùng, nói chuyện NPC, giết N quái loại X, nhặt /
+  giao vật phẩm, kích hoạt vật thể, sống sót T giây, thắng trận) + điều kiện + phần thưởng + lệnh khi xong (mở
+  đối thoại, sinh quái, mở cửa...).
+- Tiến độ là **sự kiện** game phát ra (`EnemyKilled`, `ItemCollected`, `TalkedTo`, `EnteredArea`, `Interacted`...)
+  đi qua `Sim/quest`. Định nghĩa quest (JSON, không đổi lúc chạy) tách khỏi **trạng thái quest của người chơi**
+  (save) — khác prototype, nơi trạng thái ghi vào ScriptableObject.
+- Theo dõi quest trên HUD, đánh dấu đích trên bản đồ, nhật ký quest.
+
+### 4.5 Đối thoại
+- Cây đối thoại JSON: nút **lời thoại** (người nói, chân dung, giọng), **lựa chọn**, **điều kiện** (biến / quest /
+  vật phẩm), **hành động** (đặt biến, nhận / mất vật phẩm, bắt đầu / tiến quest, mở cửa hàng), **nhảy**.
+- Biến toàn cục + biến theo NPC (giống biến của ink trong prototype). Có thể viết đối thoại dạng văn bản gọn
+  (giống ink / Yarn) rồi chuyển sang JSON bằng một công cụ editor.
+- UI: hộp thoại có chân dung, chữ chạy, tua nhanh, lịch sử thoại, lựa chọn bằng phím / chạm.
+
+### 4.6 Thế giới và khám phá
+Điểm dịch chuyển (waypoint), rương (thường / quý / đố), câu đố (công tắc, đẩy thùng, đèn — như puzzle bảng màu của
+prototype), vật phẩm hái lượm, **Hạt Sáng (Lumen Seed)** sưu tầm để nâng thể lực, NPC + cửa hàng, cửa / cổng
+khóa bằng quest, bản đồ vùng, thời gian trong ngày (tùy chọn).
+
+### 4.7 Kinh tế (mở)
+Tiền vàng trong game, vật liệu. **Gacha / thanh toán thật: chưa thiết kế** — quyết định kinh doanh, để phase sau
+(§10).
+
+## 5. Co-op online
+
+### 5.1 Mô hình (đã chọn)
+**Backend của chủ dự án lo cả realtime**: tài khoản, dữ liệu người chơi, lobby, phòng co-op và mô phỏng thế giới
+co-op chạy trên backend; Pia lo hiển thị + nhập liệu + dự đoán phía client.
+
+Để logic game không phải viết hai lần, **lõi mô phỏng (`Sim/`) là TypeScript thuần, không phụ thuộc engine**: cùng
+code chạy trong game (offline) và trong backend (co-op). Vì thế đề xuất **viết backend bằng Node.js + TypeScript**
+(import thẳng thư mục `Sim/` hoặc một package npm chung). Nếu backend dùng ngôn ngữ khác, phần realtime phải viết
+lại `Sim/` bằng ngôn ngữ đó và luôn giữ hai bản khớp nhau (có bộ test chung dạng dữ liệu vào / ra).
+
+### 5.2 Ai quyết định cái gì
+| Thứ | Quyết định bởi | Ghi chú |
+|---|---|---|
+| Vị trí / chuyển động của nhân vật mình | client (dự đoán ngay), server kiểm tra tốc độ / va chạm | phản hồi tức thì, chống dịch chuyển gian lận |
+| Đòn đánh trúng quái | client gửi "đã đánh trúng X bằng đòn Y ở tick T", server kiểm tra (khoảng cách, hồi chiêu, tick) rồi tính sát thương | công thức chạy trên server |
+| HP / trạng thái / AI của quái, loot, rương | server | mọi client chỉ hiển thị |
+| Inventory, quest, tiền, cấp | server (lưu DB) | client gửi lệnh, nhận kết quả |
+| Hiệu ứng hình ảnh, âm thanh, camera | client | |
+
+### 5.3 Đồng bộ
+- Server chạy tick cố định (20–30 Hz); gửi **snapshot / delta** (quái, người chơi khác, sự kiện combat).
+- Client: người chơi khác và quái được **nội suy** (trễ ~100 ms); nhân vật của mình **dự đoán** + chỉnh lại khi
+  lệch lớn.
+- Giao thức: WebSocket (web, desktop, mobile, 3DS đều có — 3DS chỉ `ws://`), message nhị phân gọn; danh sách
+  message ở `Sim/net/protocol.ts` (dùng chung với backend).
+- Offline dùng **cùng giao diện phiên (Session)**: `LocalSession` chạy `Sim` ngay trong game, `RemoteSession` nói
+  chuyện với backend. Mọi gameplay đi qua Session → chơi đơn và co-op là cùng một đường code.
+
+### 5.4 Luồng co-op
+Đăng nhập (backend, token) → lobby: mời bạn / vào phòng theo mã / tìm trận cho domain → backend tạo phòng realtime
+(thế giới của chủ phòng hoặc màn domain) → các client kết nối WebSocket với vé vào phòng → chơi → kết thúc: backend
+ghi phần thưởng / tiến độ cho từng người.
+
+## 6. Kiến trúc kỹ thuật
+
+### 6.1 Các lớp
+```
+Sim (TypeScript thuần, KHÔNG import @pia/core)        ← dùng chung với backend
+  core/       số ngẫu nhiên có seed, tick, sự kiện, id
+  data/       kiểu dữ liệu nội dung (CharacterDef, SkillDef, ItemDef, QuestDef, DialogueDef...) + kiểm tra
+  physics/    controller AABB ↔ lưới tile + collider khối (platformer), raycast
+  combat/     sát thương, nguyên tố / phản ứng, poise, hitbox theo frame, buff
+  actors/     trạng thái nhân vật (state machine), đội 3 người, AI quái
+  stats/      tính chỉ số từ cấp / vũ khí / ấn ký / buff
+  inventory/  quest/  dialogue/  progression/  world/ (rương, waypoint, công tắc)
+  session/    Session (giao diện), LocalSession, lệnh / sự kiện
+  net/        protocol.ts (message + mã hóa nhị phân)
+
+Game (component Pia — hiển thị và nhập liệu)
+  player/  enemy/  camera/ (com.pia.cinemachine)  vfx/  audio/  world/ (tilemap, parallax, ánh sáng 2D)
+  input/ (com.pia.inputsystem)  net/ (RemoteSession: WebSocket)
+UI (Canvas UGUI + TextMeshPro): HUD, menu, túi đồ, nhân vật, quest, bản đồ, đối thoại, lobby
+Editor (công cụ trong editor Pia): cửa sổ sửa quest / đối thoại, xem trước hitbox, kiểm tra dữ liệu
+```
+
+Quy tắc:
+- `Sim/` không biết đến GameObject; `Game/` đọc trạng thái `Sim` mỗi frame để vẽ và gửi input vào Session.
+- `Sim/` viết trong **tập con mà pia2cpp hỗ trợ** (class, mảng, Map, không dùng tính năng JS động) để bản Nintendo
+  3DS biên dịch được sang C++.
+- Bước mô phỏng cố định (60 Hz trên client, tick server 20–30 Hz với bước con), không dùng `Math.random` trong Sim
+  (dùng RNG có seed).
+
+### 6.2 Dữ liệu nội dung
+JSON trong `Assets/Data/` (mỗi loại một thư mục, id dạng chuỗi `item.sword.oak_blade`), có kiểm tra khi load và test
+Node. Dashboard của backend sẽ sửa **cùng định dạng** (backend gửi phiên bản nội dung cho client khi đăng nhập).
+```
+Data/characters/*.json   Data/skills/*.json     Data/enemies/*.json   Data/items/*.json
+Data/quests/*.json       Data/dialogues/*.json  Data/loot/*.json      Data/regions/*.json
+Data/combat/reactions.json  Data/progression/*.json
+```
+
+### 6.3 Lưu dữ liệu
+- Offline: `PlayerPrefs` / file (desktop) — một `SaveData` JSON có version.
+- Online: backend giữ bản chính; client giữ bộ nhớ đệm.
+
+### 6.4 Cấu trúc thư mục
+```
+ActionPlatformerPia/
+  Assets/
+    Scripts/Sim/ Scripts/Game/ Scripts/UI/ Scripts/Editor/
+    Data/  Art/ (sprite, tile, VFX từ prototype)  Audio/  Prefabs/  Scenes/  Animations/
+  Docs/            tài liệu thiết kế, giao thức
+  Tests~/          test Node cho Sim (chạy không cần engine)
+  DevServer~/      server realtime tham chiếu (Node, dùng Sim) — khuôn mẫu cho backend (phase 5)
+```
+
+## 7. Hợp đồng với backend (sơ bộ)
+
+REST (HTTPS cho web / desktop / mobile; 3DS không có TLS → cần cổng HTTP riêng hoặc proxy):
+```
+POST /auth/register | /auth/login | /auth/refresh       → token
+GET  /content/version | /content/bundle                  → dữ liệu nội dung (như Data/)
+GET  /player/me                                          → hồ sơ, đội, túi đồ, quest, cấp
+POST /player/commands                                    → lệnh ngoài trận (trang bị, nâng cấp, mua...)
+POST /coop/rooms | /coop/rooms/:code/join | /coop/matchmake → vé vào phòng + địa chỉ realtime
+```
+Realtime: `ws(s)://<host>/room?ticket=...` — các message trong `Sim/net/protocol.ts` (Join, Input, HitClaim,
+Command, Snapshot, Event, Leave...). Tài liệu chi tiết viết ở phase 5 (`Docs/Protocol.md`).
+
+## 8. Asset và license
+Dùng asset của prototype `D:\sanbox\2D-Action-platformer\Assets` (Knight, Red Hood, Rogue, Heroes99, Skeleton,
+Slime, oak woods, Jungle, FXpack13, Lightling, âm thanh). Trước khi phát hành phải kiểm tra license từng gói (có gói
+kèm file license, ví dụ `Lightling/Frostwindz Asset License Agreement.docx`; oak woods là gói trả phí trên itch) và
+ghi lại trong `Docs/Credits.md`. Thiếu art cho vùng 3, boss, UI, chân dung → dùng placeholder và ghi vào danh sách
+cần đặt vẽ.
+
+## 9. Kế hoạch theo phase
+
+Mỗi phase kết thúc bằng một bản build chạy được + test; lỗi / thiếu sót của PiaEngine phát hiện được sửa ngay trong
+engine (đây cũng là mục tiêu "thử sức engine").
+
+| Phase | Nội dung | Xong khi | Phần engine bị thử |
+|---|---|---|---|
+| **0. Nền móng** | Cấu trúc thư mục, quy ước code, kiểu dữ liệu nội dung + loader, khung `Sim` (tick, RNG, sự kiện), `LocalSession`, import art của prototype (sprite sheet, animation), scene test, input actions | build web mở được scene test, test Node của Sim chạy | import sprite sheet, Animator Controller, inputsystem, build web / desktop |
+| **1. Đi cảnh + đánh** | Controller platformer (chạy, nhảy, lướt, bám mép, tường), state machine nhân vật, combo + hitbox, sát thương, 2 quái (Slime, Skeleton) có AI, camera, HUD máu, màn chơi tilemap đầu tiên | chơi 1 màn hoàn chỉnh với 1 nhân vật | tilemap + collider, animation sự kiện, cinemachine, particle / VFX, tween, audio |
+| **2. Đội + nguyên tố** | Đội 3 người + đổi người, intro / outro, skill / tuyệt kỹ / năng lượng, nguyên tố + phản ứng, né hoàn hảo, poise, boss đầu tiên | trận boss dùng đủ cơ chế | ánh sáng 2D (URP 2D), post-processing, shader sprite, hiệu năng nhiều hiệu ứng |
+| **3. Hệ thống RPG** | Túi đồ, trang bị, chỉ số, cấp / đột phá, đối thoại, quest, NPC, cửa hàng, save offline, các màn hình menu | hoàn thành chuỗi quest mở đầu offline | UI UGUI + TextMeshPro, layout, điều hướng tay cầm, PlayerPrefs, công cụ editor (IMGUI) |
+| **4. Thế giới** | Vùng 1–2 đầy đủ, waypoint, rương, câu đố, hái lượm, bản đồ, nhạc / âm thanh theo vùng, hoàn thiện VFX | đi hết 2 vùng + quest chính chương 1 | scene lớn, nhiều scene (additive), streaming, tối ưu |
+| **5. Online** | `Sim/net/protocol.ts`, `RemoteSession`, dự đoán / nội suy, server realtime tham chiếu (`DevServer~`, Node + Sim) làm khuôn cho backend, co-op 2–4 người, lobby tạm | 2–4 người đánh boss cùng nhau qua mạng | WebSocket trên mọi nền tảng, đồng bộ, hiệu năng mạng |
+| **6. Backend** | (dự án riêng) auth, lưu trữ, nội dung từ server, phòng co-op chạy Sim, dashboard | đăng nhập + co-op thật qua backend | fetch / WebSocket thật, bảo mật |
+| **7. Nền tảng** | Mobile (điều khiển cảm ứng, UI co giãn), desktop (Electron / Tauri), 3DS (pia2cpp, giới hạn bộ nhớ), Playable Ad (màn demo 30–60 s) | build chạy trên từng nền tảng | com.pia.mobile, com.pia.desktop, com.pia.3ds, playable |
+| **8. Nội dung + hoàn thiện** | Thêm nhân vật / vùng / quest, cân bằng, hướng dẫn, bản địa hóa (vi / en), phát hành | bản phát hành | toàn bộ |
+
+## 10. Rủi ro và câu hỏi còn mở
+- **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.
+- **3DS + mạng**: không có TLS → backend cần một cổng `http://` / `ws://` (hoặc proxy trong LAN) cho máy 3DS.
+- **Asset**: license của từng gói; thiếu art cho vùng 3 / boss / chân dung.
+- **Kiếm tiền**: gacha, cửa hàng, quảng cáo — chưa quyết định (ảnh hưởng thiết kế kinh tế và backend).
+- **Phạm vi**: "game hoàn chỉnh" là khối lượng lớn; mỗi phase phải ra bản chơi được để cắt bớt khi cần.

@@ -1,0 +1,8 @@
+{
+  "name": "ActionPlatformerPia",
+  "dimension": "2d",
+  "version": "0.1.0",
+  "scenes": [
+    "Assets/Scenes/SampleScene.scene.json"
+  ]
+}

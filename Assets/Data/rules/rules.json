@@ -1,0 +1,9 @@
+{
+  "kind": "rules",
+  "id": "rules",
+  "startRoom": "oakwood.gate",
+  "startCharacter": "char.aldric",
+  "killPlaneY": -4,
+  "hazardDamage": 0.15,
+  "attackBuffer": 10
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "character",
+  "id": "char.aldric",
+  "name": "Aldric",
+  "element": "stone",
+  "body": { "w": 0.6, "h": 1.6 },
+  "stats": { "level": 1, "hp": 600, "atk": 60, "def": 60, "critRate": 0.05, "critDmg": 0.5, "poise": 0 },
+  "movement": {
+    "runSpeed": 7.5,
+    "groundAccel": 80,
+    "airAccel": 45,
+    "jumpHeight": 3.3,
+    "timeToApex": 0.36,
+    "fallGravityScale": 1.7,
+    "jumpCutGravityScale": 3,
+    "maxFallSpeed": 20,
+    "coyoteTime": 0.1,
+    "jumpBuffer": 0.12,
+    "airJumps": 1,
+    "dashSpeed": 18,
+    "dashTime": 0.16,
+    "dashCooldown": 0.45,
+    "airDashes": 1,
+    "wallSlideSpeed": 3,
+    "wallJumpSpeedX": 9,
+    "wallJumpLock": 0.15,
+    "ledgeClimbTime": 0.3
+  },
+  "moves": [
+    {
+      "id": "aldric.slash1",
+      "frames": 22,
+      "hitboxes": [{ "from": 5, "to": 9, "x": 0.85, "y": 0.3, "w": 1.3, "h": 1.2 }],
+      "power": 0.9, "knockbackX": 3, "knockbackY": 0, "hitstop": 4, "hitstun": 16, "poiseDamage": 10,
+      "cancelFrom": 11, "next": "aldric.slash2", "lunge": 2.5, "lungeFrames": 5
+    },
+    {
+      "id": "aldric.slash2",
+      "frames": 24,
+      "hitboxes": [{ "from": 7, "to": 11, "x": 0.85, "y": 0.2, "w": 1.5, "h": 1.3 }],
+      "power": 1.0, "knockbackX": 3, "knockbackY": 0, "hitstop": 5, "hitstun": 18, "poiseDamage": 12,
+      "cancelFrom": 13, "next": "aldric.slash3", "lunge": 3, "lungeFrames": 6
+    },
+    {
+      "id": "aldric.slash3",
+      "frames": 34,
+      "hitboxes": [{ "from": 12, "to": 20, "x": 0.5, "y": 0, "w": 2.4, "h": 1.5 }],
+      "power": 1.6, "knockbackX": 7, "knockbackY": 4, "hitstop": 8, "hitstun": 28, "poiseDamage": 30,
+      "cancelFrom": 26, "next": "", "lunge": 4, "lungeFrames": 8
+    },
+    {
+      "id": "aldric.airSlash",
+      "frames": 20,
+      "hitboxes": [{ "from": 4, "to": 10, "x": 0.6, "y": 0, "w": 1.6, "h": 1.6 }],
+      "power": 0.8, "knockbackX": 3, "knockbackY": 2, "hitstop": 4, "hitstun": 14, "poiseDamage": 8,
+      "cancelFrom": 14, "next": "", "lunge": 0, "lungeFrames": 0
+    }
+  ],
+  "groundCombo": "aldric.slash1",
+  "airAttack": "aldric.airSlash",
+  "hurtIframes": 50,
+  "respawnDelay": 120
+}
