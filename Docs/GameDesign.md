@@ -326,9 +326,11 @@ engine (đây cũng là mục tiêu "thử sức engine").
 | **7. Nền tảng** | Mobile (điều khiển cảm ứng, UI co giãn), desktop (Electron / Tauri), 3DS (pia2cpp, giới hạn bộ nhớ), Playable Ad (màn demo 30–60 s) | build chạy trên từng nền tảng | com.pia.mobile, com.pia.desktop, com.pia.3ds, playable |
 | **8. Nội dung + hoàn thiện** | Thêm nhân vật / vùng / quest, cân bằng, hướng dẫn, bản địa hóa (vi / en), phát hành | bản phát hành | toàn bộ |
 
-**Tiến độ**: phase 0–3 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
-`boss.test.ts` (phase 2), `rpg.test.ts` chuỗi quest mở đầu + `canopy.test.ts` leo giếng tới Canopy Rest (phase 3); bản build
-web chạy được tới hết phase 3 (6.2 MB).
+**Tiến độ**: phase 0–4 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
+`boss.test.ts` (phase 2), `rpg.test.ts` chuỗi quest mở đầu + `canopy.test.ts` leo giếng tới Canopy Rest (phase 3),
+`chapter1.test.ts` (phase 4: một bot đi hết vùng 2 Drowned Jungle bằng input thật — bơi, leo dây leo, câu đố thùng + bệ
+nhấn, cần gạt, boss Mire Matriarch, rương — rồi dịch chuyển bằng waypoint về nói chuyện với Maren → `chapter1Done`);
+bản build web chạy được tới hết phase 4 (9 MB, gồm nhạc vùng 2 dạng WAV 2 MB).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

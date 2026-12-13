@@ -43,8 +43,15 @@ Game/  (component Pia)
   input/          Input System → InputFrame (bit nút)
   view/           ActorView (sprite + animation tua theo Sim, tự bắn animation event mà thời gian clip đi qua), LevelView (Tilemap), CameraRig (Cinemachine),
                   ParallaxLayer (nền nhiều lớp, theo CinemachineCore.cameraUpdatedEvent),
-                  RoomDecor (cỏ / đá rải theo hash của phòng + ô, đạo cụ đặt tay `props` trong JSON phòng)
-  fx/             FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages,
+                  RoomDecor (cỏ / đá rải theo hash của phòng + ô, đạo cụ đặt tay `props` trong JSON phòng);
+                  LevelView còn vẽ nước / dây leo / cổng / thùng / bệ nhấn (`sync` mỗi frame) và lớp sáng mặt nước
+                  (shader `Lumera/Water Sheen`, một quad mỗi dải nước ngang, tính theo toạ độ thế giới nên liền mạch)
+  world/          RegionDirector (mỗi vùng = một scene additive `Scenes/Regions/<Vùng>.scene.json`: nền parallax, ánh sáng,
+                  Volume, bào tử / phấn hoa; vào phòng của vùng khác → nạp scene mới rồi gỡ scene cũ, đổi nhạc vùng).
+                  Scene chính `Scenes/World.scene.json` giữ camera, Level, Game, HUD, UI
+  fx/             ShaderFx (hiệu ứng thế giới vẽ hoàn toàn bằng shader `Lumera/World Fx`: nước bắn, cột sáng waypoint,
+                  sóng chấn động cổng, lấp lánh nhặt đồ), AmbientMotes (quad shader `Lumera/Ambient Motes` phủ khung
+                  nhìn: đom đóm / phấn hoa theo độ sâu parallax), FxDirector (sự kiện Sim → tia lửa, bụi, rung camera, số sát thương DamageNumber, bóng mờ khi lướt Afterimages,
                   hiệu ứng phản ứng / né hoàn hảo / phá giáp / đổi pha boss), VfxPool + OneShotVfx (hiệu ứng sprite một lần, có pool)
   audio/          AudioDirector (sự kiện Sim → âm thanh theo bảng cue: khoá cụ thể → chung, pool AudioSource), nhạc nền,
                   FootstepSounds (animation event `onFootstep` → cue tiếng bước, nhỏ dần theo khoảng cách tới camera)
@@ -54,7 +61,9 @@ Game/  (component Pia)
                   ScreenFader (mờ đen bằng com.pia.tween khi chết / hồi sinh / rơi khỏi màn)
   RpgPresenter    các màn hình RPG: dừng Sim offline khi một màn chặn (menu / thoại / cửa hàng), view NPC / rương /
                   mảnh (view/ObjectView), tự lưu khi nghỉ / quest / rương / lên cấp; UI gửi `Command`, đọc Profile + sự kiện
-  ui/ (phase 3)   DialogueBox (chữ chạy, chân dung, lựa chọn), menu/GameMenu (tab Party / Bag / Quests / System),
+  ui/ (phase 3)   DialogueBox (chữ chạy, chân dung, lựa chọn), menu/GameMenu (tab Party / Bag / Quests / Map / System;
+                  MapPanel = bản đồ vùng vẽ vào Texture2D 1 px / ô từ các phòng đã ghé, vị trí phòng = `RoomDef.map`
+                  do `Tools~/layout-map.mjs` tính; chọn waypoint đã kích hoạt để dịch chuyển),
                   ShopScreen, QuestTracker, Toasts, TitleScreen (Continue khi có save), widgets.ts (TemplateList,
                   TabStrip, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung theo khoá)
   input/UiInputSource  action map "UI" (Menu, Cancel, Submit, đổi tab); điều hướng UGUI qua InputSystemUIInputModule
@@ -106,6 +115,7 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
   Hollow Warden với cả đội và phải thắng, có đổi người, skill, tuyệt kỹ, phản ứng, né hoàn hảo, phá giáp (điều kiện
   "xong" của phase 2). `rpg.test.ts`: hệ thống RPG + chuỗi quest mở đầu từ đầu tới cuối (điều kiện "xong" của phase 3).
   `canopy.test.ts`: một bot leo giếng của Mossy Hollow bằng nhảy tường tới Canopy Rest (rương của quest.shard).
+  `chapter1.test.ts`: bot đi hết vùng 2 và kết thúc chương 1 (điều kiện "xong" của phase 4).
 - UI không đổi Profile trực tiếp: mọi thao tác là một `Command` gửi qua `Session.command` (offline áp dụng ngay, online
   sẽ gửi lên server); màn hình vẽ lại khi có sự kiện đổi hồ sơ.
 
@@ -114,6 +124,10 @@ Co-op (phase 5): `RemoteSession` cài cùng giao diện — gửi input lên ser
 - `Tools~/import-prototype.mjs` — chép art từ prototype Unity, sinh `.meta` (sprite sheet, pivot ở chân) và clip
   `.anim.json` theo bảng khai báo trong file (kể cả animation event: bảng `CLIP_EVENTS`). Chạy lại an toàn (GUID cố định theo đường dẫn).
 - `Tools~/test.mjs` — bundle + chạy mọi `Tests~/*.test.ts`.
+- `Tools~/sync-content.mjs` — ghi danh sách mọi JSON trong `Assets/Data` vào `GameRoot.content` của scene.
+- `Tools~/layout-map.mjs` — đặt các phòng của mỗi vùng lên bản đồ theo cặp lối ra (ghi `map` vào JSON phòng).
+- `Tools~/import-swamp.mjs` (art vùng 2, chỉ cắt qua `.meta`), `gen-world-art.mjs` (art đạo cụ thế giới),
+  `gen-sfx.mjs` (âm thanh thế giới), `gen-music.mjs` (nhạc vùng 2), `make-world-prefabs.mjs` (prefab waypoint / cần gạt / cỏ / hạt).
 - `Tools~/import-audio.mjs` — chép âm thanh của prototype, đổi nhạc WAV → MP3 (ffmpeg), tự tổng hợp các âm thanh tạm còn thiếu (nhảy, chạm đất, lướt, va chạm, chuông...).
 - `Tools~/import-packs.mjs` — art / âm thanh từ các gói trong `E:\asset` (Pip, chân dung, bộ UI "Fantasy Minimal Pixel
   Art GUI", âm thanh UI chuyển MP3); `import-prototype.mjs` cũng tạo atlas icon vật phẩm và Maren / rương.
