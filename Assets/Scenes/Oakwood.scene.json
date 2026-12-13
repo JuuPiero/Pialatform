@@ -4391,6 +4391,681 @@
           "enabled": true
         }
       ]
+    },
+    {
+      "id": "luyknsq1r20059",
+      "name": "HUD",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Canvas",
+          "data": {
+            "renderMode": "Screen Space - Overlay",
+            "worldCamera": null,
+            "planeDistance": 100,
+            "sortingLayerID": 0,
+            "sortingOrder": 0,
+            "uiScaleMode": "Scale With Screen Size",
+            "scaleFactor": 1,
+            "referenceResolution": [1920, 1080],
+            "matchWidthOrHeight": 0.5
+          },
+          "enabled": true
+        },
+        {
+          "type": "GraphicRaycaster",
+          "data": {
+            "ignoreReversedGraphics": true,
+            "blockingObjects": "None",
+            "blockingMask": -1
+          },
+          "enabled": true
+        },
+        {
+          "type": "Hud",
+          "data": {
+            "root": {
+              "go": "lu2lr3htqr000g",
+              "type": "GameRoot",
+              "index": 0
+            },
+            "hpFill": {
+              "go": "luytx4en44005e",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "hpTrail": {
+              "go": "luytutmd1r005d",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "hpText": {
+              "go": "luz7ta2gm3005g",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "nameText": {
+              "go": "luz2qfq1dx005f",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "trailDelay": 0.45,
+            "trailSpeed": 1.2,
+            "roomBanner": {
+              "go": "luzan29gt8005h",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "roomName": {
+              "go": "luzg1t8s74005j",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "roomRegion": {
+              "go": "luzg06gi5s005i",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "bannerFadeIn": 0.4,
+            "bannerHold": 2.2,
+            "bannerFadeOut": 0.8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luyqcz57sy005c",
+      "name": "HP Bar",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [56, -96],
+            "sizeDelta": [440, 20]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.07, 0.05, 0.09, 0.85],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 4,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Outline",
+          "data": {
+            "effectColor": [0.95, 0.85, 0.6, 0.9],
+            "effectDistance": [2, -2],
+            "useGraphicAlpha": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luytutmd1r005d",
+      "name": "Trail",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyqcz57sy005c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-6, -6]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.95, 0.88, 0.75, 0.9],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 2,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luytx4en44005e",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyqcz57sy005c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-6, -6]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.86, 0.27, 0.32, 1],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 2,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luz2qfq1dx005f",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [58, -44],
+            "sizeDelta": [300, 46]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "font": null,
+            "fontSharedMaterial": null,
+            "fontStyle": 1,
+            "fontSize": 34,
+            "enableAutoSizing": false,
+            "fontSizeMin": 18,
+            "fontSizeMax": 72,
+            "color": [0.98, 0.93, 0.82, 1],
+            "enableVertexGradient": false,
+            "colorGradient": {
+              "topLeft": [1, 1, 1, 1],
+              "topRight": [1, 1, 1, 1],
+              "bottomLeft": [1, 1, 1, 1],
+              "bottomRight": [1, 1, 1, 1]
+            },
+            "colorGradientPreset": null,
+            "overrideColorTags": false,
+            "characterSpacing": 4,
+            "wordSpacing": 0,
+            "lineSpacing": 0,
+            "paragraphSpacing": 0,
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Bottom",
+            "textWrappingMode": "NoWrap",
+            "overflowMode": "Overflow",
+            "linkedTextComponent": null,
+            "pageToDisplay": 1,
+            "horizontalMapping": "Character",
+            "verticalMapping": "Character",
+            "margin": [0, 0, 0, 0],
+            "richText": true,
+            "parseCtrlCharacters": true,
+            "enableKerning": true,
+            "extraPadding": false,
+            "isRightToLeftText": false,
+            "maxVisibleCharacters": 99999,
+            "maxVisibleWords": 99999,
+            "maxVisibleLines": 99999,
+            "firstVisibleCharacter": 0,
+            "spriteAsset": null,
+            "styleSheet": null,
+            "raycastTarget": false,
+            "maskable": true,
+            "text": "Aria"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luz7ta2gm3005g",
+      "name": "HP Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [496, -52],
+            "sizeDelta": [200, 38]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "font": null,
+            "fontSharedMaterial": null,
+            "fontStyle": 0,
+            "fontSize": 22,
+            "enableAutoSizing": false,
+            "fontSizeMin": 18,
+            "fontSizeMax": 72,
+            "color": [0.98, 0.93, 0.82, 0.85],
+            "enableVertexGradient": false,
+            "colorGradient": {
+              "topLeft": [1, 1, 1, 1],
+              "topRight": [1, 1, 1, 1],
+              "bottomLeft": [1, 1, 1, 1],
+              "bottomRight": [1, 1, 1, 1]
+            },
+            "colorGradientPreset": null,
+            "overrideColorTags": false,
+            "characterSpacing": 0,
+            "wordSpacing": 0,
+            "lineSpacing": 0,
+            "paragraphSpacing": 0,
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Bottom",
+            "textWrappingMode": "NoWrap",
+            "overflowMode": "Overflow",
+            "linkedTextComponent": null,
+            "pageToDisplay": 1,
+            "horizontalMapping": "Character",
+            "verticalMapping": "Character",
+            "margin": [0, 0, 0, 0],
+            "richText": true,
+            "parseCtrlCharacters": true,
+            "enableKerning": true,
+            "extraPadding": false,
+            "isRightToLeftText": false,
+            "maxVisibleCharacters": 99999,
+            "maxVisibleWords": 99999,
+            "maxVisibleLines": 99999,
+            "firstVisibleCharacter": 0,
+            "spriteAsset": null,
+            "styleSheet": null,
+            "raycastTarget": false,
+            "maskable": true,
+            "text": "320 / 320"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luzan29gt8005h",
+      "name": "Room Banner",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 1],
+            "anchorMax": [0.5, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -120],
+            "sizeDelta": [900, 150]
+          }
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luzg06gi5s005i",
+      "name": "Region",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luzan29gt8005h",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 48],
+            "sizeDelta": [900, 36]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "font": null,
+            "fontSharedMaterial": null,
+            "fontStyle": 0,
+            "fontSize": 24,
+            "enableAutoSizing": false,
+            "fontSizeMin": 18,
+            "fontSizeMax": 72,
+            "color": [0.92, 0.82, 0.62, 0.9],
+            "enableVertexGradient": false,
+            "colorGradient": {
+              "topLeft": [1, 1, 1, 1],
+              "topRight": [1, 1, 1, 1],
+              "bottomLeft": [1, 1, 1, 1],
+              "bottomRight": [1, 1, 1, 1]
+            },
+            "colorGradientPreset": null,
+            "overrideColorTags": false,
+            "characterSpacing": 18,
+            "wordSpacing": 0,
+            "lineSpacing": 0,
+            "paragraphSpacing": 0,
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "overflowMode": "Overflow",
+            "linkedTextComponent": null,
+            "pageToDisplay": 1,
+            "horizontalMapping": "Character",
+            "verticalMapping": "Character",
+            "margin": [0, 0, 0, 0],
+            "richText": true,
+            "parseCtrlCharacters": true,
+            "enableKerning": true,
+            "extraPadding": false,
+            "isRightToLeftText": false,
+            "maxVisibleCharacters": 99999,
+            "maxVisibleWords": 99999,
+            "maxVisibleLines": 99999,
+            "firstVisibleCharacter": 0,
+            "spriteAsset": null,
+            "styleSheet": null,
+            "raycastTarget": false,
+            "maskable": true,
+            "text": "OAKWOOD"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luzg1t8s74005j",
+      "name": "Room Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luzan29gt8005h",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -4],
+            "sizeDelta": [900, 80]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "font": null,
+            "fontSharedMaterial": null,
+            "fontStyle": 1,
+            "fontSize": 64,
+            "enableAutoSizing": false,
+            "fontSizeMin": 18,
+            "fontSizeMax": 72,
+            "color": [1, 0.97, 0.9, 1],
+            "enableVertexGradient": false,
+            "colorGradient": {
+              "topLeft": [1, 1, 1, 1],
+              "topRight": [1, 1, 1, 1],
+              "bottomLeft": [1, 1, 1, 1],
+              "bottomRight": [1, 1, 1, 1]
+            },
+            "colorGradientPreset": null,
+            "overrideColorTags": false,
+            "characterSpacing": 3,
+            "wordSpacing": 0,
+            "lineSpacing": 0,
+            "paragraphSpacing": 0,
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "overflowMode": "Overflow",
+            "linkedTextComponent": null,
+            "pageToDisplay": 1,
+            "horizontalMapping": "Character",
+            "verticalMapping": "Character",
+            "margin": [0, 0, 0, 0],
+            "richText": true,
+            "parseCtrlCharacters": true,
+            "enableKerning": true,
+            "extraPadding": false,
+            "isRightToLeftText": false,
+            "maxVisibleCharacters": 99999,
+            "maxVisibleWords": 99999,
+            "maxVisibleLines": 99999,
+            "firstVisibleCharacter": 0,
+            "spriteAsset": null,
+            "styleSheet": null,
+            "raycastTarget": false,
+            "maskable": true,
+            "text": "Forest Gate"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luzgd2df5z005k",
+      "name": "Line",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luzan29gt8005h",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -54],
+            "sizeDelta": [380, 2]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.92, 0.82, 0.62, 0.7],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 0,
+            "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "luykns8hrr005a",
+      "name": "EventSystem",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "EventSystem",
+          "data": {
+            "firstSelectedGameObject": null,
+            "sendNavigationEvents": true,
+            "pixelDragThreshold": 10
+          },
+          "enabled": true
+        },
+        {
+          "type": "StandaloneInputModule",
+          "data": {
+            "horizontalAxis": "Horizontal",
+            "verticalAxis": "Vertical",
+            "submitButton": "Return",
+            "cancelButton": "Escape",
+            "inputActionsPerSecond": 10,
+            "repeatDelay": 0.5
+          },
+          "enabled": true
+        }
+      ]
     }
   ]
 }
