@@ -514,6 +514,54 @@
                 "sprite": "3fc6d156ca19a363c69c2431334b4f15",
                 "prefab": null,
                 "sortingOrder": -1
+              },
+              {
+                "key": "sw.rockS",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_RockS1",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "sw.rockS2",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_RockS2",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "sw.shrooms",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_GlowShrooms",
+                "prefab": null,
+                "sortingOrder": 3
+              },
+              {
+                "key": "sw.rockM",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_RockM",
+                "prefab": null,
+                "sortingOrder": 2
+              },
+              {
+                "key": "sw.rockL",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_RockL",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "sw.mushroom",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_Mushroom",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "sw.tree",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_RedTree",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "sw.pillar",
+                "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_PillarB",
+                "prefab": null,
+                "sortingOrder": 1
               }
             ],
             "scatter": [
@@ -531,6 +579,24 @@
                   "rock1"
                 ],
                 "pieceChance": 0.07
+              },
+              {
+                "tileset": "swamp",
+                "tufts": [
+                  "sw.rockS",
+                  "sw.shrooms",
+                  "sw.rockS2"
+                ],
+                "tuftChance": 0.16,
+                "pieces": [
+                  "sw.rockM",
+                  "sw.mushroom",
+                  "sw.tree",
+                  "sw.rockL",
+                  "sw.pillar",
+                  "sw.mushroom"
+                ],
+                "pieceChance": 0.06
               }
             ],
             "material": "dd23bfb69b658f1bc6d34fe25608aa4d"

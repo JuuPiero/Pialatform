@@ -67,7 +67,7 @@ const T = 16;
     Swamp_RockS2: [37, 365, 53, 19],
     Swamp_RockM: [32, 389, 64, 27],
     Swamp_RockL: [4, 424, 103, 40],
-    Swamp_GlowShrooms: [114, 446, 44, 34],
+    Swamp_GlowShrooms: [114, 448, 44, 32],
     Swamp_RedTree: [21, 466, 86, 78],
     Swamp_Mushroom: [116, 488, 70, 56],
     Swamp_BigRock: [72, 273, 237, 79],
