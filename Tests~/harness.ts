@@ -47,6 +47,8 @@ export function dataFiles(): string[] {
 export function loadContent(extra: unknown[] = []): ContentDB {
   const db = new ContentDB();
   for (const f of dataFiles()) db.add(JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')), path.relative(ROOT, f));
+  // test rooms use region 'test'
+  db.add({ kind: 'region', id: 'test', name: 'Test', music: '', ambience: '' }, 'extra[region]');
   extra.forEach((json, i) => db.add(json, `extra[${i}]`));
   return db.finish();
 }

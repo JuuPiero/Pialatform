@@ -1,6 +1,7 @@
 import { GameObject, MonoBehaviour, Time, destroy, field, instantiate, serializable } from '@pia/core';
 import type { Party } from '../Sim/actors/Party';
 import type { SimEvent } from '../Sim/core/events';
+import type { ContentDB } from '../Sim/content/ContentDB';
 import type { Command } from '../Sim/rpg/Command';
 import type { Session } from '../Sim/session/Session';
 import type { WorldObject } from '../Sim/world/WorldObject';
@@ -160,13 +161,15 @@ export class RpgPresenter extends MonoBehaviour {
         v = created;
         this._views.set(o.id, v);
       }
+      if (o.kind === 'lever') v.setOn((rpg.profile.vars.get(world.content.lever(o.defId).var) ?? 0) !== 0);
+      else if (o.kind === 'waypoint') v.setOn(rpg.isAttuned(o.defId));
       v.sync(o, o === near, px, dt);
     }
   }
 
   private createView(o: WorldObject): ObjectView | null {
     const content = this._session!.world.content;
-    const art = o.kind === 'npc' ? content.npc(o.defId).art : content.chest(o.defId).art;
+    const art = objectArt(content, o);
     const prefab = this.objectViews.find((b) => b.art === art)?.prefab;
     if (!prefab) {
       console.warn(`[Lumera] no view prefab for object art '${art}'`);
@@ -183,4 +186,16 @@ export class RpgPresenter extends MonoBehaviour {
     for (const v of this._views.values()) destroy(v.gameObject);
     this._views.clear();
   }
+}
+
+/** The art key of a world object's definition. */
+function objectArt(content: ContentDB, o: WorldObject): string {
+  switch (o.kind) {
+    case 'npc': return content.npc(o.defId).art;
+    case 'chest': return content.chest(o.defId).art;
+    case 'lever': return content.lever(o.defId).art;
+    case 'waypoint': return content.waypoint(o.defId).art;
+    case 'pickup': return content.pickup(o.defId).art;
+  }
+  return '';
 }

@@ -43,7 +43,40 @@ function t(col: number, row: number): string {
   return `OakWoods_${col}_${row}`;
 }
 
-const RULES: Record<string, TilesetRules> = { oakwood: new OakWoodsRules() };
+/**
+ * Fantasy Swamp Forest (16 px cells, names Swamp_<col>_<row>): the rounded earth block at columns 4..10, rows 1..6
+ * of the sheet (orange-lipped top), the log bridge of row 10 for one-way platforms.
+ */
+class SwampRules implements TilesetRules {
+  spriteFor(grid: TileGrid, cx: number, cy: number): string | null {
+    const c = grid.get(cx, cy);
+    if (c === CELL_PLATFORM) {
+      const l = grid.get(cx - 1, cy) === CELL_PLATFORM, r = grid.get(cx + 1, cy) === CELL_PLATFORM;
+      return s(l && r ? 6 + ((cx + cy) % 3) : l ? 9 : r ? 5 : 7, 10);
+    }
+    if (c !== CELL_SOLID) return null;
+    const solid = (dx: number, dy: number): boolean => grid.get(cx + dx, cy + dy) === CELL_SOLID;
+    const up = solid(0, 1) || cy === grid.height - 1;
+    const left = solid(-1, 0) || cx === 0, right = solid(1, 0) || cx === grid.width - 1;
+    const down = solid(0, -1) || cy === 0;
+    const alt = (cx * 7 + cy * 3) & 1;
+    if (!up) {
+      if (!left) return s(4, 2);
+      if (!right) return s(10, 2);
+      return s(7 + alt, 1);
+    }
+    if (!left) return down ? s(4, 3 + alt) : s(4, 6);
+    if (!right) return down ? s(10, 3 + alt) : s(10, 6);
+    if (!down) return s(5 + alt * 4, 6);
+    return s(alt ? 9 : 5, 4);
+  }
+}
+
+function s(col: number, row: number): string {
+  return `Swamp_${col}_${row}`;
+}
+
+const RULES: Record<string, TilesetRules> = { oakwood: new OakWoodsRules(), swamp: new SwampRules() };
 
 export function tilesetRules(key: string): TilesetRules {
   const r = RULES[key];

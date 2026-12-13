@@ -1,0 +1,147 @@
+{
+  "guid": "1eef6cc6a7474cbf8166a319702ebe3b",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "d2faf3982b25",
+        "name": "World_Crate",
+        "x": 0,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "249335367dd4",
+        "name": "World_Gate",
+        "x": 16,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7820372ee455",
+        "name": "World_PlateUp",
+        "x": 32,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "58bd9eb1828f",
+        "name": "World_PlateDown",
+        "x": 48,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "02e424b7d220",
+        "name": "World_LeverOff",
+        "x": 64,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "1f420d8eb3db",
+        "name": "World_LeverOn",
+        "x": 80,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "5a03e5f76d4d",
+        "name": "World_Herb",
+        "x": 96,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "1ee6a40e6b72",
+        "name": "World_Seed",
+        "x": 112,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "72ce762d95f8",
+        "name": "World_Vine",
+        "x": 0,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "39357c160f35",
+        "name": "World_Waypoint",
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "ab81af6f71b0",
+        "name": "World_WaypointLit",
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      }
+    ]
+  }
+}

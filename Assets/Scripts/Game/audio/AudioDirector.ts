@@ -158,6 +158,27 @@ export class AudioDirector extends MonoBehaviour {
       case 'perfectDodge':
         if (e.actor === localPlayer) k.push(e.type);
         break;
+      // world features
+      case 'splash':
+        if (isPlayer || e.actor === 0) k.push(e.flags & 1 ? 'splash' : 'splash.out');
+        break;
+      case 'crate':
+        k.push(e.flags & 1 ? 'crate.fall' : 'crate', 'crate');
+        break;
+      case 'plate':
+        k.push(e.flags & 1 ? 'plate.down' : 'plate.up', 'plate');
+        break;
+      case 'gate':
+        k.push(e.flags & 1 ? 'gate.open' : 'gate.close', 'gate');
+        break;
+      case 'lever':
+      case 'pickup':
+      case 'attune':
+      case 'travel':
+      case 'discover':
+      case 'climb':
+        k.push(e.type);
+        break;
     }
   }
 }

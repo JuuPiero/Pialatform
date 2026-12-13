@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.drownedDone",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Two shards... and the Veil already sinks lower over the jungle. You walk where no Wayfarer has for an age.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "The Bastion waits beyond the mist. When you are ready, we will speak of it. For now — this seed of light is yours.",
+      "next": ""
+    }
+  ]
+}

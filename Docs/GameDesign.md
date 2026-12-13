@@ -301,6 +301,14 @@ maid (Pip), Portraits_v1 (chân dung), "Fantasy Minimal Pixel Art GUI" của eta
 âm thanh UI từ RPG_Essentials_Free — cũng phải kiểm tra license từng gói. Thiếu art cho vùng 3, boss, UI, chân dung → dùng placeholder và ghi vào danh sách
 cần đặt vẽ.
 
+Phase 4: vùng 2 (Drowned Jungle) dùng gói **"Fantasy Swamp Forest" bản free của The Flavare** (`Assets/Art/Tilesets/Swamp`,
+`Assets/Art/Backgrounds/Swamp`, chép nguyên bằng `Tools~/import-swamp.mjs`). License bản free: dùng được cho game
+thương mại, **không được sửa asset**, không bán lại / phân phối lại, nên ghi credit → chỉ cắt sprite qua `.meta`, không
+chỉnh ảnh; credit "The Flavare" trong màn credits. Art của thùng / cổng / bệ nhấn / cần gạt / waypoint / cỏ / Lumen
+Seed (`Tools~/gen-world-art.mjs`), âm thanh nước / thùng / cổng / cần gạt / waypoint (`Tools~/gen-sfx.mjs`) và các hiệu
+ứng thế giới (shader `Lumera/World Fx`: vẽ toàn bộ bằng shader, không dùng sprite) là do dự án tự tạo. Từ phase 4,
+hiệu ứng skill / VFX mới đều tự tạo art bằng script hoặc vẽ hoàn toàn bằng shader.
+
 ## 9. Kế hoạch theo phase
 
 Mỗi phase kết thúc bằng một bản build chạy được + test; lỗi / thiếu sót của PiaEngine phát hiện được sửa ngay trong

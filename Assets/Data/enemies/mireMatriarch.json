@@ -1,0 +1,41 @@
+{
+  "kind": "enemy",
+  "id": "enemy.mireMatriarch",
+  "name": "Mire Matriarch",
+  "body": {
+    "w": 2.6,
+    "h": 1.7
+  },
+  "stats": {
+    "level": 8,
+    "hp": 5200,
+    "atk": 190,
+    "def": 70,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 400
+  },
+  "moveSpeed": 0,
+  "gravity": 25,
+  "maxFallSpeed": 15,
+  "contactPower": 1.4,
+  "contactKnockbackX": 9,
+  "contactKnockbackY": 7,
+  "ai": {
+    "type": "slime",
+    "aggroRange": 20,
+    "attackRange": 0,
+    "attackCooldown": 0,
+    "hopInterval": 70,
+    "hopSpeedX": 5.5,
+    "hopSpeedY": 12,
+    "patrolRange": 6,
+    "attackMove": ""
+  },
+  "moves": [],
+  "corpseTicks": 45,
+  "aura": "tide",
+  "exp": 2500,
+  "loot": "loot.mireSlime",
+  "boss": true
+}

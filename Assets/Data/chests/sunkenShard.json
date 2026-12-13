@@ -1,0 +1,18 @@
+{
+  "kind": "chest",
+  "id": "chest.sunkenShard",
+  "art": "shard",
+  "if": [
+    {
+      "type": "questActive",
+      "id": "quest.drowned"
+    }
+  ],
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.heartShard",
+      "value": 1
+    }
+  ]
+}

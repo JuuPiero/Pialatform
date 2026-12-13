@@ -3,6 +3,7 @@ import { HIT_CRIT, HIT_KILL, SWITCH_RESONANCE, type SimEvent } from '../../Sim/c
 import type { GameRoot } from '../GameRoot';
 import { Afterimages } from './Afterimages';
 import { DamageNumber } from './DamageNumber';
+import { FxShape, ShaderFx } from './ShaderFx';
 import { VfxPool } from './VfxPool';
 
 /** How a reaction looks: a VfxPool effect, its size and color, and the color of its name. */
@@ -39,6 +40,8 @@ export class FxDirector extends MonoBehaviour {
   /** Seconds between two afterimages. */
   afterimageInterval = 0.035;
 
+  /** Procedural shader effects (world features: water, waypoints, gates, pickups). */
+  @field(ShaderFx) shaderFx: ShaderFx | null = null;
   /** One-shot sprite effects (reactions, switches, blinks). */
   @field(VfxPool) vfx: VfxPool | null = null;
   @field({ type: ReactionLook, array: true }) reactions: ReactionLook[] = [];
@@ -49,6 +52,13 @@ export class FxDirector extends MonoBehaviour {
   ultimateShake = 0.7;
   perfectColor = new Color(0.55, 0.95, 1, 1);
   breakColor = new Color(1, 0.6, 0.25, 1);
+  /** Water splashes, waypoints. */
+  waterColor = new Color(0.55, 0.85, 1, 0.9);
+  attuneColor = new Color(0.6, 1, 0.9, 1);
+  gateColor = new Color(1, 0.75, 0.4, 1);
+  pickupColor = new Color(1, 0.95, 0.55, 1);
+  /** Shake when a gate moves / a crate lands. */
+  gateShake = 0.35;
   /** Boss phase change: shake + the strike effect in the new aura's colour. */
   phaseShake = 0.9;
   phaseVfx = 'strike';
@@ -140,6 +150,40 @@ export class FxDirector extends MonoBehaviour {
         case 'ultimate':
           this.vfx?.play(this.burstVfx, e.x, e.y + 0.8, false, 2.6, null);
           root.cameraRig?.shake(this.ultimateShake);
+          break;
+        // world features
+        case 'splash': {
+          // the ripple sits on the surface: the event is at the feet; the quad's surface line is 22 % up
+          const big = (e.flags & 1) !== 0;
+          const w = big ? 3.2 : 2, h = big ? 2.6 : 1.6;
+          this.shaderFx?.play(FxShape.Splash, e.x, e.y + h * 0.28, w, h, big ? 0.75 : 0.5, this.waterColor);
+          break;
+        }
+        case 'crate':
+          if (e.flags & 1) root.cameraRig?.shake(this.gateShake * 0.5);
+          this.emitAt(this.dust, e.x, e.y, e.flags & 1 ? 8 : 3);
+          break;
+        case 'plate':
+          if (e.flags & 1) this.emitAt(this.dust, e.x, e.y, 4);
+          break;
+        case 'gate': {
+          // a shockwave along the floor under the gate (event = bottom centre of its cells)
+          const h = 2.4;
+          this.shaderFx?.play(FxShape.Shockwave, e.x, e.y + h * 0.4, 6, h, 0.9, this.gateColor);
+          root.cameraRig?.shake(this.gateShake);
+          break;
+        }
+        case 'attune':
+          this.shaderFx?.play(FxShape.Pillar, e.x, e.y + 3, 3, 6, 1.6, this.attuneColor);
+          this.label(e.x, e.y + 2.6, 'Waypoint attuned', this.attuneColor, 1.3);
+          break;
+        case 'travel': {
+          const me = root.localPlayer;
+          if (me) this.shaderFx?.play(FxShape.Pillar, me.x, me.y + 3, 3, 6, 1.2, this.attuneColor);
+          break;
+        }
+        case 'pickup':
+          this.shaderFx?.play(FxShape.Sparkle, e.x, e.y + 0.5, 1.8, 1.8, 0.6, this.pickupColor);
           break;
       }
     }

@@ -145,6 +145,7 @@ export class GameRoot extends MonoBehaviour {
     const events = s.drainEvents();
     if (s.world.roomVersion !== this._roomVersion) this.syncRoom();
     this.syncViews(events);
+    this.level?.sync(s.world, dt);
     const me = s.playerId(0);
     for (const e of events) {
       if (e.type === 'switch' && e.actor === me) this.cameraRig?.follow(this.viewOf(me)?.transform ?? null);

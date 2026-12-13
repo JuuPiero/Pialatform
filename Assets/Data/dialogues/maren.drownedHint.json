@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.drownedHint",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "East of Warden's Hollow the ground drinks the rain. The Drowned Jungle — and something there pulses like the shard did.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "Touch every waypoint stone you find. Once attuned, they will carry you home in a breath.",
+      "next": ""
+    }
+  ]
+}

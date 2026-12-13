@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.marshHerb",
+  "name": "Marsh Herb",
+  "category": "material",
+  "rarity": 1,
+  "description": "A bitter leaf from the Drowned Jungle. Pip brews it into draughts.",
+  "icon": "marshHerb",
+  "value": 4
+}

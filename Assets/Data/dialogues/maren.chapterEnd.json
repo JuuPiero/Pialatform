@@ -1,0 +1,12 @@
+{
+  "kind": "dialogue",
+  "id": "maren.chapterEnd",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Rest while you can, Wayfarer. The Veil Bastion will not be gentle.",
+      "next": ""
+    }
+  ]
+}

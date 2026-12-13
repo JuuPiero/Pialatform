@@ -1,0 +1,13 @@
+{
+  "kind": "pickup",
+  "id": "pickup.marshHerb",
+  "art": "herb",
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.marshHerb",
+      "value": 1
+    }
+  ],
+  "respawn": 120
+}

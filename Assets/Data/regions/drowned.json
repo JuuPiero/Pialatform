@@ -1,0 +1,7 @@
+{
+  "kind": "region",
+  "id": "drowned",
+  "name": "Drowned Jungle",
+  "music": "drowned",
+  "ambience": "water"
+}

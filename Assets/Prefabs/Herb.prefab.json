@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "name": "Herb",
+  "objects": [
+    {
+      "id": "lrfae03fa6591c",
+      "name": "Herb",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "data": {
+            "sprite": "Assets/Art/Props/World/World.png#World_Herb",
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Simple",
+            "size": [
+              1,
+              1
+            ],
+            "maskInteraction": "None",
+            "sharedMaterials": [
+              "dd23bfb69b658f1bc6d34fe25608aa4d"
+            ],
+            "sortingLayerID": 0,
+            "sortingOrder": 3,
+            "pixelsPerUnit": 100
+          }
+        },
+        {
+          "type": "ObjectView",
+          "enabled": true,
+          "data": {
+            "idleClip": "",
+            "openClip": "",
+            "holdTime": 0.6,
+            "fadeTime": 0.5,
+            "facePlayer": false,
+            "artFacesRight": true,
+            "bobHeight": 0,
+            "bobSpeed": 0.6,
+            "objectId": 0,
+            "onSprite": "",
+            "prompt": null,
+            "promptText": null
+          }
+        }
+      ]
+    }
+  ]
+}

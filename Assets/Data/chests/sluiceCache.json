@@ -1,0 +1,17 @@
+{
+  "kind": "chest",
+  "id": "chest.sluiceCache",
+  "art": "chest",
+  "if": [],
+  "actions": [
+    {
+      "type": "gold",
+      "value": 220
+    },
+    {
+      "type": "give",
+      "id": "item.tonic",
+      "value": 2
+    }
+  ]
+}

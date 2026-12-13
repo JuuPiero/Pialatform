@@ -1,0 +1,7 @@
+{
+  "kind": "lever",
+  "id": "lever.roots",
+  "art": "lever",
+  "var": "drowned.rootsLever",
+  "once": true
+}

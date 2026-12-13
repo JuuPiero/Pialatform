@@ -44,7 +44,7 @@ export type SimEventType =
   | 'climb' // actor grabbed a vine
   | 'crate' // crate target moved to the cell at x / y (feet position): flags 0 = pushed, 1 = fell
   | 'plate' // a pressure plate at x / y went down (flags 1) / up (0)
-  | 'gate' // gate text opened (flags 1) / closed (0); x / y = center of its cells
+  | 'gate' // gate text opened (flags 1) / closed (0); x = centre of its cells, y = their bottom (the floor)
   | 'lever' // lever object target pulled: amount = its variable's new value, text = lever id
   | 'pickup' // a party collected pickup object target: text = pickup id
   | 'attune' // a waypoint was attuned (first touch): target = object id, text = waypoint id

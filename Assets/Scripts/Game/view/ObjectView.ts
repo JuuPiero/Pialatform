@@ -1,10 +1,11 @@
-import { Animator, Color, GameObject, MonoBehaviour, SpriteRenderer, Vector3, field } from '@pia/core';
+import { Animator, Color, GameObject, MonoBehaviour, Sprite, SpriteRenderer, Vector3, field } from '@pia/core';
 import { TextMeshPro } from 'com.pia.textmeshpro';
 import type { WorldObject } from '../../Sim/world/WorldObject';
 
 /**
- * Draws an NPC or a chest of the room (Sim WorldObject): its idle loop, turning towards the player, the interact
- * prompt while the player is in range, and a chest's opening (the clip, then a fade) when the Sim reports it.
+ * Draws an object of the room (Sim WorldObject: NPC, chest, lever, waypoint, pickup): its idle loop, turning towards
+ * the player, the interact prompt while the player is in range, a chest's opening (the clip, then a fade) when the Sim
+ * reports it, and an on / off look (lever pulled, waypoint attuned: `onSprite` + `onObject`).
  * Whether the object exists for the local player is decided by the Sim (PartyRpg.objectVisible); GameRoot passes it in.
  */
 export class ObjectView extends MonoBehaviour {
@@ -27,6 +28,11 @@ export class ObjectView extends MonoBehaviour {
   /** Prompt text by kind. */
   talkText = '<color=#ffd98a>F</color>  Talk';
   openText = '<color=#ffd98a>F</color>  Open';
+  pullText = '<color=#ffd98a>F</color>  Pull';
+  /** Sprite while the object is on (lever pulled, waypoint attuned; null = no change). */
+  @field(Sprite) onSprite: Sprite | null = null;
+  /** Shown only while on (a glow, a light). */
+  @field('gameObject') onObject: GameObject | null = null;
 
   objectId = 0;
   private _anim: Animator | null = null;
@@ -35,6 +41,20 @@ export class ObjectView extends MonoBehaviour {
   private _openT = -1;
   private readonly _pos = new Vector3();
   private readonly _color = new Color(1, 1, 1, 1);
+  private _offSprite: Sprite | null = null;
+  private _on: boolean | null = null;
+
+  /** Switches the on / off look (called every frame; only changes do work). */
+  setOn(on: boolean): void {
+    if (this._on === on) return;
+    this._on = on;
+    const s = this._sprite;
+    if (s && this.onSprite) {
+      if (!this._offSprite) this._offSprite = s.sprite;
+      s.sprite = on ? this.onSprite : this._offSprite;
+    }
+    this.onObject?.setActive(on);
+  }
 
   awake(): void {
     this._anim = this.getComponent(Animator);
@@ -72,7 +92,7 @@ export class ObjectView extends MonoBehaviour {
     const prompt = this.prompt;
     if (prompt && prompt.activeSelf !== showPrompt) {
       prompt.setActive(showPrompt);
-      if (showPrompt && this.promptText) this.promptText.text = o.kind === 'chest' ? this.openText : this.talkText;
+      if (showPrompt && this.promptText) this.promptText.text = o.kind === 'chest' ? this.openText : o.kind === 'lever' ? this.pullText : this.talkText;
     }
     if (this._openT >= 0) this.syncOpening(dt);
     else if (this.idleClip) this.sample(this.idleClip, this._t, true);

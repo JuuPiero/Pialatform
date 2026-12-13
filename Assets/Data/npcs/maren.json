@@ -8,6 +8,38 @@
       "if": [
         {
           "type": "questDone",
+          "id": "quest.drowned"
+        }
+      ],
+      "dialogue": "maren.chapterEnd"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.drowned"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.drowned",
+          "value": 3
+        }
+      ],
+      "dialogue": "maren.drownedDone"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.drowned"
+        }
+      ],
+      "dialogue": "maren.drownedHint"
+    },
+    {
+      "if": [
+        {
+          "type": "questDone",
           "id": "quest.warden"
         }
       ],
