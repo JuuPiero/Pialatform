@@ -263,6 +263,7 @@ test('the opening quest chain, start to finish (phase 3 done check)', () => {
   assert(last[0].includes('mist is thinning'), 'Maren thanks the Wayfarer');
   assert(questStep(s, 'quest.warden') === 99 && r.profile.hasFlag('prologueDone'), 'prologue complete');
   assert(r.profile.weapons.some((x) => x.item === 'item.dagger.duskfang'), 'Duskfang rewarded');
+  assert(questStep(s, 'quest.drowned') === 0, 'chapter 1 goes on: quest.drowned started (chapter1.test.ts)');
   console.log(`    quests ${log.join(' ')}; levels ${r.profile.members.map((m) => m.level).join('/')}, gold ${r.profile.gold}`);
   // the whole state survives a save
   const back = Profile.fromJSON(JSON.parse(JSON.stringify(r.profile.toJSON())), content);

@@ -142,6 +142,7 @@ export const SHAPES: Record<string, unknown> = {
     waterSpeed: 0,
     waterMaxFall: 0,
     waterStroke: 0,
+    waterExitJump: 0,
     climbSpeed: 0,
     cratePushTicks: 0,
     crateFallTicks: 0,

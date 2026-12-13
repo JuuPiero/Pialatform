@@ -203,10 +203,11 @@ export class PlayerActor extends Actor {
     }
   }
 
-  /** A swim stroke: upward push (out of the water at the surface: a small jump). */
+  /** A swim stroke: upward push; with the head out of the water, a hop that clears a one-tile bank. */
   private stroke(w: World): void {
     this._jumpBuf = 0;
-    this.vy = this.jumpSpeed * w.rules.waterStroke;
+    const headOut = w.room.grid.get(Math.floor(this.x), Math.floor(this.top - 0.05)) !== CELL_WATER;
+    this.vy = this.jumpSpeed * (headOut ? w.rules.waterExitJump : w.rules.waterStroke);
     w.events.emit(new SimEvent('jump', this.id, 0, this.x, this.y, 0, 2));
   }
 

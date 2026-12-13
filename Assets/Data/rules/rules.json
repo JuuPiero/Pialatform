@@ -34,6 +34,7 @@
   "waterSpeed": 0.65,
   "waterMaxFall": 2.5,
   "waterStroke": 0.55,
+  "waterExitJump": 0.8,
   "climbSpeed": 4,
   "cratePushTicks": 14,
   "crateFallTicks": 4,

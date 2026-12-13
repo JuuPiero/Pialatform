@@ -432,6 +432,8 @@ export interface RulesDef {
   waterSpeed: number;
   waterMaxFall: number;
   waterStroke: number;
+  /** A stroke with the head out of the water: a hop out of the pool (× jump speed). */
+  waterExitJump: number;
   /** Climbing vines (tiles / s). */
   climbSpeed: number;
   /** Ticks a player pushes against a crate before it moves one cell; ticks per cell of a falling crate. */
