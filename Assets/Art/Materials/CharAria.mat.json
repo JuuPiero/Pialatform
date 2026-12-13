@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "type": "Material",
+  "data": {
+    "shader": "1606ad97e8e81bd680989a8f1b84217b",
+    "properties": {
+      "_RimColor": [1, 0.82, 0.45, 1]
+    }
+  }
+}

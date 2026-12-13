@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "type": "Material",
+  "data": {
+    "shader": "d294d504072667087518de9652e221af",
+    "properties": {
+      "_GlowColor": [0.72, 0.48, 1, 1]
+    }
+  }
+}

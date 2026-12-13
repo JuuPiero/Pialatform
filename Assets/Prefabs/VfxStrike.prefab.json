@@ -29,7 +29,9 @@
             "drawMode": "Simple",
             "size": [1, 1],
             "maskInteraction": "None",
-            "sharedMaterials": [],
+            "sharedMaterials": [
+              "b83faa0c1a9ba4a622f50f68b4fb7f17"
+            ],
             "sortingLayerID": 0,
             "sortingOrder": 20,
             "pixelsPerUnit": 100

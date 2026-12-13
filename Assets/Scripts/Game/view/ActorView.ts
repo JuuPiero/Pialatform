@@ -1,4 +1,4 @@
-import { AnimationClip, Animator, Color, MonoBehaviour, SpriteRenderer, Vector3 } from '@pia/core';
+import { AnimationClip, Animator, Color, MaterialPropertyBlock, MonoBehaviour, SpriteRenderer, Vector3 } from '@pia/core';
 import type { AnimationEventData } from '@pia/core';
 import type { Actor } from '../../Sim/actors/Actor';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
@@ -23,7 +23,7 @@ const NO_EVENTS: readonly AnimationEventData[] = [];
 export class ActorView extends MonoBehaviour {
   /** True when the art looks to the right (flipped when the actor faces left). */
   artFacesRight = true;
-  /** Tint while flashing after a hit (a white flash shader comes with the effects pass). */
+  /** Tint while flashing after a hit, for materials without a `_Flash` property (Lumera/Character flashes white). */
   flashColor = new Color(1, 0.4, 0.4, 1);
   /** Color multiplied into the sprite (elemental variants of an enemy, projectile colors). */
   tint = new Color(1, 1, 1, 1);
@@ -38,6 +38,11 @@ export class ActorView extends MonoBehaviour {
   private _anim: Animator | null = null;
   private _sprite: SpriteRenderer | null = null;
   private _flash = 0;
+  /** Property block driving `_Flash` of the Character shader; null until the material is known to have it. */
+  private _block: MaterialPropertyBlock | null = null;
+  /** 0 = material not checked yet, 1 = has `_Flash`, 2 = doesn't (tint flash). */
+  private _flashMode = 0;
+  private _flashShown = -1;
   private readonly _pos = new Vector3();
   private readonly _color = new Color(1, 1, 1, 1);
   /** Clip events by clip name (sampleClip doesn't fire them: the view fires the ones its time crosses). */
@@ -73,7 +78,21 @@ export class ActorView extends MonoBehaviour {
     if (sprite) {
       if (!this.alignToVelocity) sprite.flipX = (a.facing < 0) === this.artFacesRight;
       this._flash = Math.max(0, this._flash - dt);
-      const f = this._flash > 0 ? 1 : 0;
+      let f = this._flash > 0 ? 1 : 0;
+      if (this._flashMode === 0) {
+        const mat = sprite.sharedMaterial;
+        // The shader loads after the material: decide once it is there.
+        if (mat?.shader) this._flashMode = mat.hasProperty('_Flash') ? 1 : 2;
+      }
+      if (this._flashMode === 1) {
+        if (f !== this._flashShown) {
+          this._flashShown = f;
+          const block = (this._block ??= new MaterialPropertyBlock());
+          block.setFloat('_Flash', f * 0.85);
+          sprite.setPropertyBlock(block);
+        }
+        f = 0;
+      }
       const c = this._color;
       const tint = this.tint;
       c.r = f ? this.flashColor.r : tint.r;
