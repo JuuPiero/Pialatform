@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "Quake",
+  "length": 0.71429,
+  "loop": false,
+  "frameRate": 14,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.07143,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.14286,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.21429,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.28571,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.35714,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.42857,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.57143,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.64286,
+          "v": 9,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "d2610e190b50b4a50e6ae2f3c8ba6715#b58a7e62947a",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#4c8ec791c406",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#d9019d10118d",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#02262046ca0b",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#07c4cc8e3cfd",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#4f2cc0a8c850",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#4823de304543",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#f325383586c5",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#d24edc0d9613",
+        "d2610e190b50b4a50e6ae2f3c8ba6715#62c92a7ebe87"
+      ]
+    }
+  ],
+  "events": []
+}

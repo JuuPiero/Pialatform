@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Fall",
+  "length": 0.25,
+  "loop": true,
+  "frameRate": 8,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 1,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#60045fe9d387",
+        "e7add930e6793c6f4114fda9784b7065#833f9521d1d5"
+      ]
+    }
+  ],
+  "events": []
+}

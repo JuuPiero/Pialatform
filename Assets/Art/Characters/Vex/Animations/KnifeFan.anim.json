@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "KnifeFan",
+  "length": 0.64286,
+  "loop": false,
+  "frameRate": 14,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.07143,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.14286,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.21429,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.28571,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.35714,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.42857,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.57143,
+          "v": 8,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#66184533d3d6",
+        "e7add930e6793c6f4114fda9784b7065#7fc4b16de520",
+        "e7add930e6793c6f4114fda9784b7065#91fc5a395d5d",
+        "e7add930e6793c6f4114fda9784b7065#a2d7241d39fc",
+        "e7add930e6793c6f4114fda9784b7065#a9759152d3a0",
+        "e7add930e6793c6f4114fda9784b7065#9fbcfe6fc4ed",
+        "e7add930e6793c6f4114fda9784b7065#ff97ecf45c8f",
+        "e7add930e6793c6f4114fda9784b7065#890eac42457a",
+        "e7add930e6793c6f4114fda9784b7065#844d5b7f578c"
+      ]
+    }
+  ],
+  "events": []
+}

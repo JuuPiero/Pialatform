@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "GaleCutter",
+  "length": 0.5,
+  "loop": false,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1875,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.3125,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.375,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.4375,
+          "v": 7,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "18c2621a861b5a538e425ef62cc42047#8f99b4b88266",
+        "18c2621a861b5a538e425ef62cc42047#9e9a9ba093fc",
+        "18c2621a861b5a538e425ef62cc42047#687e3514390c",
+        "18c2621a861b5a538e425ef62cc42047#7131cbbd6108",
+        "18c2621a861b5a538e425ef62cc42047#7610f3230392",
+        "18c2621a861b5a538e425ef62cc42047#e288f756df9c",
+        "18c2621a861b5a538e425ef62cc42047#f0dc68aa5982",
+        "18c2621a861b5a538e425ef62cc42047#a771c74832b4"
+      ]
+    }
+  ],
+  "events": []
+}

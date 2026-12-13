@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Gust",
+  "length": 0.5,
+  "loop": false,
+  "frameRate": 18,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.05556,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.11111,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.22222,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.27778,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.38889,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.44444,
+          "v": 8,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "18c2621a861b5a538e425ef62cc42047#c328719e8a02",
+        "18c2621a861b5a538e425ef62cc42047#2b91ce57e5a3",
+        "18c2621a861b5a538e425ef62cc42047#d4c62ad07530",
+        "18c2621a861b5a538e425ef62cc42047#894b925d67e8",
+        "18c2621a861b5a538e425ef62cc42047#496ce24d4897",
+        "18c2621a861b5a538e425ef62cc42047#358e1f22bab7",
+        "18c2621a861b5a538e425ef62cc42047#a3c696a2adfd",
+        "18c2621a861b5a538e425ef62cc42047#1d80d9764035",
+        "18c2621a861b5a538e425ef62cc42047#7c51b78eb1f0"
+      ]
+    }
+  ],
+  "events": []
+}

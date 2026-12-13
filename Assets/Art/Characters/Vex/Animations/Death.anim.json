@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Death",
+  "length": 0.9,
+  "loop": false,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.7,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.8,
+          "v": 8,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#212675d5043d",
+        "e7add930e6793c6f4114fda9784b7065#8929ffb79a16",
+        "e7add930e6793c6f4114fda9784b7065#dfefba9a7102",
+        "e7add930e6793c6f4114fda9784b7065#705fbd36eaf4",
+        "e7add930e6793c6f4114fda9784b7065#d62d7f46433b",
+        "e7add930e6793c6f4114fda9784b7065#b922a484a2e5",
+        "e7add930e6793c6f4114fda9784b7065#3a4eafb6fd69",
+        "e7add930e6793c6f4114fda9784b7065#ef2e186aff2c",
+        "e7add930e6793c6f4114fda9784b7065#5f05eec33dc9"
+      ]
+    }
+  ],
+  "events": []
+}

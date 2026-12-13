@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "Dash",
+  "length": 0.2,
+  "loop": false,
+  "frameRate": 40,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.025,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.05,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.075,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.15,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.175,
+          "v": 7,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#8ced6939625a",
+        "e7add930e6793c6f4114fda9784b7065#6d4cbc8624d8",
+        "e7add930e6793c6f4114fda9784b7065#e969e97ae781",
+        "e7add930e6793c6f4114fda9784b7065#824e96a634fc",
+        "e7add930e6793c6f4114fda9784b7065#23746384954e",
+        "e7add930e6793c6f4114fda9784b7065#a42e152bd98c",
+        "e7add930e6793c6f4114fda9784b7065#35fad6a106a3",
+        "e7add930e6793c6f4114fda9784b7065#844f3148655d"
+      ]
+    }
+  ],
+  "events": []
+}

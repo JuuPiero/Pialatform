@@ -1,0 +1,111 @@
+{
+  "guid": "1f4f1ee4183b1f592b88c430e3fb2c38",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 20,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "259ec9a65de7",
+        "name": "Knife_0",
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "df71fc97e3ba",
+        "name": "Knife_1",
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d9dc80c227a3",
+        "name": "Knife_2",
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b02d2bfa976b",
+        "name": "Knife_3",
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "007949ff5783",
+        "name": "Knife_4",
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "73ef7d50e47c",
+        "name": "Knife_5",
+        "x": 80,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3e1b71031882",
+        "name": "Knife_6",
+        "x": 96,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c2054fd1834e",
+        "name": "Knife_7",
+        "x": 112,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@
         "id": "c3896b95078d",
         "name": "Aria_Idle_0",
         "x": 0,
-        "y": 896,
+        "y": 1088,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -26,7 +26,7 @@
         "id": "2c627305ee0f",
         "name": "Aria_Idle_1",
         "x": 100,
-        "y": 896,
+        "y": 1088,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -38,7 +38,7 @@
         "id": "6ec067f8c646",
         "name": "Aria_Idle_2",
         "x": 200,
-        "y": 896,
+        "y": 1088,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -50,7 +50,7 @@
         "id": "08eee120e94f",
         "name": "Aria_Idle_3",
         "x": 300,
-        "y": 896,
+        "y": 1088,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -62,7 +62,7 @@
         "id": "ab293646c875",
         "name": "Aria_Run_0",
         "x": 0,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -74,7 +74,7 @@
         "id": "110cbf607506",
         "name": "Aria_Run_1",
         "x": 100,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -86,7 +86,7 @@
         "id": "3d25063ae8da",
         "name": "Aria_Run_2",
         "x": 200,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -98,7 +98,7 @@
         "id": "4da4cb5c0199",
         "name": "Aria_Run_3",
         "x": 300,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -110,7 +110,7 @@
         "id": "6fb383f7cefa",
         "name": "Aria_Run_4",
         "x": 400,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -122,7 +122,7 @@
         "id": "0bc6e2dd6119",
         "name": "Aria_Run_5",
         "x": 500,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -134,7 +134,7 @@
         "id": "34c0e694263c",
         "name": "Aria_Run_6",
         "x": 600,
-        "y": 832,
+        "y": 1024,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -146,7 +146,7 @@
         "id": "d6d174877ecc",
         "name": "Aria_Jump_0",
         "x": 0,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -158,7 +158,7 @@
         "id": "a8531f764542",
         "name": "Aria_Jump_1",
         "x": 100,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -170,7 +170,7 @@
         "id": "1bb3bf9c0dd7",
         "name": "Aria_Jump_2",
         "x": 200,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -182,7 +182,7 @@
         "id": "b28867a2f905",
         "name": "Aria_Jump_3",
         "x": 300,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -194,7 +194,7 @@
         "id": "5cde92cedcb8",
         "name": "Aria_Jump_4",
         "x": 400,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -206,7 +206,7 @@
         "id": "ca924946ac6f",
         "name": "Aria_Jump_5",
         "x": 500,
-        "y": 768,
+        "y": 960,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -218,7 +218,7 @@
         "id": "92a3edf1a3d9",
         "name": "Aria_Fall_0",
         "x": 0,
-        "y": 704,
+        "y": 896,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -230,7 +230,7 @@
         "id": "58bb6728cda5",
         "name": "Aria_Fall_1",
         "x": 100,
-        "y": 704,
+        "y": 896,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -242,7 +242,7 @@
         "id": "d7e221b8bf7c",
         "name": "Aria_Fall_2",
         "x": 200,
-        "y": 704,
+        "y": 896,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -254,7 +254,7 @@
         "id": "e3c53d40ed5d",
         "name": "Aria_Land_0",
         "x": 0,
-        "y": 640,
+        "y": 832,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -266,7 +266,7 @@
         "id": "af63519c6ace",
         "name": "Aria_Land_1",
         "x": 100,
-        "y": 640,
+        "y": 832,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -278,7 +278,7 @@
         "id": "ee413a98e49f",
         "name": "Aria_Land_2",
         "x": 200,
-        "y": 640,
+        "y": 832,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -290,7 +290,7 @@
         "id": "fbafa3425127",
         "name": "Aria_Land_3",
         "x": 300,
-        "y": 640,
+        "y": 832,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -302,7 +302,7 @@
         "id": "0c0a794e5573",
         "name": "Aria_Dash_0",
         "x": 0,
-        "y": 576,
+        "y": 768,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -314,7 +314,7 @@
         "id": "bd8d6f6126cf",
         "name": "Aria_Dash_1",
         "x": 100,
-        "y": 576,
+        "y": 768,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -326,7 +326,7 @@
         "id": "99a37cd172ae",
         "name": "Aria_Dash_2",
         "x": 200,
-        "y": 576,
+        "y": 768,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -338,7 +338,7 @@
         "id": "788fc905177a",
         "name": "Aria_Dash_3",
         "x": 300,
-        "y": 576,
+        "y": 768,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -350,7 +350,7 @@
         "id": "8374f315825c",
         "name": "Aria_Slash1_0",
         "x": 0,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -362,7 +362,7 @@
         "id": "e5e0329da7cc",
         "name": "Aria_Slash1_1",
         "x": 100,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -374,7 +374,7 @@
         "id": "8757d1073799",
         "name": "Aria_Slash1_2",
         "x": 200,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -386,7 +386,7 @@
         "id": "e563917ec579",
         "name": "Aria_Slash1_3",
         "x": 300,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -398,7 +398,7 @@
         "id": "6f26f587c3c8",
         "name": "Aria_Slash1_4",
         "x": 400,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -410,7 +410,7 @@
         "id": "9cfa6e9408b0",
         "name": "Aria_Slash1_5",
         "x": 500,
-        "y": 512,
+        "y": 704,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -422,7 +422,7 @@
         "id": "b671925cfd80",
         "name": "Aria_Slash2_0",
         "x": 0,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -434,7 +434,7 @@
         "id": "d0f64b1e3f3a",
         "name": "Aria_Slash2_1",
         "x": 100,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -446,7 +446,7 @@
         "id": "a0562e9f1aa3",
         "name": "Aria_Slash2_2",
         "x": 200,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -458,7 +458,7 @@
         "id": "50744194d967",
         "name": "Aria_Slash2_3",
         "x": 300,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -470,7 +470,7 @@
         "id": "17fe6019172f",
         "name": "Aria_Slash2_4",
         "x": 400,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -482,7 +482,7 @@
         "id": "cee0664fe150",
         "name": "Aria_Slash2_5",
         "x": 500,
-        "y": 448,
+        "y": 640,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -494,7 +494,7 @@
         "id": "897f18ebc4a6",
         "name": "Aria_Slash3_0",
         "x": 0,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -506,7 +506,7 @@
         "id": "365bc71ebdcc",
         "name": "Aria_Slash3_1",
         "x": 100,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -518,7 +518,7 @@
         "id": "d17bf49a0985",
         "name": "Aria_Slash3_2",
         "x": 200,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -530,7 +530,7 @@
         "id": "f4f78232ccb7",
         "name": "Aria_Slash3_3",
         "x": 300,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -542,7 +542,7 @@
         "id": "ee2b0403fb8f",
         "name": "Aria_Slash3_4",
         "x": 400,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -554,7 +554,7 @@
         "id": "5aa225031570",
         "name": "Aria_Slash3_5",
         "x": 500,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -566,7 +566,7 @@
         "id": "17f16f38b4a5",
         "name": "Aria_Slash3_6",
         "x": 600,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -578,7 +578,7 @@
         "id": "f0a52189b006",
         "name": "Aria_Slash3_7",
         "x": 700,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -590,7 +590,7 @@
         "id": "b165d6aec440",
         "name": "Aria_Slash3_8",
         "x": 800,
-        "y": 384,
+        "y": 576,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -602,7 +602,7 @@
         "id": "7f2c94da1c5e",
         "name": "Aria_AirSlash_0",
         "x": 0,
-        "y": 320,
+        "y": 512,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -614,7 +614,7 @@
         "id": "9e70b4be3a23",
         "name": "Aria_AirSlash_1",
         "x": 100,
-        "y": 320,
+        "y": 512,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -626,7 +626,7 @@
         "id": "83c9dd5cc4af",
         "name": "Aria_AirSlash_2",
         "x": 200,
-        "y": 320,
+        "y": 512,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -638,7 +638,7 @@
         "id": "d68935a71caa",
         "name": "Aria_AirSlash_3",
         "x": 300,
-        "y": 320,
+        "y": 512,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -650,7 +650,7 @@
         "id": "a5ebe6080976",
         "name": "Aria_AirSlash_4",
         "x": 400,
-        "y": 320,
+        "y": 512,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -662,7 +662,7 @@
         "id": "8c819743e0d7",
         "name": "Aria_Hurt_0",
         "x": 0,
-        "y": 256,
+        "y": 448,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -674,7 +674,7 @@
         "id": "680859028736",
         "name": "Aria_Hurt_1",
         "x": 100,
-        "y": 256,
+        "y": 448,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -686,7 +686,7 @@
         "id": "edd0751cb03c",
         "name": "Aria_Hurt_2",
         "x": 200,
-        "y": 256,
+        "y": 448,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -698,7 +698,7 @@
         "id": "2a01f6f6dcda",
         "name": "Aria_Hurt_3",
         "x": 300,
-        "y": 256,
+        "y": 448,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -710,7 +710,7 @@
         "id": "188102504b05",
         "name": "Aria_Death_0",
         "x": 0,
-        "y": 192,
+        "y": 384,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -722,7 +722,7 @@
         "id": "4933dd1cf45f",
         "name": "Aria_Death_1",
         "x": 100,
-        "y": 192,
+        "y": 384,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -734,7 +734,7 @@
         "id": "e2b7135841d4",
         "name": "Aria_Death_2",
         "x": 200,
-        "y": 192,
+        "y": 384,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -746,7 +746,7 @@
         "id": "db03afcac8aa",
         "name": "Aria_Death_3",
         "x": 300,
-        "y": 192,
+        "y": 384,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -758,7 +758,7 @@
         "id": "12c40e8144cd",
         "name": "Aria_Death_4",
         "x": 400,
-        "y": 192,
+        "y": 384,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -770,7 +770,7 @@
         "id": "1659c39f57d9",
         "name": "Aria_LedgeHang_0",
         "x": 0,
-        "y": 128,
+        "y": 320,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -782,7 +782,7 @@
         "id": "385718c20760",
         "name": "Aria_LedgeHang_1",
         "x": 100,
-        "y": 128,
+        "y": 320,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -794,7 +794,7 @@
         "id": "623cd5974ff3",
         "name": "Aria_LedgeHang_2",
         "x": 200,
-        "y": 128,
+        "y": 320,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -806,7 +806,7 @@
         "id": "2c5051b59e21",
         "name": "Aria_LedgeClimb_0",
         "x": 0,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -818,7 +818,7 @@
         "id": "59bdec5244cb",
         "name": "Aria_LedgeClimb_1",
         "x": 100,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -830,7 +830,7 @@
         "id": "9035e41e3d17",
         "name": "Aria_LedgeClimb_2",
         "x": 200,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -842,7 +842,7 @@
         "id": "1361b73063be",
         "name": "Aria_LedgeClimb_3",
         "x": 300,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -854,7 +854,7 @@
         "id": "29f66596788b",
         "name": "Aria_LedgeClimb_4",
         "x": 400,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -866,7 +866,7 @@
         "id": "d53fee03a7e8",
         "name": "Aria_LedgeClimb_5",
         "x": 500,
-        "y": 64,
+        "y": 256,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -878,7 +878,7 @@
         "id": "fbc55dcda096",
         "name": "Aria_WallSlide_0",
         "x": 0,
-        "y": 0,
+        "y": 192,
         "width": 100,
         "height": 64,
         "pivot": {
@@ -890,6 +890,294 @@
         "id": "735d52db8c92",
         "name": "Aria_WallSlide_1",
         "x": 100,
+        "y": 192,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "f834554df65f",
+        "name": "Aria_ShieldBash_0",
+        "x": 0,
+        "y": 128,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "501120b8b43b",
+        "name": "Aria_ShieldBash_1",
+        "x": 100,
+        "y": 128,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "e991378a84a0",
+        "name": "Aria_ShieldBash_2",
+        "x": 200,
+        "y": 128,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "fd341072a0d3",
+        "name": "Aria_ShieldBash_3",
+        "x": 300,
+        "y": 128,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "502f2bbe85b9",
+        "name": "Aria_ShieldBash_4",
+        "x": 400,
+        "y": 128,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "b58a7e62947a",
+        "name": "Aria_Quake_0",
+        "x": 0,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "4c8ec791c406",
+        "name": "Aria_Quake_1",
+        "x": 100,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "d9019d10118d",
+        "name": "Aria_Quake_2",
+        "x": 200,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "02262046ca0b",
+        "name": "Aria_Quake_3",
+        "x": 300,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "07c4cc8e3cfd",
+        "name": "Aria_Quake_4",
+        "x": 400,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "4f2cc0a8c850",
+        "name": "Aria_Quake_5",
+        "x": 500,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "4823de304543",
+        "name": "Aria_Quake_6",
+        "x": 600,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "f325383586c5",
+        "name": "Aria_Quake_7",
+        "x": 700,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "d24edc0d9613",
+        "name": "Aria_Quake_8",
+        "x": 800,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "62c92a7ebe87",
+        "name": "Aria_Quake_9",
+        "x": 900,
+        "y": 64,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "80173165dc23",
+        "name": "Aria_Intro_0",
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "c9fa05692c74",
+        "name": "Aria_Intro_1",
+        "x": 100,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "ed0bab05664a",
+        "name": "Aria_Intro_2",
+        "x": 200,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "eaf3d86bc46e",
+        "name": "Aria_Intro_3",
+        "x": 300,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "fd154a88c4cc",
+        "name": "Aria_Intro_4",
+        "x": 400,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "988144095bca",
+        "name": "Aria_Intro_5",
+        "x": 500,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "eddd6bf35995",
+        "name": "Aria_Intro_6",
+        "x": 600,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "884d22f42b37",
+        "name": "Aria_Intro_7",
+        "x": 700,
+        "y": 0,
+        "width": 100,
+        "height": 64,
+        "pivot": {
+          "x": 0.49,
+          "y": 0
+        }
+      },
+      {
+        "id": "90baf88bec98",
+        "name": "Aria_Intro_8",
+        "x": 800,
         "y": 0,
         "width": 100,
         "height": 64,

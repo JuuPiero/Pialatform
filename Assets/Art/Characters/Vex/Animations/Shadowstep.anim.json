@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "Shadowstep",
+  "length": 0.65,
+  "loop": false,
+  "frameRate": 20,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.05,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.15,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.35,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.45,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.55,
+          "v": 11,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 12,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#f977b16f86e7",
+        "e7add930e6793c6f4114fda9784b7065#fc80cb86b622",
+        "e7add930e6793c6f4114fda9784b7065#3b29270881b1",
+        "e7add930e6793c6f4114fda9784b7065#2347e309e630",
+        "e7add930e6793c6f4114fda9784b7065#bb18b5f8ffcf",
+        "e7add930e6793c6f4114fda9784b7065#5ae00cb9a871",
+        "e7add930e6793c6f4114fda9784b7065#31e1a2dd2df2",
+        "e7add930e6793c6f4114fda9784b7065#cce102736c29",
+        "e7add930e6793c6f4114fda9784b7065#66184533d3d6",
+        "e7add930e6793c6f4114fda9784b7065#7fc4b16de520",
+        "e7add930e6793c6f4114fda9784b7065#91fc5a395d5d",
+        "e7add930e6793c6f4114fda9784b7065#a2d7241d39fc",
+        "e7add930e6793c6f4114fda9784b7065#a9759152d3a0"
+      ]
+    }
+  ],
+  "events": []
+}

@@ -132,6 +132,29 @@ async function gridSheet(kind, name, file, frameW, frameH, ppu, pivot, rows) {
   console.log(`${name}: ${rows.length} clips`);
 }
 
+/**
+ * A character sheet that is a grid of `cols` cells numbered row by row from the top-left (the frame indices of the
+ * old prototype's clips): copied as it is, one sprite per frame a clip uses, clips = [clipName, indices, fps, loop].
+ * `file` is relative to the project (the sheets live in Assets/Sprites).
+ */
+async function indexedSheet(name, file, cellW, cellH, cols, ppu, pivot, clips) {
+  const dir = `Assets/Art/Characters/${name}`;
+  const rel = `${dir}/${name}.png`;
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+  fs.copyFileSync(path.join(root, file), path.join(root, rel));
+  const { height } = await sharp(path.join(root, rel)).metadata();
+  const used = [...new Set(clips.flatMap((c) => c[1]))].sort((a, b) => a - b);
+  const sprites = used.map((i) => {
+    const n = `${name}_${i}`;
+    return { id: spriteId(n), name: n, x: (i % cols) * cellW, y: height - (Math.floor(i / cols) + 1) * cellH, width: cellW, height: cellH, pivot };
+  });
+  const guid = textureMeta(rel, ppu, sprites, pivot);
+  for (const [clipName, indices, fps, loop] of clips) clip(`${dir}/Animations`, clipName, indices.map((i) => `${guid}#${spriteId(`${name}_${i}`)}`), fps, loop);
+  console.log(`${name}: ${clips.length} clips, ${sprites.length} frames`);
+}
+
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
 /** A tileset cut in square cells; empty cells are skipped. Sprite names: <prefix>_<col>_<row> (row from the top). */
 async function tileset(name, file, cell, ppu) {
   const dir = `Assets/Art/Tilesets/${name}`;
@@ -198,7 +221,70 @@ await character('Aria', 'Knight_player', 100, 64, 32, FEET, [
   ['LedgeHang', 'Grab_idle_KG_1.png', 3, 6, true],
   ['LedgeClimb', 'Ledge_Grab_KG_1.png', 6, 20, false],
   ['WallSlide', 'Wallside_KG_1.png', 2, 6, true],
+  ['ShieldBash', 'Shield_Bash_KG.png', 5, 14, false],
+  ['Quake', 'Power_Up_KG_1.png', 10, 14, false],
+  ['Intro', 'Attack_KG_3.png', 9, 16, false],
 ]);
+// Rhea (Red Hood, Legnops): 12 x 11 cells of 112 x 133; frame indices from the prototype's clips + the sheet's
+// melee rows (56-119). Smaller pixel art than Aria: ppu 20 keeps her about 1.5 tiles tall.
+await indexedSheet('Rhea', 'Assets/Sprites/Redhood/red hood itch free Copy-Sheet.png', 112, 133, 12, 20, { x: 0.5, y: 0.2707 }, [
+  ['Idle', [0, 120], 3, true],
+  ['Run', range(1, 24), 24, true],
+  ['Jump', range(34, 40), 16, false],
+  ['Fall', range(41, 47), 10, true],
+  ['Land', range(48, 51), 16, false],
+  ['Dash', range(52, 55), 24, false],
+  ['Shot1', range(25, 33), 24, false],
+  ['Shot2', range(25, 33), 24, false],
+  ['Gust', range(71, 79), 18, false],
+  ['AirShot', range(25, 33), 24, false],
+  ['GaleCutter', range(96, 103), 16, false],
+  ['Tempest', range(104, 119), 16, false],
+  ['Intro', range(56, 62), 16, false],
+  ['Hurt', [122, 121, 0], 14, false],
+  ['Death', [122, 123, 124, 125, 54, 55], 8, false],
+  ['LedgeHang', [41], 6, true],
+  ['LedgeClimb', range(34, 37), 14, false],
+  ['WallSlide', [44], 6, true],
+]);
+// Vex (Rogue): 13 x 11 cells of 64 x 64.
+await indexedSheet('Vex', 'Assets/Sprites/Assasin(Rouge)/Rogue - Full.png', 64, 64, 13, 18, { x: 0.48, y: 0.25 }, [
+  ['Idle', range(0, 5), 8, true],
+  ['Run', range(13, 18), 12, true],
+  ['Jump', range(26, 29), 12, false],
+  ['Fall', [39, 40], 8, true],
+  ['Land', [31, 0], 16, false],
+  ['Dash', range(104, 111), 40, false],
+  ['Slash1', range(65, 68), 16, false],
+  ['Slash2', range(78, 81), 16, false],
+  ['Slash3', range(52, 58), 16, false],
+  ['AirSlash', range(65, 68), 16, false],
+  ['Shadowstep', range(91, 103), 20, false],
+  ['KnifeFan', [99, 100, 101, 102, 103, 65, 66, 67, 68], 14, false],
+  ['Intro', range(99, 103), 16, false],
+  ['Hurt', [117, 118, 0], 14, false],
+  ['Death', range(130, 138), 10, false],
+  ['LedgeHang', [39], 6, true],
+  ['LedgeClimb', [27, 28, 29], 14, false],
+  ['WallSlide', [40], 6, true],
+]);
+// Projectiles: Vex's spinning knife (8 frames of 16 x 16), Rhea's arrow (drawn below).
+{
+  const dir = 'Assets/Art/Projectiles';
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+  fs.copyFileSync(path.join(root, 'Assets/Sprites/Assasin(Rouge)/Flying Knife.png'), path.join(root, `${dir}/Knife.png`));
+  const sprites = range(0, 7).map((i) => ({ id: spriteId(`Knife_${i}`), name: `Knife_${i}`, x: i * 16, y: 0, width: 16, height: 16, pivot: { x: 0.5, y: 0.5 } }));
+  const guid = textureMeta(`${dir}/Knife.png`, 20, sprites, { x: 0.5, y: 0.5 });
+  clip(`${dir}/Animations`, 'KnifeSpin', sprites.map((s) => `${guid}#${s.id}`), 24, true);
+  // arrow: 16 x 5, shaft + steel head + pale fletching, pointing right
+  const W = 16, H = 5, px = Buffer.alloc(W * H * 4);
+  const set = (x, y, r, g, b) => { const i = (y * W + x) * 4; px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = 255; };
+  for (let x = 2; x < 13; x++) set(x, 2, 150, 104, 62);
+  for (let x = 0; x < 4; x++) { set(x, 1, 232, 226, 214); set(x, 3, 232, 226, 214); }
+  set(13, 1, 120, 126, 140); set(13, 2, 210, 216, 228); set(13, 3, 120, 126, 140); set(14, 2, 236, 240, 248); set(15, 2, 170, 176, 190);
+  await sharp(px, { raw: { width: W, height: H, channels: 4 } }).png().toFile(path.join(root, `${dir}/Arrow.png`));
+  textureMeta(`${dir}/Arrow.png`, 20, null, { x: 0.5, y: 0.5 });
+}
 await gridSheet('Enemies', 'Skeleton', 'Skeleton enemy.png', 64, 64, 20, { x: 0.47, y: 0.25 }, [
   ['Flail', 13, 12, false],
   ['Death', 13, 12, false],

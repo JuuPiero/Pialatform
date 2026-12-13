@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "KnifeSpin",
+  "length": 0.33333,
+  "loop": true,
+  "frameRate": 24,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.04167,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.20833,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.29167,
+          "v": 7,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "1f4f1ee4183b1f592b88c430e3fb2c38#259ec9a65de7",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#df71fc97e3ba",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#d9dc80c227a3",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#b02d2bfa976b",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#007949ff5783",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#73ef7d50e47c",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#3e1b71031882",
+        "1f4f1ee4183b1f592b88c430e3fb2c38#c2054fd1834e"
+      ]
+    }
+  ],
+  "events": []
+}

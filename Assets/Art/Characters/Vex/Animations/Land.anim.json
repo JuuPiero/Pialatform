@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Land",
+  "length": 0.125,
+  "loop": false,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "e7add930e6793c6f4114fda9784b7065#2135f5ace1de",
+        "e7add930e6793c6f4114fda9784b7065#8f5264b19abc"
+      ]
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "Tempest",
+  "length": 1,
+  "loop": false,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1875,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.3125,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.375,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.4375,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.5625,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.625,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.6875,
+          "v": 11,
+          "i": "constant"
+        },
+        {
+          "t": 0.75,
+          "v": 12,
+          "i": "constant"
+        },
+        {
+          "t": 0.8125,
+          "v": 13,
+          "i": "constant"
+        },
+        {
+          "t": 0.875,
+          "v": 14,
+          "i": "constant"
+        },
+        {
+          "t": 0.9375,
+          "v": 15,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "18c2621a861b5a538e425ef62cc42047#dc3cdb0f70ad",
+        "18c2621a861b5a538e425ef62cc42047#d96278bd042b",
+        "18c2621a861b5a538e425ef62cc42047#e71dfb1db7b3",
+        "18c2621a861b5a538e425ef62cc42047#5cc8664b82d9",
+        "18c2621a861b5a538e425ef62cc42047#5ad49b5d87ad",
+        "18c2621a861b5a538e425ef62cc42047#538196bb410e",
+        "18c2621a861b5a538e425ef62cc42047#e17d94f7e8f5",
+        "18c2621a861b5a538e425ef62cc42047#3442fcee8311",
+        "18c2621a861b5a538e425ef62cc42047#2b34e8ec5f1c",
+        "18c2621a861b5a538e425ef62cc42047#249afba9ba58",
+        "18c2621a861b5a538e425ef62cc42047#d9adb72bb1d2",
+        "18c2621a861b5a538e425ef62cc42047#9b471e2bf2be",
+        "18c2621a861b5a538e425ef62cc42047#4a17c44f55f0",
+        "18c2621a861b5a538e425ef62cc42047#511f2c020f26",
+        "18c2621a861b5a538e425ef62cc42047#0ec2dd8063ac",
+        "18c2621a861b5a538e425ef62cc42047#aabbaec5adcf"
+      ]
+    }
+  ],
+  "events": []
+}

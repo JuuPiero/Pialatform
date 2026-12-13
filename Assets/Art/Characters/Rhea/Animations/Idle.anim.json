@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Idle",
+  "length": 0.66667,
+  "loop": true,
+  "frameRate": 3,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 1,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "18c2621a861b5a538e425ef62cc42047#59e077127254",
+        "18c2621a861b5a538e425ef62cc42047#6bd5372dec36"
+      ]
+    }
+  ],
+  "events": []
+}
