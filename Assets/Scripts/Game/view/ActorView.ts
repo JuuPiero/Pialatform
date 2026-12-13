@@ -27,6 +27,10 @@ export class ActorView extends MonoBehaviour {
   flashColor = new Color(1, 0.4, 0.4, 1);
   /** Color multiplied into the sprite (elemental variants of an enemy, projectile colors). */
   tint = new Color(1, 1, 1, 1);
+  /** 1 = show the Echo rim (in combat / ultimate ready; set by GameRoot each frame for players), 0 = hide it. */
+  outlineTarget = 0;
+  /** Seconds the rim takes to fade in / out. */
+  outlineFade = 0.35;
   /** Clip used when the state has none (projectiles: their flight loop). */
   fallbackClip = 'Idle';
   /** Rotate the sprite along the velocity instead of flipping it (arrows). */
@@ -43,6 +47,11 @@ export class ActorView extends MonoBehaviour {
   /** 0 = material not checked yet, 1 = has `_Flash`, 2 = doesn't (tint flash). */
   private _flashMode = 0;
   private _flashShown = -1;
+  /** Rim amount the shader shows (eased toward `outlineTarget`). */
+  private _outline = 0;
+  private _outlineShown = -1;
+  /** Seconds the rim stays after the reason for it ended. */
+  private _outlineHold = 0;
   private readonly _pos = new Vector3();
   private readonly _color = new Color(1, 1, 1, 1);
   /** Clip events by clip name (sampleClip doesn't fire them: the view fires the ones its time crosses). */
@@ -85,10 +94,18 @@ export class ActorView extends MonoBehaviour {
         if (mat?.shader) this._flashMode = mat.hasProperty('_Flash') ? 1 : 2;
       }
       if (this._flashMode === 1) {
-        if (f !== this._flashShown) {
+        if (this.outlineTarget > 0) this._outlineHold = 1.5;
+        else if (this._outlineHold > 0) this._outlineHold -= dt;
+        const goal = this._outlineHold > 0 ? 1 : 0;
+        const step = this.outlineFade > 0 ? dt / this.outlineFade : 1;
+        this._outline = goal > this._outline ? Math.min(goal, this._outline + step) : Math.max(goal, this._outline - step);
+        const shown = Math.round(this._outline * 32) / 32;
+        if (f !== this._flashShown || shown !== this._outlineShown) {
           this._flashShown = f;
+          this._outlineShown = shown;
           const block = (this._block ??= new MaterialPropertyBlock());
           block.setFloat('_Flash', f * 0.85);
+          block.setFloat('_Outline', shown);
           sprite.setPropertyBlock(block);
         }
         f = 0;

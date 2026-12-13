@@ -62,6 +62,8 @@ export class GameRoot extends MonoBehaviour {
   bossDeathSlowTime = 1.4;
   /** Seed of the session's random numbers (0 = from the clock). */
   seed = 0;
+  /** Enemies this close (tiles) put the player in combat: the character rim shows. */
+  combatRange = 9;
 
   session: Session | null = null;
   private readonly _views = new Map<number, ActorView>();
@@ -183,6 +185,18 @@ export class GameRoot extends MonoBehaviour {
     this.cameraRig?.setRoom(room.width, room.height);
   }
 
+  /** A living enemy close to the player (its Echo rim shows while fighting). */
+  private inCombat(p: PlayerActor, actors: readonly Actor[]): boolean {
+    if (p.dead) return false;
+    const r2 = this.combatRange * this.combatRange;
+    for (const a of actors) {
+      if (!(a instanceof EnemyActor) || a.dead) continue;
+      const dx = a.x - p.x, dy = a.y - p.y;
+      if (dx * dx + dy * dy <= r2) return true;
+    }
+    return false;
+  }
+
   /** Creates / removes views so there is exactly one per actor, then syncs them all. */
   private syncViews(events: SimEvent[]): void {
     const world = this.session!.world;
@@ -201,6 +215,7 @@ export class GameRoot extends MonoBehaviour {
         v = created;
         this._views.set(a.id, v);
       }
+      if (a instanceof PlayerActor) v.outlineTarget = this.inCombat(a, world.actors) || a.ultimateReady ? 1 : 0;
       v.sync(a, alpha, Time.deltaTime);
     }
   }
