@@ -1,0 +1,63 @@
+{
+  "guid": "a23fe697efb3f815a5fe6bf63b10142c",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 36,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "sprites": [
+      {
+        "id": "935fa7c9a3a9",
+        "name": "Pip_Idle_0",
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 128,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "f38541b72ad9",
+        "name": "Pip_Idle_1",
+        "x": 384,
+        "y": 0,
+        "width": 384,
+        "height": 128,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "494ecdcdd20d",
+        "name": "Pip_Idle_2",
+        "x": 768,
+        "y": 0,
+        "width": 384,
+        "height": 128,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.25
+        }
+      },
+      {
+        "id": "e9ce099b502b",
+        "name": "Pip_Idle_3",
+        "x": 1152,
+        "y": 0,
+        "width": 384,
+        "height": 128,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.25
+        }
+      }
+    ]
+  }
+}

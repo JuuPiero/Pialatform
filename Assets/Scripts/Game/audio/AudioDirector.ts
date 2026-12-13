@@ -1,6 +1,6 @@
 import { AudioClip, AudioSource, GameObject, MonoBehaviour, field, serializable } from '@pia/core';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
-import { HIT_CRIT, type SimEvent } from '../../Sim/core/events';
+import { HIT_CRIT, QUEST_DONE, QUEST_START, type SimEvent } from '../../Sim/core/events';
 import type { World } from '../../Sim/world/World';
 
 /** Sounds of one cue key: a random clip of the list, a random pitch in [pitchMin, pitchMax]. */
@@ -136,6 +136,21 @@ export class AudioDirector extends MonoBehaviour {
       case 'poiseBreak':
       case 'phase':
         k.push(e.type);
+        break;
+      // RPG: one cue per kind (offline there is one party; online only the local party's matter)
+      case 'loot':
+      case 'heal':
+      case 'chest':
+      case 'shop':
+      case 'blocked':
+      case 'denied':
+        if (e.actor === localPlayer) k.push(e.type);
+        break;
+      case 'levelUp':
+        if (e.actor === localPlayer) k.push(e.flags & 1 ? 'ascend' : 'levelUp', 'levelUp');
+        break;
+      case 'quest':
+        if (e.actor === localPlayer) k.push(e.flags & QUEST_DONE ? 'quest.done' : e.flags & QUEST_START ? 'quest.start' : 'quest.step', 'quest');
         break;
       case 'switch':
       case 'skill':

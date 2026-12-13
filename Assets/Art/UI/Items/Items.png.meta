@@ -1,0 +1,231 @@
+{
+  "guid": "30ae86db779656656bac4438aa93d25f",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 32,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "91edef6485a9",
+        "name": "sword.training",
+        "x": 0,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "277df2b85bfe",
+        "name": "sword.oakheart",
+        "x": 32,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7a8e69135226",
+        "name": "bow.hunter",
+        "x": 64,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e3eb08b15bca",
+        "name": "bow.windstring",
+        "x": 96,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4ca1712fb645",
+        "name": "dagger.twin",
+        "x": 128,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3cdd18248d5f",
+        "name": "dagger.duskfang",
+        "x": 160,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8b23cc1eae82",
+        "name": "draught",
+        "x": 192,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "90cf9b36813a",
+        "name": "tonic",
+        "x": 224,
+        "y": 64,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7f6a4511a164",
+        "name": "notes",
+        "x": 0,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0cb4b391b92b",
+        "name": "journal",
+        "x": 32,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d827005fd537",
+        "name": "slimeGel",
+        "x": 64,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "14d28c90cbfb",
+        "name": "boneShard",
+        "x": 96,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7c2f2959b84a",
+        "name": "emberCore",
+        "x": 128,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c48aa37e22b5",
+        "name": "mireCore",
+        "x": 160,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d575fa0ab3a8",
+        "name": "wardenHeart",
+        "x": 192,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b3b83111fae1",
+        "name": "heartShard",
+        "x": 224,
+        "y": 32,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9ddd557d6bb6",
+        "name": "gold",
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6e2d821132ed",
+        "name": "exp",
+        "x": 32,
+        "y": 0,
+        "width": 32,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

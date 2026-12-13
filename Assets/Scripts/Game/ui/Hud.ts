@@ -1,10 +1,11 @@
-import { CanvasGroup, MonoBehaviour, RectTransform, Time, Vector2, field } from '@pia/core';
+import { CanvasGroup, MonoBehaviour, RectTransform, Time, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import type { PlayerActor } from '../../Sim/actors/PlayerActor';
 import type { SimEvent } from '../../Sim/core/events';
 import { HIT_KILL } from '../../Sim/core/events';
 import type { World } from '../../Sim/world/World';
 import { ScreenFader } from './ScreenFader';
+import { setRight } from './widgets';
 
 /**
  * The in-game HUD: the local player's HP bar (fill + a delayed trail showing the damage just taken), a banner with
@@ -99,11 +100,6 @@ export class Hud extends MonoBehaviour {
     g.alpha = t < inEnd ? t / inEnd : t < holdEnd ? 1 : t < end ? 1 - (t - holdEnd) / this.bannerFadeOut : 0;
     if (t >= end) this._bannerTime = -1;
   }
-}
-
-function setRight(rt: RectTransform | null, ratio: number): void {
-  if (!rt || rt.anchorMax.x === ratio) return;
-  rt.anchorMax = new Vector2(ratio, rt.anchorMax.y);
 }
 
 /** 'oakwood' → 'OAKWOOD', 'misty-vale' → 'MISTY VALE'. */

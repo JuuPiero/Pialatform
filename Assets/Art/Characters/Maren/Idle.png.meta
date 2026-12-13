@@ -1,0 +1,123 @@
+{
+  "guid": "f30de9a31a3dc28c1a1f6842e8723caf",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 32,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.11
+    },
+    "sprites": [
+      {
+        "id": "7eb34aea9e2a",
+        "name": "Idle_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "30b882fd2756",
+        "name": "Idle_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "c44e62a72a53",
+        "name": "Idle_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "f41aa9ba664d",
+        "name": "Idle_3",
+        "x": 192,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "c3953e1058a4",
+        "name": "Idle_4",
+        "x": 256,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "f7f6f67670d0",
+        "name": "Idle_5",
+        "x": 320,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "2428baab0366",
+        "name": "Idle_6",
+        "x": 384,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "50d1c927d4ae",
+        "name": "Idle_7",
+        "x": 448,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      },
+      {
+        "id": "b991d078fe8c",
+        "name": "Idle_8",
+        "x": 512,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.11
+        }
+      }
+    ]
+  }
+}

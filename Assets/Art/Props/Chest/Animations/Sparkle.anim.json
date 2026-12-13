@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "Sparkle",
+  "length": 1,
+  "loop": true,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.41667,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.58333,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.66667,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.75,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.83333,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.91667,
+          "v": 11,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "f44ccbedfd8bc732d280cc34035e3634#2d0fa683624b",
+        "f44ccbedfd8bc732d280cc34035e3634#c1f4cbd9b67f",
+        "f44ccbedfd8bc732d280cc34035e3634#683822dc0783",
+        "f44ccbedfd8bc732d280cc34035e3634#02bd2af0b4fa",
+        "f44ccbedfd8bc732d280cc34035e3634#819d145ce295",
+        "f44ccbedfd8bc732d280cc34035e3634#0f64c1d3f236",
+        "f44ccbedfd8bc732d280cc34035e3634#c94d899752c7",
+        "f44ccbedfd8bc732d280cc34035e3634#e6e1dd318d7f",
+        "f44ccbedfd8bc732d280cc34035e3634#97dde2cc13f6",
+        "f44ccbedfd8bc732d280cc34035e3634#28b201cbf9dc",
+        "f44ccbedfd8bc732d280cc34035e3634#24f00515d808",
+        "f44ccbedfd8bc732d280cc34035e3634#d08859343de8"
+      ]
+    }
+  ],
+  "events": []
+}

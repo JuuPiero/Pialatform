@@ -1,0 +1,159 @@
+{
+  "guid": "f44ccbedfd8bc732d280cc34035e3634",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 24,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "2d0fa683624b",
+        "name": "Sparkle_0",
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c1f4cbd9b67f",
+        "name": "Sparkle_1",
+        "x": 24,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "683822dc0783",
+        "name": "Sparkle_2",
+        "x": 48,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "02bd2af0b4fa",
+        "name": "Sparkle_3",
+        "x": 72,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "819d145ce295",
+        "name": "Sparkle_4",
+        "x": 96,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0f64c1d3f236",
+        "name": "Sparkle_5",
+        "x": 120,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c94d899752c7",
+        "name": "Sparkle_6",
+        "x": 144,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e6e1dd318d7f",
+        "name": "Sparkle_7",
+        "x": 168,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "97dde2cc13f6",
+        "name": "Sparkle_8",
+        "x": 192,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "28b201cbf9dc",
+        "name": "Sparkle_9",
+        "x": 216,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "24f00515d808",
+        "name": "Sparkle_10",
+        "x": 240,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d08859343de8",
+        "name": "Sparkle_11",
+        "x": 264,
+        "y": 0,
+        "width": 24,
+        "height": 24,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "guid": "c9a49ffcd151dd5b8d4c849ddc26056e",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 100,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "987e76d0fdd8",
+        "name": "quests",
+        "x": 0,
+        "y": 0,
+        "width": 34,
+        "height": 34,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "91e92da89fda",
+        "name": "party",
+        "x": 34,
+        "y": 0,
+        "width": 34,
+        "height": 34,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6def96e0c4b3",
+        "name": "bag",
+        "x": 68,
+        "y": 0,
+        "width": 34,
+        "height": 34,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "efcca9fe171f",
+        "name": "system",
+        "x": 102,
+        "y": 0,
+        "width": 34,
+        "height": 34,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

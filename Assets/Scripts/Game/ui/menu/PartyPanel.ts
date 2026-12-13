@@ -1,0 +1,160 @@
+import { Button, GameObject, Image, MonoBehaviour, RectTransform, field } from '@pia/core';
+import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import type { ItemDef } from '../../../Sim/content/types';
+import { Command } from '../../../Sim/rpg/Command';
+import { expToNext, levelCap, memberStats, weaponAtk } from '../../../Sim/rpg/stats';
+import { DIM_COLOR, GOLD_COLOR, itemName, stars, statLines, substatText } from '../rpgText';
+import { TemplateList, onClick, select, selectedIn, setRight } from '../widgets';
+import type { MenuContext } from './MenuContext';
+
+/**
+ * Party tab: the members (list), and for the highlighted one its level / experience, stats, weapon, and the
+ * actions — read an experience book, ascend, change weapon. Every action is a Command; the panel re-reads the
+ * profile when the menu refreshes it.
+ */
+export class PartyPanel extends MonoBehaviour {
+  /** A Button with a TextMeshProUGUI child; one per member. */
+  @field('gameObject') memberTemplate: GameObject | null = null;
+  @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;
+  @field(TextMeshProUGUI) levelText: TextMeshProUGUI | null = null;
+  @field(RectTransform) expFill: RectTransform | null = null;
+  @field(TextMeshProUGUI) expText: TextMeshProUGUI | null = null;
+  @field(TextMeshProUGUI) statsText: TextMeshProUGUI | null = null;
+  @field(Image) weaponIcon: Image | null = null;
+  @field(TextMeshProUGUI) weaponText: TextMeshProUGUI | null = null;
+  @field(Button) levelUpButton: Button | null = null;
+  @field(Button) ascendButton: Button | null = null;
+  @field(Button) weaponButton: Button | null = null;
+
+  private _rows: TemplateList | null = null;
+  private _member = 0;
+  private _ctx: MenuContext | null = null;
+
+  awake(): void {
+    if (this.memberTemplate) this._rows = new TemplateList(this.memberTemplate);
+    onClick(this.levelUpButton, () => this.levelUp());
+    onClick(this.ascendButton, () => this.ascend());
+    onClick(this.weaponButton, () => this.nextWeapon());
+  }
+
+  get first(): GameObject | null {
+    return this._rows?.items[this._member] ?? null;
+  }
+
+  /** Rebuilds the panel from the profile. */
+  refresh(ctx: MenuContext): void {
+    this._ctx = ctx;
+    const ids = ctx.profile.party;
+    const rows = this._rows?.show(ids.length) ?? [];
+    for (let i = 0; i < ids.length; i++) {
+      const m = ctx.profile.member(ids[i]);
+      const label = rows[i].getComponentInChildren(TextMeshProUGUI);
+      if (label && m) label.text = `${ctx.content.character(m.id).name}  <color=${DIM_COLOR}>Lv. ${m.level}</color>`;
+      const index = i;
+      onClick(rows[i].getComponent(Button), () => {
+        this._member = index;
+        select(this.levelUpButton?.gameObject ?? null);
+      });
+    }
+    this._member = Math.min(this._member, Math.max(0, ids.length - 1));
+    this.showMember();
+  }
+
+  /** Follows the highlighted member row. */
+  update(): void {
+    const rows = this._rows?.items;
+    if (!rows || !this._ctx) return;
+    const sel = selectedIn(this.gameObject);
+    const i = sel ? rows.indexOf(sel) : -1;
+    if (i >= 0 && i !== this._member) {
+      this._member = i;
+      this.showMember();
+    }
+  }
+
+  private get memberId(): string {
+    return this._ctx?.profile.party[this._member] ?? '';
+  }
+
+  private showMember(): void {
+    const ctx = this._ctx;
+    const id = this.memberId;
+    const m = ctx?.profile.member(id);
+    if (!ctx || !m) return;
+    const { content, profile } = ctx;
+    const def = content.character(id);
+    const cap = levelCap(content, m);
+    const asc = content.progression.ascensions;
+    if (this.nameText) this.nameText.text = `${def.name}  <size=70%><color=${DIM_COLOR}>${def.element} · ${def.weaponType}</color></size>`;
+    if (this.levelText) this.levelText.text = `Lv. ${m.level} <color=${DIM_COLOR}>/ ${cap}</color>   ${stars(m.ascension)}<color=#5a524a>${stars(asc.length - m.ascension)}</color>`;
+    const need = m.level < content.progression.maxLevel ? expToNext(content, m.level) : 0;
+    setRight(this.expFill, need > 0 ? m.exp / need : 1);
+    if (this.expText) this.expText.text = need > 0 ? `${m.exp} / ${need} EXP` : 'MAX';
+    if (this.statsText) this.statsText.text = statLines(memberStats(content, profile, id));
+    const wp = profile.weapon(m.weapon);
+    const item = wp ? content.items.get(wp.item) : undefined;
+    if (this.weaponIcon) {
+      this.weaponIcon.gameObject.setActive(!!item);
+      if (item) this.weaponIcon.sprite = ctx.art?.icon(item.icon) ?? null;
+    }
+    if (this.weaponText) this.weaponText.text = item && wp ? weaponLine(item, wp.level) : 'No weapon';
+    // action labels say what they will cost
+    const book = this.bookFor();
+    setLabel(this.levelUpButton, book ? `Read ${book.name} <color=${DIM_COLOR}>×${profile.count(book.id)}</color>` : `<color=${DIM_COLOR}>No EXP books</color>`);
+    const next = asc[m.ascension];
+    setLabel(
+      this.ascendButton,
+      next ? `Ascend <color=${DIM_COLOR}>Lv. ${next.level} · <color=${GOLD_COLOR}>${next.gold}</color> gold${next.items.map((it) => ` · ${content.item(it.item).name} ×${it.count}`).join('')}</color>` : `<color=${DIM_COLOR}>Fully ascended</color>`,
+    );
+    setLabel(this.weaponButton, this.weaponsOfType().length > 1 ? 'Change weapon' : `<color=${DIM_COLOR}>No other weapon</color>`);
+  }
+
+  /** The smallest experience book owned (wastes the least at a cap). */
+  private bookFor(): ItemDef | null {
+    const ctx = this._ctx;
+    if (!ctx) return null;
+    let best: ItemDef | null = null;
+    for (const [id, n] of ctx.profile.items) {
+      const it = ctx.content.items.get(id);
+      if (n > 0 && it?.exp && (!best || it.exp < best.exp!)) best = it;
+    }
+    return best;
+  }
+
+  /** Owned weapons the member can hold (uids, inventory order). */
+  private weaponsOfType(): number[] {
+    const ctx = this._ctx;
+    const m = ctx?.profile.member(this.memberId);
+    if (!ctx || !m) return [];
+    const type = ctx.content.character(m.id).weaponType;
+    return ctx.profile.weapons.filter((w) => ctx.content.items.get(w.item)?.weapon?.type === type).map((w) => w.uid);
+  }
+
+  private levelUp(): void {
+    const book = this.bookFor();
+    if (book) this._ctx?.send(new Command('levelUp', this.memberId, book.id, 1));
+  }
+
+  private ascend(): void {
+    this._ctx?.send(new Command('ascend', this.memberId));
+  }
+
+  private nextWeapon(): void {
+    // the next one after the equipped weapon, round the list
+    const list = this.weaponsOfType();
+    const m = this._ctx?.profile.member(this.memberId);
+    if (!m || list.length < 2) return;
+    this._ctx?.send(new Command('equip', this.memberId, '', list[(list.indexOf(m.weapon) + 1) % list.length]));
+  }
+}
+
+function weaponLine(item: ItemDef, level: number): string {
+  const w = item.weapon!;
+  const sub = substatText(w.substat, w.substatValue);
+  return `${itemName(item)}  <color=${DIM_COLOR}>Lv. ${level}</color>\nATK ${weaponAtk(item, level)}${sub ? `   ${sub}` : ''}`;
+}
+
+function setLabel(b: Button | null, text: string): void {
+  const t = b?.gameObject.getComponentInChildren(TextMeshProUGUI);
+  if (t) t.text = text;
+}

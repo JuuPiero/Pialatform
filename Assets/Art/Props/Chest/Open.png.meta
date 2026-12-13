@@ -1,0 +1,123 @@
+{
+  "guid": "2195d1acf55e3694d8993e3a1e0f9e31",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 24,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.47,
+      "y": 0.03
+    },
+    "sprites": [
+      {
+        "id": "cd4194633484",
+        "name": "Open_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "16830a54dbfa",
+        "name": "Open_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "32ae6a72852e",
+        "name": "Open_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "85d5a06d2873",
+        "name": "Open_3",
+        "x": 192,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "aeff3894e60e",
+        "name": "Open_4",
+        "x": 256,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "116d0a80663c",
+        "name": "Open_5",
+        "x": 320,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "faf66e56b8ac",
+        "name": "Open_6",
+        "x": 384,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "4e061a5f2a0e",
+        "name": "Open_7",
+        "x": 448,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      },
+      {
+        "id": "f604050eb289",
+        "name": "Open_8",
+        "x": 512,
+        "y": 0,
+        "width": 64,
+        "height": 32,
+        "pivot": {
+          "x": 0.47,
+          "y": 0.03
+        }
+      }
+    ]
+  }
+}

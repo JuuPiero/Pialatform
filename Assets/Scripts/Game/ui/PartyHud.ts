@@ -1,9 +1,10 @@
-import { CanvasGroup, Color, Image, MonoBehaviour, RectTransform, Sprite, Time, Vector2, field } from '@pia/core';
+import { CanvasGroup, Color, Image, MonoBehaviour, RectTransform, Sprite, Time, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import type { Party } from '../../Sim/actors/Party';
 import type { PlayerActor } from '../../Sim/actors/PlayerActor';
 import { SIM_HZ } from '../../Sim/core/math';
 import type { AuraMarkers } from '../view/AuraMarkers';
+import { setRight } from './widgets';
 
 /** One party member's entry: key, name, element, HP, energy toward the ultimate, skill cooldown. */
 export class PartySlot extends MonoBehaviour {
@@ -87,9 +88,4 @@ export class PartyHud extends MonoBehaviour {
       this.resonanceImage.color = this._c;
     }
   }
-}
-
-function setRight(rt: RectTransform | null, ratio: number): void {
-  if (!rt || rt.anchorMax.x === ratio) return;
-  rt.anchorMax = new Vector2(ratio, rt.anchorMax.y);
 }

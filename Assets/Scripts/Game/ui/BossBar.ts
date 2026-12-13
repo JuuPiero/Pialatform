@@ -3,6 +3,7 @@ import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import type { World } from '../../Sim/world/World';
 import type { AuraMarkers } from '../view/AuraMarkers';
+import { setRight } from './widgets';
 
 /**
  * The boss health bar at the bottom of the screen: shown while a boss of the room is alive (fades in / out), with
@@ -81,10 +82,4 @@ export class BossBar extends MonoBehaviour {
       }
     }
   }
-}
-
-function setRight(rt: RectTransform | null, ratio: number): void {
-  if (!rt) return;
-  const r = Math.max(0, Math.min(1, ratio));
-  if (rt.anchorMax.x !== r) rt.anchorMax = new Vector2(r, rt.anchorMax.y);
 }

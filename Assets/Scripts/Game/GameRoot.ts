@@ -5,14 +5,20 @@ import { PlayerActor } from '../Sim/actors/PlayerActor';
 import { Projectile } from '../Sim/actors/Projectile';
 import { ContentDB } from '../Sim/content/ContentDB';
 import type { SimEvent } from '../Sim/core/events';
+import { SIM_HZ } from '../Sim/core/math';
+import { Profile } from '../Sim/rpg/Profile';
 import { LocalSession } from '../Sim/session/LocalSession';
 import type { Session } from '../Sim/session/Session';
+import { RpgPresenter } from './RpgPresenter';
 import { AudioDirector } from './audio/AudioDirector';
 import { FxDirector } from './fx/FxDirector';
 import { PlayerInputSource } from './input/PlayerInputSource';
+import { SaveStore } from './save/SaveStore';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
+import { TitleScreen } from './ui/TitleScreen';
+import { playTime } from './ui/rpgText';
 import { AuraMarkers } from './view/AuraMarkers';
 import { ActorView } from './view/ActorView';
 import { CameraRig } from './view/CameraRig';
@@ -27,9 +33,10 @@ export class ActorViewBinding {
 }
 
 /**
- * Composition root of a play session: loads the content, opens a Session, and each frame feeds input in, advances
- * the Sim, routes its events to the effects / HUD, and keeps one ActorView per actor in sync. The only place that
- * knows both the Sim and the scene objects.
+ * Composition root of a play session: loads the content, shows the title screen, opens a Session (saved or new
+ * profile), and each frame feeds input in, advances the Sim, routes its events to the effects / HUD / RPG screens,
+ * and keeps one ActorView per actor in sync. The only place that knows both the Sim and the scene objects.
+ * Offline, the Sim waits while a screen is open (menu, dialogue, shop).
  */
 export class GameRoot extends MonoBehaviour {
   /** Every content file (Assets/Data/**.json). */
@@ -45,6 +52,9 @@ export class GameRoot extends MonoBehaviour {
   @field(PartyHud) partyHud: PartyHud | null = null;
   @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
   @field(BossBar) bossBar: BossBar | null = null;
+  @field(RpgPresenter) rpg: RpgPresenter | null = null;
+  /** Continue / New Game first (off = a new game at once: automated tests). */
+  @field(TitleScreen) title: TitleScreen | null = null;
   /** Offline only: the game runs this much slower for `focusSlowTime` seconds after a perfect dodge. */
   focusSlowScale = 0.3;
   focusSlowTime = 0.45;
@@ -57,6 +67,9 @@ export class GameRoot extends MonoBehaviour {
   private readonly _views = new Map<number, ActorView>();
   private _roomVersion = -1;
   private _slow = 0;
+  private _content: ContentDB | null = null;
+  /** Buttons held when a screen closed: ignored until released (Submit on the last line mustn't jump). */
+  private _muted = 0;
 
   start(): void {
     const db = new ContentDB();
@@ -72,22 +85,61 @@ export class GameRoot extends MonoBehaviour {
       this.enabled = false;
       return;
     }
-    this.session = new LocalSession(db, this.seed || (Date.now() & 0x7fffffff));
+    this._content = db;
+    if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
+    this.showTitle();
+  }
+
+  /** Ends the session (if any) and shows the title screen; without one, starts a new game. */
+  private showTitle(): void {
+    this.endSession();
+    const db = this._content;
+    if (!db) return;
+    const title = this.title;
+    if (!title) {
+      this.startSession(null);
+      return;
+    }
+    const saved = SaveStore.load(db);
+    const info = saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
+    title.open(info, (resume) => this.startSession(resume ? SaveStore.load(db) : null));
+  }
+
+  private startSession(profile: Profile | null): void {
+    const db = this._content!;
+    this.session = new LocalSession(db, this.seed || (Date.now() & 0x7fffffff), [profile ?? Profile.newGame(db)]);
+    this._roomVersion = -1;
+    this.rpg?.begin(this.session);
     this.syncRoom();
+  }
+
+  private endSession(): void {
+    if (!this.session) return;
+    this.rpg?.end();
+    for (const v of this._views.values()) destroy(v.gameObject);
+    this._views.clear();
+    this.session = null;
+    this._slow = 0;
   }
 
   update(): void {
     const s = this.session;
     if (!s) return;
     const party = s.party(0);
-    s.setInput(0, this.input?.read(party?.active ?? 0, party?.members.length ?? 1) ?? 0);
+    this.rpg?.handleInput();
+    const blocking = this.rpg?.blocking ?? false;
+    const held = this.input?.read(party?.active ?? 0, party?.members.length ?? 1) ?? 0;
+    if (blocking) this._muted = held;
+    else this._muted &= held;
+    s.setInput(0, blocking ? 0 : held & ~this._muted);
     const dt = Time.deltaTime;
     let simDt = dt;
     if (this._slow > 0) {
       this._slow -= dt;
       simDt *= this.focusSlowScale;
     }
-    s.advance(simDt);
+    // offline the world waits for the open screen; online it would keep running (the party is protected while busy)
+    if (!(blocking && s instanceof LocalSession)) s.advance(simDt);
     const events = s.drainEvents();
     if (s.world.roomVersion !== this._roomVersion) this.syncRoom();
     this.syncViews(events);
@@ -103,6 +155,7 @@ export class GameRoot extends MonoBehaviour {
     this.auraMarkers?.present(s.world, this);
     this.partyHud?.present(party, this.auraMarkers);
     this.bossBar?.present(s.world, this.auraMarkers);
+    this.rpg?.present(events);
   }
 
   /** The view of an actor (null when it has none). */
@@ -121,6 +174,7 @@ export class GameRoot extends MonoBehaviour {
     if (!s) return;
     this._roomVersion = s.world.roomVersion;
     const room = s.world.room;
+    this.rpg?.roomChanged();
     this.level?.build(room);
     this.decor?.build(room);
     this.syncViews([]);

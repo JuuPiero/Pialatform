@@ -366,4 +366,50 @@ await frameFiles('Assets/Art/Props/Portal', 'Portal', [1, 2, 3, 4, 5, 6, 7].map(
   }
   console.log('element icons');
 }
+// NPCs (Data/npcs/*.json `art`): Maren = Eleonore's idle (9 frames of 64 x 64); Pip comes from Tools~/import-packs.mjs.
+await frameFiles('Assets/Art/Characters/Maren', 'Idle', range(1, 9).map((i) => `Eleonore/Idle/Idle${i}.png`), 32, { x: 0.5, y: 0.11 }, 9, true);
+// Chests (Data/chests/*.json `art`): 'chest' = closed frame + the open strip; 'shard' = a crystal with a sparkle loop.
+await frameFiles('Assets/Art/Props/Chest', 'Open', range(1, 9).map((i) => `Chest/Open/NoDust/OpenChest${i}.png`), 24, { x: 0.47, y: 0.03 }, 14, false);
+singles('Assets/Art/Props/Chest', ['Chest/Chest.png'], 24, { x: 0.47, y: 0.03 });
+await frameFiles('Assets/Art/Props/Chest', 'Sparkle', range(1, 12).map((i) => `Chest/ItemSparkle/ItemSparkle${i}.png`), 24, { x: 0.5, y: 0.5 }, 12, true);
+// Item icons (Data/items/*.json `icon`) packed in one atlas of 32 x 32 cells, sprite name = the icon key; variants
+// of one picture are hue-shifted. Plus 'gold' and 'exp' for rewards.
+{
+  const ICONS = {
+    'sword.training': ['Weapon & Tool/Wooden Sword.png'],
+    'sword.oakheart': ['Weapon & Tool/Silver Sword.png'],
+    'bow.hunter': ['Weapon & Tool/Bow.png'],
+    'bow.windstring': ['Weapon & Tool/Bow.png', 110],
+    'dagger.twin': ['Weapon & Tool/Knife.png'],
+    'dagger.duskfang': ['Weapon & Tool/Knife.png', 250],
+    draught: ['Potion/Green Potion.png'],
+    tonic: ['Potion/Red Potion 2.png'],
+    notes: ['Misc/Book.png'],
+    journal: ['Misc/Book 2.png'],
+    slimeGel: ['Monster Part/Slime Gel.png'],
+    boneShard: ['Monster Part/Bone.png'],
+    emberCore: ['Ore & Gem/Cut Ruby.png'],
+    mireCore: ['Ore & Gem/Cut Sapphire.png'],
+    wardenHeart: ['Misc/Heart.png'],
+    heartShard: ['Ore & Gem/Crystal.png'],
+    gold: ['Misc/Golden Coin.png'],
+    exp: ['Misc/Scroll.png'],
+  };
+  const C = 32, keys = Object.keys(ICONS), cols = 8, rows = Math.ceil(keys.length / cols);
+  const dir = 'Assets/Art/UI/Items', rel = `${dir}/Items.png`;
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+  const composites = await Promise.all(
+    keys.map(async (k, i) => {
+      const [file, hue] = ICONS[k];
+      let img = sharp(path.join(src, 'Items', file)).resize(C, C, { kernel: 'nearest', fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } });
+      if (hue) img = img.modulate({ hue });
+      return { input: await img.png().toBuffer(), left: (i % cols) * C, top: Math.floor(i / cols) * C };
+    }),
+  );
+  await sharp({ create: { width: cols * C, height: rows * C, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(composites).png().toFile(path.join(root, rel));
+  const sprites = keys.map((k, i) => ({ id: spriteId(`Item_${k}`), name: k, x: (i % cols) * C, y: (rows - 1 - Math.floor(i / cols)) * C, width: C, height: C, pivot: { x: 0.5, y: 0.5 } }));
+  const guid = textureMeta(rel, 32, sprites, { x: 0.5, y: 0.5 });
+  writeJson(`${dir}/icons.generated.json`, Object.fromEntries(keys.map((k) => [k, `${guid}#${spriteId(`Item_${k}`)}`])));
+  console.log(`item icons: ${keys.length}`);
+}
 console.log('done');

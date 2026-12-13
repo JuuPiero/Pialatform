@@ -831,9 +831,26 @@
               "go": "lzaa8e8bded313",
               "type": "BossBar",
               "index": 0
+            },
+            "rpg": {
+              "go": "lqee4947ac3e28",
+              "type": "RpgPresenter",
+              "index": 0
+            },
+            "title": {
+              "go": "lq5b4344bbc219",
+              "type": "TitleScreen",
+              "index": 0
             }
           },
           "enabled": true
+        },
+        {
+          "type": "UiInputSource",
+          "enabled": true,
+          "data": {
+            "actions": "8cdac357c910a96705bbb692f36fa3bb"
+          }
         }
       ]
     },
@@ -4812,6 +4829,150 @@
                 "volume": 1,
                 "pitchMin": 0.5,
                 "pitchMax": 0.55
+              },
+              {
+                "key": "ui.move",
+                "clips": [
+                  "379aae3c12fb8f1ccb36d82a5ac97a7f"
+                ],
+                "volume": 0.5,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.confirm",
+                "clips": [
+                  "63442c9f8d6394c6365cc0806547738f"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.cancel",
+                "clips": [
+                  "771544fca562cff7e7c87036c150b42b"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.denied",
+                "clips": [
+                  "99de126b744b882f7eb8b804a8a26dd8"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.open",
+                "clips": [
+                  "997b900bab2024fcc61ded53e9bda16d"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.close",
+                "clips": [
+                  "850beea7006faae95dfd8981026cba43"
+                ],
+                "volume": 0.7,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ui.trade",
+                "clips": [
+                  "e72b724fde030284e162fdde1b047b03"
+                ],
+                "volume": 0.8,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "loot",
+                "clips": [
+                  "7a45211e42df90e0b14208dd19171cfc"
+                ],
+                "volume": 0.6,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "heal",
+                "clips": [
+                  "d4ab71c9a51e4ff25ac82846e2ec0c84"
+                ],
+                "volume": 0.8,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "levelUp",
+                "clips": [
+                  "f9d91e477bc5432cbfe484801a913e4e"
+                ],
+                "volume": 0.9,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "ascend",
+                "clips": [
+                  "f9d91e477bc5432cbfe484801a913e4e"
+                ],
+                "volume": 1,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "quest",
+                "clips": [
+                  "63442c9f8d6394c6365cc0806547738f"
+                ],
+                "volume": 0.8,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "quest.done",
+                "clips": [
+                  "25fbddac1e733d5d3caef3b82653ad14"
+                ],
+                "volume": 0.8,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "chest",
+                "clips": [
+                  "36e723e3be4f1cb89a68dffaf5ecc6e4"
+                ],
+                "volume": 0.9,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "denied",
+                "clips": [
+                  "99de126b744b882f7eb8b804a8a26dd8"
+                ],
+                "volume": 0.6,
+                "pitchMin": 1,
+                "pitchMax": 1
+              },
+              {
+                "key": "blocked",
+                "clips": [
+                  "99de126b744b882f7eb8b804a8a26dd8"
+                ],
+                "volume": 0.6,
+                "pitchMin": 1,
+                "pitchMax": 1
               }
             ],
             "music": {
@@ -5738,16 +5899,18 @@
           "enabled": true
         },
         {
-          "type": "StandaloneInputModule",
+          "type": "InputSystemUIInputModule",
+          "enabled": true,
           "data": {
-            "horizontalAxis": "Horizontal",
-            "verticalAxis": "Vertical",
-            "submitButton": "Return",
-            "cancelButton": "Escape",
-            "inputActionsPerSecond": 10,
-            "repeatDelay": 0.5
-          },
-          "enabled": true
+            "actionsAsset": "8cdac357c910a96705bbb692f36fa3bb",
+            "move": "UI/Navigate",
+            "submit": "UI/Submit",
+            "cancel": "UI/Cancel",
+            "moveRepeatDelay": 0.4,
+            "moveRepeatRate": 0.1,
+            "moveDeadzone": 0.6,
+            "deselectOnBackgroundClick": false
+          }
         }
       ]
     },
@@ -7777,6 +7940,6374 @@
             "color": [1, 0.95, 0.85, 0.9],
             "cornerRadius": 0,
             "raycastTarget": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqd899e3bac7cc",
+      "name": "Screens",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "Canvas",
+          "data": {
+            "renderMode": "Screen Space - Overlay",
+            "worldCamera": null,
+            "planeDistance": 100,
+            "sortingLayerID": 0,
+            "sortingOrder": 10,
+            "uiScaleMode": "Scale With Screen Size",
+            "scaleFactor": 1,
+            "referenceResolution": [1920, 1080],
+            "matchWidthOrHeight": 0.5
+          },
+          "enabled": true
+        },
+        {
+          "type": "GraphicRaycaster",
+          "data": {
+            "ignoreReversedGraphics": true,
+            "blockingObjects": "None",
+            "blockingMask": -1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqef47a58c5497",
+      "name": "Quest Tracker",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-40, -336],
+            "sizeDelta": [460, 110]
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "QuestTracker",
+          "data": {
+            "group": {
+              "go": "lqef47a58c5497",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "titleText": {
+              "go": "lq26e01e89ce11",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "objectiveText": {
+              "go": "lq2cb9241f2fac",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "pulseTime": 1.2,
+            "fadeSpeed": 4
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqtrackerback01",
+      "name": "Backdrop",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqef47a58c5497",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [-4, -2],
+            "sizeDelta": [36, 20]
+          }
+        },
+        {
+          "type": "Image",
+          "enabled": true,
+          "data": {
+            "sprite": "",
+            "color": [0.05, 0.03, 0.07, 0.55],
+            "cornerRadius": 8,
+            "raycastTarget": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq26e01e89ce11",
+      "name": "Title",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqef47a58c5497",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 38]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 28,
+            "fontStyle": 1,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc375b016c6b7",
+      "name": "Line",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqef47a58c5497",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [-4, -40],
+            "sizeDelta": [-8, 4]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 0.85, 0.55, 0.5],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq2cb9241f2fac",
+      "name": "Objective",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqef47a58c5497",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -26],
+            "sizeDelta": [0, -52]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 23,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqb4ee84099233",
+      "name": "Toasts",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [40, -60],
+            "sizeDelta": [560, 360]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Lower Left",
+            "spacing": 6,
+            "childForceExpandWidth": false,
+            "childForceExpandHeight": false,
+            "childControlWidth": false,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Toasts",
+          "data": {
+            "template": "lq3b75de9bcc18",
+            "lifetime": 3.2,
+            "fadeTime": 0.4,
+            "maxRows": 6
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3b75de9bcc18",
+      "name": "Toast",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqb4ee84099233",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [520, 46]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.06, 0.04, 0.07, 0.78],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 6,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 1,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 520,
+            "preferredHeight": 46,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq842e2eb01ced",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3b75de9bcc18",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [36, 36]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5a3448f1e801",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3b75de9bcc18",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [22, 0],
+            "sizeDelta": [-64, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 23,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3fc4557e2855",
+      "name": "Dialogue",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0],
+            "anchorMax": [0.5, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 36],
+            "sizeDelta": [1320, 250]
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "DialogueBox",
+          "data": {
+            "group": {
+              "go": "lq3fc4557e2855",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "speakerText": {
+              "go": "lq625f7852aab9",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "lineText": {
+              "go": "lq874f781e83c0",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "portrait": {
+              "go": "lqe07599b74b87",
+              "type": "Image",
+              "index": 0
+            },
+            "portraitFrame": "lqebfd065b7bae",
+            "continueButton": {
+              "go": "lq47e6178add8e",
+              "type": "Button",
+              "index": 0
+            },
+            "continueHint": "lqd266cc5ed29c",
+            "choiceTemplate": "lq582cfb5d8ac0",
+            "typeSpeed": 48,
+            "fadeSpeed": 8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq81c1030c4889",
+      "name": "Box",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3fc4557e2855",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Panel.png",
+            "color": [1, 1, 1, 0.97],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3.5,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq47e6178add8e",
+      "name": "Continue",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq81c1030c4889",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 0],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "None",
+            "targetGraphic": {
+              "go": "lq47e6178add8e",
+              "type": "Image",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqebfd065b7bae",
+      "name": "Portrait Frame",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq81c1030c4889",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [28, 0],
+            "sizeDelta": [190, 190]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/PortraitBox.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqe07599b74b87",
+      "name": "Portrait",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqebfd065b7bae",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-24, -24]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq58045b2921a9",
+      "name": "Speaker",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3fc4557e2855",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [236, 4],
+            "sizeDelta": [320, 58]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/TitleBox.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq625f7852aab9",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq58045b2921a9",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -2],
+            "sizeDelta": [-36, -4]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 28,
+            "fontStyle": 1,
+            "color": [1, 0.88, 0.62, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq874f781e83c0",
+      "name": "Line",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq81c1030c4889",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [97, -4],
+            "sizeDelta": [-306, -80]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 30,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqd266cc5ed29c",
+      "name": "Next",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq81c1030c4889",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 0],
+            "pivot": [1, 0],
+            "anchoredPosition": [-34, 22],
+            "sizeDelta": [40, 40]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "▼",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3520fd8a5515",
+      "name": "Choices",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3fc4557e2855",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 0],
+            "anchoredPosition": [-40, 14],
+            "sizeDelta": [520, 300]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Lower Right",
+            "spacing": 8,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq582cfb5d8ac0",
+      "name": "Choice",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3520fd8a5515",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 58]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq582cfb5d8ac0",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 520,
+            "preferredHeight": 58,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf0d66cc94aa0",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq582cfb5d8ac0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [4, 0],
+            "sizeDelta": [-44, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq30a6a014477b",
+      "name": "Shop",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "ShopScreen",
+          "data": {
+            "group": {
+              "go": "lq30a6a014477b",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "titleText": {
+              "go": "lq5aa395850874",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "goldText": {
+              "go": "lq91690a9b19aa",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "buyTab": {
+              "go": "lq448b8a11478f",
+              "type": "Button",
+              "index": 0
+            },
+            "sellTab": {
+              "go": "lq1a2ed8817ce1",
+              "type": "Button",
+              "index": 0
+            },
+            "closeButton": {
+              "go": "lq6222be9bb808",
+              "type": "Button",
+              "index": 0
+            },
+            "rowTemplate": "lqa1c742fb24bd",
+            "detailText": {
+              "go": "lq4fc76a2c9924",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "emptyText": {
+              "go": "lq4ba6c10a4ba8",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "fadeSpeed": 10,
+            "tabSelectedSprite": "Assets/Art/UI/Kit/Button.png"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq01f77d425b88",
+      "name": "Dim",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq30a6a014477b",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.01, 0.03, 0.55],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5a0b30acc711",
+      "name": "Panel",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq30a6a014477b",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -10],
+            "sizeDelta": [1240, 760]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Panel.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3.5,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq96d6e63a5261",
+      "name": "Title",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 1],
+            "anchorMax": [0.5, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [440, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/TitleBox.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5aa395850874",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq96d6e63a5261",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -3],
+            "sizeDelta": [-40, -6]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 32,
+            "fontStyle": 1,
+            "color": [1, 0.88, 0.62, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq0765d0943d6c",
+      "name": "Gold",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-50, -40],
+            "sizeDelta": [240, 44]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq7cbc5e4899cb",
+      "name": "Coin",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq0765d0943d6c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0.5],
+            "anchorMax": [1, 0.5],
+            "pivot": [1, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [34, 38]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Coin.png",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq91690a9b19aa",
+      "name": "Amount",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq0765d0943d6c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [-22, 0],
+            "sizeDelta": [-44, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "0",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq448b8a11478f",
+      "name": "Buy",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [50, -40],
+            "sizeDelta": [170, 54]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq448b8a11478f",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq936e0bca7348",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq448b8a11478f",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Buy",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq1a2ed8817ce1",
+      "name": "Sell",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [232, -40],
+            "sizeDelta": [170, 54]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq1a2ed8817ce1",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqb75ccd7c6e44",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq1a2ed8817ce1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Sell",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3b654f179dfb",
+      "name": "List",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [50, -110],
+            "sizeDelta": [640, -190]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 8,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa1c742fb24bd",
+      "name": "Row",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3b654f179dfb",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 64]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 640,
+            "preferredHeight": 64,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lqa1c742fb24bd",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc68137086007",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqa1c742fb24bd",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [10, 0],
+            "sizeDelta": [48, 48]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf27c25b8b387",
+      "name": "Name",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqa1c742fb24bd",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [-29, 0],
+            "sizeDelta": [-202, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 25,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqe8339247dd60",
+      "name": "Price",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqa1c742fb24bd",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 1],
+            "pivot": [1, 0.5],
+            "anchoredPosition": [-18, 0],
+            "sizeDelta": [120, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq4ba6c10a4ba8",
+      "name": "Empty",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [50, -120],
+            "sizeDelta": [640, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Sold out.",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq4fc76a2c9924",
+      "name": "Detail",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 1],
+            "pivot": [1, 0.5],
+            "anchoredPosition": [-50, 20],
+            "sizeDelta": [430, -220]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 25,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 6
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq6222be9bb808",
+      "name": "Close",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5a0b30acc711",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 0],
+            "pivot": [1, 0],
+            "anchoredPosition": [-50, 40],
+            "sizeDelta": [220, 58]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq6222be9bb808",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqe3f8be8cad2c",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq6222be9bb808",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Leave",
+            "fontSize": 26,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3c310ad499d0",
+      "name": "Menu",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "GameMenu",
+          "data": {
+            "group": {
+              "go": "lq3c310ad499d0",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "tabs": [
+              {
+                "go": "lq21519da48bd0",
+                "type": "Button",
+                "index": 0
+              },
+              {
+                "go": "lq97762d0cc4dd",
+                "type": "Button",
+                "index": 0
+              },
+              {
+                "go": "lqc17a39783d48",
+                "type": "Button",
+                "index": 0
+              },
+              {
+                "go": "lqabd9492ad384",
+                "type": "Button",
+                "index": 0
+              }
+            ],
+            "tabSelectedSprite": "Assets/Art/UI/Kit/Button.png",
+            "party": {
+              "go": "lq028ba3b8ad97",
+              "type": "PartyPanel",
+              "index": 0
+            },
+            "bag": {
+              "go": "lqdc62cf21ed53",
+              "type": "BagPanel",
+              "index": 0
+            },
+            "quests": {
+              "go": "lq8b183c472ac3",
+              "type": "QuestPanel",
+              "index": 0
+            },
+            "system": {
+              "go": "lq35129f4955d0",
+              "type": "SystemPanel",
+              "index": 0
+            },
+            "titleText": {
+              "go": "lq53af23b40ca8",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "goldText": {
+              "go": "lqfae03505960e",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "fadeSpeed": 10
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq4c897aec82aa",
+      "name": "Dim",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3c310ad499d0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.02, 0.01, 0.03, 0.62],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq8a59a987a3d1",
+      "name": "Panel",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3c310ad499d0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -30],
+            "sizeDelta": [1560, 820]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Panel.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3.5,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq0f1408aa5518",
+      "name": "Title",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 1],
+            "anchorMax": [0.5, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [400, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/TitleBox.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq53af23b40ca8",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq0f1408aa5518",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -3],
+            "sizeDelta": [-40, -6]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 32,
+            "fontStyle": 1,
+            "color": [1, 0.88, 0.62, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf80e6140289e",
+      "name": "Gold",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 1],
+            "anchorMax": [1, 1],
+            "pivot": [1, 1],
+            "anchoredPosition": [-56, -40],
+            "sizeDelta": [260, 44]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa490755ba2fb",
+      "name": "Coin",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqf80e6140289e",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0.5],
+            "anchorMax": [1, 0.5],
+            "pivot": [1, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [34, 38]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Coin.png",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqfae03505960e",
+      "name": "Amount",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqf80e6140289e",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [-22, 0],
+            "sizeDelta": [-44, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "0",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq21519da48bd0",
+      "name": "Tab Party",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [56, -36],
+            "sizeDelta": [186, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq21519da48bd0",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc9735ad44555",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq21519da48bd0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [44, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "c9a49ffcd151dd5b8d4c849ddc26056e#party",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqae7ec76583aa",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq21519da48bd0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [24, 0],
+            "sizeDelta": [-68, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Party",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq97762d0cc4dd",
+      "name": "Tab Bag",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [256, -36],
+            "sizeDelta": [186, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq97762d0cc4dd",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq4703ada7af72",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq97762d0cc4dd",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [44, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "c9a49ffcd151dd5b8d4c849ddc26056e#bag",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq0ea7f4523325",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq97762d0cc4dd",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [24, 0],
+            "sizeDelta": [-68, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Bag",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc17a39783d48",
+      "name": "Tab Quests",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [456, -36],
+            "sizeDelta": [186, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lqc17a39783d48",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq609e08dfdfd0",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqc17a39783d48",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [44, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "c9a49ffcd151dd5b8d4c849ddc26056e#quests",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc455da214f93",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqc17a39783d48",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [24, 0],
+            "sizeDelta": [-68, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Quests",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqabd9492ad384",
+      "name": "Tab System",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [656, -36],
+            "sizeDelta": [186, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lqabd9492ad384",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc4cb797e84e2",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqabd9492ad384",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0.5],
+            "anchorMax": [0, 0.5],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [8, 0],
+            "sizeDelta": [44, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "c9a49ffcd151dd5b8d4c849ddc26056e#system",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq70d1aad36704",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqabd9492ad384",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [24, 0],
+            "sizeDelta": [-68, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "System",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq598573b4f41a",
+      "name": "Content",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8a59a987a3d1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, -35],
+            "sizeDelta": [-112, -170]
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq028ba3b8ad97",
+      "name": "Party",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq598573b4f41a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "PartyPanel",
+          "data": {
+            "memberTemplate": "lqf559b37d1d6f",
+            "nameText": {
+              "go": "lqa84bb2711004",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "levelText": {
+              "go": "lqc72aae73ecf8",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "expFill": {
+              "go": "lq7f32546e047e",
+              "type": "RectTransform",
+              "index": 0
+            },
+            "expText": {
+              "go": "lq78e4e23ee629",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "statsText": {
+              "go": "lq0760197b735f",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "weaponIcon": {
+              "go": "lq58b5c7ce36ea",
+              "type": "Image",
+              "index": 0
+            },
+            "weaponText": {
+              "go": "lq2e9627ed4d63",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "levelUpButton": {
+              "go": "lq0f902f5d8323",
+              "type": "Button",
+              "index": 0
+            },
+            "ascendButton": {
+              "go": "lq02fcbdce3130",
+              "type": "Button",
+              "index": 0
+            },
+            "weaponButton": {
+              "go": "lq17ca82582fba",
+              "type": "Button",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq310b357d3116",
+      "name": "Members",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 400]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 10,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf559b37d1d6f",
+      "name": "Member",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq310b357d3116",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 72]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 560,
+            "preferredHeight": 72,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lqf559b37d1d6f",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc97a16a7fcbb",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqf559b37d1d6f",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [2, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqdb6fbe773e14",
+      "name": "Divider",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [600, 0],
+            "sizeDelta": [2, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.85, 0.7, 0.48, 0.35],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa84bb2711004",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 56]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 40,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc72aae73ecf8",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -58],
+            "sizeDelta": [800, 40]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 28,
+            "fontStyle": 0,
+            "color": [1, 0.85, 0.54, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa6c334cc6232",
+      "name": "EXP Bar",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -108],
+            "sizeDelta": [560, 26]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/ValueBar.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 2.4,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq7f32546e047e",
+      "name": "Fill",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqa6c334cc6232",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0.3, 1],
+            "pivot": [0, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.95, 0.78, 0.4, 0.85],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 3,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq78e4e23ee629",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [1220, -104],
+            "sizeDelta": [400, 34]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 22,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq0760197b735f",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -152],
+            "sizeDelta": [440, 230]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 10
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq58b5c7ce36ea",
+      "name": "Weapon Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [1100, -160],
+            "sizeDelta": [72, 72]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq2e9627ed4d63",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [1100, -240],
+            "sizeDelta": [340, 120]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5731c6f6bb16",
+      "name": "Actions",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq028ba3b8ad97",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 0],
+            "pivot": [0, 0],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 210]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Lower Left",
+            "spacing": 10,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq0f902f5d8323",
+      "name": "Level Up",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5731c6f6bb16",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq0f902f5d8323",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 800,
+            "preferredHeight": 60,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq69cbb227b567",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq0f902f5d8323",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-42, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq02fcbdce3130",
+      "name": "Ascend",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5731c6f6bb16",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq02fcbdce3130",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 800,
+            "preferredHeight": 60,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqb758da1b210e",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq02fcbdce3130",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-42, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq17ca82582fba",
+      "name": "Weapon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5731c6f6bb16",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq17ca82582fba",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 800,
+            "preferredHeight": 60,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq7f7431379954",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq17ca82582fba",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-42, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqdc62cf21ed53",
+      "name": "Bag",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq598573b4f41a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "BagPanel",
+          "data": {
+            "slotTemplate": "lq970afa71ca37",
+            "nameText": {
+              "go": "lqa531644a7621",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "infoText": {
+              "go": "lqc94fd4ec366e",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "descriptionText": {
+              "go": "lq45b3f276eab9",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "useButton": {
+              "go": "lq37a77012c942",
+              "type": "Button",
+              "index": 0
+            },
+            "emptyText": {
+              "go": "lq7c54611246bc",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq69d3cece5e23",
+      "name": "Grid",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [570, 640]
+          },
+          "enabled": true
+        },
+        {
+          "type": "GridLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "cellSize": [100, 100],
+            "spacing": [10, 10],
+            "startCorner": "Upper Left",
+            "startAxis": "Horizontal",
+            "constraint": "Fixed Column Count",
+            "constraintCount": 5
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq970afa71ca37",
+      "name": "Slot",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq69d3cece5e23",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [100, 100]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq970afa71ca37",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq97b267e8bb43",
+      "name": "Icon",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq970afa71ca37",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-28, -28]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [1, 1, 1, 1],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": true
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5bef64c02df3",
+      "name": "Count",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq970afa71ca37",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [1, 0],
+            "anchorMax": [1, 0],
+            "pivot": [1, 0],
+            "anchoredPosition": [-8, 4],
+            "sizeDelta": [80, 30]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 22,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Right",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq7c54611246bc",
+      "name": "The bag is empty.",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 50]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "The bag is empty.",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqbab9a04c3c01",
+      "name": "Divider",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [600, 0],
+            "sizeDelta": [2, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.85, 0.7, 0.48, 0.35],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa531644a7621",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 56]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 36,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqc94fd4ec366e",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -60],
+            "sizeDelta": [800, 90]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 6
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq45b3f276eab9",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -170],
+            "sizeDelta": [800, 260]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq37a77012c942",
+      "name": "Use",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqdc62cf21ed53",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 0],
+            "pivot": [0, 0],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [420, 62]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq37a77012c942",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqec46b0e014bb",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq37a77012c942",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Use",
+            "fontSize": 25,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq8b183c472ac3",
+      "name": "Quests",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq598573b4f41a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "QuestPanel",
+          "data": {
+            "questTemplate": "lqd5becf272852",
+            "nameText": {
+              "go": "lq7e05ccd18edd",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "descriptionText": {
+              "go": "lq2360e934b527",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "stepsText": {
+              "go": "lqd50f28ad0f14",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "emptyText": {
+              "go": "lq9d56147fa85e",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq394577f4262a",
+      "name": "List",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 640]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 10,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqd5becf272852",
+      "name": "Quest",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq394577f4262a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 64]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 560,
+            "preferredHeight": 64,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lqd5becf272852",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq2b1edcf88a5d",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd5becf272852",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [2, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq9d56147fa85e",
+      "name": "No quests yet.",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [560, 50]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "No quests yet.",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq84aaad80d17f",
+      "name": "Divider",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [600, 0],
+            "sizeDelta": [2, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.85, 0.7, 0.48, 0.35],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq7e05ccd18edd",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 56]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 36,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq2360e934b527",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -64],
+            "sizeDelta": [800, 180]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 26,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 8
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqd50f28ad0f14",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq8b183c472ac3",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, -260],
+            "sizeDelta": [800, 340]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 25,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 10
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq35129f4955d0",
+      "name": "System",
+      "active": false,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq598573b4f41a",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "SystemPanel",
+          "data": {
+            "saveButton": {
+              "go": "lq84569b120426",
+              "type": "Button",
+              "index": 0
+            },
+            "titleButton": {
+              "go": "lq667413f776f2",
+              "type": "Button",
+              "index": 0
+            },
+            "infoText": {
+              "go": "lqa33527a253ab",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            }
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf7a16c95b5cb",
+      "name": "Buttons",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq35129f4955d0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [420, 200]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 14,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq84569b120426",
+      "name": "Save",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqf7a16c95b5cb",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 64]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq84569b120426",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 420,
+            "preferredHeight": 64,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq1ddcf1d436c5",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq84569b120426",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Save game",
+            "fontSize": 27,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq667413f776f2",
+      "name": "Title",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqf7a16c95b5cb",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 64]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq667413f776f2",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 420,
+            "preferredHeight": 64,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq578b01d24301",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq667413f776f2",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Back to title",
+            "fontSize": 27,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq397bc3f46d38",
+      "name": "Divider",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq35129f4955d0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [0, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [600, 0],
+            "sizeDelta": [2, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.85, 0.7, 0.48, 0.35],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqa33527a253ab",
+      "name": "Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq35129f4955d0",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [0, 1],
+            "pivot": [0, 1],
+            "anchoredPosition": [640, 0],
+            "sizeDelta": [800, 400]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 27,
+            "fontStyle": 0,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Top",
+            "textWrappingMode": "Normal",
+            "raycastTarget": false,
+            "lineSpacing": 10
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq5b4344bbc219",
+      "name": "Title Screen",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lqd899e3bac7cc",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.03, 0.02, 0.05, 0.9],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 1,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "TitleScreen",
+          "data": {
+            "group": {
+              "go": "lq5b4344bbc219",
+              "type": "CanvasGroup",
+              "index": 0
+            },
+            "continueButton": {
+              "go": "lq43079846cbb9",
+              "type": "Button",
+              "index": 0
+            },
+            "newGameButton": {
+              "go": "lq152fcaac11fb",
+              "type": "Button",
+              "index": 0
+            },
+            "saveText": {
+              "go": "lq00d041fc3edb",
+              "type": "TextMeshProUGUI",
+              "index": 0
+            },
+            "fadeSpeed": 3
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq9782dbab371b",
+      "name": "Glow",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 140],
+            "sizeDelta": [1100, 320]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.55, 0.42, 0.85, 0.14],
+            "type": "Simple",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 160,
+            "raycastTarget": false,
+            "preserveAspect": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq4ce0f3f4f98b",
+      "name": "Logo",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 170],
+            "sizeDelta": [1400, 150]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "LUMERA",
+            "fontSize": 132,
+            "fontStyle": 1,
+            "color": [1, 0.92, 0.74, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq248773335a50",
+      "name": "Subtitle",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 72],
+            "sizeDelta": [1000, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Echoes of the Veil",
+            "fontSize": 40,
+            "fontStyle": 0,
+            "color": [0.78, 0.7, 0.95, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq3c2db39c338c",
+      "name": "Buttons",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -40],
+            "sizeDelta": [440, 170]
+          },
+          "enabled": true
+        },
+        {
+          "type": "VerticalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 16,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": false,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq43079846cbb9",
+      "name": "Continue",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3c2db39c338c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq43079846cbb9",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq83ee19ca66c9",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq43079846cbb9",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Continue",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq152fcaac11fb",
+      "name": "New Game",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq3c2db39c338c",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 70]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Button.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lq152fcaac11fb",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 440,
+            "preferredHeight": 70,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqf3a298d9b667",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq152fcaac11fb",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-36, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "New Game",
+            "fontSize": 30,
+            "fontStyle": 1,
+            "color": [0.2, 0.15, 0.12, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq00d041fc3edb",
+      "name": "Save Info",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0.5],
+            "anchorMax": [0.5, 0.5],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, -230],
+            "sizeDelta": [900, 44]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "",
+            "fontSize": 24,
+            "fontStyle": 0,
+            "color": [0.72, 0.66, 0.58, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lq934fa4ccb798",
+      "name": "Hint",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5b4344bbc219",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0],
+            "anchorMax": [0.5, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 40],
+            "sizeDelta": [1200, 40]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Arrows / stick to choose  ·  Enter / Space / F or (A) to confirm",
+            "fontSize": 22,
+            "fontStyle": 0,
+            "color": [0.55, 0.5, 0.6, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lqee4947ac3e28",
+      "name": "RPG",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": "lu2lr3htqr000g",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RpgArt",
+          "data": {
+            "icons": [
+              {
+                "key": "sword.training",
+                "sprite": "30ae86db779656656bac4438aa93d25f#sword.training"
+              },
+              {
+                "key": "sword.oakheart",
+                "sprite": "30ae86db779656656bac4438aa93d25f#sword.oakheart"
+              },
+              {
+                "key": "bow.hunter",
+                "sprite": "30ae86db779656656bac4438aa93d25f#bow.hunter"
+              },
+              {
+                "key": "bow.windstring",
+                "sprite": "30ae86db779656656bac4438aa93d25f#bow.windstring"
+              },
+              {
+                "key": "dagger.twin",
+                "sprite": "30ae86db779656656bac4438aa93d25f#dagger.twin"
+              },
+              {
+                "key": "dagger.duskfang",
+                "sprite": "30ae86db779656656bac4438aa93d25f#dagger.duskfang"
+              },
+              {
+                "key": "draught",
+                "sprite": "30ae86db779656656bac4438aa93d25f#draught"
+              },
+              {
+                "key": "tonic",
+                "sprite": "30ae86db779656656bac4438aa93d25f#tonic"
+              },
+              {
+                "key": "notes",
+                "sprite": "30ae86db779656656bac4438aa93d25f#notes"
+              },
+              {
+                "key": "journal",
+                "sprite": "30ae86db779656656bac4438aa93d25f#journal"
+              },
+              {
+                "key": "slimeGel",
+                "sprite": "30ae86db779656656bac4438aa93d25f#slimeGel"
+              },
+              {
+                "key": "boneShard",
+                "sprite": "30ae86db779656656bac4438aa93d25f#boneShard"
+              },
+              {
+                "key": "emberCore",
+                "sprite": "30ae86db779656656bac4438aa93d25f#emberCore"
+              },
+              {
+                "key": "mireCore",
+                "sprite": "30ae86db779656656bac4438aa93d25f#mireCore"
+              },
+              {
+                "key": "wardenHeart",
+                "sprite": "30ae86db779656656bac4438aa93d25f#wardenHeart"
+              },
+              {
+                "key": "heartShard",
+                "sprite": "30ae86db779656656bac4438aa93d25f#heartShard"
+              },
+              {
+                "key": "gold",
+                "sprite": "30ae86db779656656bac4438aa93d25f#gold"
+              },
+              {
+                "key": "exp",
+                "sprite": "30ae86db779656656bac4438aa93d25f#exp"
+              }
+            ],
+            "portraits": [
+              {
+                "key": "maren",
+                "sprite": "Assets/Art/UI/Portraits/maren.png"
+              },
+              {
+                "key": "pip",
+                "sprite": "Assets/Art/UI/Portraits/pip.png"
+              }
+            ]
+          },
+          "enabled": true
+        },
+        {
+          "type": "RpgPresenter",
+          "data": {
+            "objectViews": [
+              {
+                "art": "maren",
+                "prefab": "b0930ef4352bcb979a81d4bb15d8ef78"
+              },
+              {
+                "art": "pip",
+                "prefab": "934724b87c0546c4591f5a7d4e53c92a"
+              },
+              {
+                "art": "chest",
+                "prefab": "36bf1f6ea8ec9b2916884e6c1e90c766"
+              },
+              {
+                "art": "shard",
+                "prefab": "9072ce29a7fe158e59af26dcc511ac87"
+              }
+            ],
+            "art": {
+              "go": "lqee4947ac3e28",
+              "type": "RpgArt",
+              "index": 0
+            },
+            "uiInput": {
+              "go": "lu2lr3htqr000g",
+              "type": "UiInputSource",
+              "index": 0
+            },
+            "dialogue": {
+              "go": "lq3fc4557e2855",
+              "type": "DialogueBox",
+              "index": 0
+            },
+            "shop": {
+              "go": "lq30a6a014477b",
+              "type": "ShopScreen",
+              "index": 0
+            },
+            "menu": {
+              "go": "lq3c310ad499d0",
+              "type": "GameMenu",
+              "index": 0
+            },
+            "tracker": {
+              "go": "lqef47a58c5497",
+              "type": "QuestTracker",
+              "index": 0
+            },
+            "toasts": {
+              "go": "lqb4ee84099233",
+              "type": "Toasts",
+              "index": 0
+            },
+            "autosave": true
           },
           "enabled": true
         }

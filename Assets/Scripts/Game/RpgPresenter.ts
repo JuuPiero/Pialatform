@@ -1,0 +1,186 @@
+import { GameObject, MonoBehaviour, Time, destroy, field, instantiate, serializable } from '@pia/core';
+import type { Party } from '../Sim/actors/Party';
+import type { SimEvent } from '../Sim/core/events';
+import type { Command } from '../Sim/rpg/Command';
+import type { Session } from '../Sim/session/Session';
+import type { WorldObject } from '../Sim/world/WorldObject';
+import { UiInputSource } from './input/UiInputSource';
+import { SaveStore } from './save/SaveStore';
+import { DialogueBox } from './ui/DialogueBox';
+import { QuestTracker } from './ui/QuestTracker';
+import { RpgArt } from './ui/RpgArt';
+import { ShopScreen } from './ui/ShopScreen';
+import { Toasts } from './ui/Toasts';
+import { GameMenu } from './ui/menu/GameMenu';
+import type { MenuContext } from './ui/menu/MenuContext';
+import { ObjectView } from './view/ObjectView';
+
+/** Which prefab draws world objects of an art key (NpcDef.art / ChestDef.art). */
+@serializable
+export class ObjectViewBinding {
+  art = '';
+  @field('gameObject') prefab: GameObject | null = null;
+}
+
+/** Events after which the game saves itself (offline). */
+const AUTOSAVE_EVENTS = new Set(['rest', 'quest', 'chest', 'levelUp']);
+/** Events that change what the menu / shop show. */
+const PROFILE_EVENTS = new Set(['loot', 'itemLost', 'gold', 'exp', 'levelUp', 'quest', 'heal']);
+
+/**
+ * The RPG side of the presentation (phase 3): NPC / chest views, dialogue, shop, menu, quest tracker, notices,
+ * autosave. GameRoot owns the session and asks `blocking` to pause it offline; everything here reads the local
+ * party's PartyRpg / Profile and acts only through Session commands.
+ */
+export class RpgPresenter extends MonoBehaviour {
+  @field({ type: ObjectViewBinding, array: true }) objectViews: ObjectViewBinding[] = [];
+  @field(RpgArt) art: RpgArt | null = null;
+  @field(UiInputSource) uiInput: UiInputSource | null = null;
+  @field(DialogueBox) dialogue: DialogueBox | null = null;
+  @field(ShopScreen) shop: ShopScreen | null = null;
+  @field(GameMenu) menu: GameMenu | null = null;
+  @field(QuestTracker) tracker: QuestTracker | null = null;
+  @field(Toasts) toasts: Toasts | null = null;
+  /** Save automatically at rest shrines / quest updates (offline). */
+  autosave = true;
+
+  /** Back to the title screen (set by GameRoot). */
+  onQuitToTitle: (() => void) | null = null;
+
+  private _session: Session | null = null;
+  private readonly _views = new Map<number, ObjectView>();
+  private _ctx: MenuContext | null = null;
+
+  /** True while a screen needs the game to wait (menu, dialogue, shop). */
+  get blocking(): boolean {
+    return (this.menu?.isOpen ?? false) || (this.party?.rpg?.busy ?? false);
+  }
+
+  private get party(): Party | null {
+    return this._session?.party(0) ?? null;
+  }
+
+  begin(session: Session): void {
+    this._session = session;
+    this.clearViews();
+    const party = session.party(0);
+    const rpg = party?.rpg;
+    this._ctx = party && rpg ? { content: session.world.content, profile: rpg.profile, party, art: this.art, send: (c) => this.send(c) } : null;
+    if (this.menu?.system) {
+      this.menu.system.onSave = () => this.save();
+      this.menu.system.onTitle = () => {
+        this.menu?.close();
+        this.onQuitToTitle?.();
+      };
+    }
+  }
+
+  end(): void {
+    this.menu?.close();
+    this.clearViews();
+    this._session = null;
+    this._ctx = null;
+  }
+
+  /** Before the Sim steps: opens / closes the menu. */
+  handleInput(): void {
+    const ui = this.uiInput;
+    const menu = this.menu;
+    if (!ui || !menu || !this._ctx) return;
+    if (menu.isOpen) {
+      if (ui.menu || ui.cancel) menu.close();
+    } else if (ui.menu && !this.blocking) menu.open(this._ctx);
+  }
+
+  /** After the Sim stepped: this frame's events, then every screen. */
+  present(events: readonly SimEvent[]): void {
+    const s = this._session;
+    const ctx = this._ctx;
+    const rpg = this.party?.rpg;
+    if (!s || !ctx || !rpg) return;
+    const content = ctx.content;
+    let save = false;
+    let dirty = false;
+    for (const e of events) {
+      if (AUTOSAVE_EVENTS.has(e.type)) save = true;
+      if (PROFILE_EVENTS.has(e.type)) dirty = true;
+      if (e.type === 'chest') this._views.get(e.target)?.open();
+    }
+    if (save && this.autosave) this.save();
+    if (dirty) {
+      this.menu?.markDirty();
+      this.shop?.markDirty();
+    }
+    this.syncViews();
+    this.dialogue?.present(rpg.dialogue, content, this.art, (c) => this.send(c));
+    this.shop?.present(rpg.shop, ctx, this.uiInput?.cancel ?? false);
+    this.menu?.present(this.uiInput?.tab ?? 0);
+    this.tracker?.present(rpg.profile, content, this.blocking);
+    this.toasts?.present(events, content, this.art);
+  }
+
+  /** The room changed: its objects are new. */
+  roomChanged(): void {
+    this.clearViews();
+  }
+
+  save(): boolean {
+    const rpg = this.party?.rpg;
+    return rpg ? SaveStore.save(rpg.profile) : false;
+  }
+
+  private send(c: Command): void {
+    this._session?.command(0, c);
+    this.menu?.markDirty();
+    this.shop?.markDirty();
+  }
+
+  /** One view per object the local player can see; opened chests stay until their animation is over. */
+  private syncViews(): void {
+    const s = this._session!;
+    const party = this.party;
+    const rpg = party?.rpg;
+    if (!party || !rpg) return;
+    const world = s.world;
+    const near = this.blocking ? null : world.objectNear(party);
+    const px = party.field.x;
+    const dt = Time.deltaTime;
+    for (const o of world.objects) {
+      let v = this._views.get(o.id);
+      const visible = rpg.objectVisible(o, world.content);
+      if (v && ((!visible && !v.opening) || v.finished)) {
+        destroy(v.gameObject);
+        this._views.delete(o.id);
+        continue;
+      }
+      if (!v) {
+        if (!visible) continue;
+        const created = this.createView(o);
+        if (!created) continue;
+        v = created;
+        this._views.set(o.id, v);
+      }
+      v.sync(o, o === near, px, dt);
+    }
+  }
+
+  private createView(o: WorldObject): ObjectView | null {
+    const content = this._session!.world.content;
+    const art = o.kind === 'npc' ? content.npc(o.defId).art : content.chest(o.defId).art;
+    const prefab = this.objectViews.find((b) => b.art === art)?.prefab;
+    if (!prefab) {
+      console.warn(`[Lumera] no view prefab for object art '${art}'`);
+      return null;
+    }
+    const go = instantiate(prefab, this.transform);
+    go.name = `${o.defId}#${o.id}`;
+    const view = go.getComponent(ObjectView) ?? go.addComponent(ObjectView);
+    view.objectId = o.id;
+    return view;
+  }
+
+  private clearViews(): void {
+    for (const v of this._views.values()) destroy(v.gameObject);
+    this._views.clear();
+  }
+}
