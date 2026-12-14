@@ -5,7 +5,7 @@ import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
 import { Projectile } from '../../Sim/actors/Projectile';
 import type { MoveDef } from '../../Sim/content/types';
-import { HIT_CRIT, HIT_KILL, SWITCH_RESONANCE, type SimEvent } from '../../Sim/core/events';
+import { HIT_CRIT, HIT_FINISH, HIT_GUARD_BREAK, HIT_KILL, HIT_RIPOSTE, SWITCH_RESONANCE, type SimEvent } from '../../Sim/core/events';
 import { Box, SIM_HZ } from '../../Sim/core/math';
 import type { GameRoot } from '../GameRoot';
 import { Afterimages } from './Afterimages';
@@ -108,6 +108,18 @@ export class FxDirector extends MonoBehaviour {
   hitSquash = 0.16;
   dashStretch = 0.22;
 
+  // combat depth
+  /** Enemy attack wind-ups: a glint at the head (red = can't be parried: dodge). */
+  telegraphColor = new Color(1, 0.95, 0.75, 1);
+  unparryableColor = new Color(1, 0.18, 0.12, 1);
+  telegraphSize = 1.5;
+  parryColor = new Color(1, 0.9, 0.55, 1);
+  parryFlash = 0.22;
+  parryShake = 0.55;
+  blockColor = new Color(0.62, 0.8, 1, 1);
+  finisherFlash = 0.3;
+  finisherShake = 0.9;
+
   /** Settings ▸ Damage numbers. */
   showNumbers = true;
 
@@ -164,6 +176,20 @@ export class FxDirector extends MonoBehaviour {
             if (kill && crit) this.screenFlash?.flash(this.critColor, this.killFlash, 0.18);
             Haptics.pulse(kill ? 0.35 : 0.1, crit ? 0.6 : 0.3, kill ? 0.12 : 0.06);
           }
+          if (e.flags & HIT_RIPOSTE) this.label(e.x, e.y + this.numberHeight + 0.6, 'Riposte!', this.parryColor, 1.25);
+          if (e.flags & HIT_GUARD_BREAK) {
+            const t = world ? world.actor(e.target) : null;
+            const f = t ? t.facing : 1;
+            this.shaderFx?.play(FxShape.Ward, e.x, e.y, 2.6 * f, 3, 0.5, this.breakColor);
+            this.label(e.x, e.y + this.numberHeight + 1.25, 'Guard Break!', this.breakColor, 1.3);
+          }
+          if (e.flags & HIT_FINISH) {
+            this.shaderFx?.play(FxShape.Clash, e.x, e.y, 4.5, 4.5, 0.6, this.critColor);
+            this.label(e.x, e.y + this.numberHeight + 1.9, 'Finisher!', this.critColor, 1.5);
+            this.screenFlash?.flash(this.critColor, this.finisherFlash, 0.35);
+            root.cameraRig?.shake(this.finisherShake);
+            Haptics.pulse(0.8, 0.8, 0.25);
+          }
           if (e.amount > 0 && this.showNumbers) this.number(e.x, e.y + this.numberHeight, e.amount, hurt ? this.hurtColor : crit ? this.critColor : this.damageColor, crit);
           break;
         }
@@ -203,6 +229,53 @@ export class FxDirector extends MonoBehaviour {
         case 'room':
           this._swings.clear();
           break;
+        case 'attack': {
+          // enemy wind-up: a glint at the head (red when the attack can't be parried)
+          const a = world ? world.actor(e.actor) : null;
+          if (a instanceof EnemyActor && a.move) {
+            const red = a.move.unparryable === true;
+            const s = this.telegraphSize * (red ? 1.45 : 1) * (a.heavy ? 1.6 : 1);
+            this.shaderFx?.play(FxShape.Glint, e.x + a.facing * a.w * 0.4, e.y + a.h * 0.85, s, s, red ? 0.55 : 0.4, red ? this.unparryableColor : this.telegraphColor);
+          }
+          break;
+        }
+        case 'parry': {
+          const deflect = (e.flags & 1) !== 0;
+          this.shaderFx?.play(FxShape.Clash, e.x, e.y, deflect ? 2.4 : 3.4, deflect ? 2.4 : 3.4, 0.45, this.parryColor);
+          this.emitAt(this.hitSparks, e.x, e.y, this.sparkCount * 2);
+          this.label(e.x, e.y + this.numberHeight + 0.3, deflect ? 'Deflect!' : 'Parry!', this.parryColor, 1.35);
+          this.screenFlash?.flash(this.parryColor, this.parryFlash * (deflect ? 0.6 : 1), 0.25);
+          root.cameraRig?.shake(deflect ? this.hitShake : this.parryShake);
+          root.viewOf(e.actor)?.punch(this.hitSquash, -this.hitSquash * 0.6);
+          Haptics.pulse(0.4, 0.9, 0.12);
+          break;
+        }
+        case 'block': {
+          const t = world ? world.actor(e.target) : null;
+          const f = t ? t.facing : 1;
+          this.shaderFx?.play(FxShape.Ward, e.x, e.y, 2.2 * f, 2.6, 0.4, this.blockColor);
+          this.emitAt(this.hitSparks, e.x, e.y, 4);
+          this.label(e.x, e.y + this.numberHeight, 'Blocked', this.blockColor, 0.9);
+          root.cameraRig?.shake(this.hitShake * 0.6);
+          root.viewOf(e.target)?.hitShake(0.08);
+          Haptics.pulse(0.15, 0.2, 0.05);
+          break;
+        }
+        case 'charge': {
+          const a = world ? world.actor(e.actor) : null;
+          if (!a || e.flags === 2) break;
+          const c = this.colorOfAttacker(root, a);
+          if (e.flags === 0) {
+            const ticks = world ? world.combat.chargeTicks : 36;
+            this.shaderFx?.play(FxShape.Gather, e.x, e.y + a.h * 0.55, 2.6, 2.6, ticks / SIM_HZ, c);
+          } else {
+            this.shaderFx?.play(FxShape.Nova, e.x, e.y + a.h * 0.55, 3.2, 3.2, 0.35, c);
+            this.shaderFx?.play(FxShape.Glint, e.x + a.facing * 0.3, e.y + a.h * 0.7, 1.8, 1.8, 0.4, c);
+            root.viewOf(e.actor)?.flash(0.08);
+            Haptics.pulse(0.2, 0.5, 0.08);
+          }
+          break;
+        }
         case 'reaction': {
           const look = this.reactions.find((r) => r.reaction === e.text);
           const def = root.session?.content.reactions.reactions.find((r) => r.id === e.text);

@@ -243,6 +243,8 @@ export abstract class Actor extends Body {
       this.die(w);
       return HIT_KILL;
     }
+    // super armor (charged attacks): the damage lands, the move goes on
+    if (this.move && this.move.armor) return flags;
     let flinch = this.stats.poise === 0 || this.broken > 0;
     let stun = m.hitstun;
     if (this.stats.poise > 0 && this.broken === 0) {
@@ -266,6 +268,34 @@ export abstract class Actor extends Body {
       this.stateTick = 0;
       this.enterHurt(w);
     }
+    return flags;
+  }
+
+  /**
+   * Knocked off balance without damage (a parried attack, a broken guard): poise damage (its break as in takeHit), then
+   * `stun` ticks of hurt with a small push toward `dir` — for heavy actors only when the poise broke. HIT_* flags.
+   */
+  stagger(w: World, dir: number, stun: number, poiseDamage: number): number {
+    let flags = 0;
+    if (this.stats.poise > 0 && this.broken === 0) {
+      this.poise -= poiseDamage;
+      if (this.poise <= 0) {
+        this.poise = this.stats.poise;
+        flags |= HIT_BREAK;
+        this.broken = w.rules.breakTicks;
+        stun = Math.max(stun, w.rules.breakTicks);
+      }
+    }
+    if (this.heavy && (flags & HIT_BREAK) === 0) return flags;
+    this.move = null;
+    this.stun = Math.max(this.stun, stun);
+    if (!this.heavy) {
+      this.vx = dir * 3;
+      this.vy = 0;
+    }
+    this.setState('hurt');
+    this.stateTick = 0;
+    this.enterHurt(w);
     return flags;
   }
 

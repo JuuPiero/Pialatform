@@ -19,7 +19,11 @@ const HANG_DROP = 0.1;
  * jumps, dash with i-frames, wall slide / jump, ledge grab / climb, one-way platform drop) plus the combo state
  * machine. Every number comes from its CharacterDef.
  *
- * States: idle, run, jump, fall, wallSlide, dash, ledgeHang, ledgeClimb, attack, hurt, dead, swim, climb.
+ * States: idle, run, jump, fall, wallSlide, dash, ledgeHang, ledgeClimb, attack, hurt, dead, swim, climb, charge.
+ *
+ * Combat depth: Down + Attack = parry stance (`def.parry`: an attack landing in its first ticks is parried, the
+ * next hit is a riposte); holding Attack past rules.chargeStart = charge stance, released when full = `def.charge`
+ * (super armor, breaks guards); Attack next to a broken enemy = `def.finisher`.
  *
  * Phase 4: water ('swim': slow sinking, strokes instead of jumps), vines ('climb'), pushing crates.
  *
@@ -40,6 +44,10 @@ export class PlayerActor extends Actor {
   skillCooldown = 0;
   /** Focus left (ticks): after a perfect dodge, hits deal more damage. */
   focus = 0;
+  /** Riposte window left (ticks): after a parry, the next hit deals more damage. */
+  riposte = 0;
+  /** Ticks Attack has been held (charging starts past rules.chargeStart). */
+  private _hold = 0;
 
   private _coyote = 0;
   private _jumpBuf = 0;
@@ -87,6 +95,7 @@ export class PlayerActor extends Actor {
     this.input.feed(this.buttons);
     if (this.input.pressed(BTN_JUMP)) this._jumpBuf = ticks(this.def.movement.jumpBuffer) + 1;
     if (this.input.pressed(BTN_ATTACK)) this._attackBuf = w.rules.attackBuffer + 1;
+    this._hold = this.input.down(BTN_ATTACK) ? this._hold + 1 : 0;
     if (this.input.pressed(BTN_SKILL)) this._skillBuf = w.rules.attackBuffer + 1;
     if (this.input.pressed(BTN_ULTIMATE)) this._ultBuf = w.rules.attackBuffer + 1;
   }
@@ -122,6 +131,8 @@ export class PlayerActor extends Actor {
     o.f64(this.energy);
     o.f64(this.skillCooldown);
     o.f64(this.focus);
+    o.f64(this.riposte);
+    o.f64(this._hold);
     o.f64(this.buttons);
     o.u8((this._dodged ? 1 : 0) | (this._wasGrounded ? 2 : 0) | (this._inWater ? 4 : 0));
   }
@@ -155,6 +166,8 @@ export class PlayerActor extends Actor {
     this.energy = i.f64();
     this.skillCooldown = i.f64();
     this.focus = i.f64();
+    this.riposte = i.f64();
+    this._hold = i.f64();
     this.buttons = i.f64();
     const b = i.u8();
     this._dodged = (b & 1) !== 0;
@@ -200,6 +213,9 @@ export class PlayerActor extends Actor {
       case 'climb':
         this.tickClimb(w);
         break;
+      case 'charge':
+        this.tickCharge(w);
+        break;
       default:
         this.tickFree(w);
     }
@@ -213,6 +229,7 @@ export class PlayerActor extends Actor {
     if (this._ultBuf > 0) this._ultBuf--;
     if (this.skillCooldown > 0) this.skillCooldown--;
     if (this.focus > 0) this.focus--;
+    if (this.riposte > 0) this.riposte--;
     if (this._dashCd > 0) this._dashCd--;
     if (this._wallLock > 0) this._wallLock--;
     if (this._ledgeCd > 0) this._ledgeCd--;
@@ -256,7 +273,7 @@ export class PlayerActor extends Actor {
       this._jumpBuf = 0;
       this.dropThrough = 10;
     }
-    if (this.tryDash(w) || this.tryUltimate(w) || this.trySkill(w) || this.tryAttack(w)) return;
+    if (this.tryDash(w) || this.tryUltimate(w) || this.trySkill(w) || this.tryParry(w) || this.tryAttack(w) || this.tryCharge(w)) return;
     if (swim && !this.grounded && this._jumpBuf > 0) this.stroke(w);
     else this.tryJump(w);
 
@@ -356,8 +373,8 @@ export class PlayerActor extends Actor {
     if (!mv) return this.toNeutral();
     const m = this.def.movement;
     if (this.moveFrame >= mv.cancelFrom) {
-      if (this.tryUltimate(w) || this.trySkill(w)) {
-        // started
+      if (this.tryUltimate(w) || this.trySkill(w) || this.tryParry(w) || (this.isCombo(mv) && this.tryCharge(w))) {
+        if (this.state === 'charge') return;
       } else if (this._attackBuf > 0 && mv.next) {
         this._attackBuf = 0;
         this.faceInput();
@@ -382,6 +399,32 @@ export class PlayerActor extends Actor {
     this.applyGravity(false);
     this.moveAndLand(w);
     if (this.advanceMove(w)) this.toNeutral();
+  }
+
+  /**
+   * Charge stance: walks slowly; letting go when full releases the charged move, earlier = nothing; a dash cancels.
+   */
+  private tickCharge(w: World): void {
+    const c = w.combat;
+    if (this.stateTick === c.chargeTicks) w.events.emit(new SimEvent('charge', this.id, 0, this.x, this.y, 0, 1));
+    if (!this.input.down(BTN_ATTACK)) {
+      if (this.stateTick >= c.chargeTicks && this.def.charge) {
+        this.faceInput();
+        this.startMove(w, this.moveOf(this.def.charge));
+      } else {
+        w.events.emit(new SimEvent('charge', this.id, 0, this.x, this.y, 0, 2));
+        this.toNeutral();
+      }
+      return;
+    }
+    if (this.tryDash(w)) return;
+    const m = this.def.movement;
+    const dir = this.input.moveX;
+    if (dir !== 0) this.facing = dir;
+    this.vx = approach(this.vx, dir * m.runSpeed * c.chargeWalk, m.groundAccel * SIM_DT);
+    this.applyGravity(false);
+    this.moveAndLand(w);
+    if (!this.grounded) this.toNeutral();
   }
 
   private tickDash(w: World): void {
@@ -492,8 +535,67 @@ export class PlayerActor extends Actor {
     return true;
   }
 
+  /** Down + Attack: the parry stance. */
+  private tryParry(w: World): boolean {
+    const id = this.def.parry ?? '';
+    if (this._attackBuf === 0 || !id || !this.input.down(BTN_DOWN)) return false;
+    this._attackBuf = 0;
+    this.faceInput();
+    this.startMove(w, this.moveOf(id));
+    return true;
+  }
+
+  /** Attack held long enough on the ground: the charge stance. */
+  private tryCharge(w: World): boolean {
+    if (!this.def.charge || !this.grounded || this._hold < w.combat.chargeStart) return false;
+    this.move = null;
+    this.vx = 0;
+    this.setState('charge');
+    w.events.emit(new SimEvent('charge', this.id, 0, this.x, this.y));
+    return true;
+  }
+
+  /** True for the moves of the ground combo (charging may cancel them). */
+  private isCombo(m: MoveDef): boolean {
+    let id = this.def.groundCombo;
+    for (let n = 0; id && n < 8; n++) {
+      if (id === m.id) return true;
+      id = this.moveOf(id).next;
+    }
+    return false;
+  }
+
+  /** True while the parry stance would parry an attack coming from `fromX` with move `m` (null = contact). */
+  parries(fromX: number, m: MoveDef | null): boolean {
+    const mv = this.move;
+    if (this.state !== 'attack' || !mv || this.moveFrame >= (mv.parry ?? 0)) return false;
+    if (m && m.unparryable === true) return false;
+    // facing it (an attacker overlapping the body counts as in front)
+    return (fromX - this.x) * this.facing > -0.3;
+  }
+
+  /** A parry landed: out of the stance at once (free to strike), riposte window, energy. */
+  onParry(w: World): void {
+    const c = w.combat;
+    this.riposte = c.riposteTicks;
+    this.move = null;
+    this.iframes = Math.max(this.iframes, 20);
+    if (this.party) this.party.onHitLanded(w, this, c.parryEnergy);
+    this.toNeutral();
+  }
+
   private tryAttack(w: World): boolean {
     if (this._attackBuf === 0) return false;
+    const fin = this.def.finisher ?? '';
+    if (fin && this.grounded) {
+      const t = w.finisherTarget(this);
+      if (t) {
+        this._attackBuf = 0;
+        this.facing = t.x >= this.x ? 1 : -1;
+        this.startMove(w, this.moveOf(fin));
+        return true;
+      }
+    }
     const id = this.grounded ? this.def.groundCombo : this.def.airAttack;
     if (!id) return false;
     this._attackBuf = 0;
@@ -663,6 +765,7 @@ export class PlayerActor extends Actor {
     this.vy = 0;
     this.move = null;
     this.focus = 0;
+    this.riposte = 0;
     this.iframes = 90;
     this.setState('idle');
   }

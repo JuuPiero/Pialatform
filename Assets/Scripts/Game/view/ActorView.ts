@@ -4,6 +4,8 @@ import type { Actor } from '../../Sim/actors/Actor';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import { PlayerActor } from '../../Sim/actors/PlayerActor';
 import { Projectile } from '../../Sim/actors/Projectile';
+import { findMove } from '../../Sim/content/ContentDB';
+import type { MoveDef } from '../../Sim/content/types';
 import { SIM_HZ, ticks } from '../../Sim/core/math';
 
 /** States whose clip loops; every other state's clip plays once and holds its last frame. */
@@ -269,16 +271,28 @@ export class ActorView extends MonoBehaviour {
 
 /** The clip name of an actor's current state (see the convention above). */
 export function clipName(a: Actor): string {
-  if (a.state === 'attack' && a.move) {
-    const id = a.move.id;
-    return pascal(id.slice(id.lastIndexOf('.') + 1));
+  if (a.state === 'attack' && a.move) return moveClip(a.move);
+  // charging: held in the wind-up pose of the charged move
+  if (a.state === 'charge' && a instanceof PlayerActor && a.def.charge) {
+    const m = findMove(a.def.moves, a.def.charge);
+    if (m) return moveClip(m);
   }
   return CLIP_OF_STATE[a.state] ?? pascal(a.state);
 }
 
+/** The clip of a move: its `clip`, else the id's last part in PascalCase (aria.slash1 → Slash1). */
+function moveClip(m: MoveDef): string {
+  if (m.clip) return m.clip;
+  return pascal(m.id.slice(m.id.lastIndexOf('.') + 1));
+}
+
+/** Wind-up pose shown while charging (fraction of the charged move's clip). */
+const CHARGE_POSE = 0.12;
+
 /** 0..1 progress of states timed by the Sim (attacks, ledge climb, dash), or -1 for clock-driven ones. */
 function scrubbedProgress(a: Actor): number {
   if (a.state === 'attack' && a.move) return Math.min(a.moveFrame / a.move.frames, 0.999);
+  if (a.state === 'charge') return CHARGE_POSE;
   if (a instanceof PlayerActor) {
     if (a.state === 'ledgeClimb') return Math.min(a.stateTick / ticks(a.def.movement.ledgeClimbTime), 0.999);
     if (a.state === 'dash') return Math.min(a.stateTick / ticks(a.def.movement.dashTime), 0.999);

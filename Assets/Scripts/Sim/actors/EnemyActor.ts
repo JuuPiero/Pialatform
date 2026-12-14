@@ -64,6 +64,11 @@ export class EnemyActor extends Actor {
     return this.def.boss === true;
   }
 
+  /** Blocking hits from the front (def.guard): not while attacking, hurt, broken or dead. */
+  get guarding(): boolean {
+    return this.def.guard === true && this.broken === 0 && !this.dead && this.state !== 'attack' && this.state !== 'hurt';
+  }
+
   tick(w: World): void {
     if (this.attackCooldown > 0) this.attackCooldown--;
     if (this.iframes > 0) this.iframes--;
@@ -77,10 +82,16 @@ export class EnemyActor extends Actor {
         if (this.grounded) this.friction();
         if (this.stun === 0) this.setState('idle');
         break;
-      case 'attack':
-        this.friction();
+      case 'attack': {
+        // lunging attacks dash forward during their first frames, stopping in front of the player they reach
+        const m = this.move;
+        if (m && m.lungeFrames > 0 && this.grounded) {
+          if (this.moveFrame < m.lungeFrames && !this.reached(w)) this.vx = this.facing * m.lunge;
+          else this.vx = approach(this.vx, 0, 150 * SIM_DT);
+        } else this.friction();
         if (this.advanceMove(w)) this.setState('idle');
         break;
+      }
       default:
         this.brain.think(this, w);
         if (this.rooted > 0 && this.grounded) this.vx = 0;
@@ -97,6 +108,12 @@ export class EnemyActor extends Actor {
     this.vx = 0;
     this.attackCooldown = this.def.ai.attackCooldown;
     this.startMove(w, m as MoveDef);
+  }
+
+  /** A player stands right in front (a lunge stops there). */
+  private reached(w: World): boolean {
+    const p = w.nearestPlayer(this.x, this.y, 3);
+    return p !== null && (p.x - this.x) * this.facing < this.w * 0.5 + p.w * 0.5 + 0.35;
   }
 
   /** True if there is floor under the cell just ahead in the facing direction (no walking off ledges). */

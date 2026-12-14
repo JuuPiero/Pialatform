@@ -27,6 +27,9 @@ export type SimEventType =
   | 'blink' // actor teleported: x / y = from
   | 'energyFull' // actor's ultimate is ready
   | 'phase' // boss actor entered a phase: amount = phase index, text = its aura
+  | 'parry' // actor parried target's attack (x / y = contact point; flags 1 = a projectile was deflected)
+  | 'block' // target (a guarding enemy) blocked actor's hit at x / y
+  | 'charge' // actor started charging (flags 0) / reached full charge (flags 1) / let go too early (flags 2)
   // RPG (actor = the party's field character unless noted)
   | 'heal' // actor healed: amount = health restored, text = character id
   | 'loot' // items gained: text = item id, amount = count
@@ -61,6 +64,9 @@ export const HIT_KILL = 2;
 export const HIT_BREAK = 4; // poise broken
 export const HIT_REACTION = 8; // the hit triggered a reaction
 export const HIT_FOCUS = 16; // dealt during Focus
+export const HIT_RIPOSTE = 32; // the first hit after a parry
+export const HIT_FINISH = 64; // a finisher on a broken target
+export const HIT_GUARD_BREAK = 128; // broke a guarding enemy's guard
 
 export const SWITCH_RESONANCE = 1; // full Resonance: outro + intro played
 export const SWITCH_DEATH = 2; // the previous field character fell

@@ -95,6 +95,18 @@ export interface MoveDef {
   blink?: BlinkDef;
   /** The actor ignores gravity and keeps still in the air while the move lasts (aerial skills). */
   hover?: boolean;
+  /** Clip the presentation plays for the move ('' / absent = the move id's last part in PascalCase). */
+  clip?: string;
+  /** Parry stance: an attack landing during its first `parry` ticks is parried instead (see rules.parry*). */
+  parry?: number | null;
+  /** Enemy attacks that can't be parried (shown with a red glint): dodge them. */
+  unparryable?: boolean;
+  /** Breaks a guarding enemy's guard at once (charged attacks). */
+  guardBreak?: boolean;
+  /** Super armor: the actor doesn't flinch while the move plays (still takes the damage). */
+  armor?: boolean;
+  /** Execution of a broken (staggered) target: extra damage (rules.finisherBonus), ends the break. */
+  finisher?: boolean;
 }
 
 /** A projectile released on frame `frame` of a move, at (x, y) from the feet center (x toward the facing). */
@@ -216,6 +228,11 @@ export interface CharacterDef {
   /** Weapons it can hold (WeaponDef.type) and the one it starts with (item id). */
   weaponType: string;
   startWeapon: string;
+  /** Combat depth (absent = none): Down + Attack = parry stance; holding Attack = charge, released = `charge`;
+   * Attack next to a broken enemy = `finisher`. Move ids. */
+  parry?: string;
+  charge?: string;
+  finisher?: string;
 }
 
 export interface AiDef {
@@ -232,6 +249,10 @@ export interface AiDef {
   patrolRange: number;
   /** Move used to attack ('' = contact damage only). */
   attackMove: string;
+  /** 'fighter' brains: the attacks they pick from by distance (like boss phases), and the distance they keep
+   * from their target (archers back off below it; 0 = walk in to attackRange). */
+  attacks?: BossAttackDef[];
+  keepAway?: number | null;
 }
 
 export interface EnemyDef {
@@ -255,6 +276,8 @@ export interface EnemyDef {
   aura?: string;
   /** A boss: its health bar shows on the HUD, it can't be pulled / rooted, it isn't knocked back by flinches. */
   boss?: boolean;
+  /** Blocks hits from the front while not attacking, hurt or broken (blocked hits only wear its poise down). */
+  guard?: boolean;
   /** Experience each party member gets when it dies, and its loot table ('' = none). */
   exp?: number;
   loot?: string;
@@ -442,7 +465,29 @@ export interface RulesDef {
   /** Item whose count raises every member's max HP by `seedHpBonus` (fraction of their HP) each. */
   seedItem: string;
   seedHpBonus: number;
+  // Combat depth: optional (content written before them gets the defaults of CombatRules, Sim/combat/tuning.ts).
+  /** A parried attacker: hitstop of both, its stun (ticks), poise damage; the parrier's riposte window (ticks) and its
+   * damage bonus (1 = +100 %), energy gained. */
+  parryHitstop?: number | null;
+  parryStun?: number | null;
+  parryPoise?: number | null;
+  riposteTicks?: number | null;
+  riposteBonus?: number | null;
+  parryEnergy?: number | null;
+  /** Charging: ticks Attack must be held (counted from its press) before the stance starts, ticks to full charge,
+   * walk speed while charging (× run speed). */
+  chargeStart?: number | null;
+  chargeTicks?: number | null;
+  chargeWalk?: number | null;
+  /** Finishers: reach (tiles) toward a broken enemy, damage multiplier, energy gained. */
+  finisherRange?: number | null;
+  finisherBonus?: number | null;
+  finisherEnergy?: number | null;
+  /** A blocked hit wears the guard's poise down by its poise damage × this (never less than guardMinPoise). */
+  guardPoise?: number | null;
+  guardMinPoise?: number | null;
 }
+
 
 // ====================================================================== RPG (phase 3)
 

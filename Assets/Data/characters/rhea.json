@@ -207,6 +207,89 @@
       "element": "gale",
       "energy": 4,
       "iframes": 15
+    },
+    {
+      "id": "rhea.parry",
+      "frames": 24,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 24,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "parry": 11,
+      "clip": "Gust"
+    },
+    {
+      "id": "rhea.charged",
+      "frames": 36,
+      "hitboxes": [
+        {
+          "from": 10,
+          "to": 16,
+          "x": 0.6,
+          "y": 0,
+          "w": 2.8,
+          "h": 1.6
+        }
+      ],
+      "power": 2.2,
+      "knockbackX": 10,
+      "knockbackY": 4,
+      "hitstop": 10,
+      "hitstun": 34,
+      "poiseDamage": 70,
+      "cancelFrom": 28,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "element": "gale",
+      "energy": 6,
+      "clip": "GaleCutter",
+      "guardBreak": true,
+      "armor": true,
+      "spawns": [
+        {
+          "frame": 13,
+          "projectile": "rhea.arrow",
+          "x": 0.5,
+          "y": 0.85,
+          "count": 3,
+          "spread": 7
+        }
+      ]
+    },
+    {
+      "id": "rhea.finisher",
+      "frames": 40,
+      "hitboxes": [
+        {
+          "from": 10,
+          "to": 16,
+          "x": 0.6,
+          "y": 0,
+          "w": 2.4,
+          "h": 1.6
+        }
+      ],
+      "power": 3.4,
+      "knockbackX": 10,
+      "knockbackY": 6,
+      "hitstop": 16,
+      "hitstun": 30,
+      "poiseDamage": 0,
+      "cancelFrom": 34,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 40,
+      "clip": "Gust",
+      "finisher": true
     }
   ],
   "groundCombo": "rhea.shot1",
@@ -220,5 +303,8 @@
   "intro": "rhea.intro",
   "outro": "rhea.outro",
   "weaponType": "bow",
-  "startWeapon": "item.bow.hunter"
+  "startWeapon": "item.bow.hunter",
+  "parry": "rhea.parry",
+  "charge": "rhea.charged",
+  "finisher": "rhea.finisher"
 }

@@ -1,4 +1,4 @@
-import type { PhaseDef } from '../content/types';
+import type { BossAttackDef, PhaseDef } from '../content/types';
 import { SimEvent } from '../core/events';
 import { SIM_DT, approach, sign } from '../core/math';
 import type { World } from '../world/World';
@@ -127,18 +127,70 @@ export class BossBrain implements Brain {
     }
   }
 
-  /** Weighted random attack whose range covers `dist`, or '' when none does. */
   private pick(ph: PhaseDef, dist: number, w: World): string {
-    let total = 0;
-    for (const a of ph.attacks) if (dist >= a.minRange && dist <= a.maxRange) total += a.weight;
-    if (total <= 0) return '';
-    let r = w.rng.range(0, total);
-    for (const a of ph.attacks) {
-      if (dist < a.minRange || dist > a.maxRange) continue;
-      r -= a.weight;
-      if (r < 0) return a.move;
+    return pickAttack(ph.attacks, dist, w);
+  }
+}
+
+/** Weighted random attack whose range covers `dist`, or '' when none does. */
+function pickAttack(attacks: BossAttackDef[], dist: number, w: World): string {
+  let total = 0;
+  for (const a of attacks) if (dist >= a.minRange && dist <= a.maxRange) total += a.weight;
+  if (total <= 0) return '';
+  let r = w.rng.range(0, total);
+  for (const a of attacks) {
+    if (dist < a.minRange || dist > a.maxRange) continue;
+    r -= a.weight;
+    if (r < 0) return a.move;
+  }
+  return '';
+}
+
+/**
+ * A fighter with several attacks picked by distance (`ai.attacks`, weighted like boss phases) that keeps
+ * `ai.keepAway` tiles from its target: archers back off (facing it) when it comes closer, brawlers walk in to
+ * `ai.attackRange`. Without a target it patrols around its spawn like a skeleton.
+ */
+export class FighterBrain implements Brain {
+  private readonly _patrol = new SkeletonBrain();
+
+  think(e: EnemyActor, w: World): void {
+    const ai = e.def.ai;
+    const target = w.nearestPlayer(e.x, e.y, ai.aggroRange);
+    if (!target || Math.abs(target.y - e.y) >= 3) {
+      this._patrol.think(e, w);
+      return;
     }
-    return '';
+    const dx = target.x - e.x;
+    const dist = Math.abs(dx);
+    e.facing = sign(dx) || e.facing;
+    if (e.attackCooldown === 0 && e.grounded && ai.attacks) {
+      const m = pickAttack(ai.attacks, dist, w);
+      if (m) {
+        e.attack(w, m);
+        return;
+      }
+    }
+    const keep = ai.keepAway ?? 0;
+    if (dist < keep && e.rooted === 0 && this.roomBehind(e, w)) {
+      e.vx = -e.facing * e.def.moveSpeed * 1.4;
+      e.setState('walk');
+    } else if (dist > Math.max(ai.attackRange, keep + 0.5) && e.rooted === 0 && e.groundAhead(w) && e.wallDir !== e.facing) {
+      e.vx = e.facing * e.def.moveSpeed * 1.6;
+      e.setState('walk');
+    } else {
+      e.vx = approach(e.vx, 0, 30 * SIM_DT);
+      e.setState('idle');
+    }
+  }
+
+  /** Floor behind it and no wall: it can back off. */
+  private roomBehind(e: EnemyActor, w: World): boolean {
+    if (!e.grounded || e.wallDir === -e.facing) return false;
+    e.facing = -e.facing;
+    const ok = e.groundAhead(w);
+    e.facing = -e.facing;
+    return ok;
   }
 }
 
@@ -146,5 +198,6 @@ export function createBrain(type: string): Brain {
   if (type === 'slime') return new SlimeBrain();
   if (type === 'skeleton') return new SkeletonBrain();
   if (type === 'boss') return new BossBrain();
+  if (type === 'fighter') return new FighterBrain();
   throw new Error(`Unknown enemy ai '${type}'`);
 }

@@ -181,6 +181,69 @@ Shader "Lumera/World Fx"
         return v;
     }
 
+    // an attack wind-up: a four-point flare that pops, turns a little and fades (red = can't be parried)
+    float glint(vec2 p, float t) {
+        float pop = sin(min(t * 1.6, 1.0) * 3.14159);
+        float a = t * 0.8;
+        vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * p;
+        float sx = exp(-q.y * q.y * 900.0) * exp(-abs(q.x) * 3.2);
+        float sy = exp(-q.x * q.x * 900.0) * exp(-abs(q.y) * 3.2);
+        float diag = exp(-pow(abs(q.x) - abs(q.y), 2.0) * 1400.0) * exp(-length(q) * 7.0) * 0.6;
+        float core = exp(-dot(p, p) * 60.0);
+        return (sx + sy + diag) * pop * 1.6 + core * pop * 2.0;
+    }
+
+    // a blocked hit: a curved ward plate on the +x side, shimmering hex cells, flaring then fading
+    float ward(vec2 p, float t) {
+        vec2 q = p - vec2(-0.9, 0.0);
+        float d = length(q);
+        float ang = atan(q.y, q.x);
+        float r = 1.25 + 0.08 * t;
+        float span = smoothstep(1.05, 0.7, abs(ang));
+        float plate = exp(-pow((d - r) / 0.09, 2.0)) * span;
+        // hex-ish cells along the plate
+        vec2 c = vec2(ang * 6.0, (d - r) * 18.0);
+        vec2 f = abs(fract(c) - 0.5);
+        float cell = smoothstep(0.42, 0.5, max(f.x, f.y)) * exp(-pow((d - r) / 0.16, 2.0)) * span;
+        float flare = 1.0 - smoothstep(0.0, 0.35, t);
+        float fade = 1.0 - smoothstep(0.25, 1.0, t);
+        return (plate * 1.6 + cell * 0.9) * fade + plate * flare * 1.5;
+    }
+
+    // a parry: two blades crossing (an X of light), a hard ring and sparks thrown out
+    float clash(vec2 p, float t) {
+        float d = length(p);
+        float flash = 1.0 - smoothstep(0.0, 0.3, t);
+        vec2 q = abs(mat2(0.7071, -0.7071, 0.7071, 0.7071) * p);
+        float x = (exp(-q.y * q.y * 700.0) * exp(-q.x * 2.4) + exp(-q.x * q.x * 700.0) * exp(-q.y * 2.4)) * flash * 2.2;
+        float v = x + exp(-d * d * 30.0) * flash * 3.0;
+        float e = 1.0 - pow(1.0 - t, 2.5);
+        v += ring(d, 0.1 + e * 0.85, 0.015 + 0.03 * t) * (1.0 - t) * 2.0;
+        for (int i = 0; i < 12; i++) {
+            float fi = float(i);
+            float ai = hash(fi) * 6.28318;
+            float sp = 0.55 + hash(fi + 5.0) * 0.45;
+            vec2 at = vec2(cos(ai), sin(ai)) * e * sp - vec2(0.0, t * t * 0.35);
+            v += dot2(p, at, 0.035 * (1.0 - t) + 0.008) * (1.0 - t) * 1.6;
+        }
+        return v;
+    }
+
+    // charging: motes drawn into the centre along spirals, a ring tightening, the core growing
+    float gather(vec2 p, float t) {
+        float d = length(p);
+        float v = exp(-d * d * (40.0 - 30.0 * t)) * t * 1.6;
+        v += ring(d, 0.95 - 0.8 * t, 0.025) * (0.3 + 0.7 * t) * 0.9;
+        for (int i = 0; i < 10; i++) {
+            float fi = float(i);
+            float ph = fract(t * 1.6 + hash(fi));
+            float rr = 0.95 * (1.0 - ph);
+            float ai = hash(fi + 11.0) * 6.28318 + ph * 2.5;
+            v += dot2(p, vec2(cos(ai), sin(ai)) * rr, 0.03 + 0.02 * ph) * ph * 1.4;
+        }
+        return v;
+    }
+
     vec4 frag(vec2 uv) {
         vec2 p = uv * 2.0 - 1.0;
         float t = clamp(_Progress, 0.0, 1.0);
@@ -192,7 +255,11 @@ Shader "Lumera/World Fx"
         else if (_Mode < 4.5) v = slash(p, t);
         else if (_Mode < 5.5) v = impact(p, t);
         else if (_Mode < 6.5) v = soul(p, t);
-        else v = nova(p, t);
+        else if (_Mode < 7.5) v = nova(p, t);
+        else if (_Mode < 8.5) v = glint(p, t);
+        else if (_Mode < 9.5) v = ward(p, t);
+        else if (_Mode < 10.5) v = clash(p, t);
+        else v = gather(p, t);
         // fade towards the quad's border so nothing is clipped hard
         vec2 e = smoothstep(vec2(1.0), vec2(0.85), abs(p));
         v *= e.x * e.y * _Intensity;

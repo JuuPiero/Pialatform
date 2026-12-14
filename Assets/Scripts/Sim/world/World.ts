@@ -4,6 +4,7 @@ import { Party } from '../actors/Party';
 import { PlayerActor } from '../actors/PlayerActor';
 import { Projectile } from '../actors/Projectile';
 import { resolveHits } from '../combat/hits';
+import { CombatRules } from '../combat/tuning';
 import type { ContentDB } from '../content/ContentDB';
 import type { RulesDef } from '../content/types';
 import { EventQueue, HIT_KILL, SimEvent } from '../core/events';
@@ -50,6 +51,8 @@ export class World {
   readonly parties: Party[] = [];
   readonly rng: Rng;
   readonly rules: RulesDef;
+  /** Parry / charge / finisher / guard numbers (rules with defaults). */
+  readonly combat: CombatRules;
   room: Room;
   tick = 0;
   /** Bumped on every room change (the presentation rebuilds the level when it differs). */
@@ -75,6 +78,7 @@ export class World {
   ) {
     this.rng = new Rng(seed);
     this.rules = content.rules;
+    this.combat = new CombatRules(content.rules);
     this.room = new Room(content.room(roomId));
     const start = this.room.start ?? this.room.shrine;
     this.respawn = new RespawnPoint(roomId, start ? start.x : 1.5, start ? start.y : 1);
@@ -199,6 +203,23 @@ export class World {
   }
 
   /** The closest living player within `range` (tiles), or null. */
+  /** The broken enemy nearest to `p` within finisher reach (rules), or null. */
+  finisherTarget(p: PlayerActor): EnemyActor | null {
+    const reach = this.combat.finisherRange;
+    let best: EnemyActor | null = null;
+    let bestD = reach;
+    for (const a of this.actors) {
+      if (!(a instanceof EnemyActor) || a.dead || a.removed || a.broken === 0) continue;
+      if (Math.abs(a.y - p.y) > 1.5) continue;
+      const d = Math.abs(a.x - p.x) - a.w * 0.5;
+      if (d <= bestD) {
+        best = a;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
   nearestPlayer(x: number, y: number, range: number): PlayerActor | null {
     let best: PlayerActor | null = null;
     let bestD = range * range;

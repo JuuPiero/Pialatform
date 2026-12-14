@@ -872,9 +872,12 @@
               "4d9f86854b1d71691521de09d451b532",
               "a8ac2b6aa09af51978b0556cec9d3d17",
               "0065824054220fc518ce72f910574b18",
+              "92eed3538d86d5f087ffd9875243dc44",
+              "c78dbccf90d4780ce2382921cdbd2cd6",
               "fd8938f0f481a22ed77f032c72d1ddf6",
               "943b1c0de34067aa4a99a214a73bdeb3",
               "e063fd05f41c1c6a5eeb390d31d5430a",
+              "e0bc7deabc75d5495b63d2181ff4a0a9",
               "d687bb75cf3756f1c56baa59bc8477e4",
               "9c5188dff0ab8d005816c314c9b5f622",
               "54c22acb718e0d2afc5526a2d9f28b5a",
@@ -906,6 +909,7 @@
               "89b3450ac564d7c53fa313aedaa66b2b",
               "26b22a34042f04e0bedbc76ee05f2045",
               "9831283695e41c9e6f8448fdb83ba6ae",
+              "a0f3227f1fa565ceda3880f5d8090d96",
               "db62c619644e8621ca69b48824cdbafe",
               "7c416e75b8e9ef01173c5bb4a709e8f5",
               "2398a1006d5e82d9d3eb1c567f7a2ee0",
@@ -1020,6 +1024,22 @@
               {
                 "id": "enemy.mireMatriarch",
                 "prefab": "df557a24bb63031d60d2a8b679911da2"
+              },
+              {
+                "id": "enemy.boneArcher",
+                "prefab": "6e8f462f7e3d13150d8dbb4d3262eaa3"
+              },
+              {
+                "id": "enemy.bulwark",
+                "prefab": "862af0b3973c995c86f2e6f77b64eacb"
+              },
+              {
+                "id": "enemy.reaver",
+                "prefab": "d6061df184d74f4a6f746d9f20ee3514"
+              },
+              {
+                "id": "boneArcher.bolt",
+                "prefab": "906e27cb5ec54ed6a25ee414158c708c"
               }
             ],
             "level": {

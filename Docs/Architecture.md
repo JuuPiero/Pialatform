@@ -30,7 +30,9 @@ Sim/  (TS thuần, KHÔNG import @pia/core hay package nào)          backend (N
              hồi đổi, tự đổi khi gục, Cộng Hưởng → outro + intro), Projectile (đạn / vùng do đòn thả ra qua
              `MoveDef.spawns`: đánh bằng chỉ số + phe của chủ, xuyên, hút, bám theo)
   combat/    công thức sát thương, giải hitbox (dấu nguyên tố + phản ứng từ `Data/combat/reactions.json`, né hoàn hảo,
-             phá giáp, cộng năng lượng / Cộng Hưởng cho đội của người đánh)
+             phá giáp, cộng năng lượng / Cộng Hưởng cho đội của người đánh; đỡ đòn / gạt đạn, khiên của quái, phản kích,
+             kết liễu — hits.ts; hệ số tùy chọn đọc qua `CombatRules` trong tuning.ts với giá trị mặc định, vì nội dung
+             cũ của backend thiếu khóa)
   rpg/       Profile (trạng thái lưu: đội, cấp / đột phá, túi đồ, vũ khí, vàng, quest, biến / cờ, phòng tiếp tục;
              `toJSON` / `fromJSON` có version), PartyRpg (luật: điều kiện / hành động, đối thoại, quest, rương, cửa hàng,
              dùng / trang bị / lên cấp — mọi thay đổi phát sự kiện), Command (lệnh ngoài trận từ UI), stats.ts (chỉ số tính

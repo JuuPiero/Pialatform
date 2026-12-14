@@ -25,7 +25,7 @@ import type {
 import { SHAPES, checkShape } from './validate';
 
 /** Character fields naming a move (checked by `finish`, in this order). */
-const MOVE_REF_KEYS = ['airAttack', 'skill', 'ultimate', 'intro'];
+const MOVE_REF_KEYS = ['airAttack', 'skill', 'ultimate', 'intro', 'parry', 'charge', 'finisher'];
 
 /** Thrown when content fails validation: lists every problem found. */
 export class ContentError extends Error {
@@ -142,10 +142,14 @@ export class ContentDB {
       const owner = `character ${c.id}`;
       checkMoveRefs(c.moves, owner, p, this);
       if (!findMove(c.moves, c.groundCombo)) p.push(`${owner}: groundCombo '${c.groundCombo}' is not a move`);
-      const refs = [c.airAttack, c.skill, c.ultimate, c.intro];
+      const refs = [c.airAttack, c.skill, c.ultimate, c.intro, c.parry ?? '', c.charge ?? '', c.finisher ?? ''];
       for (let i = 0; i < refs.length; i++) {
         if (refs[i] && !findMove(c.moves, refs[i])) p.push(`${owner}: ${MOVE_REF_KEYS[i]} '${refs[i]}' is not a move`);
       }
+      const parry = c.parry ? findMove(c.moves, c.parry) : undefined;
+      if (parry && !((parry.parry ?? 0) > 0)) p.push(`${owner}: parry move '${c.parry}' needs parry > 0`);
+      const fin = c.finisher ? findMove(c.moves, c.finisher) : undefined;
+      if (fin && fin.finisher !== true) p.push(`${owner}: finisher move '${c.finisher}' needs finisher: true`);
       if (c.outro && !this.projectiles.has(c.outro)) p.push(`${owner}: outro '${c.outro}' is not a projectile`);
       if (c.ultimate && c.energyCost <= 0) p.push(`${owner}: energyCost must be > 0`);
       const w = this.items.get(c.startWeapon)?.weapon;
@@ -170,6 +174,8 @@ export class ContentDB {
       if (e.ai.attackMove && !findMove(e.moves, e.ai.attackMove)) p.push(`enemy ${e.id}: ai.attackMove '${e.ai.attackMove}' is not a move`);
       if (e.loot && !this.loots.has(e.loot)) p.push(`enemy ${e.id}: unknown loot '${e.loot}'`);
       if (e.ai.type === 'boss' && !e.phases?.length) p.push(`enemy ${e.id}: ai 'boss' needs phases`);
+      if (e.ai.type === 'fighter' && !e.ai.attacks?.length) p.push(`enemy ${e.id}: ai 'fighter' needs attacks`);
+      for (const a of e.ai.attacks ?? []) if (!findMove(e.moves, a.move)) p.push(`enemy ${e.id}: ai attack '${a.move}' is not a move`);
       let last = 2;
       for (const ph of e.phases ?? []) {
         const where = `enemy ${e.id} phase ${ph.hpBelow}`;

@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "name": "BoneBolt",
+  "objects": [
+    {
+      "id": "lu620c04ebe394",
+      "name": "BoneBolt",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 0,
+      "parent": null,
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1.2, 1.2, 1]
+          }
+        },
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "data": {
+            "sprite": "Assets/Art/Projectiles/Arrow.png",
+            "color": [1, 1, 1, 1],
+            "flipX": false,
+            "flipY": false,
+            "drawMode": "Simple",
+            "size": [1, 1],
+            "maskInteraction": "None",
+            "sharedMaterials": [],
+            "sortingLayerID": 0,
+            "sortingOrder": 12,
+            "pixelsPerUnit": 100
+          }
+        },
+        {
+          "type": "ActorView",
+          "enabled": true,
+          "data": {
+            "artFacesRight": true,
+            "flashColor": [1, 0.4, 0.4, 1],
+            "tint": [0.85, 1, 0.6, 1],
+            "fallbackClip": "Idle",
+            "alignToVelocity": true,
+            "spinSpeed": 0,
+            "actorId": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -211,6 +211,79 @@
       "element": "stone",
       "energy": 4,
       "iframes": 20
+    },
+    {
+      "id": "aria.parry",
+      "frames": 26,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 26,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "parry": 12,
+      "clip": "ShieldBash"
+    },
+    {
+      "id": "aria.charged",
+      "frames": 42,
+      "hitboxes": [
+        {
+          "from": 14,
+          "to": 21,
+          "x": 1,
+          "y": 0,
+          "w": 2.8,
+          "h": 1.8
+        }
+      ],
+      "power": 3,
+      "knockbackX": 9,
+      "knockbackY": 5,
+      "hitstop": 12,
+      "hitstun": 40,
+      "poiseDamage": 80,
+      "cancelFrom": 34,
+      "next": "",
+      "lunge": 5,
+      "lungeFrames": 10,
+      "element": "stone",
+      "energy": 6,
+      "clip": "Slash3",
+      "guardBreak": true,
+      "armor": true
+    },
+    {
+      "id": "aria.finisher",
+      "frames": 46,
+      "hitboxes": [
+        {
+          "from": 16,
+          "to": 22,
+          "x": 0.7,
+          "y": 0,
+          "w": 2.4,
+          "h": 1.8
+        }
+      ],
+      "power": 4,
+      "knockbackX": 8,
+      "knockbackY": 6,
+      "hitstop": 16,
+      "hitstun": 30,
+      "poiseDamage": 0,
+      "cancelFrom": 40,
+      "next": "",
+      "lunge": 3,
+      "lungeFrames": 8,
+      "iframes": 46,
+      "clip": "Intro",
+      "finisher": true
     }
   ],
   "groundCombo": "aria.slash1",
@@ -224,5 +297,8 @@
   "intro": "aria.intro",
   "outro": "aria.outro",
   "weaponType": "sword",
-  "startWeapon": "item.sword.training"
+  "startWeapon": "item.sword.training",
+  "parry": "aria.parry",
+  "charge": "aria.charged",
+  "finisher": "aria.finisher"
 }

@@ -14,6 +14,14 @@ export enum FxShape {
   Soul = 6,
   /** An ultimate: expanding double ring. */
   Nova = 7,
+  /** An attack wind-up: a four-point flare (enemy telegraphs). */
+  Glint = 8,
+  /** A blocked hit: a curved ward plate on the +x side (negative width = facing left). */
+  Ward = 9,
+  /** A parry: crossing blades of light, a hard ring, sparks. */
+  Clash = 10,
+  /** Charging: motes drawn into the centre, a ring tightening. */
+  Gather = 11,
 }
 
 /** One playing quad. */

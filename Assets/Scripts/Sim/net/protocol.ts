@@ -16,7 +16,7 @@ import { ByteReader, ByteWriter } from './codec';
  *   PROFILE   str profile JSON (the client's own profile changed: rewards, quests, purchases)
  *   ERROR     str message (the connection is then closed)
  */
-export const PROTOCOL_VERSION = 1;
+export const PROTOCOL_VERSION = 2;
 
 export const MSG_HELLO = 1;
 export const MSG_INPUT = 2;

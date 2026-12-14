@@ -81,7 +81,17 @@ rigidbody: cảm giác platformer chính xác, chạy giống hệt nhau trên c
 - **Né (Dodge)**: i-frame; **né hoàn hảo** (trong ~0.15 s trước khi bị trúng) → trạng thái **Tập Trung** 1.5 s
   (đòn đánh nhanh hơn, phản công đặc biệt). Ở offline có làm chậm thời gian; ở co-op **không** làm chậm thời gian của
   thế giới (người khác đang chơi), chỉ buff riêng người né.
-- **Đỡ / phản đòn (Parry)**: riêng nhân vật cầm khiên.
+- **Đỡ / phản đòn (Parry)**: Xuống + Đánh. Mỗi nhân vật có đòn đỡ riêng (`parry` của nhân vật, cửa sổ `move.parry`
+  tick đầu): đỡ trúng → kẻ tấn công choáng + mất giáp, đạn bị gạt đi (Deflect), người đỡ nhận năng lượng và
+  **Phản Kích (Riposte)**: đòn kế tiếp trong `riposteTicks` được thêm sát thương. Đòn **không đỡ được**
+  (`unparryable`) có tia sáng báo đỏ: phải né.
+- **Đòn tụ lực (Charge)**: giữ nút Đánh trên mặt đất → tụ (đi chậm), đủ `chargeTicks` thì thả ra đòn nặng của nhân vật
+  (`charge`: có thể phá thủ `guardBreak`, có giáp `armor`); thả sớm = hủy. Lướt hủy tụ lực.
+- **Kết liễu (Finisher)**: quái đang vỡ giáp (choáng) ở gần → nút Đánh tung đòn kết liễu (`finisher`: × `finisherBonus`,
+  hết choáng, hồi năng lượng).
+- **Quái cầm khiên** (`guard`): chặn đòn từ phía trước (mất giáp × `guardPoise`); hết giáp thì vỡ thủ; đòn phá thủ xuyên qua.
+  AI `fighter` (Bone Archer, Bulwark, Reaver): chọn đòn theo tầm, cung thủ lùi giữ khoảng cách.
+  Mọi hệ số ở `Data/rules/rules.json` (khóa thiếu = mặc định trong `Sim/combat/tuning.ts`).
 - **Thanh Cộng Hưởng (Resonance)**: đầy dần khi đánh. Đổi người lúc thanh đầy → người rời sân tung **Outro**
   (một đòn / hiệu ứng để lại), người vào sân tung **Intro** (đòn vào sân). Đổi người khi thanh chưa đầy thì chỉ đổi
   thường (hồi đổi 1 s).

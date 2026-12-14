@@ -1,0 +1,32 @@
+{
+  "kind": "projectile",
+  "id": "boneArcher.bolt",
+  "w": 0.6,
+  "h": 0.2,
+  "speed": 13,
+  "vy": 0,
+  "angle": 0,
+  "gravity": 0,
+  "lifetime": 70,
+  "pierce": false,
+  "hitInterval": 0,
+  "stopOnWall": true,
+  "pull": 0,
+  "pullRadius": 0,
+  "follow": false,
+  "hit": {
+    "id": "boneArcher.bolt",
+    "frames": 1,
+    "hitboxes": [],
+    "power": 0.9,
+    "knockbackX": 4,
+    "knockbackY": 2,
+    "hitstop": 4,
+    "hitstun": 16,
+    "poiseDamage": 0,
+    "cancelFrom": 1,
+    "next": "",
+    "lunge": 0,
+    "lungeFrames": 0
+  }
+}

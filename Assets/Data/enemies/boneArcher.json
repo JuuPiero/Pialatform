@@ -1,0 +1,104 @@
+{
+  "kind": "enemy",
+  "id": "enemy.boneArcher",
+  "name": "Bone Archer",
+  "body": {
+    "w": 0.6,
+    "h": 1.5
+  },
+  "stats": {
+    "level": 3,
+    "hp": 300,
+    "atk": 100,
+    "def": 30,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 20
+  },
+  "moveSpeed": 1.4,
+  "gravity": 30,
+  "maxFallSpeed": 18,
+  "contactPower": 0,
+  "contactKnockbackX": 0,
+  "contactKnockbackY": 0,
+  "ai": {
+    "type": "fighter",
+    "aggroRange": 11,
+    "attackRange": 1.5,
+    "attackCooldown": 85,
+    "hopInterval": 0,
+    "hopSpeedX": 0,
+    "hopSpeedY": 0,
+    "patrolRange": 3,
+    "attackMove": "",
+    "keepAway": 4.5,
+    "attacks": [
+      {
+        "move": "boneArcher.shoot",
+        "minRange": 2.2,
+        "maxRange": 10,
+        "weight": 3
+      },
+      {
+        "move": "boneArcher.kick",
+        "minRange": 0,
+        "maxRange": 1.6,
+        "weight": 1
+      }
+    ]
+  },
+  "moves": [
+    {
+      "id": "boneArcher.shoot",
+      "frames": 52,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 52,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Flail",
+      "spawns": [
+        {
+          "frame": 26,
+          "projectile": "boneArcher.bolt",
+          "x": 0.5,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "boneArcher.kick",
+      "frames": 44,
+      "hitboxes": [
+        {
+          "from": 16,
+          "to": 22,
+          "x": 0.8,
+          "y": 0.1,
+          "w": 1.4,
+          "h": 1.2
+        }
+      ],
+      "power": 1,
+      "knockbackX": 7,
+      "knockbackY": 3,
+      "hitstop": 5,
+      "hitstun": 20,
+      "poiseDamage": 0,
+      "cancelFrom": 44,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Flail"
+    }
+  ],
+  "exp": 90,
+  "loot": "loot.skeleton",
+  "corpseTicks": 90
+}

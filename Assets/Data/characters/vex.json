@@ -239,6 +239,86 @@
       "element": "umbra",
       "energy": 4,
       "iframes": 15
+    },
+    {
+      "id": "vex.parry",
+      "frames": 22,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 22,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "parry": 10,
+      "clip": "Slash2"
+    },
+    {
+      "id": "vex.charged",
+      "frames": 34,
+      "hitboxes": [
+        {
+          "from": 8,
+          "to": 18,
+          "x": 0.8,
+          "y": 0,
+          "w": 2.6,
+          "h": 1.4
+        }
+      ],
+      "power": 2.6,
+      "knockbackX": 7,
+      "knockbackY": 3,
+      "hitstop": 10,
+      "hitstun": 34,
+      "poiseDamage": 65,
+      "cancelFrom": 26,
+      "next": "",
+      "lunge": 11,
+      "lungeFrames": 10,
+      "energy": 6,
+      "clip": "Shadowstep",
+      "guardBreak": true,
+      "armor": true
+    },
+    {
+      "id": "vex.finisher",
+      "frames": 40,
+      "hitboxes": [
+        {
+          "from": 6,
+          "to": 10,
+          "x": 0.7,
+          "y": 0,
+          "w": 2,
+          "h": 1.4
+        },
+        {
+          "from": 16,
+          "to": 22,
+          "x": 0.7,
+          "y": 0,
+          "w": 2.2,
+          "h": 1.6
+        }
+      ],
+      "power": 3.6,
+      "knockbackX": 7,
+      "knockbackY": 6,
+      "hitstop": 14,
+      "hitstun": 30,
+      "poiseDamage": 0,
+      "cancelFrom": 34,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 40,
+      "clip": "Slash3",
+      "finisher": true
     }
   ],
   "groundCombo": "vex.slash1",
@@ -252,5 +332,8 @@
   "intro": "vex.intro",
   "outro": "vex.outro",
   "weaponType": "dagger",
-  "startWeapon": "item.dagger.twin"
+  "startWeapon": "item.dagger.twin",
+  "parry": "vex.parry",
+  "charge": "vex.charged",
+  "finisher": "vex.finisher"
 }
