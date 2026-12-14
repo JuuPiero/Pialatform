@@ -1164,6 +1164,11 @@
               "type": "Hud",
               "index": 0
             },
+            "hints": {
+              "go": "lmhint00panel1",
+              "type": "HintPanel",
+              "index": 0
+            },
             "seed": 0,
             "playableLogo": "eed6cd572ec13840290bb9cf65f0bfda",
             "partyHud": {
@@ -5992,6 +5997,116 @@
             "raycastTarget": false,
             "maskable": true,
             "text": "320 / 320"
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmhint00panel1",
+      "name": "Hint",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "luyknsq1r20059",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0.5, 0],
+            "anchorMax": [0.5, 0],
+            "pivot": [0.5, 0],
+            "anchoredPosition": [0, 170],
+            "sizeDelta": [1180, 96]
+          }
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "",
+            "color": [0.05, 0.04, 0.09, 0.82],
+            "type": "Simple",
+            "fillMethod": "Radial 360",
+            "fillOrigin": 0,
+            "fillAmount": 1,
+            "fillClockwise": true,
+            "fillCenter": true,
+            "pixelsPerUnitMultiplier": 1,
+            "preserveAspect": false,
+            "cornerRadius": 22,
+            "raycastTarget": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "CanvasGroup",
+          "data": {
+            "alpha": 0,
+            "interactable": false,
+            "blocksRaycasts": false,
+            "ignoreParentGroups": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "HintPanel",
+          "data": {
+            "group": { "go": "lmhint00panel1", "type": "CanvasGroup", "index": 0 },
+            "text": { "go": "lmhint00text01", "type": "TextMeshProUGUI", "index": 0 },
+            "fadeSpeed": 4,
+            "readTime": 1.5,
+            "maxTime": 9
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmhint00text01",
+      "name": "Hint Text",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmhint00panel1",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [-56, -16]
+          }
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "fontSize": 30,
+            "color": [0.96, 0.94, 0.9, 1],
+            "horizontalAlignment": "Center",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "Normal",
+            "overflowMode": "Overflow",
+            "richText": true,
+            "raycastTarget": false,
+            "text": ""
           },
           "enabled": true
         }

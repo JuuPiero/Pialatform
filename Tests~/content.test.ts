@@ -40,4 +40,23 @@ test('spawn markers stand on ground', () => {
   }
 });
 
+test('tutorial hints: inside their rooms, known inputs, unique ids', () => {
+  let n = 0;
+  for (const def of db.rooms.values()) n += def.hints?.length ?? 0;
+  assert(n >= 10, `region 1 has its hints (${n})`);
+  const room = (hints: unknown) => ({ kind: 'room', id: 'test.hints', name: 'T', region: 'test', tileset: '', rows: ['####', '#P.#', '####'], spawns: {}, exits: {}, hints });
+  const problems = (hints: unknown): string => {
+    try {
+      loadContent([room(hints)]);
+      return '';
+    } catch (e) {
+      return String((e as Error).message);
+    }
+  };
+  assert(problems([{ id: 'ok', x: [1, 2], text: 'Press {Jump}.' }]) === '', 'a valid hint passes');
+  assert(problems([{ id: 'a', x: [1, 9], text: 'x' }]).includes('columns inside the room'), 'columns past the room are refused');
+  assert(problems([{ id: 'b', x: [1, 2], text: 'Press {Fly}' }]).includes("unknown input '{Fly}'"), 'unknown inputs are refused');
+  assert(problems([{ id: 'gate.move', x: [1, 2], text: 'x' }]).includes('used twice'), 'ids are unique across rooms');
+});
+
 done();

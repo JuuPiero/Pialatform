@@ -64,5 +64,55 @@
   "map": [
     0,
     0
+  ],
+  "hints": [
+    {
+      "id": "gate.move",
+      "x": [
+        1,
+        8
+      ],
+      "text": "{Move} to run, {Jump} to jump — press it again in the air for a double jump."
+    },
+    {
+      "id": "gate.talk",
+      "x": [
+        10,
+        14
+      ],
+      "text": "Stand next to someone and press {Interact} to talk."
+    },
+    {
+      "id": "gate.attack",
+      "x": [
+        19,
+        26
+      ],
+      "text": "{Attack} strikes — chain up to three hits. Hold {Attack} to charge a heavy blow."
+    },
+    {
+      "id": "gate.dash",
+      "x": [
+        32,
+        38
+      ],
+      "text": "{Dash} to dash. Dash through an attack at the last moment for a perfect dodge."
+    },
+    {
+      "id": "gate.drop",
+      "x": [
+        39,
+        46
+      ],
+      "text": "On a thin platform, hold {Down} and press {Jump} to drop through."
+    },
+    {
+      "id": "gate.menu",
+      "x": [
+        54,
+        62
+      ],
+      "text": "{Menu} opens the menu: party, items, quests and the map."
+    }
   ]
 }

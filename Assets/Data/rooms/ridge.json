@@ -73,5 +73,15 @@
   "map": [
     136,
     2
+  ],
+  "hints": [
+    {
+      "id": "ridge.elements",
+      "x": [
+        22,
+        32
+      ],
+      "text": "Ember slimes carry Solar. Strike them with Rhea's Gale or Vex's Umbra to set off a reaction — {Switch} to swap."
+    }
   ]
 }

@@ -369,7 +369,22 @@ export interface RoomDef {
   map?: number[];
   /** Hand-placed decoration; presentation only (the Sim ignores it, Game/ maps `key` to art). */
   props?: PropDef[];
+  /** Tutorial hints shown while a player stands in their columns; presentation only (Game/ui/HintPanel). */
+  hints?: HintDef[];
 }
+
+/**
+ * A tutorial hint: shown once (per device, until a New Game) while the local player is within columns `x[0]..x[1]`.
+ * `text` may name inputs as `{Action}` (HINT_ACTIONS): the presentation writes the key / button of the device in use.
+ */
+export interface HintDef {
+  id: string;
+  x: number[];
+  text: string;
+}
+
+/** Input names a hint text may use in braces. */
+export const HINT_ACTIONS = ['Move', 'Jump', 'Attack', 'Dash', 'Skill', 'Ultimate', 'Interact', 'Switch', 'Down', 'Up', 'Menu'];
 
 /**
  * A gate of a room. Conditions are the profile ones (see ConditionDef) plus `plates` (every pressure plate of the

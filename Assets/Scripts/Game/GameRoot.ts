@@ -15,6 +15,9 @@ import { AudioDirector } from './audio/AudioDirector';
 import { FxDirector } from './fx/FxDirector';
 import { PlayerInputSource } from './input/PlayerInputSource';
 import { SaveStore } from './save/SaveStore';
+import { HintPanel } from './ui/HintPanel';
+import { HintLog } from './save/HintLog';
+import { InputScheme } from './ui/glyphs';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
@@ -67,6 +70,8 @@ export class GameRoot extends MonoBehaviour {
   @field(FxDirector) fx: FxDirector | null = null;
   @field(AudioDirector) audio: AudioDirector | null = null;
   @field(Hud) hud: Hud | null = null;
+  /** Tutorial hints of the rooms (bottom of the HUD). */
+  @field(HintPanel) hints: HintPanel | null = null;
   @field(PartyHud) partyHud: PartyHud | null = null;
   @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
   @field(BossBar) bossBar: BossBar | null = null;
@@ -157,6 +162,7 @@ export class GameRoot extends MonoBehaviour {
     this.applySettings();
     if (this.rpg) this.rpg.onQuitToTitle = () => (this._demo ? this.startDemo() : this.showTitle());
     if (this._demo || TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
+    InputScheme.touch = this._touch !== null;
     if (this._demo) {
       this.startDemo();
       return;
@@ -194,7 +200,11 @@ export class GameRoot extends MonoBehaviour {
       this.saveInfo(),
       (c) => {
         if (c.kind === 'host' || c.kind === 'join') void this.startOnline(c);
-        else this.startSession(c.kind === 'continue' ? SaveStore.load(this._content!) : null);
+        else {
+          // a new game shows the tutorial hints again
+          if (c.kind === 'new') HintLog.reset();
+          this.startSession(c.kind === 'continue' ? SaveStore.load(this._content!) : null);
+        }
       },
       status,
       this._online ? this._online.account : null,
@@ -349,6 +359,7 @@ export class GameRoot extends MonoBehaviour {
     this.fx?.play(events, this);
     this.audio?.play(events, s.world, me);
     this.hud?.present(s.world, this.localPlayer, events);
+    this.hints?.present(blocking ? null : s.world, blocking ? null : this.localPlayer);
     this.auraMarkers?.present(s.world, this);
     if (s.world.parties.length > 1 || this._tags) {
       this._tags ??= this.gameObject.addComponent(PlayerTags);

@@ -74,5 +74,39 @@
   "map": [
     64,
     0
+  ],
+  "hints": [
+    {
+      "id": "hollow.switch",
+      "x": [
+        2,
+        12
+      ],
+      "text": "{Switch} swaps to the next character. Each has a skill on {Skill}."
+    },
+    {
+      "id": "hollow.ultimate",
+      "x": [
+        24,
+        34
+      ],
+      "text": "Hits fill energy. When it is full, {Ultimate} unleashes an ultimate."
+    },
+    {
+      "id": "hollow.parry",
+      "x": [
+        42,
+        50
+      ],
+      "text": "Hold {Down} and press {Attack} just before a hit lands to parry — then strike back."
+    },
+    {
+      "id": "hollow.wall",
+      "x": [
+        56,
+        66
+      ],
+      "text": "Slide down a wall and press {Jump} to wall-jump up the shaft."
+    }
   ]
 }

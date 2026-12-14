@@ -158,6 +158,15 @@ Kiểm tra: `Tests~/chapter2.test.ts` (cửa sương đóng / mở, cần gạt,
 mọi lối ra, vật thể và đền nghỉ của 5 phòng tới được từ mỗi lối vào — BFS theo tầm nhảy).
 Trên 3DS: UI dùng usage `<Gamepad>/{Submit}` / `{Cancel}` để nút A xác nhận, B quay lại (quy ước Nintendo).
 
+### 3.7 Hướng dẫn: gợi ý theo ngữ cảnh (đã làm)
+Phòng có thể khai báo `hints` (`{ id, x: [cột đầu, cột cuối], text }`): khi người chơi đứng trong các cột đó, khung gợi ý ở
+cuối HUD (`Game/ui/HintPanel.ts`) hiện câu chỉ dẫn; `{Jump}`, `{Attack}`… được thay bằng phím của thiết bị đang dùng
+(`Game/ui/glyphs.ts`: bàn phím, tay cầm kiểu Xbox, nút 3DS theo vị trí, nút cảm ứng — tay cầm / bàn phím theo thiết bị
+bấm gần nhất). Gợi ý đã hiện đủ 1,5 s thì không hiện lại (PlayerPrefs `lumera.hints`, xóa khi New Game); Settings ▸
+Tutorial hints tắt hẳn. Vùng 1 có 11 gợi ý: chạy / nhảy đôi, nói chuyện, đánh + tụ lực, lướt + né hoàn hảo, xuống bục, menu
+(Forest Gate); đổi nhân vật + skill, ultimate, đỡ đòn, nhảy tường (Mossy Hollow); phản ứng nguyên tố (Thornridge).
+ContentDB kiểm tra id không trùng, cột nằm trong phòng và tên input hợp lệ (`HINT_ACTIONS`); test trong `content.test.ts`.
+
 ## 4. Hệ thống RPG
 
 ### 4.1 Nhân vật và tiến triển
@@ -394,7 +403,7 @@ Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape
 3DS xong: `--target 3ds` → `.3dsx` (mọi script qua pia2cpp, 60 fps trong Citra; chi tiết ở Docs/Architecture.md §6).
 Playable Ad xong: `--target playable` (target mặc định) → `Build/playable/ActionPlatformerPia/*_Preview.html` (một file
 HTML, ~7.6 MB: vượt giới hạn 5 MB của AppLovin, chấp nhận vì bản này chỉ để thử); màn demo 45 s ở Docs/Architecture.md §7.
-Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`).
+Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`), gợi ý hướng dẫn (§3.7).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

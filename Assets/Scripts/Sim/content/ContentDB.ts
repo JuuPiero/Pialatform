@@ -22,6 +22,7 @@ import type {
   ShopDef,
   WaypointDef,
 } from './types';
+import { HINT_ACTIONS } from './types';
 import { TALENT_STATS } from '../rpg/talents';
 import { SHAPES, checkShape } from './validate';
 
@@ -58,6 +59,8 @@ export class ContentDB {
   /** Where each waypoint is placed (found in the rooms by `finish`). */
   readonly waypointPlaces = new Map<string, WaypointPlace>();
   private _rules: RulesDef | null = null;
+  /** Hint ids seen while validating the rooms (unique across rooms). */
+  readonly _hintIds: string[] = [];
   private _progression: ProgressionDef | null = null;
   private _reactions: ReactionsDef | null = null;
   private _problems: string[] = [];
@@ -416,6 +419,18 @@ function checkRoom(r: RoomDef, db: ContentDB, p: string[]): void {
     if (!prop.key) p.push(`${where}: a prop has no key`);
     const line = r.rows[prop.row];
     if (line === undefined || prop.col < 0 || prop.col >= line.length) p.push(`${where}: prop '${prop.key}' at (${prop.col}, ${prop.row}) is outside the rows`);
+  }
+  const width = r.rows.length > 0 ? r.rows[0].length : 0;
+  for (const h of r.hints ?? []) {
+    if (!h.id || !h.text) p.push(`${where}: a hint needs an id and a text`);
+    if (db._hintIds.indexOf(h.id) >= 0) p.push(`${where}: hint id '${h.id}' is used twice`);
+    db._hintIds.push(h.id);
+    if (h.x.length !== 2 || h.x[0] < 0 || h.x[1] < h.x[0] || h.x[1] >= width) p.push(`${where}: hint '${h.id}' needs x = [from, to] columns inside the room`);
+    for (let i = h.text.indexOf('{'); i >= 0; i = h.text.indexOf('{', i + 1)) {
+      const end = h.text.indexOf('}', i);
+      const name = end > i ? h.text.substring(i + 1, end) : '';
+      if (HINT_ACTIONS.indexOf(name) < 0) p.push(`${where}: hint '${h.id}' names an unknown input '{${name}}'`);
+    }
   }
 }
 

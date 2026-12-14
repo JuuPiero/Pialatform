@@ -29,6 +29,7 @@ export class GameSettings {
     new SettingDef('flash', 'Screen flash', [0, 0.5, 1], ['Off', 'Soft', 'Full'], 1),
     new SettingDef('vibration', 'Vibration', [0, 0.5, 1], ['Off', 'Low', 'Full'], 1),
     new SettingDef('numbers', 'Damage numbers', [0, 1], ['Off', 'On'], 1),
+    new SettingDef('hints', 'Tutorial hints', [0, 1], ['Off', 'On'], 1),
   ];
 
   /** Bumps on every change (readers compare it to apply once). */
