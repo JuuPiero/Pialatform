@@ -1,5 +1,6 @@
 import { Application, Button, Canvas, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, RuntimePlatform, Vector2, Vector3, destroy, type Transform } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { Loc, tr, trf, trMessage } from '../i18n/Loc';
 import type { TalentDef } from '../../Sim/content/types';
 import { Command } from '../../Sim/rpg/Command';
 import type { MemberProgress } from '../../Sim/rpg/Profile';
@@ -187,8 +188,8 @@ export class TalentScreen extends MonoBehaviour {
     const def = content.character(m.id);
     const total = talentPoints(content, m);
     const left = total - talentSpent(content, m);
-    if (this._title) this._title.text = `${def.name}  <size=60%><color=${DIM_COLOR}>Talents</color></size>`;
-    if (this._points) this._points.text = `Points <color=${GOLD_COLOR}>${left}</color> <color=${DIM_COLOR}>/ ${total}</color>`;
+    if (this._title) this._title.text = `${def.name}  <size=60%><color=${DIM_COLOR}>${tr('Talents')}</color></size>`;
+    if (this._points) this._points.text = `${tr('Points')} <color=${GOLD_COLOR}>${left}</color> <color=${DIM_COLOR}>/ ${total}</color>`;
     let focus: NodeView | null = null;
     for (const n of this._nodes) {
       const learned = hasTalent(m, n.def.id);
@@ -196,7 +197,7 @@ export class TalentScreen extends MonoBehaviour {
       const open = !learned && (why === '' || why === 'not enough talent points');
       n.bg.color = learned ? this.learnedColor : open ? this.availableColor : this.lockedColor;
       const c = learned ? '#2a1a08' : open ? '#fff4e0' : '#8a8096';
-      n.label.text = `<color=${c}>${n.def.name}\n<size=75%>${learned ? 'Learned' : `${n.def.cost} pt`}</size></color>`;
+      n.label.text = `<color=${c}>${n.def.name}\n<size=75%>${learned ? tr('Learned') : `${n.def.cost} pt`}</size></color>`;
       if (n.go === sel) focus = n;
     }
     let li = 0;
@@ -219,13 +220,13 @@ export class TalentScreen extends MonoBehaviour {
         const d = focus.def;
         const learned = hasTalent(m, d.id);
         const why = learned ? '' : learnBlocker(content, m, d.id);
-        const status = learned ? `<color=${GOLD_COLOR}>Learned</color>` : why ? `<color=#ff8a7a>${capital(why)}</color>` : `<color=#9be38a>Press again to learn</color>`;
-        this._detail.text = `<size=120%><b>${d.name}</b></size>\n<color=${DIM_COLOR}>Cost ${d.cost} point${d.cost > 1 ? 's' : ''}</color>\n\n${d.description}\n\n${status}`;
-      } else this._detail.text = `<color=${DIM_COLOR}>Learn talents with the points earned by levels and ascensions. Q / E: other member.</color>`;
+        const status = learned ? `<color=${GOLD_COLOR}>${tr('Learned')}</color>` : why ? `<color=#ff8a7a>${capital(trMessage(why))}</color>` : `<color=#9be38a>${tr('Press again to learn')}</color>`;
+        this._detail.text = `<size=120%><b>${d.name}</b></size>\n<color=${DIM_COLOR}>${trf(d.cost > 1 ? 'Cost {0} points' : 'Cost {0} point', `${d.cost}`)}</color>\n\n${d.description}\n\n${status}`;
+      } else this._detail.text = `<color=${DIM_COLOR}>${tr('Learn talents with the points earned by levels and ascensions. Q / E: other member.')}</color>`;
     }
     if (this._resetLabel) {
       const gold = talentResetGold(content);
-      this._resetLabel.text = m.talents.length > 0 ? `Reset  <color=${ctx.profile.gold >= gold ? '#5a3a08' : '#a03020'}>${gold} gold</color>` : `<color=#6a5a40>Reset</color>`;
+      this._resetLabel.text = m.talents.length > 0 ? `${tr('Reset')}  <color=${ctx.profile.gold >= gold ? '#5a3a08' : '#a03020'}>${trf('{0} gold', `${gold}`)}</color>` : `<color=#6a5a40>${tr('Reset')}</color>`;
     }
   }
 
@@ -280,6 +281,7 @@ export class TalentScreen extends MonoBehaviour {
     const back = rect('Back', panel.gameObject, 1, 0, 1, 0, -180, 80, 260, 84);
     this.button(back.gameObject, 'Back', () => this.close());
     this._back = back.gameObject;
+    Loc.applyScene([root]);
     root.setActive(false);
   }
 

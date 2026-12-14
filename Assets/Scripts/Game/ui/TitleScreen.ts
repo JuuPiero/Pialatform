@@ -1,5 +1,6 @@
 import { Button, CanvasGroup, GameObject, MonoBehaviour, Time, field, instantiate } from '@pia/core';
 import { TMP_InputField, TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../i18n/Loc';
 import { AudioDirector } from '../audio/AudioDirector';
 import { onClick, select } from './widgets';
 
@@ -127,7 +128,7 @@ export class TitleScreen extends MonoBehaviour {
       this.registerButton?.gameObject.setActive(!signedIn);
       this.signOutButton?.gameObject.setActive(signedIn);
       if (this.passwordInput) this.passwordInput.text = '';
-      this.setStatus(status || (signedIn ? `Signed in as ${this._account!.name}: your progress is saved online.` : 'Sign in to save online and play co-op through the server.'));
+      this.setStatus(status || (signedIn ? trf('Signed in as {0}: your progress is saved online.', this._account!.name) : 'Sign in to save online and play co-op through the server.'));
       select(signedIn ? (this.signOutButton?.gameObject ?? null) : (this.nameInput?.gameObject ?? null));
     } else {
       this.setStatus(status);
@@ -155,7 +156,7 @@ export class TitleScreen extends MonoBehaviour {
   private refreshAccountButton(): void {
     const label = this.accountButton?.getComponentInChildren(TextMeshProUGUI);
     const name = this._account?.name ?? '';
-    if (label) label.text = name ? `Account: ${name}` : 'Sign In';
+    if (label) label.text = name ? trf('Account: {0}', name) : tr('Sign In');
   }
 
   private async submitAccount(create: boolean): Promise<void> {
@@ -188,7 +189,7 @@ export class TitleScreen extends MonoBehaviour {
   }
 
   setStatus(text: string): void {
-    if (this.statusText) this.statusText.text = text;
+    if (this.statusText) this.statusText.text = tr(text);
   }
 
   update(): void {
@@ -204,7 +205,7 @@ export class TitleScreen extends MonoBehaviour {
       go.name = 'Settings Button';
       go.transform.setSiblingIndex(coop.transform.getSiblingIndex() + 1);
       const label = go.getComponentInChildren(TextMeshProUGUI);
-      if (label) label.text = 'Settings';
+      if (label) label.text = tr('Settings');
       this._settingsButton = go.getComponent(Button);
     }
     const b = this._settingsButton;

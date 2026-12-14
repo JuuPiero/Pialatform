@@ -1,5 +1,6 @@
 import { Button, Color32, GameObject, MonoBehaviour, RawImage, RectTransform, Texture2D, Time, Vector2, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../../i18n/Loc';
 import type { ContentDB } from '../../../Sim/content/ContentDB';
 import type { RoomDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
@@ -151,11 +152,11 @@ export class MapPanel extends MonoBehaviour implements Panel {
       if (here && map && room) this.pin(player, map, room, ctx.party.field.x, ctx.party.field.y + 0.9);
     }
     if (this.infoText) {
-      if (!id) this.infoText.text = `<color=${DIM_COLOR}>Touch a waypoint stone to attune it: attuned stones carry you back here.</color>`;
+      if (!id) this.infoText.text = `<color=${DIM_COLOR}>${tr('Touch a waypoint stone to attune it: attuned stones carry you back here.')}</color>`;
       else {
         const place = content.waypointPlace(id);
         const name = content.waypoint(id).name, room = content.rooms.get(place.room)?.name ?? place.room;
-        this.infoText.text = `${name === room ? name : `${name} — ${room}`}\n<color=${GOLD_COLOR}>Submit</color>: travel there`;
+        this.infoText.text = `${name === room ? name : `${name} — ${room}`}\n${trf('{0}: travel there', `<color=${GOLD_COLOR}>${tr('Submit')}</color>`)}`;
       }
     }
   }

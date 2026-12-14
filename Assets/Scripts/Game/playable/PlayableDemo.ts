@@ -1,6 +1,7 @@
 import { Button, Canvas, Color, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, Sprite, Time, Vector2, Vector3 } from '@pia/core';
 import { Playable } from 'com.pia.playable';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr } from '../i18n/Loc';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
 import type { World } from '../../Sim/world/World';
 import { urlParam } from '../pageUrl';
@@ -92,7 +93,7 @@ export class PlayableDemo extends MonoBehaviour {
     const card = this._card;
     if (!card) return;
     const sub = card.transform.find('Panel/Subtitle/Label')?.gameObject.getComponent(TextMeshProUGUI);
-    if (sub) sub.text = won ? 'The hollow is safe — for now.' : 'The Veil is falling. Your party awaits.';
+    if (sub) sub.text = tr(won ? 'The hollow is safe — for now.' : 'The Veil is falling. Your party awaits.');
     card.setActive(true);
     this._cta?.gameObject.setActive(false); // the card has its own
   }

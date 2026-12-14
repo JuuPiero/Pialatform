@@ -1,5 +1,6 @@
 import { Application, Button, GameObject, MonoBehaviour, RuntimePlatform, field, instantiate } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../../i18n/Loc';
 import { SIM_HZ } from '../../../Sim/core/math';
 import { DIM_COLOR, GOLD_COLOR, playTime } from '../rpgText';
 import { onClick } from '../widgets';
@@ -23,7 +24,7 @@ export class SystemPanel extends MonoBehaviour implements Panel {
   awake(): void {
     onClick(this.saveButton, () => {
       const ok = this.onSave ? this.onSave() : false;
-      this._status = ok ? `<color=${GOLD_COLOR}>Saved.</color>` : `<color=#ff9a8a>Could not save.</color>`;
+      this._status = ok ? `<color=${GOLD_COLOR}>${tr('Saved.')}</color>` : `<color=#ff9a8a>${tr('Could not save.')}</color>`;
       if (this._ctx) this.refresh(this._ctx);
     });
     onClick(this.titleButton, () => this.onTitle?.());
@@ -34,7 +35,7 @@ export class SystemPanel extends MonoBehaviour implements Panel {
       go.name = 'Settings Button';
       go.transform.setSiblingIndex(this.titleButton.transform.getSiblingIndex());
       const label = go.getComponentInChildren(TextMeshProUGUI);
-      if (label) label.text = 'Settings';
+      if (label) label.text = tr('Settings');
       onClick(go.getComponent(Button), () => this.onSettings?.());
     }
     if (isDesktop() && this.titleButton) {
@@ -42,7 +43,7 @@ export class SystemPanel extends MonoBehaviour implements Panel {
       const go = instantiate(this.titleButton.gameObject, this.titleButton.transform.parent);
       go.name = 'Quit Button';
       const label = go.getComponentInChildren(TextMeshProUGUI);
-      if (label) label.text = 'Quit game';
+      if (label) label.text = tr('Quit game');
       onClick(go.getComponent(Button), () => {
         this.onSave?.();
         Application.quit();
@@ -59,11 +60,11 @@ export class SystemPanel extends MonoBehaviour implements Panel {
     const p = ctx.profile;
     const room = ctx.content.rooms.get(p.room)?.name ?? p.room;
     const lines = [
-      `Gold  <color=${GOLD_COLOR}>${p.gold}</color>`,
-      `Play time  ${playTime(p.playTicks, SIM_HZ)}`,
-      `Resume at  ${room} <color=${DIM_COLOR}>(last shrine)</color>`,
+      `${tr('Gold')}  <color=${GOLD_COLOR}>${p.gold}</color>`,
+      `${tr('Play time')}  ${playTime(p.playTicks, SIM_HZ)}`,
+      `${tr('Resume at')}  ${room} <color=${DIM_COLOR}>${tr('(last shrine)')}</color>`,
       '',
-      `<color=${DIM_COLOR}>The game also saves at every rest shrine and quest update.</color>`,
+      `<color=${DIM_COLOR}>${tr('The game also saves at every rest shrine and quest update.')}</color>`,
     ];
     if (this._status) lines.push('', this._status);
     if (this.infoText) this.infoText.text = lines.join('\n');

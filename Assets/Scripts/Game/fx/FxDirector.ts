@@ -1,4 +1,5 @@
 import { Color, GameObject, MonoBehaviour, ParticleSystem, SpriteRenderer, Time, Vector3, field, instantiate, serializable } from '@pia/core';
+import { tr, trf } from '../i18n/Loc';
 import type { Actor } from '../../Sim/actors/Actor';
 import type { World } from '../../Sim/world/World';
 import { EnemyActor } from '../../Sim/actors/EnemyActor';
@@ -310,7 +311,7 @@ export class FxDirector extends MonoBehaviour {
           const c = root.auraMarkers ? root.auraMarkers.colorOf(e.text) : this.breakColor;
           this.vfx?.play(this.phaseVfx, e.x, e.y, false, 1.8, c);
           this.vfx?.play(this.puffVfx, e.x, e.y + 0.4, false, 2.4, c);
-          this.label(e.x, e.y + 3.6, e.text ? e.text.charAt(0).toUpperCase() + e.text.slice(1) + ' awakens' : 'Enraged', c, 1.5);
+          this.label(e.x, e.y + 3.6, e.text ? trf('{0} awakens', tr(e.text.charAt(0).toUpperCase() + e.text.slice(1))) : 'Enraged', c, 1.5);
           root.cameraRig?.shake(this.phaseShake);
           this.screenFlash?.flash(c, this.phaseFlash, 0.5);
           Haptics.pulse(0.7, 0.4, 0.35);
@@ -434,7 +435,7 @@ export class FxDirector extends MonoBehaviour {
 
   private label(x: number, y: number, text: string, color: Color, scale: number): void {
     const n = this.takeNumber();
-    if (n) n.showText(x, y, text, color, scale, 0);
+    if (n) n.showText(x, y, tr(text), color, scale, 0);
   }
 
   private takeNumber(): DamageNumber | null {

@@ -40,6 +40,8 @@ import { Haptics } from './fx/Haptics';
 import { GameSettings } from './save/GameSettings';
 import { SettingsScreen } from './ui/SettingsScreen';
 import { TalentScreen } from './ui/TalentScreen';
+import { ContentText } from './i18n/ContentText';
+import { Loc, trf, type LocaleDef } from './i18n/Loc';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -62,6 +64,8 @@ export class ActorViewBinding {
 export class GameRoot extends MonoBehaviour {
   /** Every content file (Assets/Data/**.json). */
   @field({ type: JsonAsset, array: true }) content: JsonAsset[] = [];
+  /** Translations (Assets/Locale/*.json), in the order of the Settings ▸ Language choices after English. */
+  @field({ type: JsonAsset, array: true }) locales: JsonAsset[] = [];
   @field({ type: ActorViewBinding, array: true }) views: ActorViewBinding[] = [];
   @field(LevelView) level: LevelView | null = null;
   @field(RoomDecor) decor: RoomDecor | null = null;
@@ -131,6 +135,7 @@ export class GameRoot extends MonoBehaviour {
       return;
     }
     this._content = db;
+    this.applySettings();
     if (PlayableDemo.active()) {
       this._demo = this.gameObject.addComponent(PlayableDemo);
       this._demo.logo = this.playableLogo;
@@ -184,6 +189,7 @@ export class GameRoot extends MonoBehaviour {
   /** Swaps the content (the backend's bundle; never under a running session). */
   useContent(db: ContentDB): void {
     this._content = db;
+    ContentText.apply(db);
   }
 
   /** Ends the session (if any) and shows the title screen; without one, starts a new game. `status`: co-op message. */
@@ -297,6 +303,16 @@ export class GameRoot extends MonoBehaviour {
       this.fx.showNumbers = GameSettings.get('numbers') > 0;
     }
     Haptics.intensity = GameSettings.get('vibration');
+    this.applyLanguage(Math.round(GameSettings.get('language')));
+  }
+
+  /** Settings ▸ Language: 0 = English, n = locales[n - 1]; translates the content and the scene's labels. */
+  private applyLanguage(index: number): void {
+    const asset = index > 0 && index <= this.locales.length ? this.locales[index - 1] : null;
+    Loc.use(asset && asset.isLoaded ? (asset.json as LocaleDef) : null);
+    if (this._content) ContentText.apply(this._content);
+    const scene = this.gameObject.scene;
+    if (scene) Loc.applyScene(scene.getRootGameObjects());
   }
 
   update(): void {
@@ -317,7 +333,7 @@ export class GameRoot extends MonoBehaviour {
       if (s.status === 'error' || s.status === 'closed') {
         const why = s.error || 'disconnected';
         console.warn(`[Lumera] co-op: ${why}`);
-        this.showTitle(this._began ? `Connection lost: ${why}` : why);
+        this.showTitle(this._began ? trf('Connection lost: {0}', why) : why);
         return;
       }
       if (!this._began) {

@@ -3,6 +3,7 @@ import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { AudioDirector } from '../audio/AudioDirector';
 import type { UiInputSource } from '../input/UiInputSource';
 import { GameSettings, SettingDef } from '../save/GameSettings';
+import { Loc, tr } from '../i18n/Loc';
 import { onClick, select } from './widgets';
 
 /** One option line: the row button, its value label and its setting. */
@@ -42,8 +43,13 @@ export class SettingsScreen extends MonoBehaviour {
   private _root: GameObject | null = null;
   private readonly _rows: SettingRow[] = [];
   private _back: GameObject | null = null;
+  /** Title, Defaults, Back: their English texts (translated on refresh). */
+  private readonly _fixed: TextMeshProUGUI[] = [];
+  private readonly _fixedText: string[] = [];
   private _onClose: (() => void) | null = null;
   private _shown = -1;
+  /** Loc.version of the shown texts (GameRoot may switch the language after this update ran). */
+  private _shownLoc = -1;
   private _held = 0;
   private _repeat = 0;
   private _selected: GameObject | null = null;
@@ -101,7 +107,7 @@ export class SettingsScreen extends MonoBehaviour {
         }
       }
     } else this._held = 0;
-    if (this._shown !== GameSettings.version || sel !== this._selected) this.refresh(sel);
+    if (this._shown !== GameSettings.version || this._shownLoc !== Loc.version || sel !== this._selected) this.refresh(sel);
   }
 
   private change(row: SettingRow, delta: number): void {
@@ -112,10 +118,17 @@ export class SettingsScreen extends MonoBehaviour {
 
   private refresh(sel: GameObject | null): void {
     this._shown = GameSettings.version;
+    this._shownLoc = Loc.version;
     this._selected = sel;
+    for (let k = 0; k < this._fixed.length; k++) {
+      const text = tr(this._fixedText[k]);
+      if (this._fixed[k].text !== text) this._fixed[k].text = text;
+    }
     for (const r of this._rows) {
       const i = GameSettings.indexOf(r.def);
-      const name = r.def.names[i];
+      const name = tr(r.def.names[i]);
+      const label = tr(r.def.label);
+      if (r.label.text !== label) r.label.text = label;
       const text = `${i > 0 ? '‹' : ' '}  ${name}  ${i < r.def.values.length - 1 ? '›' : ' '}`;
       if (r.value.text !== text) r.value.text = text;
       r.bg.color = r.go === sel ? this.rowSelectedColor : this.rowColor;
@@ -150,12 +163,13 @@ export class SettingsScreen extends MonoBehaviour {
     image(shade.gameObject, new Color(0.02, 0.01, 0.05, 0.72));
 
     const defs = GameSettings.defs;
-    const rowH = 84;
+    const rowButtons: Button[] = [];
+    const rowH = 74;
     const panelH = 210 + defs.length * (rowH + 12) + 120;
     const panel = rect('Panel', root, 0.5, 0.5, 0.5, 0.5, 0, 0, 1000, panelH);
     image(panel.gameObject, new Color(0.1, 0.075, 0.18, 0.97)).raycastTarget = false;
     const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 0, -80, -80, 80);
-    this.text(title.gameObject, 'Settings', 60, new Color(1, 0.86, 0.5, 1), 'Center');
+    this.fixed(this.text(title.gameObject, 'Settings', 60, new Color(1, 0.86, 0.5, 1), 'Center'));
 
     for (let i = 0; i < defs.length; i++) {
       const def = defs[i];
@@ -163,6 +177,7 @@ export class SettingsScreen extends MonoBehaviour {
       const row = rect(def.label, panel.gameObject, 0, 1, 1, 1, 0, y, -100, rowH);
       const bg = image(row.gameObject, this.rowColor);
       const button = row.gameObject.addComponent(Button);
+      rowButtons.push(button);
       button.transition = 'None';
       onClick(button, () => {
         GameSettings.cycle(def);
@@ -181,13 +196,30 @@ export class SettingsScreen extends MonoBehaviour {
 
     // bottom: Defaults + Back
     const defaults = rect('Defaults', panel.gameObject, 0.5, 0, 0.5, 0, -200, 80, 340, 84);
-    this.button(defaults.gameObject, 'Defaults', () => {
+    const defaultsButton = this.button(defaults.gameObject, 'Defaults', () => {
       GameSettings.reset();
       AudioDirector.current?.playKey('ui.move');
     });
     const back = rect('Back', panel.gameObject, 0.5, 0, 0.5, 0, 200, 80, 340, 84);
-    this.button(back.gameObject, 'Back', () => this.close());
+    const backButton = this.button(back.gameObject, 'Back', () => this.close());
     this._back = back.gameObject;
+
+    // explicit navigation: the title screen's buttons stay active behind this screen (automatic navigation reached them)
+    for (let i = 0; i < rowButtons.length; i++) {
+      const nav = rowButtons[i].navigation;
+      nav.mode = 'Explicit';
+      nav.selectOnUp = i > 0 ? rowButtons[i - 1] : null;
+      nav.selectOnDown = i < rowButtons.length - 1 ? rowButtons[i + 1] : backButton;
+    }
+    const last = rowButtons.length > 0 ? rowButtons[rowButtons.length - 1] : null;
+    const dn = defaultsButton.navigation;
+    dn.mode = 'Explicit';
+    dn.selectOnUp = last;
+    dn.selectOnRight = backButton;
+    const bn = backButton.navigation;
+    bn.mode = 'Explicit';
+    bn.selectOnUp = last;
+    bn.selectOnLeft = defaultsButton;
     root.setActive(false);
   }
 
@@ -204,11 +236,17 @@ export class SettingsScreen extends MonoBehaviour {
     });
   }
 
-  private button(go: GameObject, label: string, fn: () => void): void {
+  private button(go: GameObject, label: string, fn: () => void): Button {
     image(go, new Color(1, 0.72, 0.25, 0.9));
     const b = go.addComponent(Button);
     onClick(b, fn);
-    this.text(go, label, 40, new Color(0.18, 0.09, 0.02, 1), 'Center');
+    this.fixed(this.text(go, label, 40, new Color(0.18, 0.09, 0.02, 1), 'Center'));
+    return b;
+  }
+
+  private fixed(t: TextMeshProUGUI): void {
+    this._fixed.push(t);
+    this._fixedText.push(t.text);
   }
 
   /** A label filling `go` (in a child, so `go` keeps its Image). */

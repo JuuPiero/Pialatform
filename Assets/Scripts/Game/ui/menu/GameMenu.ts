@@ -1,5 +1,6 @@
 import { Button, CanvasGroup, Color, EventSystem, GameObject, MonoBehaviour, Sprite, Time, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr } from '../../i18n/Loc';
 import { AudioDirector } from '../../audio/AudioDirector';
 import { GOLD_COLOR } from '../rpgText';
 import { TabStrip, onClick, select, selectedIn } from '../widgets';
@@ -118,7 +119,7 @@ export class GameMenu extends MonoBehaviour {
     if (!ctx) return;
     this.panels[this._tab]?.refresh(ctx);
     const names = ['Party', 'Bag', 'Quests', 'Map', 'System'];
-    if (this.titleText) this.titleText.text = names[this._tab] ?? '';
+    if (this.titleText) this.titleText.text = tr(names[this._tab] ?? '');
     if (this.goldText) this.goldText.text = `<color=${GOLD_COLOR}>${ctx.profile.gold}</color>`;
   }
 

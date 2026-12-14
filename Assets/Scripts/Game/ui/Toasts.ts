@@ -1,5 +1,6 @@
 import { CanvasGroup, GameObject, Image, MonoBehaviour, Sprite, Time, field, instantiate } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf, trMessage } from '../i18n/Loc';
 import type { ContentDB } from '../../Sim/content/ContentDB';
 import { QUEST_DONE, QUEST_START, type SimEvent } from '../../Sim/core/events';
 import type { RpgArt } from './RpgArt';
@@ -41,52 +42,51 @@ export class Toasts extends MonoBehaviour {
           break;
         }
         case 'gold':
-          if (e.amount > 0) this.push(`<color=${GOLD_COLOR}>+${e.amount}</color> gold`, art?.icon('gold') ?? null);
+          if (e.amount > 0) this.push(trf('{0} gold', `<color=${GOLD_COLOR}>+${e.amount}</color>`), art?.icon('gold') ?? null);
           break;
         case 'exp':
           this.push(`+${e.amount} EXP`, art?.icon('exp') ?? null);
           break;
         case 'levelUp': {
           const name = content.characters.get(e.text)?.name ?? e.text;
-          this.push(e.flags & 1 ? `${name} ascended!` : `${name} reached <color=${GOLD_COLOR}>Lv. ${e.amount}</color>`, null);
+          this.push(e.flags & 1 ? trf('{0} ascended!', name) : trf('{0} reached {1}', name, `<color=${GOLD_COLOR}>${trf('Lv. {0}', `${e.amount}`)}</color>`), null);
           break;
         }
         case 'talent': {
           if (e.flags & 1) {
-            this.push(`${content.characters.get(e.text)?.name ?? e.text}'s talents were reset`, null);
+            this.push(trf("{0}'s talents were reset", content.characters.get(e.text)?.name ?? e.text), null);
             break;
           }
           for (const c of content.characters.values()) {
             const t = c.talents?.find((x) => x.id === e.text);
-            if (t) this.push(`${c.name} learned <color=${GOLD_COLOR}>${t.name}</color>`, null);
+            if (t) this.push(trf('{0} learned {1}', c.name, `<color=${GOLD_COLOR}>${t.name}</color>`), null);
           }
           break;
         }
         case 'upgrade': {
           const item = content.items.get(e.text);
-          if (item) this.push(`${itemName(item)} reached <color=${GOLD_COLOR}>Lv. ${e.amount}</color>`, art?.icon(item.icon) ?? null);
+          if (item) this.push(trf('{0} reached {1}', itemName(item), `<color=${GOLD_COLOR}>${trf('Lv. {0}', `${e.amount}`)}</color>`), art?.icon(item.icon) ?? null);
           break;
         }
         case 'quest': {
           const q = content.quests.get(e.text);
           if (!q) break;
-          if (e.flags & QUEST_START) this.push(`New quest: <color=${GOLD_COLOR}>${q.name}</color>`, null);
-          else if (e.flags & QUEST_DONE) this.push(`Quest complete: <color=${GOLD_COLOR}>${q.name}</color>`, null);
+          if (e.flags & QUEST_START) this.push(trf('New quest: {0}', `<color=${GOLD_COLOR}>${q.name}</color>`), null);
+          else if (e.flags & QUEST_DONE) this.push(trf('Quest complete: {0}', `<color=${GOLD_COLOR}>${q.name}</color>`), null);
           break;
         }
         case 'recruit': {
           const name = content.characters.get(e.text)?.name ?? e.text;
-          this.push(e.flags & 1
-            ? `<color=${GOLD_COLOR}>${name}</color> joined the party!`
-            : `<color=${GOLD_COLOR}>${name}</color> joined the roster (change the party at a shrine)`, null);
+          const who = `<color=${GOLD_COLOR}>${name}</color>`;
+          this.push(e.flags & 1 ? trf('{0} joined the party!', who) : trf('{0} joined the roster (change the party at a shrine)', who), null);
           break;
         }
         case 'formation':
-          this.push('Party formation changed', null);
+          this.push(tr('Party formation changed'), null);
           break;
         case 'blocked':
         case 'denied':
-          if (e.text) this.push(`<color=#ff9a8a>${e.text}</color>`, null);
+          if (e.text) this.push(`<color=#ff9a8a>${trMessage(e.text)}</color>`, null);
           break;
       }
     }

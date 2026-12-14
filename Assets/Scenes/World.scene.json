@@ -1019,6 +1019,9 @@
               "51548e042c3a44abf02ad9be4b93dee3",
               "1baa220a9ee408c5bed48f3b15fa1257"
             ],
+            "locales": [
+              "05ac240e06c5ddefb3cc719d027f78ed"
+            ],
             "views": [
               {
                 "id": "char.aero",

@@ -1,6 +1,7 @@
 import type { ContentDB } from '../../Sim/content/ContentDB';
 import type { ItemDef, StatsDef } from '../../Sim/content/types';
 import type { Profile } from '../../Sim/rpg/Profile';
+import { tr } from '../i18n/Loc';
 
 /** Text helpers shared by the HUD, the menu and the shop (presentation only: wording and colors live here). */
 
@@ -39,9 +40,9 @@ export function objectiveLine(content: ContentDB, profile: Profile, questId: str
 export function substatText(id: string, v: number): string {
   switch (id) {
     case 'critRate':
-      return `Crit Rate +${pct(v)}`;
+      return `${tr('Crit Rate')} +${pct(v)}`;
     case 'critDmg':
-      return `Crit DMG +${pct(v)}`;
+      return `${tr('Crit DMG')} +${pct(v)}`;
     case 'atkPct':
       return `ATK +${pct(v)}`;
     case 'hpPct':
@@ -59,7 +60,7 @@ export function pct(v: number): string {
 
 /** The stats block of the party screen. */
 export function statLines(s: StatsDef): string {
-  return [`HP  ${s.hp}`, `ATK  ${s.atk}`, `DEF  ${s.def}`, `Crit Rate  ${pct(s.critRate)}`, `Crit DMG  ${pct(s.critDmg)}`].join('\n');
+  return [`HP  ${s.hp}`, `ATK  ${s.atk}`, `DEF  ${s.def}`, `${tr('Crit Rate')}  ${pct(s.critRate)}`, `${tr('Crit DMG')}  ${pct(s.critDmg)}`].join('\n');
 }
 
 /** Ticks → "1h 05m" / "12m". */

@@ -1,5 +1,6 @@
 import { Button, GameObject, Image, MonoBehaviour, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../../i18n/Loc';
 import type { PlayerActor } from '../../../Sim/actors/PlayerActor';
 import type { ItemDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
@@ -94,7 +95,7 @@ export class BagPanel extends MonoBehaviour implements Panel {
       b.gameObject.setActive(!!e?.item.consumable);
       b.interactable = target !== null;
       const t = b.gameObject.getComponentInChildren(TextMeshProUGUI);
-      if (t) t.text = target ? `Use on ${target.def.name}` : `<color=${DIM_COLOR}>No one needs it</color>`;
+      if (t) t.text = target ? trf('Use on {0}', target.def.name) : `<color=${DIM_COLOR}>${tr('No one needs it')}</color>`;
     }
   }
 
@@ -145,14 +146,14 @@ function entriesOf(ctx: MenuContext): Entry[] {
 
 function infoLine(ctx: MenuContext, e: Entry): string {
   const it = e.item;
-  const head = `<color=${rarityColor(it.rarity)}>${stars(it.rarity)}</color>  <color=${DIM_COLOR}>${it.category}</color>`;
+  const head = `<color=${rarityColor(it.rarity)}>${stars(it.rarity)}</color>  <color=${DIM_COLOR}>${tr(it.category)}</color>`;
   if (e.uid) {
     const w = ctx.profile.weapon(e.uid)!;
     const holder = ctx.profile.holderOf(e.uid);
     const sub = substatText(it.weapon!.substat, it.weapon!.substatValue);
-    const who = holder ? `   <color=${DIM_COLOR}>held by ${ctx.content.character(holder.id).name}</color>` : '';
+    const who = holder ? `   <color=${DIM_COLOR}>${trf('held by {0}', ctx.content.character(holder.id).name)}</color>` : '';
     return `${head}\nATK ${weaponAtk(it, w.level)}${sub ? `   ${sub}` : ''}${who}`;
   }
-  const extra = it.exp ? `\n+${it.exp} EXP when read` : it.value > 0 ? `\nSells for ${it.value} gold` : '';
+  const extra = it.exp ? `\n${trf('+{0} EXP when read', `${it.exp}`)}` : it.value > 0 ? `\n${trf('Sells for {0} gold', `${it.value}`)}` : '';
   return `${head}   ×${e.count}${extra}`;
 }

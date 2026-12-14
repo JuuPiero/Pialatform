@@ -1,0 +1,1707 @@
+{
+  "kind": "locale",
+  "id": "vi",
+  "name": "Tiếng Việt",
+  "entries": [
+    {
+      "en": "Aero",
+      "text": "Aero"
+    },
+    {
+      "en": "volt",
+      "text": "Sét"
+    },
+    {
+      "en": "blade",
+      "text": "lưỡi kiếm"
+    },
+    {
+      "en": "Static",
+      "text": "Tĩnh Điện"
+    },
+    {
+      "en": "ATK +8%.",
+      "text": "ATK +8%."
+    },
+    {
+      "en": "Arc Edge",
+      "text": "Lưỡi Hồ Quang"
+    },
+    {
+      "en": "Combo cuts deal 12% more damage.",
+      "text": "Các nhát chém liên hoàn gây thêm 12% sát thương."
+    },
+    {
+      "en": "Grounding",
+      "text": "Tiếp Địa"
+    },
+    {
+      "en": "DEF +12%.",
+      "text": "DEF +12%."
+    },
+    {
+      "en": "Overcharge",
+      "text": "Quá Nạp"
+    },
+    {
+      "en": "CRIT Rate +6%, CRIT DMG +15%.",
+      "text": "Tỉ lệ chí mạng +6%, sát thương chí mạng +15%."
+    },
+    {
+      "en": "Volt Step Mastery",
+      "text": "Tinh Thông Bộ Sét"
+    },
+    {
+      "en": "Volt Step deals 25% more damage and recharges 20% faster.",
+      "text": "Bộ Sét gây thêm 25% sát thương và hồi nhanh hơn 20%."
+    },
+    {
+      "en": "Conductor",
+      "text": "Vật Dẫn"
+    },
+    {
+      "en": "Reactions deal 25% more damage.",
+      "text": "Phản ứng gây thêm 25% sát thương."
+    },
+    {
+      "en": "Surge",
+      "text": "Dâng Trào"
+    },
+    {
+      "en": "Hits give 20% more energy.",
+      "text": "Đòn đánh cho thêm 20% năng lượng."
+    },
+    {
+      "en": "Fulgur",
+      "text": "Tia Chớp"
+    },
+    {
+      "en": "Charged lunges deal 30% more damage and charge 30% faster.",
+      "text": "Đòn lao tụ lực gây thêm 30% sát thương và tụ nhanh hơn 30%."
+    },
+    {
+      "en": "Lightning Rod",
+      "text": "Cột Thu Lôi"
+    },
+    {
+      "en": "Finishers deal 40% more damage; broken foes take 15% more.",
+      "text": "Đòn kết liễu gây thêm 40% sát thương; kẻ địch bị phá thế chịu thêm 15%."
+    },
+    {
+      "en": "Stormcaller",
+      "text": "Kẻ Gọi Bão"
+    },
+    {
+      "en": "Thunderfall deals 35% more damage; reactions deal 20% more.",
+      "text": "Sấm Giáng gây thêm 35% sát thương; phản ứng gây thêm 20%."
+    },
+    {
+      "en": "Aria",
+      "text": "Aria"
+    },
+    {
+      "en": "stone",
+      "text": "Đá"
+    },
+    {
+      "en": "sword",
+      "text": "kiếm"
+    },
+    {
+      "en": "Stoneskin",
+      "text": "Da Đá"
+    },
+    {
+      "en": "Granite under the skin: DEF +15%.",
+      "text": "Đá hoa cương dưới da: DEF +15%."
+    },
+    {
+      "en": "Honed Edge",
+      "text": "Lưỡi Mài Bén"
+    },
+    {
+      "en": "Combo strikes deal 12% more damage.",
+      "text": "Đòn liên hoàn gây thêm 12% sát thương."
+    },
+    {
+      "en": "Steady Ward",
+      "text": "Thủ Vững"
+    },
+    {
+      "en": "The parry window lasts 4 ticks longer.",
+      "text": "Khoảng đỡ đòn kéo dài thêm 4 nhịp."
+    },
+    {
+      "en": "Mountain Heart",
+      "text": "Tâm Núi"
+    },
+    {
+      "en": "Max HP +15% and Poise +10.",
+      "text": "HP tối đa +15% và Trụ vững +10."
+    },
+    {
+      "en": "Bash Mastery",
+      "text": "Tinh Thông Đập Khiên"
+    },
+    {
+      "en": "Shield Bash deals 25% more damage and recharges 15% faster.",
+      "text": "Đập Khiên gây thêm 25% sát thương và hồi nhanh hơn 15%."
+    },
+    {
+      "en": "Iron Riposte",
+      "text": "Phản Đòn Sắt"
+    },
+    {
+      "en": "Ripostes deal +50% damage; a parry restores 5% max HP.",
+      "text": "Phản đòn gây +50% sát thương; mỗi lần đỡ đòn hồi 5% HP tối đa."
+    },
+    {
+      "en": "Quarry Strength",
+      "text": "Sức Mỏ Đá"
+    },
+    {
+      "en": "Charged strikes deal 30% more damage and charge 25% faster.",
+      "text": "Đòn tụ lực gây thêm 30% sát thương và tụ nhanh hơn 25%."
+    },
+    {
+      "en": "Breaker",
+      "text": "Kẻ Phá Thế"
+    },
+    {
+      "en": "Broken foes take 20% more damage; finishers deal 30% more.",
+      "text": "Kẻ địch bị phá thế chịu thêm 20% sát thương; đòn kết liễu gây thêm 30%."
+    },
+    {
+      "en": "Resolve",
+      "text": "Kiên Định"
+    },
+    {
+      "en": "Earthshaker",
+      "text": "Rung Chuyển Đất"
+    },
+    {
+      "en": "Quake deals 35% more damage; CRIT DMG +20%.",
+      "text": "Địa Chấn gây thêm 35% sát thương; sát thương chí mạng +20%."
+    },
+    {
+      "en": "Rhea",
+      "text": "Rhea"
+    },
+    {
+      "en": "gale",
+      "text": "Gió"
+    },
+    {
+      "en": "bow",
+      "text": "cung"
+    },
+    {
+      "en": "Keen Eye",
+      "text": "Mắt Tinh"
+    },
+    {
+      "en": "CRIT Rate +5%.",
+      "text": "Tỉ lệ chí mạng +5%."
+    },
+    {
+      "en": "Swift String",
+      "text": "Dây Cung Nhanh"
+    },
+    {
+      "en": "Combo shots deal 12% more damage.",
+      "text": "Loạt bắn liên hoàn gây thêm 12% sát thương."
+    },
+    {
+      "en": "Tailwind",
+      "text": "Gió Xuôi"
+    },
+    {
+      "en": "Hits give 15% more energy.",
+      "text": "Đòn đánh cho thêm 15% năng lượng."
+    },
+    {
+      "en": "Deadeye",
+      "text": "Thiện Xạ"
+    },
+    {
+      "en": "CRIT DMG +25%.",
+      "text": "Sát thương chí mạng +25%."
+    },
+    {
+      "en": "Gale Mastery",
+      "text": "Tinh Thông Gió"
+    },
+    {
+      "en": "Gale Cutter deals 25% more damage and recharges 15% faster.",
+      "text": "Lưỡi Gió gây thêm 25% sát thương và hồi nhanh hơn 15%."
+    },
+    {
+      "en": "Storm Caller",
+      "text": "Người Gọi Giông"
+    },
+    {
+      "en": "Elemental reactions deal 25% more damage.",
+      "text": "Phản ứng nguyên tố gây thêm 25% sát thương."
+    },
+    {
+      "en": "Drawn Breath",
+      "text": "Nín Thở"
+    },
+    {
+      "en": "Charged volleys deal 30% more damage and charge 25% faster.",
+      "text": "Loạt tên tụ lực gây thêm 30% sát thương và tụ nhanh hơn 25%."
+    },
+    {
+      "en": "Feather Step",
+      "text": "Bước Lông Vũ"
+    },
+    {
+      "en": "The parry window lasts 4 ticks longer; a parry restores 5% max HP.",
+      "text": "Khoảng đỡ đòn kéo dài thêm 4 nhịp; mỗi lần đỡ đòn hồi 5% HP tối đa."
+    },
+    {
+      "en": "Eye of the Storm",
+      "text": "Mắt Bão"
+    },
+    {
+      "en": "Tempest deals 30% more damage.",
+      "text": "Cuồng Phong gây thêm 30% sát thương."
+    },
+    {
+      "en": "Windborne",
+      "text": "Cưỡi Gió"
+    },
+    {
+      "en": "ATK +15%; finishers deal 30% more damage.",
+      "text": "ATK +15%; đòn kết liễu gây thêm 30% sát thương."
+    },
+    {
+      "en": "Vex",
+      "text": "Vex"
+    },
+    {
+      "en": "umbra",
+      "text": "Bóng"
+    },
+    {
+      "en": "dagger",
+      "text": "dao găm"
+    },
+    {
+      "en": "Shadow Edge",
+      "text": "Lưỡi Bóng"
+    },
+    {
+      "en": "Quick Hands",
+      "text": "Tay Nhanh"
+    },
+    {
+      "en": "Slip",
+      "text": "Lẩn"
+    },
+    {
+      "en": "The parry window lasts 3 ticks longer.",
+      "text": "Khoảng đỡ đòn kéo dài thêm 3 nhịp."
+    },
+    {
+      "en": "Cruel Cuts",
+      "text": "Nhát Cắt Tàn Nhẫn"
+    },
+    {
+      "en": "Shadowstep Mastery",
+      "text": "Tinh Thông Bước Bóng"
+    },
+    {
+      "en": "Shadowstep deals 25% more damage and recharges 20% faster.",
+      "text": "Bước Bóng gây thêm 25% sát thương và hồi nhanh hơn 20%."
+    },
+    {
+      "en": "Opportunist",
+      "text": "Kẻ Chớp Thời Cơ"
+    },
+    {
+      "en": "Ripostes deal +60% damage.",
+      "text": "Phản đòn gây +60% sát thương."
+    },
+    {
+      "en": "Executioner",
+      "text": "Đao Phủ"
+    },
+    {
+      "en": "Umbral Charge",
+      "text": "Tụ Bóng"
+    },
+    {
+      "en": "Dusk Hunger",
+      "text": "Cơn Đói Hoàng Hôn"
+    },
+    {
+      "en": "A parry restores 6% max HP; hits give 15% more energy.",
+      "text": "Mỗi lần đỡ đòn hồi 6% HP tối đa; đòn đánh cho thêm 15% năng lượng."
+    },
+    {
+      "en": "Eclipse",
+      "text": "Nhật Thực"
+    },
+    {
+      "en": "Knife Fan deals 35% more damage; reactions deal 20% more.",
+      "text": "Quạt Dao gây thêm 35% sát thương; phản ứng gây thêm 20%."
+    },
+    {
+      "en": "Steam",
+      "text": "Hơi Nước"
+    },
+    {
+      "en": "Overload",
+      "text": "Quá Tải"
+    },
+    {
+      "en": "Conduct",
+      "text": "Dẫn Điện"
+    },
+    {
+      "en": "Swirl",
+      "text": "Khuếch Tán"
+    },
+    {
+      "en": "Undertow",
+      "text": "Xoáy Ngầm"
+    },
+    {
+      "en": "Fracture",
+      "text": "Nứt Vỡ"
+    },
+    {
+      "en": "Another Echo? Then the Veil hasn't swallowed everyone yet.",
+      "text": "Lại một Tiếng Vọng? Vậy là Màn Sương chưa nuốt trọn tất cả."
+    },
+    {
+      "en": "The cell doors answer to a lever up on the west wall. Pull it and I owe you a storm.",
+      "text": "Cửa xà lim nghe theo một cần gạt trên bức tường phía tây. Kéo nó đi, tôi nợ bạn một cơn bão."
+    },
+    {
+      "en": "Air at last. They locked me in here for calling lightning on their banners.",
+      "text": "Cuối cùng cũng được thở. Chúng nhốt tôi vì tôi gọi sét xuống cờ hiệu của chúng."
+    },
+    {
+      "en": "Name's Aero. Blade in one hand, thunder in the other — and the Sentinel owes me a rematch.",
+      "text": "Tôi là Aero. Một tay cầm kiếm, tay kia cầm sấm — và tên Lính Gác còn nợ tôi một trận tái đấu."
+    },
+    {
+      "en": "Aero joined you. Change who fights at a rest shrine or a waypoint (Menu ▸ Party).",
+      "text": "Aero đã nhập hội. Đổi người ra trận tại đền nghỉ hoặc đá dịch chuyển (Menu ▸ Đội)."
+    },
+    {
+      "en": "Elder Maren",
+      "text": "Trưởng lão Maren"
+    },
+    {
+      "en": "Oakwood is quiet for the first time in years. Thank you, Wayfarer.",
+      "text": "Lần đầu sau bao năm, Rừng Sồi mới yên ắng thế này. Cảm ơn con, Lữ Khách."
+    },
+    {
+      "en": "Three shards. I can feel the sun's warmth in my hands again, Wayfarer.",
+      "text": "Ba mảnh rồi. Ta lại cảm thấy hơi ấm mặt trời trong tay, Lữ Khách."
+    },
+    {
+      "en": "The Sentinel kept its oath to the very end. Let us honour it by finishing what it began. Take these.",
+      "text": "Lính Gác đã giữ lời thề đến phút cuối. Hãy tôn vinh nó bằng cách hoàn thành điều nó đã bắt đầu. Cầm lấy những thứ này."
+    },
+    {
+      "en": "The Bastion lies east of the Sunken Heart. Its halls are cruel — find the lever that frees the Oubliette's gate.",
+      "text": "Pháo Đài nằm ở phía đông Trái Tim Chìm. Các sảnh của nó rất hiểm — hãy tìm cần gạt mở cổng Ngục Tối."
+    },
+    {
+      "en": "And when the Sentinel vanishes, do not stand where it was looking. Move.",
+      "text": "Và khi Lính Gác biến mất, đừng đứng ở chỗ nó đang nhìn. Hãy di chuyển."
+    },
+    {
+      "en": "Beyond the Bastion the Veil is thinnest. When you are ready, the last shards will call to you.",
+      "text": "Bên kia Pháo Đài, Màn Sương mỏng nhất. Khi con sẵn sàng, những mảnh cuối cùng sẽ gọi con."
+    },
+    {
+      "en": "Rest while you can, Wayfarer. The Veil Bastion will not be gentle.",
+      "text": "Nghỉ ngơi khi còn có thể, Lữ Khách. Pháo Đài Màn Sương sẽ không nương tay đâu."
+    },
+    {
+      "en": "East of the Sunken Heart the mist stands like a wall. Hold the two shards high — it remembers their light and will part for you.",
+      "text": "Phía đông Trái Tim Chìm, sương dựng lên như một bức tường. Hãy giơ cao hai mảnh — nó nhớ ánh sáng của chúng và sẽ rẽ lối cho con."
+    },
+    {
+      "en": "The Bastion was built to guard the sun's last sliver. Its Sentinel never left its post... even after it forgot why.",
+      "text": "Pháo Đài được dựng lên để canh giữ mảnh mặt trời cuối cùng. Lính Gác chưa từng rời vị trí... kể cả khi nó đã quên vì sao."
+    },
+    {
+      "en": "Two shards... and the Veil already sinks lower over the jungle. You walk where no Wayfarer has for an age.",
+      "text": "Hai mảnh... và Màn Sương đã hạ thấp trên khu rừng. Con đang đi trên con đường mà bao đời nay chưa Lữ Khách nào đặt chân."
+    },
+    {
+      "en": "The Bastion waits beyond the mist. When you are ready, we will speak of it. For now — this seed of light is yours.",
+      "text": "Pháo Đài chờ bên kia màn sương. Khi con sẵn sàng, ta sẽ kể về nó. Còn bây giờ — hạt ánh sáng này là của con."
+    },
+    {
+      "en": "East of Warden's Hollow the ground drinks the rain. The Drowned Jungle — and something there pulses like the shard did.",
+      "text": "Phía đông Thung Hộ Vệ, đất uống cạn mưa. Rừng Ngập — và có thứ gì ở đó đang đập như mảnh tinh thể từng đập."
+    },
+    {
+      "en": "Touch every waypoint stone you find. Once attuned, they will carry you home in a breath.",
+      "text": "Hãy chạm vào mọi đá dịch chuyển con gặp. Khi đã cộng hưởng, chúng sẽ đưa con về nhà trong một hơi thở."
+    },
+    {
+      "en": "Ah... you're awake. The Veil spat you out at our gate, Wayfarer — and three Echoes with you.",
+      "text": "À... con tỉnh rồi. Màn Sương đã nhả con ra trước cổng của chúng ta, Lữ Khách — cùng ba Tiếng Vọng."
+    },
+    {
+      "en": "Aria, Rhea, Vex. Old heroes, bound to the shard of Heartlight you carry. They fight through you.",
+      "text": "Aria, Rhea, Vex. Những anh hùng xưa, gắn với mảnh Tâm Quang con mang theo. Họ chiến đấu qua con."
+    },
+    {
+      "en": "Call them with 1, 2, 3 or Tab. E for their skill — Q once their power is full.",
+      "text": "Gọi họ bằng 1, 2, 3 hoặc Tab. E để dùng kỹ năng — Q khi sức mạnh đã đầy."
+    },
+    {
+      "en": "Slimes have swarmed Mossy Hollow, east of the gate. Drive them out — and take these draughts.",
+      "text": "Slime đã tràn ngập Thung Rêu, phía đông cổng. Hãy đuổi chúng đi — và cầm lấy mấy bình thuốc này."
+    },
+    {
+      "en": "I'll handle it.",
+      "text": "Cứ để con lo."
+    },
+    {
+      "en": "Who are you?",
+      "text": "Bà là ai?"
+    },
+    {
+      "en": "Maren. I've kept this shrine since before the Heartlight broke. Rest by it when you're hurt — it remembers you.",
+      "text": "Ta là Maren. Ta giữ ngôi đền này từ trước khi Tâm Quang vỡ. Khi bị thương hãy nghỉ bên nó — nó nhớ con."
+    },
+    {
+      "en": "Go with the light.",
+      "text": "Hãy đi cùng ánh sáng."
+    },
+    {
+      "en": "Canopy Rest is above the Hollow's high gap. Look for the cache that glows.",
+      "text": "Chốn Nghỉ Tán Cây nằm phía trên khe cao của Thung Rêu. Hãy tìm cái rương phát sáng."
+    },
+    {
+      "en": "A true shard... warm as a hearth.",
+      "text": "Một mảnh thật... ấm như lò sưởi."
+    },
+    {
+      "en": "With this I can part the brambles of Thornridge. Beyond them waits the Hollow Warden — the thing that keeps the Veil rising here.",
+      "text": "Với nó ta có thể rẽ bụi gai ở Đồi Gai. Bên kia là Hộ Vệ Thung Lũng — thứ khiến Màn Sương cứ dâng lên nơi này."
+    },
+    {
+      "en": "Take my old blade for Aria. It has outlived three wardens. Equip it from the menu.",
+      "text": "Cầm thanh kiếm cũ của ta cho Aria. Nó đã sống lâu hơn ba đời hộ vệ. Trang bị nó trong menu."
+    },
+    {
+      "en": "The Hollow lies east, past the gate. Four slimes should teach the rest to keep away.",
+      "text": "Thung Rêu ở phía đông, qua khỏi cổng. Hạ bốn con slime là đủ để bọn còn lại tránh xa."
+    },
+    {
+      "en": "Back in one piece — the Echoes trust you already.",
+      "text": "Về nguyên vẹn rồi — các Tiếng Vọng đã tin con."
+    },
+    {
+      "en": "Something glows in the canopy above the Hollow. A piece of the Heartlight, maybe. Will you fetch it?",
+      "text": "Có thứ gì phát sáng trên tán cây phía trên Thung Rêu. Có lẽ là một mảnh Tâm Quang. Con lấy nó về chứ?"
+    },
+    {
+      "en": "Climb out of the Hollow through its high gap, to Canopy Rest. Here — notes from the last traveller who tried.",
+      "text": "Leo ra khỏi Thung Rêu qua khe cao, lên Chốn Nghỉ Tán Cây. Đây — ghi chép của lữ khách cuối cùng đã thử."
+    },
+    {
+      "en": "The mist is thinning... you did it. Oakwood breathes again.",
+      "text": "Sương đang tan... con làm được rồi. Rừng Sồi lại được thở."
+    },
+    {
+      "en": "This is only the first shard, Wayfarer. But tonight, rest. Take these — you have earned them.",
+      "text": "Đây mới chỉ là mảnh đầu tiên, Lữ Khách. Nhưng đêm nay hãy nghỉ ngơi. Cầm lấy — con xứng đáng với chúng."
+    },
+    {
+      "en": "The Warden changes its nature when wounded: fire first, then water.",
+      "text": "Hộ Vệ đổi bản chất khi bị thương: trước là lửa, sau là nước."
+    },
+    {
+      "en": "Strike it with your Echoes' elements — Umbra on its fire, wind to spread it. And dash through its swings at the last moment.",
+      "text": "Đánh nó bằng nguyên tố của các Tiếng Vọng — Bóng vào lửa của nó, gió để lan ra. Và lướt xuyên qua đòn vung của nó vào khoảnh khắc cuối."
+    },
+    {
+      "en": "Pip",
+      "text": "Pip"
+    },
+    {
+      "en": "Five globs! Beautiful. Here's your pay — and a tonic, on the house.",
+      "text": "Năm cục! Tuyệt quá. Tiền công của bạn đây — kèm một lọ thuốc, tôi mời."
+    },
+    {
+      "en": "Show me your wares.",
+      "text": "Cho tôi xem hàng."
+    },
+    {
+      "en": "Goodbye.",
+      "text": "Tạm biệt."
+    },
+    {
+      "en": "Have a look.",
+      "text": "Mời xem."
+    },
+    {
+      "en": "Pip's wares! Draughts, notes, the odd bow. Coin first, questions later.",
+      "text": "Hàng của Pip đây! Thuốc, ghi chép, thỉnh thoảng có cây cung. Trả tiền trước, hỏi sau."
+    },
+    {
+      "en": "Need any help?",
+      "text": "Cần giúp gì không?"
+    },
+    {
+      "en": "Slime gel! Five globs of it and I'll make it worth your while. Don't ask what for.",
+      "text": "Gel slime! Năm cục thôi là tôi trả hậu hĩnh. Đừng hỏi để làm gì."
+    },
+    {
+      "en": "Deal.",
+      "text": "Chốt."
+    },
+    {
+      "en": "Not now.",
+      "text": "Để sau."
+    },
+    {
+      "en": "Splendid! The Hollow is full of the stuff.",
+      "text": "Tuyệt! Thung Rêu đầy thứ đó."
+    },
+    {
+      "en": "Bone Archer",
+      "text": "Cung Thủ Xương"
+    },
+    {
+      "en": "Bulwark Skeleton",
+      "text": "Xương Khiên"
+    },
+    {
+      "en": "Ember Slime",
+      "text": "Slime Than Hồng"
+    },
+    {
+      "en": "Mire Matriarch",
+      "text": "Mẫu Hậu Đầm Lầy"
+    },
+    {
+      "en": "Mire Slime",
+      "text": "Slime Đầm Lầy"
+    },
+    {
+      "en": "Grave Reaver",
+      "text": "Kẻ Gặt Mộ"
+    },
+    {
+      "en": "Veil Sentinel",
+      "text": "Lính Gác Màn Sương"
+    },
+    {
+      "en": "Grave Skeleton",
+      "text": "Xương Mộ"
+    },
+    {
+      "en": "Green Slime",
+      "text": "Slime Xanh"
+    },
+    {
+      "en": "Veil Archer",
+      "text": "Cung Thủ Màn Sương"
+    },
+    {
+      "en": "Veil Bulwark",
+      "text": "Khiên Binh Màn Sương"
+    },
+    {
+      "en": "Veil Reaver",
+      "text": "Kẻ Gặt Màn Sương"
+    },
+    {
+      "en": "Hollow Warden",
+      "text": "Hộ Vệ Thung Lũng"
+    },
+    {
+      "en": "Prism Edge",
+      "text": "Lưỡi Lăng Kính"
+    },
+    {
+      "en": "A crystal blade that hums before a storm.",
+      "text": "Lưỡi kiếm pha lê ngân lên trước mỗi cơn bão."
+    },
+    {
+      "en": "weapon",
+      "text": "vũ khí"
+    },
+    {
+      "en": "Bone Shard",
+      "text": "Mảnh Xương"
+    },
+    {
+      "en": "A splinter of a Hollow skeleton. Used in ascensions.",
+      "text": "Mảnh vụn của một bộ xương ở Thung Rêu. Dùng để đột phá."
+    },
+    {
+      "en": "material",
+      "text": "nguyên liệu"
+    },
+    {
+      "en": "Hunter's Bow",
+      "text": "Cung Thợ Săn"
+    },
+    {
+      "en": "A plain yew bow with a red ribbon tied at the grip.",
+      "text": "Một cây cung gỗ thủy tùng đơn giản, buộc dải ruy băng đỏ ở tay cầm."
+    },
+    {
+      "en": "Windstring",
+      "text": "Dây Gió"
+    },
+    {
+      "en": "Its string hums before the wind turns. Sold by Pip, who will not say where he found it.",
+      "text": "Dây cung ngân lên trước khi gió đổi chiều. Pip bán nó, nhưng không chịu nói tìm được ở đâu."
+    },
+    {
+      "en": "Duskfang",
+      "text": "Nanh Hoàng Hôn"
+    },
+    {
+      "en": "Carved from the Warden's bone. It drinks the light around it.",
+      "text": "Tạc từ xương của Hộ Vệ. Nó hút cạn ánh sáng quanh mình."
+    },
+    {
+      "en": "Twin Fangs",
+      "text": "Song Nanh"
+    },
+    {
+      "en": "Two short knives, never far from each other.",
+      "text": "Hai con dao ngắn, chẳng bao giờ rời nhau."
+    },
+    {
+      "en": "Healing Draught",
+      "text": "Thuốc Hồi Phục"
+    },
+    {
+      "en": "A bitter green brew from the shrine's herbs. Restores 35% HP + 40.",
+      "text": "Thứ nước xanh đắng nấu từ thảo mộc của đền. Hồi 35% HP + 40."
+    },
+    {
+      "en": "consumable",
+      "text": "tiêu hao"
+    },
+    {
+      "en": "Ember Core",
+      "text": "Lõi Than Hồng"
+    },
+    {
+      "en": "Still warm. Left by Ember Slimes.",
+      "text": "Vẫn còn ấm. Do Slime Than Hồng để lại."
+    },
+    {
+      "en": "Heartlight Shard",
+      "text": "Mảnh Tâm Quang"
+    },
+    {
+      "en": "A sliver of the broken sun. It hums when you hold it.",
+      "text": "Một mảnh của mặt trời vỡ. Nó ngân lên khi bạn cầm."
+    },
+    {
+      "en": "quest",
+      "text": "nhiệm vụ"
+    },
+    {
+      "en": "Hero's Journal",
+      "text": "Nhật Ký Anh Hùng"
+    },
+    {
+      "en": "A hero long gone wrote everything down. Gives 2500 EXP.",
+      "text": "Một anh hùng đã khuất ghi lại mọi điều. Cho 2500 EXP."
+    },
+    {
+      "en": "Lumen Seed",
+      "text": "Hạt Lumen"
+    },
+    {
+      "en": "A seed of light that fell from the Heartlight. Every one you carry strengthens your Echoes.",
+      "text": "Hạt ánh sáng rơi ra từ Tâm Quang. Mỗi hạt bạn mang theo làm các Tiếng Vọng mạnh hơn."
+    },
+    {
+      "en": "Marsh Herb",
+      "text": "Thảo Mộc Đầm Lầy"
+    },
+    {
+      "en": "A bitter leaf from the Drowned Jungle. Pip brews it into draughts.",
+      "text": "Một loại lá đắng ở Rừng Ngập. Pip nấu nó thành thuốc."
+    },
+    {
+      "en": "Mire Core",
+      "text": "Lõi Đầm Lầy"
+    },
+    {
+      "en": "Cold and damp. Left by Mire Slimes.",
+      "text": "Lạnh và ẩm. Do Slime Đầm Lầy để lại."
+    },
+    {
+      "en": "Wayfarer's Notes",
+      "text": "Ghi Chép Lữ Khách"
+    },
+    {
+      "en": "Scribbled advice from an earlier traveller. Gives 600 EXP.",
+      "text": "Lời khuyên viết vội của một lữ khách đi trước. Cho 600 EXP."
+    },
+    {
+      "en": "Slime Gel",
+      "text": "Gel Slime"
+    },
+    {
+      "en": "Sticky, faintly glowing. Pip pays for it.",
+      "text": "Dính và hơi phát sáng. Pip trả tiền để mua nó."
+    },
+    {
+      "en": "Star Ore",
+      "text": "Quặng Sao"
+    },
+    {
+      "en": "A shard of fallen starlight, still faintly humming. Smiths temper weapons with it.",
+      "text": "Mảnh ánh sao rơi, vẫn còn khẽ ngân. Thợ rèn dùng nó để tôi vũ khí."
+    },
+    {
+      "en": "Oakheart Blade",
+      "text": "Kiếm Lõi Sồi"
+    },
+    {
+      "en": "Maren's old sword. Its oak grip is warm, as if it remembered the sun.",
+      "text": "Thanh kiếm cũ của Maren. Chuôi gỗ sồi vẫn ấm, như thể còn nhớ mặt trời."
+    },
+    {
+      "en": "Training Sword",
+      "text": "Kiếm Tập"
+    },
+    {
+      "en": "A dull practice blade from the Gate armoury. Better than bare hands.",
+      "text": "Thanh kiếm tập cùn từ kho vũ khí ở Cổng. Còn hơn tay không."
+    },
+    {
+      "en": "Revival Tonic",
+      "text": "Thuốc Hồi Sinh"
+    },
+    {
+      "en": "Calls a fallen Echo back with half of its HP.",
+      "text": "Gọi một Tiếng Vọng đã gục trở lại với một nửa HP."
+    },
+    {
+      "en": "Warden Heartwood",
+      "text": "Lõi Gỗ Hộ Vệ"
+    },
+    {
+      "en": "The living core of the Hollow Warden. Needed to ascend past level 20.",
+      "text": "Lõi sống của Hộ Vệ Thung Lũng. Cần để đột phá quá cấp 20."
+    },
+    {
+      "en": "Pip the Peddler",
+      "text": "Pip Bán Rong"
+    },
+    {
+      "en": "The Veil Bastion",
+      "text": "Pháo Đài Màn Sương"
+    },
+    {
+      "en": "Beyond the Sunken Heart, a fortress rises out of the mist. Maren believes the third shard is held there by its last guardian.",
+      "text": "Bên kia Trái Tim Chìm, một pháo đài nhô lên giữa màn sương. Maren tin rằng mảnh thứ ba đang được người canh giữ cuối cùng của nó giữ ở đó."
+    },
+    {
+      "en": "Pass the mist east of the Sunken Heart",
+      "text": "Vượt qua màn sương phía đông Trái Tim Chìm"
+    },
+    {
+      "en": "Defeat the Veil Sentinel on its throne",
+      "text": "Đánh bại Lính Gác Màn Sương trên ngai"
+    },
+    {
+      "en": "Take the shard from the Throne of Veils",
+      "text": "Lấy mảnh tinh thể ở Ngai Màn Sương"
+    },
+    {
+      "en": "Bring the shard to Maren (travel from a waypoint)",
+      "text": "Mang mảnh tinh thể về cho Maren (dịch chuyển từ một đá dịch chuyển)"
+    },
+    {
+      "en": "The Drowned Jungle",
+      "text": "Rừng Ngập"
+    },
+    {
+      "en": "With the Warden gone, the path east of Warden's Hollow lies open. Maren felt a second shard calling from the flooded jungle beyond.",
+      "text": "Hộ Vệ đã ngã, con đường phía đông Thung Hộ Vệ đã mở. Maren cảm thấy mảnh thứ hai đang gọi từ khu rừng ngập nước phía xa."
+    },
+    {
+      "en": "Head east from Warden's Hollow into the Drowned Jungle",
+      "text": "Đi về phía đông từ Thung Hộ Vệ vào Rừng Ngập"
+    },
+    {
+      "en": "Defeat the Mire Matriarch in the Sunken Heart",
+      "text": "Đánh bại Mẫu Hậu Đầm Lầy ở Trái Tim Chìm"
+    },
+    {
+      "en": "Take the shard from the Sunken Heart",
+      "text": "Lấy mảnh tinh thể ở Trái Tim Chìm"
+    },
+    {
+      "en": "Peddler's Request",
+      "text": "Lời Nhờ Của Người Bán Rong"
+    },
+    {
+      "en": "Pip the peddler wants slime gel. He did not say what for.",
+      "text": "Pip bán rong muốn có gel slime. Anh ta không nói để làm gì."
+    },
+    {
+      "en": "Gather Slime Gel",
+      "text": "Thu thập Gel Slime"
+    },
+    {
+      "en": "Bring the gel to Pip",
+      "text": "Mang gel cho Pip"
+    },
+    {
+      "en": "A Shard in the Canopy",
+      "text": "Mảnh Trên Tán Cây"
+    },
+    {
+      "en": "Something glows in Canopy Rest, above the Hollow — like a piece of the Heartlight.",
+      "text": "Có thứ gì phát sáng ở Chốn Nghỉ Tán Cây, phía trên Thung Rêu — như một mảnh Tâm Quang."
+    },
+    {
+      "en": "Find the glowing cache in Canopy Rest",
+      "text": "Tìm cái rương phát sáng ở Chốn Nghỉ Tán Cây"
+    },
+    {
+      "en": "Bring the Heartlight Shard to Maren",
+      "text": "Mang Mảnh Tâm Quang về cho Maren"
+    },
+    {
+      "en": "The Wayfarer Wakes",
+      "text": "Lữ Khách Thức Giấc"
+    },
+    {
+      "en": "The Veil left you at the Forest Gate with three Echoes. Elder Maren keeps the shrine there.",
+      "text": "Màn Sương bỏ bạn lại ở Cổng Rừng cùng ba Tiếng Vọng. Trưởng lão Maren trông coi ngôi đền ở đó."
+    },
+    {
+      "en": "Speak with Elder Maren by the shrine",
+      "text": "Nói chuyện với Trưởng lão Maren bên đền"
+    },
+    {
+      "en": "Drive back the slimes swarming the forest",
+      "text": "Đẩy lùi lũ slime tràn vào rừng"
+    },
+    {
+      "en": "Return to Elder Maren",
+      "text": "Quay về gặp Trưởng lão Maren"
+    },
+    {
+      "en": "The Hollow Warden",
+      "text": "Hộ Vệ Thung Lũng"
+    },
+    {
+      "en": "With the shard, Maren parted Thornridge's brambles. Beyond them waits the thing that keeps the Veil rising.",
+      "text": "Nhờ mảnh tinh thể, Maren đã rẽ bụi gai ở Đồi Gai. Bên kia là thứ khiến Màn Sương cứ dâng lên."
+    },
+    {
+      "en": "Defeat the Hollow Warden beyond Thornridge",
+      "text": "Đánh bại Hộ Vệ Thung Lũng bên kia Đồi Gai"
+    },
+    {
+      "en": "Tell Maren the path is clear",
+      "text": "Báo cho Maren rằng đường đã thông"
+    },
+    {
+      "en": "Veil Bastion",
+      "text": "Pháo Đài Màn Sương"
+    },
+    {
+      "en": "Drowned Jungle",
+      "text": "Rừng Ngập"
+    },
+    {
+      "en": "Kindled Oakwood",
+      "text": "Rừng Sồi Rực Sáng"
+    },
+    {
+      "en": "Warden's Hollow",
+      "text": "Thung Hộ Vệ"
+    },
+    {
+      "en": "The Oubliette",
+      "text": "Ngục Tối"
+    },
+    {
+      "en": "Mistgate",
+      "text": "Cổng Sương"
+    },
+    {
+      "en": "Hall of Banners",
+      "text": "Sảnh Cờ Hiệu"
+    },
+    {
+      "en": "Moonlit Ramparts",
+      "text": "Tường Thành Ánh Trăng"
+    },
+    {
+      "en": "Throne of Veils",
+      "text": "Ngai Màn Sương"
+    },
+    {
+      "en": "Canopy Rest",
+      "text": "Chốn Nghỉ Tán Cây"
+    },
+    {
+      "en": "Sunken Heart",
+      "text": "Trái Tim Chìm"
+    },
+    {
+      "en": "A wall of mist bars the way east. Elder Maren may know how to pass it.",
+      "text": "Một bức tường sương chặn lối về phía đông. Trưởng lão Maren có thể biết cách vượt qua."
+    },
+    {
+      "en": "Mire Landing",
+      "text": "Bến Đầm Lầy"
+    },
+    {
+      "en": "Hanging Roots",
+      "text": "Rễ Treo"
+    },
+    {
+      "en": "Old Sluice",
+      "text": "Cống Cổ"
+    },
+    {
+      "en": "Forest Gate",
+      "text": "Cổng Rừng"
+    },
+    {
+      "en": "{Move} to run, {Jump} to jump — press it again in the air for a double jump.",
+      "text": "{Move} để chạy, {Jump} để nhảy — bấm lần nữa trên không để nhảy đôi."
+    },
+    {
+      "en": "Stand next to someone and press {Interact} to talk.",
+      "text": "Đứng cạnh ai đó và bấm {Interact} để nói chuyện."
+    },
+    {
+      "en": "{Attack} strikes — chain up to three hits. Hold {Attack} to charge a heavy blow.",
+      "text": "{Attack} để đánh — nối tối đa ba đòn. Giữ {Attack} để tụ lực một đòn nặng."
+    },
+    {
+      "en": "{Dash} to dash. Dash through an attack at the last moment for a perfect dodge.",
+      "text": "{Dash} để lướt. Lướt xuyên qua đòn tấn công vào khoảnh khắc cuối để né hoàn hảo."
+    },
+    {
+      "en": "On a thin platform, hold {Down} and press {Jump} to drop through.",
+      "text": "Trên bục mỏng, giữ {Down} và bấm {Jump} để rơi xuống."
+    },
+    {
+      "en": "{Menu} opens the menu: party, items, quests and the map.",
+      "text": "{Menu} mở menu: đội, vật phẩm, nhiệm vụ và bản đồ."
+    },
+    {
+      "en": "Mossy Hollow",
+      "text": "Thung Rêu"
+    },
+    {
+      "en": "{Switch} swaps to the next character. Each has a skill on {Skill}.",
+      "text": "{Switch} đổi sang nhân vật kế tiếp. Mỗi người có một kỹ năng ở {Skill}."
+    },
+    {
+      "en": "Hits fill energy. When it is full, {Ultimate} unleashes an ultimate.",
+      "text": "Đòn đánh tích năng lượng. Khi đầy, {Ultimate} tung tuyệt kỹ."
+    },
+    {
+      "en": "Hold {Down} and press {Attack} just before a hit lands to parry — then strike back.",
+      "text": "Giữ {Down} và bấm {Attack} ngay trước khi trúng đòn để đỡ — rồi phản công."
+    },
+    {
+      "en": "Slide down a wall and press {Jump} to wall-jump up the shaft.",
+      "text": "Trượt xuống tường rồi bấm {Jump} để bật tường leo lên giếng."
+    },
+    {
+      "en": "Thornridge",
+      "text": "Đồi Gai"
+    },
+    {
+      "en": "Ember slimes carry Solar. Strike them with Rhea's Gale or Vex's Umbra to set off a reaction — {Switch} to swap.",
+      "text": "Slime than hồng mang nguyên tố Dương. Đánh chúng bằng Gió của Rhea hoặc Bóng của Vex để gây phản ứng — {Switch} để đổi người."
+    },
+    {
+      "en": "Thorny brambles bar the way. Maren may know how to pass.",
+      "text": "Bụi gai chặn lối. Maren có thể biết cách đi qua."
+    },
+    {
+      "en": "Pip's Wares",
+      "text": "Hàng Của Pip"
+    },
+    {
+      "en": "OAKWOOD",
+      "text": "RỪNG SỒI"
+    },
+    {
+      "en": "Buy",
+      "text": "Mua"
+    },
+    {
+      "en": "Sell",
+      "text": "Bán"
+    },
+    {
+      "en": "Sold out.",
+      "text": "Hết hàng."
+    },
+    {
+      "en": "Leave",
+      "text": "Rời đi"
+    },
+    {
+      "en": "Party",
+      "text": "Đội"
+    },
+    {
+      "en": "Bag",
+      "text": "Túi"
+    },
+    {
+      "en": "Quests",
+      "text": "Nhiệm vụ"
+    },
+    {
+      "en": "Map",
+      "text": "Bản đồ"
+    },
+    {
+      "en": "System",
+      "text": "Hệ thống"
+    },
+    {
+      "en": "Join party",
+      "text": "Vào đội"
+    },
+    {
+      "en": "The bag is empty.",
+      "text": "Túi trống."
+    },
+    {
+      "en": "Use",
+      "text": "Dùng"
+    },
+    {
+      "en": "No waypoint attuned yet.",
+      "text": "Chưa cộng hưởng đá dịch chuyển nào."
+    },
+    {
+      "en": "No quests yet.",
+      "text": "Chưa có nhiệm vụ."
+    },
+    {
+      "en": "Save game",
+      "text": "Lưu game"
+    },
+    {
+      "en": "Back to title",
+      "text": "Về màn hình chính"
+    },
+    {
+      "en": "LUMERA",
+      "text": "LUMERA"
+    },
+    {
+      "en": "Echoes of the Veil",
+      "text": "Tiếng Vọng Màn Sương"
+    },
+    {
+      "en": "Continue",
+      "text": "Tiếp tục"
+    },
+    {
+      "en": "New Game",
+      "text": "Chơi mới"
+    },
+    {
+      "en": "Co-op",
+      "text": "Chơi chung"
+    },
+    {
+      "en": "Host a Room",
+      "text": "Tạo phòng"
+    },
+    {
+      "en": "Room code",
+      "text": "Mã phòng"
+    },
+    {
+      "en": "Join Room",
+      "text": "Vào phòng"
+    },
+    {
+      "en": "Back",
+      "text": "Quay lại"
+    },
+    {
+      "en": "Name",
+      "text": "Tên"
+    },
+    {
+      "en": "Password",
+      "text": "Mật khẩu"
+    },
+    {
+      "en": "Sign In",
+      "text": "Đăng nhập"
+    },
+    {
+      "en": "Create Account",
+      "text": "Tạo tài khoản"
+    },
+    {
+      "en": "Sign Out",
+      "text": "Đăng xuất"
+    },
+    {
+      "en": "Arrows / stick to choose  ·  Enter / Space / F or (A) to confirm",
+      "text": "Mũi tên / cần để chọn  ·  Enter / Space / F hoặc (A) để xác nhận"
+    },
+    {
+      "en": "Connection lost: {0}",
+      "text": "Mất kết nối: {0}"
+    },
+    {
+      "en": "{0} awakens",
+      "text": "{0} thức tỉnh"
+    },
+    {
+      "en": "Riposte!",
+      "text": "Phản đòn!"
+    },
+    {
+      "en": "Guard Break!",
+      "text": "Phá thủ!"
+    },
+    {
+      "en": "Finisher!",
+      "text": "Kết liễu!"
+    },
+    {
+      "en": "Deflect!",
+      "text": "Gạt đòn!"
+    },
+    {
+      "en": "Parry!",
+      "text": "Đỡ đòn!"
+    },
+    {
+      "en": "Blocked",
+      "text": "Chặn"
+    },
+    {
+      "en": "Perfect!",
+      "text": "Hoàn hảo!"
+    },
+    {
+      "en": "Break!",
+      "text": "Phá thế!"
+    },
+    {
+      "en": "Enraged",
+      "text": "Nổi giận"
+    },
+    {
+      "en": "Waypoint attuned",
+      "text": "Đã cộng hưởng đá dịch chuyển"
+    },
+    {
+      "en": "needs {0}",
+      "text": "cần {0}"
+    },
+    {
+      "en": "reach level {0} first",
+      "text": "cần đạt cấp {0} trước"
+    },
+    {
+      "en": "The hollow is safe — for now.",
+      "text": "Thung lũng đã an toàn — tạm thời."
+    },
+    {
+      "en": "The Veil is falling. Your party awaits.",
+      "text": "Màn Sương đang buông xuống. Đồng đội đang chờ bạn."
+    },
+    {
+      "en": "PLAY FREE",
+      "text": "CHƠI MIỄN PHÍ"
+    },
+    {
+      "en": "Drag on the left to move  ·  tap ATK to strike  ·  SKILL for magic",
+      "text": "Kéo bên trái để di chuyển  ·  chạm ATK để đánh  ·  SKILL để dùng phép"
+    },
+    {
+      "en": "Replay",
+      "text": "Chơi lại"
+    },
+    {
+      "en": "Off",
+      "text": "Tắt"
+    },
+    {
+      "en": "Music volume",
+      "text": "Âm lượng nhạc"
+    },
+    {
+      "en": "Sound effects",
+      "text": "Hiệu ứng âm thanh"
+    },
+    {
+      "en": "Screen shake",
+      "text": "Rung màn hình"
+    },
+    {
+      "en": "Low",
+      "text": "Nhẹ"
+    },
+    {
+      "en": "Full",
+      "text": "Đầy đủ"
+    },
+    {
+      "en": "Screen flash",
+      "text": "Chớp màn hình"
+    },
+    {
+      "en": "Soft",
+      "text": "Dịu"
+    },
+    {
+      "en": "Vibration",
+      "text": "Rung tay cầm"
+    },
+    {
+      "en": "Damage numbers",
+      "text": "Số sát thương"
+    },
+    {
+      "en": "On",
+      "text": "Bật"
+    },
+    {
+      "en": "Tutorial hints",
+      "text": "Gợi ý hướng dẫn"
+    },
+    {
+      "en": "Language",
+      "text": "Ngôn ngữ"
+    },
+    {
+      "en": "English",
+      "text": "English"
+    },
+    {
+      "en": "Tiếng Việt",
+      "text": "Tiếng Việt"
+    },
+    {
+      "en": "Path Cleared",
+      "text": "Đã Khai Thông"
+    },
+    {
+      "en": "Defaults",
+      "text": "Mặc định"
+    },
+    {
+      "en": "Settings",
+      "text": "Cài đặt"
+    },
+    {
+      "en": "Nothing to sell.",
+      "text": "Không có gì để bán."
+    },
+    {
+      "en": "Owned {0}",
+      "text": "Đang có {0}"
+    },
+    {
+      "en": "Talents",
+      "text": "Thiên phú"
+    },
+    {
+      "en": "Points",
+      "text": "Điểm"
+    },
+    {
+      "en": "Learned",
+      "text": "Đã học"
+    },
+    {
+      "en": "Press again to learn",
+      "text": "Bấm lần nữa để học"
+    },
+    {
+      "en": "Learn talents with the points earned by levels and ascensions. Q / E: other member.",
+      "text": "Học thiên phú bằng điểm nhận được khi lên cấp và đột phá. Q / E: thành viên khác."
+    },
+    {
+      "en": "Reset",
+      "text": "Đặt lại"
+    },
+    {
+      "en": "Cost {0} points",
+      "text": "Tốn {0} điểm"
+    },
+    {
+      "en": "Cost {0} point",
+      "text": "Tốn {0} điểm"
+    },
+    {
+      "en": "{0} gold",
+      "text": "{0} vàng"
+    },
+    {
+      "en": "Signed in as {0}: your progress is saved online.",
+      "text": "Đã đăng nhập là {0}: tiến trình được lưu trực tuyến."
+    },
+    {
+      "en": "Account: {0}",
+      "text": "Tài khoản: {0}"
+    },
+    {
+      "en": "Signed out. Your progress stays on this device.",
+      "text": "Đã đăng xuất. Tiến trình vẫn lưu trên máy này."
+    },
+    {
+      "en": "Party formation changed",
+      "text": "Đã đổi đội hình"
+    },
+    {
+      "en": "{0} ascended!",
+      "text": "{0} đã đột phá!"
+    },
+    {
+      "en": "{0} reached {1}",
+      "text": "{0} đạt {1}"
+    },
+    {
+      "en": "Lv. {0}",
+      "text": "Lv. {0}"
+    },
+    {
+      "en": "{0}'s talents were reset",
+      "text": "Thiên phú của {0} đã được đặt lại"
+    },
+    {
+      "en": "{0} learned {1}",
+      "text": "{0} đã học {1}"
+    },
+    {
+      "en": "New quest: {0}",
+      "text": "Nhiệm vụ mới: {0}"
+    },
+    {
+      "en": "Quest complete: {0}",
+      "text": "Hoàn thành nhiệm vụ: {0}"
+    },
+    {
+      "en": "{0} joined the party!",
+      "text": "{0} đã vào đội!"
+    },
+    {
+      "en": "{0} joined the roster (change the party at a shrine)",
+      "text": "{0} đã nhập hội (đổi đội hình tại đền nghỉ)"
+    },
+    {
+      "en": "No one needs it",
+      "text": "Không ai cần"
+    },
+    {
+      "en": "Use on {0}",
+      "text": "Dùng cho {0}"
+    },
+    {
+      "en": "held by {0}",
+      "text": "{0} đang cầm"
+    },
+    {
+      "en": "+{0} EXP when read",
+      "text": "+{0} EXP khi đọc"
+    },
+    {
+      "en": "Sells for {0} gold",
+      "text": "Bán được {0} vàng"
+    },
+    {
+      "en": "Touch a waypoint stone to attune it: attuned stones carry you back here.",
+      "text": "Chạm vào đá dịch chuyển để cộng hưởng: đá đã cộng hưởng sẽ đưa bạn trở lại đây."
+    },
+    {
+      "en": "Submit",
+      "text": "Xác nhận"
+    },
+    {
+      "en": "{0}: travel there",
+      "text": "{0}: dịch chuyển tới đó"
+    },
+    {
+      "en": "reserve",
+      "text": "dự bị"
+    },
+    {
+      "en": "No weapon",
+      "text": "Không có vũ khí"
+    },
+    {
+      "en": "No EXP books",
+      "text": "Không có sách EXP"
+    },
+    {
+      "en": "Ascend",
+      "text": "Đột phá"
+    },
+    {
+      "en": "Fully ascended",
+      "text": "Đã đột phá tối đa"
+    },
+    {
+      "en": "Change weapon",
+      "text": "Đổi vũ khí"
+    },
+    {
+      "en": "No other weapon",
+      "text": "Không có vũ khí khác"
+    },
+    {
+      "en": "Leave party",
+      "text": "Rời đội"
+    },
+    {
+      "en": "Last member",
+      "text": "Thành viên cuối"
+    },
+    {
+      "en": "Party full",
+      "text": "Đội đã đủ"
+    },
+    {
+      "en": "Upgrade",
+      "text": "Nâng cấp"
+    },
+    {
+      "en": "Max level",
+      "text": "Cấp tối đa"
+    },
+    {
+      "en": "Read {0}",
+      "text": "Đọc {0}"
+    },
+    {
+      "en": "{0} point left",
+      "text": "còn {0} điểm"
+    },
+    {
+      "en": "{0} points left",
+      "text": "còn {0} điểm"
+    },
+    {
+      "en": "Main quest",
+      "text": "Nhiệm vụ chính"
+    },
+    {
+      "en": "Side quest",
+      "text": "Nhiệm vụ phụ"
+    },
+    {
+      "en": "Complete",
+      "text": "Hoàn thành"
+    },
+    {
+      "en": "Tracked on screen",
+      "text": "Đang theo dõi trên màn hình"
+    },
+    {
+      "en": "Submit: track this quest",
+      "text": "Xác nhận: theo dõi nhiệm vụ này"
+    },
+    {
+      "en": "Saved.",
+      "text": "Đã lưu."
+    },
+    {
+      "en": "Could not save.",
+      "text": "Không lưu được."
+    },
+    {
+      "en": "Quit game",
+      "text": "Thoát game"
+    },
+    {
+      "en": "Gold",
+      "text": "Vàng"
+    },
+    {
+      "en": "Play time",
+      "text": "Thời gian chơi"
+    },
+    {
+      "en": "Resume at",
+      "text": "Tiếp tục tại"
+    },
+    {
+      "en": "(last shrine)",
+      "text": "(đền nghỉ gần nhất)"
+    },
+    {
+      "en": "The game also saves at every rest shrine and quest update.",
+      "text": "Game cũng tự lưu ở mọi đền nghỉ và khi nhiệm vụ cập nhật."
+    },
+    {
+      "en": "Crit Rate",
+      "text": "Tỉ lệ chí mạng"
+    },
+    {
+      "en": "Crit DMG",
+      "text": "ST chí mạng"
+    },
+    {
+      "en": "<color=#ffd98a>F</color>  Talk",
+      "text": "<color=#ffd98a>F</color>  Nói chuyện"
+    },
+    {
+      "en": "<color=#ffd98a>F</color>  Open",
+      "text": "<color=#ffd98a>F</color>  Mở"
+    },
+    {
+      "en": "<color=#ffd98a>F</color>  Pull",
+      "text": "<color=#ffd98a>F</color>  Kéo"
+    },
+    {
+      "en": "no dialogue",
+      "text": "không có hội thoại"
+    },
+    {
+      "en": "pick a choice",
+      "text": "hãy chọn một lựa chọn"
+    },
+    {
+      "en": "no such choice",
+      "text": "không có lựa chọn đó"
+    },
+    {
+      "en": "busy",
+      "text": "đang bận"
+    },
+    {
+      "en": "waypoint not attuned",
+      "text": "đá dịch chuyển chưa cộng hưởng"
+    },
+    {
+      "en": "Change the party at a rest shrine or a waypoint.",
+      "text": "Hãy đổi đội hình tại đền nghỉ hoặc đá dịch chuyển."
+    },
+    {
+      "en": "a party has 1 to 3 characters",
+      "text": "đội có từ 1 đến 3 nhân vật"
+    },
+    {
+      "en": "not in the roster",
+      "text": "không có trong danh sách"
+    },
+    {
+      "en": "twice in the party",
+      "text": "trùng trong đội"
+    },
+    {
+      "en": "no shop open",
+      "text": "không có cửa hàng nào mở"
+    },
+    {
+      "en": "not sold here",
+      "text": "không bán ở đây"
+    },
+    {
+      "en": "not enough gold",
+      "text": "không đủ vàng"
+    },
+    {
+      "en": "can't sell that",
+      "text": "không bán được món đó"
+    },
+    {
+      "en": "none to sell",
+      "text": "không còn để bán"
+    },
+    {
+      "en": "can't use that",
+      "text": "không dùng được món đó"
+    },
+    {
+      "en": "none left",
+      "text": "đã hết"
+    },
+    {
+      "en": "not in the party",
+      "text": "không có trong đội"
+    },
+    {
+      "en": "fallen",
+      "text": "đã gục"
+    },
+    {
+      "en": "already healthy",
+      "text": "máu vẫn đầy"
+    },
+    {
+      "en": "no such weapon / member",
+      "text": "không có vũ khí / thành viên đó"
+    },
+    {
+      "en": "wrong weapon type",
+      "text": "sai loại vũ khí"
+    },
+    {
+      "en": "not an experience item",
+      "text": "không phải vật phẩm kinh nghiệm"
+    },
+    {
+      "en": "level cap: ascend first",
+      "text": "đã chạm giới hạn cấp: hãy đột phá trước"
+    },
+    {
+      "en": "no ascension left",
+      "text": "không còn bậc đột phá"
+    },
+    {
+      "en": "missing materials",
+      "text": "thiếu nguyên liệu"
+    },
+    {
+      "en": "no such member",
+      "text": "không có thành viên đó"
+    },
+    {
+      "en": "no talents to reset",
+      "text": "không có thiên phú để đặt lại"
+    },
+    {
+      "en": "no such weapon",
+      "text": "không có vũ khí đó"
+    },
+    {
+      "en": "weapon at its highest level",
+      "text": "vũ khí đã ở cấp cao nhất"
+    },
+    {
+      "en": "no such talent",
+      "text": "không có thiên phú đó"
+    },
+    {
+      "en": "already learned",
+      "text": "đã học rồi"
+    },
+    {
+      "en": "not enough talent points",
+      "text": "không đủ điểm thiên phú"
+    }
+  ]
+}

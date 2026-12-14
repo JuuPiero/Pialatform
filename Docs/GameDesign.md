@@ -185,6 +185,23 @@ nhân vật đang ở sân rời đội. Sự kiện `recruit` / `formation` hi�
 danh sách thành viên đổi). Test: `chapter2.test.ts` (giải cứu, cấp gia nhập, từ chối ngoài đền, đổi ở waypoint),
 `party.test.ts` (combo, Volt Step, Thunderfall).
 
+### 3.9 Bản địa hóa: English / Tiếng Việt (đã làm)
+Kiểu gettext: tiếng Anh là ngôn ngữ nguồn và là khóa. Bảng dịch `Assets/Locale/vi.json` (`{ kind: 'locale', id, name,
+entries: [{ en, text }] }`, mảng chứ không phải object để pia2cpp đọc được) gắn vào `GameRoot.locales`; ngôn ngữ là một
+dòng của Settings (`language`: 0 English, 1 = bảng đầu tiên), đổi là áp dụng ngay.
+- **Code**: mọi chuỗi hiển thị qua `tr(s)`, chuỗi có giá trị qua `trf('{0} joined the party!', name)` (bản dịch phải giữ
+  `{0}` `{1}`…, token gợi ý `{Jump}` và thẻ `<color>`), lý do từ chối của Sim qua `trMessage` (Sim chỉ phát id và
+  câu tiếng Anh, không bao giờ thấy chữ đã dịch: replay / co-op không đổi).
+- **Nội dung**: `ContentText.apply(db)` dịch tại chỗ tên / mô tả của nhân vật, talent, quái, phòng, gợi ý, vùng, vật phẩm,
+  NPC, cửa hàng, quest, hội thoại, phản ứng (giữ bản gốc theo khóa `<loại>:<id>:<trường>` để đổi qua lại).
+- **Scene**: `Loc.applyScene(roots)` dịch các nhãn TextMeshProUGUI tĩnh của World.scene / các màn dựng lúc chạy
+  (nhãn đổi bởi code thì nguồn mới là chữ code đặt).
+- **Công cụ**: `node Tools~/locale.mjs` gom lại toàn bộ chuỗi (content, scene / prefab, code) vào bảng, giữ bản dịch cũ,
+  báo chuỗi chưa dịch / bị bỏ; `--check` thoát 1 khi còn chuỗi chưa dịch — `content.test.ts` chạy nó và kiểm tra token
+  của từng bản dịch. Thêm chữ mới: viết bằng tiếng Anh qua `tr`, chạy `locale.mjs`, điền `text` trong vi.json.
+- 3DS: font TMP dựng sẵn (Inter SDF) có đủ dấu tiếng Việt; chữ do script tạo (Settings, Talents) cần bản sửa engine
+  `TMP_Text::add` (PiaEngine 74f5265). Màn Settings dùng điều hướng Explicit (các nút màn tiêu đề phía sau từng "bắt" phím xuống).
+
 ## 4. Hệ thống RPG
 
 ### 4.1 Nhân vật và tiến triển
@@ -421,7 +438,7 @@ Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape
 3DS xong: `--target 3ds` → `.3dsx` (mọi script qua pia2cpp, 60 fps trong Citra; chi tiết ở Docs/Architecture.md §6).
 Playable Ad xong: `--target playable` (target mặc định) → `Build/playable/ActionPlatformerPia/*_Preview.html` (một file
 HTML, ~7.6 MB: vượt giới hạn 5 MB của AppLovin, chấp nhận vì bản này chỉ để thử); màn demo 45 s ở Docs/Architecture.md §7.
-Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`), gợi ý hướng dẫn (§3.7), nhân vật Aero + đổi đội hình (§3.8).
+Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`), gợi ý hướng dẫn (§3.7), nhân vật Aero + đổi đội hình (§3.8), bản địa hóa English / Tiếng Việt (§3.9).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

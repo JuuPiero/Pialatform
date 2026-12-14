@@ -1,5 +1,6 @@
 import { Button, CanvasGroup, Color, EventSystem, GameObject, Image, MonoBehaviour, Sprite, Time, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../i18n/Loc';
 import type { ItemDef } from '../../Sim/content/types';
 import { Command } from '../../Sim/rpg/Command';
 import { AudioDirector } from '../audio/AudioDirector';
@@ -148,7 +149,7 @@ export class ShopScreen extends MonoBehaviour {
     }
     if (this.emptyText) {
       this.emptyText.gameObject.setActive(this._list.length === 0);
-      this.emptyText.text = this._selling ? 'Nothing to sell.' : 'Sold out.';
+      this.emptyText.text = tr(this._selling ? 'Nothing to sell.' : 'Sold out.');
     }
     this._index = Math.min(this._index, Math.max(0, this._list.length - 1));
     this.showDetail();
@@ -163,7 +164,7 @@ export class ShopScreen extends MonoBehaviour {
       return;
     }
     const owned = r.item.weapon ? ctx.profile.weapons.filter((w) => w.item === r.item.id).length : ctx.profile.count(r.item.id);
-    this.detailText.text = `${itemName(r.item)}\n<color=${DIM_COLOR}>Owned ${owned}</color>\n\n${r.item.description}`;
+    this.detailText.text = `${itemName(r.item)}\n<color=${DIM_COLOR}>${trf('Owned {0}', `${owned}`)}</color>\n\n${r.item.description}`;
   }
 
   private trade(i: number): void {

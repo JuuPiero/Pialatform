@@ -30,6 +30,7 @@ export class GameSettings {
     new SettingDef('vibration', 'Vibration', [0, 0.5, 1], ['Off', 'Low', 'Full'], 1),
     new SettingDef('numbers', 'Damage numbers', [0, 1], ['Off', 'On'], 1),
     new SettingDef('hints', 'Tutorial hints', [0, 1], ['Off', 'On'], 1),
+    new SettingDef('language', 'Language', [0, 1], ['English', 'Tiếng Việt'], 0),
   ];
 
   /** Bumps on every change (readers compare it to apply once). */

@@ -1,5 +1,6 @@
 import { Button, GameObject, MonoBehaviour, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../../i18n/Loc';
 import { Command } from '../../../Sim/rpg/Command';
 import { DIM_COLOR, GOLD_COLOR, objectiveLine } from '../rpgText';
 import { TemplateList, onClick, selectedIn } from '../widgets';
@@ -74,13 +75,13 @@ export class QuestPanel extends MonoBehaviour implements Panel {
       return;
     }
     const def = ctx.content.quest(id);
-    if (this.nameText) this.nameText.text = `${def.name}  <size=65%><color=${DIM_COLOR}>${def.category === 'main' ? 'Main quest' : 'Side quest'}</color></size>`;
+    if (this.nameText) this.nameText.text = `${def.name}  <size=65%><color=${DIM_COLOR}>${tr(def.category === 'main' ? 'Main quest' : 'Side quest')}</color></size>`;
     if (this.descriptionText) this.descriptionText.text = def.description;
     const lines: string[] = [];
     for (let s = 0; s < Math.min(q.step, def.steps.length); s++) lines.push(`<color=${DIM_COLOR}>✓ ${def.steps[s].text}</color>`);
-    if (q.done) lines.push(`<color=${GOLD_COLOR}>Complete</color>`);
+    if (q.done) lines.push(`<color=${GOLD_COLOR}>${tr('Complete')}</color>`);
     else lines.push(`◆ ${objectiveLine(ctx.content, ctx.profile, id)}`);
-    if (!q.done) lines.push(ctx.profile.tracked === id ? `\n<color=${DIM_COLOR}>Tracked on screen</color>` : `\n<color=${DIM_COLOR}>Submit: track this quest</color>`);
+    if (!q.done) lines.push(ctx.profile.tracked === id ? `\n<color=${DIM_COLOR}>${tr('Tracked on screen')}</color>` : `\n<color=${DIM_COLOR}>${tr('Submit: track this quest')}</color>`);
     if (this.stepsText) this.stepsText.text = lines.join('\n');
   }
 }

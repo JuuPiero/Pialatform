@@ -1,5 +1,6 @@
 import { Animator, Color, GameObject, MonoBehaviour, Sprite, SpriteRenderer, Vector3, field } from '@pia/core';
 import { TextMeshPro } from 'com.pia.textmeshpro';
+import { tr } from '../i18n/Loc';
 import type { WorldObject } from '../../Sim/world/WorldObject';
 
 /**
@@ -92,7 +93,7 @@ export class ObjectView extends MonoBehaviour {
     const prompt = this.prompt;
     if (prompt && prompt.activeSelf !== showPrompt) {
       prompt.setActive(showPrompt);
-      if (showPrompt && this.promptText) this.promptText.text = o.kind === 'chest' ? this.openText : o.kind === 'lever' ? this.pullText : this.talkText;
+      if (showPrompt && this.promptText) this.promptText.text = tr(o.kind === 'chest' ? this.openText : o.kind === 'lever' ? this.pullText : this.talkText);
     }
     if (this._openT >= 0) this.syncOpening(dt);
     else if (this.idleClip) this.sample(this.idleClip, this._t, true);

@@ -1,5 +1,6 @@
 import { Button, GameObject, Image, MonoBehaviour, RectTransform, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { tr, trf } from '../../i18n/Loc';
 import type { ItemDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
 import { PartyRpg } from '../../../Sim/rpg/PartyRpg';
@@ -64,7 +65,7 @@ export class PartyPanel extends MonoBehaviour implements Panel {
       const m = ctx.profile.member(ids[i]);
       const label = rows[i].getComponentInChildren(TextMeshProUGUI);
       const inParty = ctx.profile.party.indexOf(ids[i]) >= 0;
-      if (label && m) label.text = `${inParty ? '' : `<color=${DIM_COLOR}>`}${ctx.content.character(m.id).name}${inParty ? '' : '</color>'}  <color=${DIM_COLOR}>Lv. ${m.level}${inParty ? '' : ' · reserve'}</color>`;
+      if (label && m) label.text = `${inParty ? '' : `<color=${DIM_COLOR}>`}${ctx.content.character(m.id).name}${inParty ? '' : '</color>'}  <color=${DIM_COLOR}>Lv. ${m.level}${inParty ? '' : ` · ${tr('reserve')}`}</color>`;
       const index = i;
       onClick(rows[i].getComponent(Button), () => {
         this._member = index;
@@ -100,7 +101,7 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     const def = content.character(id);
     const cap = levelCap(content, m);
     const asc = content.progression.ascensions;
-    if (this.nameText) this.nameText.text = `${def.name}  <size=70%><color=${DIM_COLOR}>${def.element} · ${def.weaponType}</color></size>`;
+    if (this.nameText) this.nameText.text = `${def.name}  <size=70%><color=${DIM_COLOR}>${tr(def.element)} · ${tr(def.weaponType)}</color></size>`;
     if (this.levelText) this.levelText.text = `Lv. ${m.level} <color=${DIM_COLOR}>/ ${cap}</color>   ${stars(m.ascension)}<color=#5a524a>${stars(asc.length - m.ascension)}</color>`;
     const need = m.level < content.progression.maxLevel ? expToNext(content, m.level) : 0;
     setRight(this.expFill, need > 0 ? m.exp / need : 1);
@@ -112,26 +113,26 @@ export class PartyPanel extends MonoBehaviour implements Panel {
       this.weaponIcon.gameObject.setActive(!!item);
       if (item) this.weaponIcon.sprite = ctx.art?.icon(item.icon) ?? null;
     }
-    if (this.weaponText) this.weaponText.text = item && wp ? weaponLine(item, wp.level, weaponMaxLevel(content, item)) : 'No weapon';
+    if (this.weaponText) this.weaponText.text = item && wp ? weaponLine(item, wp.level, weaponMaxLevel(content, item)) : tr('No weapon');
     // action labels say what they will cost
     const book = this.bookFor();
-    setLabel(this.levelUpButton, book ? `Read ${book.name} <color=${DIM_COLOR}>×${profile.count(book.id)}</color>` : `<color=${DIM_COLOR}>No EXP books</color>`);
+    setLabel(this.levelUpButton, book ? `${trf('Read {0}', book.name)} <color=${DIM_COLOR}>×${profile.count(book.id)}</color>` : `<color=${DIM_COLOR}>${tr('No EXP books')}</color>`);
     const next = asc[m.ascension];
     setLabel(
       this.ascendButton,
-      next ? `Ascend <size=80%><color=${DIM_COLOR}>Lv. ${next.level} · <color=${GOLD_COLOR}>${next.gold}</color>g${next.items.map((it) => ` · ${content.item(it.item).name} ×${it.count}`).join('')}</color></size>` : `<color=${DIM_COLOR}>Fully ascended</color>`,
+      next ? `${tr('Ascend')} <size=80%><color=${DIM_COLOR}>Lv. ${next.level} · <color=${GOLD_COLOR}>${next.gold}</color>g${next.items.map((it) => ` · ${content.item(it.item).name} ×${it.count}`).join('')}</color></size>` : `<color=${DIM_COLOR}>${tr('Fully ascended')}</color>`,
     );
-    setLabel(this.weaponButton, this.weaponsOfType().length > 1 ? 'Change weapon' : `<color=${DIM_COLOR}>No other weapon</color>`);
+    setLabel(this.weaponButton, this.weaponsOfType().length > 1 ? tr('Change weapon') : `<color=${DIM_COLOR}>${tr('No other weapon')}</color>`);
     const left = talentPoints(content, m) - talentSpent(content, m);
     const party = profile.party;
     const inParty = party.indexOf(id) >= 0;
     setLabel(
       this.formationButton,
       inParty
-        ? party.length > 1 ? 'Leave party' : `<color=${DIM_COLOR}>Last member</color>`
-        : party.length < PartyRpg.PARTY_SIZE ? 'Join party' : `<color=${DIM_COLOR}>Party full</color>`,
+        ? party.length > 1 ? tr('Leave party') : `<color=${DIM_COLOR}>${tr('Last member')}</color>`
+        : party.length < PartyRpg.PARTY_SIZE ? tr('Join party') : `<color=${DIM_COLOR}>${tr('Party full')}</color>`,
     );
-    setLabel(this.talentButton, `Talents  <color=${left > 0 ? GOLD_COLOR : DIM_COLOR}>${left} point${left === 1 ? '' : 's'} left</color>`);
+    setLabel(this.talentButton, `${tr('Talents')}  <color=${left > 0 ? GOLD_COLOR : DIM_COLOR}>${trf(left === 1 ? '{0} point left' : '{0} points left', `${left}`)}</color>`);
     if (item && wp) {
       const cap = weaponMaxLevel(content, item);
       const cost = weaponUpgradeItems(content, wp.level).map((it) => {
@@ -142,10 +143,10 @@ export class PartyPanel extends MonoBehaviour implements Panel {
       setLabel(
         this.upgradeButton,
         wp.level < cap
-          ? `Upgrade <size=80%><color=${DIM_COLOR}>Lv. ${wp.level + 1} · <color=${profile.gold >= gold ? GOLD_COLOR : '#ff8a7a'}>${gold}</color>g${cost.join('')}</color></size>`
-          : `<color=${DIM_COLOR}>Max level</color>`,
+          ? `${tr('Upgrade')} <size=80%><color=${DIM_COLOR}>Lv. ${wp.level + 1} · <color=${profile.gold >= gold ? GOLD_COLOR : '#ff8a7a'}>${gold}</color>g${cost.join('')}</color></size>`
+          : `<color=${DIM_COLOR}>${tr('Max level')}</color>`,
       );
-    } else setLabel(this.upgradeButton, `<color=${DIM_COLOR}>No weapon</color>`);
+    } else setLabel(this.upgradeButton, `<color=${DIM_COLOR}>${tr('No weapon')}</color>`);
   }
 
   /** The smallest experience book owned (wastes the least at a cap). */
