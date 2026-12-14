@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "VoltStorm",
+  "length": 0.5,
+  "loop": true,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1875,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.3125,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.375,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.4375,
+          "v": 7,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "aec48e0a03674146eda313cc4de5f4c4#951c6932f47c",
+        "aec48e0a03674146eda313cc4de5f4c4#6dfa7e4d9b08",
+        "aec48e0a03674146eda313cc4de5f4c4#9d284445ad8e",
+        "aec48e0a03674146eda313cc4de5f4c4#908541307253",
+        "aec48e0a03674146eda313cc4de5f4c4#c5f662e2af3a",
+        "aec48e0a03674146eda313cc4de5f4c4#0ce56c84cfa8",
+        "aec48e0a03674146eda313cc4de5f4c4#c075b880e41e",
+        "aec48e0a03674146eda313cc4de5f4c4#a59e87967fb4"
+      ]
+    }
+  ],
+  "events": []
+}

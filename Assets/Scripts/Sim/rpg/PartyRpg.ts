@@ -135,6 +135,9 @@ export class PartyRpg {
       case 'heal':
         this.party.healAll();
         break;
+      case 'recruit':
+        this.recruit(w, id);
+        break;
     }
   }
 
@@ -255,6 +258,10 @@ export class PartyRpg {
   /** Whether `o` exists for this player (chests: not opened yet and their conditions hold). */
   objectVisible(o: WorldObject, content: ContentDB): boolean {
     if (o.kind === 'pickup') return !isPickedUp(this.profile, o, content.pickup(o.defId));
+    if (o.kind === 'npc') {
+      const cond = content.npc(o.defId).if;
+      return !cond || this.test(cond, content);
+    }
     if (o.kind !== 'chest') return true;
     if (this.profile.hasFlag(chestFlag(o.defId))) return false;
     return this.test(content.chest(o.defId).if, content);
@@ -392,6 +399,8 @@ export class PartyRpg {
       case 'track':
         if (c.item === '' || this.profile.quest(c.item)) this.profile.tracked = c.item;
         return;
+      case 'setParty':
+        return this.setParty(w, c.party);
       case 'travel':
         if (this.busy) return this.deny(w, 'busy');
         if (!w.content.waypoints.has(c.item) || !this.isAttuned(c.item)) return this.deny(w, 'waypoint not attuned');
@@ -399,6 +408,58 @@ export class PartyRpg {
         return;
     }
     this.deny(w, `unknown command '${c.type}'`);
+  }
+
+  // ------------------------------------------------------------------ roster and formation
+
+  /** Max characters in a party (the field one + two to switch to). */
+  static readonly PARTY_SIZE = 3;
+
+  /** A character joins the roster (and the party while it has room). */
+  private recruit(w: World, id: string): void {
+    const p = this.profile;
+    if (p.member(id)) return;
+    // joins at the roster's best level / ascension (a mid-game recruit at Lv. 1 would never be played)
+    let level = 1;
+    let ascension = 0;
+    for (const o of p.members) {
+      if (o.level > level) level = o.level;
+      if (o.ascension > ascension) ascension = o.ascension;
+    }
+    const m = p.addMember(w.content, id);
+    m.level = level;
+    m.ascension = ascension;
+    const joins = p.party.length < PartyRpg.PARTY_SIZE;
+    if (joins) {
+      p.party.push(id);
+      w.reformParty(this.party, p);
+    }
+    this.emit(w, 'recruit', 0, joins ? 1 : 0, 0, id);
+  }
+
+  /** True while the field character rests at the room's shrine or a waypoint (formation changes happen there). */
+  atRest(w: World): boolean {
+    const a = this.party.field;
+    const s = w.room.shrine;
+    if (s && Math.abs(a.x - s.x) < 3 && Math.abs(a.y - s.y) < 2) return true;
+    for (const o of w.objects) if (o.kind === 'waypoint' && Math.abs(a.x - o.x) < 3 && Math.abs(a.y - o.y) < 2) return true;
+    return false;
+  }
+
+  /** New party (1..PARTY_SIZE distinct owned characters, field one first), only at a rest point. */
+  private setParty(w: World, ids: string[]): void {
+    if (this.busy) return this.deny(w, 'busy');
+    if (!this.atRest(w)) return this.deny(w, 'Change the party at a rest shrine or a waypoint.');
+    if (ids.length < 1 || ids.length > PartyRpg.PARTY_SIZE) return this.deny(w, 'a party has 1 to 3 characters');
+    for (let i = 0; i < ids.length; i++) {
+      if (!this.profile.member(ids[i])) return this.deny(w, 'not in the roster');
+      if (ids.indexOf(ids[i]) !== i) return this.deny(w, 'twice in the party');
+    }
+    const p = this.profile.party;
+    p.length = 0;
+    for (const id of ids) p.push(id);
+    w.reformParty(this.party, this.profile);
+    this.emit(w, 'formation');
   }
 
   private deny(w: World, reason: string): void {
@@ -516,7 +577,7 @@ export class PartyRpg {
 
   // ------------------------------------------------------------------ helpers
 
-  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied' | 'lever' | 'pickup' | 'attune' | 'talent' | 'upgrade', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
+  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied' | 'lever' | 'pickup' | 'attune' | 'talent' | 'upgrade' | 'recruit' | 'formation', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
     const f = this.party.field;
     w.events.emit(new SimEvent(type, f.id, target, x || f.x, y || f.y, amount, flags, text));
   }

@@ -1,0 +1,33 @@
+{
+  "kind": "dialogue",
+  "id": "aero.freed",
+  "speaker": "Aero",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Air at last. They locked me in here for calling lightning on their banners.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "Name's Aero. Blade in one hand, thunder in the other — and the Sentinel owes me a rematch.",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "text": "Aero joined you. Change who fights at a rest shrine or a waypoint (Menu ▸ Party).",
+      "speaker": "",
+      "next": "",
+      "actions": [
+        {
+          "type": "recruit",
+          "id": "char.aero"
+        },
+        {
+          "type": "setFlag",
+          "id": "aeroJoined"
+        }
+      ]
+    }
+  ]
+}

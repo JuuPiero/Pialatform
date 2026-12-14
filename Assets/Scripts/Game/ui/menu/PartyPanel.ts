@@ -2,6 +2,7 @@ import { Button, GameObject, Image, MonoBehaviour, RectTransform, field } from '
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import type { ItemDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
+import { PartyRpg } from '../../../Sim/rpg/PartyRpg';
 import { expToNext, levelCap, memberStats, weaponAtk } from '../../../Sim/rpg/stats';
 import { talentPoints, talentSpent, weaponMaxLevel, weaponUpgradeGold, weaponUpgradeItems } from '../../../Sim/rpg/talents';
 import { DIM_COLOR, GOLD_COLOR, itemName, stars, statLines, substatText } from '../rpgText';
@@ -9,9 +10,10 @@ import { TemplateList, onClick, select, selectedIn, setRight } from '../widgets'
 import type { MenuContext, Panel } from './MenuContext';
 
 /**
- * Party tab: the members (list), and for the highlighted one its level / experience, stats, weapon, and the
- * actions — read an experience book, ascend, change weapon. Every action is a Command; the panel re-reads the
- * profile when the menu refreshes it.
+ * Party tab: the roster (list; active party members first, marked), and for the highlighted one its level /
+ * experience, stats, weapon, and the actions — read an experience book, ascend, change weapon, join / leave the
+ * active party (the Sim allows that only at a rest shrine or a waypoint). Every action is a Command; the panel
+ * re-reads the profile when the menu refreshes it.
  */
 export class PartyPanel extends MonoBehaviour implements Panel {
   /** A Button with a TextMeshProUGUI child; one per member. */
@@ -29,8 +31,11 @@ export class PartyPanel extends MonoBehaviour implements Panel {
 
   @field(Button) upgradeButton: Button | null = null;
   @field(Button) talentButton: Button | null = null;
+  @field(Button) formationButton: Button | null = null;
   private _rows: TemplateList | null = null;
   private _member = 0;
+  /** Character ids of the rows: the party, then the rest of the roster. */
+  private readonly _ids: string[] = [];
   private _ctx: MenuContext | null = null;
 
   awake(): void {
@@ -40,6 +45,7 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     onClick(this.weaponButton, () => this.nextWeapon());
     onClick(this.upgradeButton, () => this.upgrade());
     onClick(this.talentButton, () => this._ctx?.openTalents(this.memberId));
+    onClick(this.formationButton, () => this.toggleFormation());
   }
 
   get first(): GameObject | null {
@@ -49,12 +55,16 @@ export class PartyPanel extends MonoBehaviour implements Panel {
   /** Rebuilds the panel from the profile. */
   refresh(ctx: MenuContext): void {
     this._ctx = ctx;
-    const ids = ctx.profile.party;
+    const ids = this._ids;
+    ids.length = 0;
+    for (const id of ctx.profile.party) ids.push(id);
+    for (const m of ctx.profile.members) if (ids.indexOf(m.id) < 0) ids.push(m.id);
     const rows = this._rows?.show(ids.length) ?? [];
     for (let i = 0; i < ids.length; i++) {
       const m = ctx.profile.member(ids[i]);
       const label = rows[i].getComponentInChildren(TextMeshProUGUI);
-      if (label && m) label.text = `${ctx.content.character(m.id).name}  <color=${DIM_COLOR}>Lv. ${m.level}</color>`;
+      const inParty = ctx.profile.party.indexOf(ids[i]) >= 0;
+      if (label && m) label.text = `${inParty ? '' : `<color=${DIM_COLOR}>`}${ctx.content.character(m.id).name}${inParty ? '' : '</color>'}  <color=${DIM_COLOR}>Lv. ${m.level}${inParty ? '' : ' · reserve'}</color>`;
       const index = i;
       onClick(rows[i].getComponent(Button), () => {
         this._member = index;
@@ -78,7 +88,7 @@ export class PartyPanel extends MonoBehaviour implements Panel {
   }
 
   private get memberId(): string {
-    return this._ctx?.profile.party[this._member] ?? '';
+    return this._ids[this._member] ?? '';
   }
 
   private showMember(): void {
@@ -113,6 +123,14 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     );
     setLabel(this.weaponButton, this.weaponsOfType().length > 1 ? 'Change weapon' : `<color=${DIM_COLOR}>No other weapon</color>`);
     const left = talentPoints(content, m) - talentSpent(content, m);
+    const party = profile.party;
+    const inParty = party.indexOf(id) >= 0;
+    setLabel(
+      this.formationButton,
+      inParty
+        ? party.length > 1 ? 'Leave party' : `<color=${DIM_COLOR}>Last member</color>`
+        : party.length < PartyRpg.PARTY_SIZE ? 'Join party' : `<color=${DIM_COLOR}>Party full</color>`,
+    );
     setLabel(this.talentButton, `Talents  <color=${left > 0 ? GOLD_COLOR : DIM_COLOR}>${left} point${left === 1 ? '' : 's'} left</color>`);
     if (item && wp) {
       const cap = weaponMaxLevel(content, item);
@@ -149,6 +167,24 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     if (!ctx || !m) return [];
     const type = ctx.content.character(m.id).weaponType;
     return ctx.profile.weapons.filter((w) => ctx.content.items.get(w.item)?.weapon?.type === type).map((w) => w.uid);
+  }
+
+  /** The highlighted member joins / leaves the active party (denied away from a rest point: the Sim says why). */
+  private toggleFormation(): void {
+    const ctx = this._ctx;
+    if (!ctx) return;
+    const id = this.memberId;
+    const party = ctx.profile.party;
+    const next: string[] = [];
+    if (party.indexOf(id) >= 0) {
+      if (party.length < 2) return;
+      for (const p of party) if (p !== id) next.push(p);
+    } else {
+      if (party.length >= PartyRpg.PARTY_SIZE) return;
+      for (const p of party) next.push(p);
+      next.push(id);
+    }
+    ctx.send(new Command('setParty', '', '', 0, next));
   }
 
   private levelUp(): void {

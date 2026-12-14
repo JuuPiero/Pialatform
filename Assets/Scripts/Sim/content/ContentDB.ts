@@ -435,7 +435,7 @@ function checkRoom(r: RoomDef, db: ContentDB, p: string[]): void {
 }
 
 const CONDITIONS = ['questActive', 'questDone', 'questStep', 'item', 'var', 'flag', 'gold', 'level'];
-const ACTIONS = ['give', 'take', 'gold', 'exp', 'setVar', 'addVar', 'setFlag', 'startQuest', 'shop', 'heal'];
+const ACTIONS = ['give', 'take', 'gold', 'exp', 'setVar', 'addVar', 'setFlag', 'startQuest', 'shop', 'heal', 'recruit'];
 const OBJECTIVES = ['talk', 'kill', 'collect', 'enter', 'interact'];
 const CATEGORIES = ['weapon', 'material', 'consumable', 'quest'];
 
@@ -459,6 +459,7 @@ function checkActions(list: ActionDef[] | undefined, where: string, p: string[],
     if (!ACTIONS.includes(a.type)) p.push(`${where}: unknown action '${a.type}'`);
     else if (a.type === 'give' || a.type === 'take') checkItem(a.id, `${where}: action ${a.type}`, p, db);
     else if (a.type === 'startQuest' && (!a.id || !db.quests.has(a.id))) p.push(`${where}: startQuest → unknown quest '${a.id ?? ''}'`);
+    else if (a.type === 'recruit' && (!a.id || !db.characters.has(a.id))) p.push(`${where}: recruit → unknown character '${a.id ?? ''}'`);
     else if (a.type === 'shop' && (!a.id || !db.shops.has(a.id))) p.push(`${where}: shop → unknown shop '${a.id ?? ''}'`);
     else if ((a.type === 'setVar' || a.type === 'addVar' || a.type === 'setFlag') && !a.id) p.push(`${where}: ${a.type} needs an id`);
   }

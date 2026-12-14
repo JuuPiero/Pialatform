@@ -677,6 +677,8 @@ export interface NpcDef {
   /** Presentation key of its art. */
   art: string;
   dialogues: NpcDialogueDef[];
+  /** Present only while these hold (e.g. a prisoner until recruited); always when absent. */
+  if?: ConditionDef[];
 }
 
 /** A chest (room `objects` letter): opened once per profile, runs its actions. */

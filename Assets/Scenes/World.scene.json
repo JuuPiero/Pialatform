@@ -893,6 +893,7 @@
           "type": "GameRoot",
           "data": {
             "content": [
+              "82d2da73d7b25f897518685da8b2c5a9",
               "f897c38cc989e5a764833d02413e259c",
               "88f2975ea684abd58b506e7553dfe6db",
               "0bd04ff73de7102f6d482e213c5b5665",
@@ -904,6 +905,8 @@
               "e77298bac26ee399c66565b5f5158a4a",
               "07bc4585c58b34cef7d72906a5d1c77e",
               "df379fa2a900c690947fdf36af976ead",
+              "ccf73e3aca8364955b3f6e06e1940ebb",
+              "c2fb7f481d03fa05e8ac0947d4d8d0a0",
               "bfd35bf257111fa17eca91db76499907",
               "9f43bf64a01cc8a0c3e170207670fc94",
               "a38a30dc4864d8c1a63989a39defed64",
@@ -933,6 +936,7 @@
               "7e7bb4dbd31bbf3dfdb8b078c3d1e211",
               "255ef553dc7bf5dc95bb8994ef07bcbb",
               "54c22acb718e0d2afc5526a2d9f28b5a",
+              "f75db9746af7e03aeb37503ed920fdec",
               "b7214c754e49e65482b213b681365448",
               "0e2bb32fa2ff86772ed1b4ccf9df5659",
               "6e4781663b19033e3609f27863b9d43f",
@@ -959,9 +963,13 @@
               "07f6517e6d116a10eab483388379ba4a",
               "489ac6d48517e70654618733ea12dadf",
               "5194988d2c0ed27c4d3a477dea684a2f",
+              "5741d2b24a0618fe9655727d57e832ca",
               "43238e582f2f7d05c0203da1f9794f9f",
               "ae632e75ad2e1c35ffb05efbfb747c5b",
               "89b3450ac564d7c53fa313aedaa66b2b",
+              "ad304c82c4b88219822a66714e91b245",
+              "b2dc9e6af6f3c7a446dd6824e3b77599",
+              "953788d83342de6b6ac4b8c3aeb67389",
               "26b22a34042f04e0bedbc76ee05f2045",
               "9831283695e41c9e6f8448fdb83ba6ae",
               "a0f3227f1fa565ceda3880f5d8090d96",
@@ -1012,6 +1020,22 @@
               "1baa220a9ee408c5bed48f3b15fa1257"
             ],
             "views": [
+              {
+                "id": "char.aero",
+                "prefab": "098c12cd7e624379e8d5926c4d361d8a"
+              },
+              {
+                "id": "aero.spark",
+                "prefab": "f9a0ab905ffe3b623322bb8cea2facae"
+              },
+              {
+                "id": "aero.storm",
+                "prefab": "2fbea07db752c9b389654fff35e93acb"
+              },
+              {
+                "id": "aero.outro",
+                "prefab": "00bf016d35bcf3f63b9f9edc38b66667"
+              },
               {
                 "id": "char.aria",
                 "prefab": "2176837b39481dfe92a694251b6c830c"
@@ -11696,6 +11720,11 @@
               "go": "lu7a1b2c3d4e04",
               "type": "Button",
               "index": 0
+            },
+            "formationButton": {
+              "go": "lmformbtn0001",
+              "type": "Button",
+              "index": 0
             }
           },
           "enabled": true
@@ -12850,12 +12879,76 @@
       ]
     },
     {
+      "id": "lmformrow0001",
+      "name": "Talent Row",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lq5731c6f6bb16",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 52]
+          },
+          "enabled": true
+        },
+        {
+          "type": "HorizontalLayoutGroup",
+          "data": {
+            "padding": {
+              "left": 0,
+              "right": 0,
+              "top": 0,
+              "bottom": 0
+            },
+            "childAlignment": "Upper Left",
+            "spacing": 10,
+            "childForceExpandWidth": true,
+            "childForceExpandHeight": true,
+            "childControlWidth": true,
+            "childControlHeight": true,
+            "childScaleWidth": false,
+            "childScaleHeight": false,
+            "reverseArrangement": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 800,
+            "preferredHeight": 52,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "lu7a1b2c3d4e04",
       "name": "Talents",
       "active": true,
       "tag": "Untagged",
       "layer": 5,
-      "parent": "lq5731c6f6bb16",
+      "parent": "lmformrow0001",
       "components": [
         {
           "type": "Transform",
@@ -12919,6 +13012,125 @@
             "flexibleWidth": -1,
             "flexibleHeight": -1,
             "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmformbtn0001",
+      "name": "Formation",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmformrow0001",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 1],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 1],
+            "anchoredPosition": [0, 0],
+            "sizeDelta": [0, 60]
+          },
+          "enabled": true
+        },
+        {
+          "type": "Image",
+          "data": {
+            "sprite": "Assets/Art/UI/Kit/Slot.png",
+            "color": [1, 1, 1, 1],
+            "type": "Sliced",
+            "pixelsPerUnitMultiplier": 3,
+            "cornerRadius": 0,
+            "raycastTarget": true,
+            "preserveAspect": false
+          },
+          "enabled": true
+        },
+        {
+          "type": "Button",
+          "data": {
+            "transition": "Color Tint",
+            "targetGraphic": {
+              "go": "lmformbtn0001",
+              "type": "Image",
+              "index": 0
+            },
+            "normalColor": [1, 1, 1, 1],
+            "highlightedColor": [1, 0.93, 0.75, 1],
+            "pressedColor": [0.8, 0.7, 0.55, 1],
+            "selectedColor": [1, 0.86, 0.5, 1],
+            "disabledColor": [0.6, 0.6, 0.6, 0.6],
+            "colorMultiplier": 1,
+            "fadeDuration": 0.08
+          },
+          "enabled": true
+        },
+        {
+          "type": "LayoutElement",
+          "data": {
+            "ignoreLayout": false,
+            "minWidth": -1,
+            "minHeight": -1,
+            "preferredWidth": 800,
+            "preferredHeight": 52,
+            "flexibleWidth": -1,
+            "flexibleHeight": -1,
+            "layoutPriority": 1
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "lmformlbl0001",
+      "name": "Label",
+      "active": true,
+      "tag": "Untagged",
+      "layer": 5,
+      "parent": "lmformbtn0001",
+      "components": [
+        {
+          "type": "Transform",
+          "data": {
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          }
+        },
+        {
+          "type": "RectTransform",
+          "data": {
+            "anchorMin": [0, 0],
+            "anchorMax": [1, 1],
+            "pivot": [0.5, 0.5],
+            "anchoredPosition": [3, 0],
+            "sizeDelta": [-42, 0]
+          },
+          "enabled": true
+        },
+        {
+          "type": "TextMeshProUGUI",
+          "data": {
+            "text": "Join party",
+            "fontSize": 24,
+            "fontStyle": 1,
+            "color": [1, 0.97, 0.9, 1],
+            "horizontalAlignment": "Left",
+            "verticalAlignment": "Middle",
+            "textWrappingMode": "NoWrap",
+            "raycastTarget": false,
+            "lineSpacing": 0
           },
           "enabled": true
         }
@@ -17532,6 +17744,10 @@
           "data": {
             "icons": [
               {
+                "key": "blade.prism",
+                "sprite": "Assets/Art/UI/Icons/blade.prism.png"
+              },
+              {
                 "key": "sword.training",
                 "sprite": "30ae86db779656656bac4438aa93d25f#sword.training"
               },
@@ -17618,6 +17834,10 @@
             ],
             "portraits": [
               {
+                "key": "aero",
+                "sprite": "Assets/Art/UI/Portraits/aero.png"
+              },
+              {
                 "key": "maren",
                 "sprite": "Assets/Art/UI/Portraits/maren.png"
               },
@@ -17633,6 +17853,10 @@
           "type": "RpgPresenter",
           "data": {
             "objectViews": [
+              {
+                "art": "aero",
+                "prefab": "197fc3e277bc85b91c170b737a7906b2"
+              },
               {
                 "art": "maren",
                 "prefab": "b0930ef4352bcb979a81d4bb15d8ef78"

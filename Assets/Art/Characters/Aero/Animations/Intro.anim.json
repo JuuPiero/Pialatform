@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Intro",
+  "length": 0.4,
+  "loop": false,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "7ed82c23c29808d1dbf085f03c77ff9b#747720e0e38b",
+        "7ed82c23c29808d1dbf085f03c77ff9b#fe0c8b693dd7",
+        "7ed82c23c29808d1dbf085f03c77ff9b#22ec2996e7ab",
+        "7ed82c23c29808d1dbf085f03c77ff9b#167126a8350d"
+      ]
+    }
+  ],
+  "events": []
+}

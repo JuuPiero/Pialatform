@@ -255,6 +255,55 @@ function reachable(room: Room, from: [number, number]): Set<number> {
   return seen;
 }
 
+test('Aero: freed by the Oubliette lever, joins the roster; formation only at a rest point', () => {
+  const profile = Profile.newGame(content);
+  for (const f of ['prologueDone', 'chapter1Done', 'bastionOpen']) profile.setFlag(f);
+  profile.members[1].level = 33;
+  profile.members[1].ascension = 2;
+  const s = new LocalSession(content, 5, [profile], 'bastion.cells');
+  const w = s.world;
+  const r = rpg(s);
+  run(s, 2);
+  clearEnemies(s);
+  interact(s, 'npc.aero');
+  const cagedLines = talkThrough(s);
+  assert(cagedLines.length > 0 && !r.profile.member('char.aero'), 'caged: Aero talks but cannot leave');
+  interact(s, 'lever.oubliette');
+  run(s, 2);
+  assert(r.profile.vars.get('bastion.cellLever') === 1, 'lever pulled');
+
+  const before = r.profile.party.slice();
+  interact(s, 'npc.aero');
+  const freed = talkThrough(s);
+  assert(freed.length > 1, 'Aero talks');
+  assert(r.profile.member('char.aero') !== null && r.profile.hasFlag('aeroJoined'), 'Aero in the roster');
+  const aero = r.profile.member('char.aero')!;
+  assert(aero.level === 33 && aero.ascension === 2, `Aero joins at the roster's best level (${aero.level} / ${aero.ascension})`);
+  assert(r.profile.party.join() === before.join(), `party unchanged (full): ${r.profile.party.join()}`);
+  // formation: refused away from a rest point, accepted at the Mistgate waypoint
+  s.command(0, new Command('setParty', '', '', 0, ['char.aero', before[1], before[2]]));
+  const refused = s.drainEvents();
+  assert(refused.some((e) => e.type === 'denied' && e.text.includes('rest')), 'setParty refused in the cells');
+  w.enterRoom('bastion.gate', '1');
+  run(s, 2);
+  clearEnemies(s);
+  const mist = w.objects.find((o) => o.defId === 'waypoint.mistgate')!;
+  place(s, mist.x, mist.y);
+  run(s, 3);
+  s.command(0, new Command('setParty', '', '', 0, ['char.aero', before[1], before[2]]));
+  const formed = s.drainEvents();
+  assert(formed.some((e) => e.type === 'formation'), 'formation changed at the waypoint');
+  assert(s.party(0)!.members.map((m) => m.def.id).join() === ['char.aero', before[1], before[2]].join(), `Aero leads the party: ${s.party(0)!.members.map((m) => m.def.id).join()}`);
+  assert(field(s).def.id === 'char.aero' && field(s).hp === field(s).maxHp, 'Aero is the field character, at full health');
+  s.command(0, new Command('setParty', '', '', 0, before));
+  s.drainEvents();
+  assert(s.party(0)!.members.map((m) => m.def.id).join() === before.join(), 'party restored');
+  w.enterRoom('bastion.cells', '1');
+  run(s, 2);
+  clearEnemies(s);
+  assert(!w.objects.some((o) => o.defId === 'npc.aero' && r.objectVisible(o, content)), 'the freed Aero has left the cell');
+});
+
 test('Bastion rooms: every exit, object and the shrine can be reached from each entrance', () => {
   for (const def of content.rooms.values()) {
     if (def.region !== 'bastion') continue;

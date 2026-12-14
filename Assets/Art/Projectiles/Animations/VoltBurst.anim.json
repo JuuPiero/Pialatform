@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "VoltBurst",
+  "length": 0.42857,
+  "loop": false,
+  "frameRate": 14,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.07143,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.14286,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.21429,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.28571,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.35714,
+          "v": 5,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "f5fbc62f35b10cd7cd29333441d81997#f002eb4aaaeb",
+        "f5fbc62f35b10cd7cd29333441d81997#e4a95061cb2b",
+        "f5fbc62f35b10cd7cd29333441d81997#3118d804a6de",
+        "f5fbc62f35b10cd7cd29333441d81997#b2bd58350173",
+        "f5fbc62f35b10cd7cd29333441d81997#3b1f5d1d9fdc",
+        "f5fbc62f35b10cd7cd29333441d81997#5922f4306faf"
+      ]
+    }
+  ],
+  "events": []
+}

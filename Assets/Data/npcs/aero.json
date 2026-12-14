@@ -1,0 +1,29 @@
+{
+  "kind": "npc",
+  "id": "npc.aero",
+  "name": "Aero",
+  "art": "aero",
+  "if": [
+    {
+      "type": "flag",
+      "id": "aeroJoined",
+      "not": true
+    }
+  ],
+  "dialogues": [
+    {
+      "if": [
+        {
+          "type": "var",
+          "id": "bastion.cellLever",
+          "value": 1
+        }
+      ],
+      "dialogue": "aero.freed"
+    },
+    {
+      "if": [],
+      "dialogue": "aero.caged"
+    }
+  ]
+}

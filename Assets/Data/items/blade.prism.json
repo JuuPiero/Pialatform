@@ -1,0 +1,17 @@
+{
+  "kind": "item",
+  "id": "item.blade.prism",
+  "name": "Prism Edge",
+  "category": "weapon",
+  "rarity": 2,
+  "description": "A crystal blade that hums before a storm.",
+  "icon": "blade.prism",
+  "value": 0,
+  "weapon": {
+    "type": "blade",
+    "atk": 12,
+    "atkPerLevel": 1.6,
+    "substat": "critRate",
+    "substatValue": 0.06
+  }
+}

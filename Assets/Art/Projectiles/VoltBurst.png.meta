@@ -1,0 +1,87 @@
+{
+  "guid": "f5fbc62f35b10cd7cd29333441d81997",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.13
+    },
+    "sprites": [
+      {
+        "id": "f002eb4aaaeb",
+        "name": "VoltBurst_0",
+        "x": 0,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      },
+      {
+        "id": "e4a95061cb2b",
+        "name": "VoltBurst_1",
+        "x": 56,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      },
+      {
+        "id": "3118d804a6de",
+        "name": "VoltBurst_2",
+        "x": 112,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      },
+      {
+        "id": "b2bd58350173",
+        "name": "VoltBurst_3",
+        "x": 168,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      },
+      {
+        "id": "3b1f5d1d9fdc",
+        "name": "VoltBurst_4",
+        "x": 224,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      },
+      {
+        "id": "5922f4306faf",
+        "name": "VoltBurst_5",
+        "x": 280,
+        "y": 0,
+        "width": 56,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.13
+        }
+      }
+    ]
+  }
+}

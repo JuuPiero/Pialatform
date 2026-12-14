@@ -121,6 +121,32 @@ test('skill: cooldown; hits fill energy; the ultimate needs full energy', () => 
   assert(p.energy < p.maxEnergy, 'energy spent');
 });
 
+test('Aero: crystal combo, Volt Step blink, Thunderfall storm on the skeleton', () => {
+  const s = session('t.near', ['char.aero']);
+  run(s, 5);
+  const p = field(s);
+  const sk = enemies(s)[0];
+  const hp0 = sk.hp;
+  const x0 = p.x;
+  let ev = tap(s, BTN_SKILL, 2, 30);
+  assert(ev.some((e) => e.type === 'skill' && e.text === 'aero.voltStep'), 'volt step used');
+  assert(Math.abs(p.x - x0) > 1, `blinked forward (${x0} → ${p.x})`);
+  p.x = p.prevX = x0;
+  run(s, 20);
+  const moves = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    run(s, 1, i % 8 < 2 ? BTN_ATTACK : 0);
+    if (p.move) moves.add(p.move.id);
+  }
+  for (const m of ['aero.slash1', 'aero.slash2', 'aero.slash3']) assert(moves.has(m), `combo reaches ${m}: ${[...moves].join()}`);
+  assert(sk.hp < hp0, `combo hits (${hp0} → ${sk.hp})`);
+  p.energy = p.maxEnergy;
+  const hp1 = sk.hp;
+  ev = tap(s, BTN_ULTIMATE, 2, 90);
+  assert(ev.some((e) => e.type === 'ultimate'), 'thunderfall');
+  assert(ev.some((e) => e.type === 'hit' && e.text === 'aero.storm') || sk.hp < hp1 || sk.dead, 'the storm hits');
+});
+
 test('Umbra on an Ember Slime → Eclipse (defense shred); the innate aura stays', () => {
   const s = session('t.ember', ['char.vex']);
   run(s, 3);

@@ -61,7 +61,7 @@ Nhân vật mở đầu (ánh xạ từ art có sẵn của prototype):
 | **Aria**, nữ hiệp sĩ giữ cổng | Knight | tank / phá giáp | kiếm + khiên (đỡ đòn) | Đá (Stone) |
 | **Rhea**, thợ săn mũ đỏ | Red Hood | tầm xa | cung | Gió (Gale) |
 | **Vex**, kẻ săn bóng | Rogue | sát thương nhanh, cơ động | dao đôi + dao ném | Bóng (Umbra) |
-| **Aero**, thuật sĩ (mở khóa sau) | Heroes99 | hỗ trợ / phép | trượng | Sét (Volt) |
+| **Aero**, kiếm sĩ sét (gia nhập ở vùng 3) | Heroes99 | cận chiến nhanh + phép | lưỡi pha lê (Prism Edge) | Sét (Volt) |
 
 ## 3. Gameplay lõi
 
@@ -166,6 +166,24 @@ bấm gần nhất). Gợi ý đã hiện đủ 1,5 s thì không hiện lại (
 Tutorial hints tắt hẳn. Vùng 1 có 11 gợi ý: chạy / nhảy đôi, nói chuyện, đánh + tụ lực, lướt + né hoàn hảo, xuống bục, menu
 (Forest Gate); đổi nhân vật + skill, ultimate, đỡ đòn, nhảy tường (Mossy Hollow); phản ứng nguyên tố (Thornridge).
 ContentDB kiểm tra id không trùng, cột nằm trong phòng và tên input hợp lệ (`HINT_ACTIONS`); test trong `content.test.ts`.
+
+### 3.8 Aero (Sét) và đổi đội hình (đã làm)
+Aero bị nhốt trong một xà lim ở góc trên bên phải Oubliette (`bastion.cells`): trước khi kéo cần gạt thì chỉ nói chuyện qua
+song sắt (`aero.caged`); cần gạt mở cả cổng xà lim, lần nói tiếp theo (`aero.freed`) chạy hành động `recruit char.aero`
++ cờ `aeroJoined` (NPC ẩn đi nhờ điều kiện `if` mới của NpcDef). Nhân vật mới vào roster ở cấp / bậc đột phá cao nhất
+của roster; còn chỗ (đội < 3) thì vào đội ngay, đầy thì ở hàng dự bị.
+Bộ chiêu: chuỗi 3 nhát lưỡi pha lê (nhát 3 phóng tia `aero.spark`), chém trên không, skill **Volt Step** (dịch chuyển
+5 ô về trước, dừng trước tường), ultimate **Thunderfall** (cột sét `aero.storm` hút địch, đánh nhiều lần), outro nổ sét
+`aero.outro`; đỡ đòn / tụ lực / kết liễu dùng lại clip Slash2 / VoltStep / Slash3; 10 talent `aero.t.*`.
+Art: sprite Heroes99 (quay mặt sang trái: `artFacesRight` false) cắt bằng `Tools~/import-aero.mjs` (18 clip, chân dung,
+icon Prism Edge); tia / cột / vụ nổ sét là art tự vẽ bằng script (VoltSpark / VoltStorm / VoltBurst) + material
+SkillVolt (shader Skill Glow), viền nhân vật CharAero.
+Đổi đội hình: menu ▸ Party liệt kê cả roster (đội trước, dự bị mờ + "reserve"), nút **Join party / Leave party** gửi
+Command `setParty`; Sim chỉ cho đổi khi nhân vật đứng ở đền nghỉ hoặc waypoint (`PartyRpg.atRest`), đội 1-3 người,
+`World.reformParty` giữ nguyên các thành viên cũ, tạo actor mới (đầy máu) cho người vào và để người đầu đội thay chỗ nếu
+nhân vật đang ở sân rời đội. Sự kiện `recruit` / `formation` hiện thông báo; online cũng chạy (replica dựng lại đội khi
+danh sách thành viên đổi). Test: `chapter2.test.ts` (giải cứu, cấp gia nhập, từ chối ngoài đền, đổi ở waypoint),
+`party.test.ts` (combo, Volt Step, Thunderfall).
 
 ## 4. Hệ thống RPG
 
@@ -403,7 +421,7 @@ Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape
 3DS xong: `--target 3ds` → `.3dsx` (mọi script qua pia2cpp, 60 fps trong Citra; chi tiết ở Docs/Architecture.md §6).
 Playable Ad xong: `--target playable` (target mặc định) → `Build/playable/ActionPlatformerPia/*_Preview.html` (một file
 HTML, ~7.6 MB: vượt giới hạn 5 MB của AppLovin, chấp nhận vì bản này chỉ để thử); màn demo 45 s ở Docs/Architecture.md §7.
-Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`), gợi ý hướng dẫn (§3.7).
+Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`), gợi ý hướng dẫn (§3.7), nhân vật Aero + đổi đội hình (§3.8).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

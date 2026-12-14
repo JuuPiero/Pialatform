@@ -1,0 +1,111 @@
+{
+  "guid": "aec48e0a03674146eda313cc4de5f4c4",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.05
+    },
+    "sprites": [
+      {
+        "id": "951c6932f47c",
+        "name": "VoltStorm_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "6dfa7e4d9b08",
+        "name": "VoltStorm_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "9d284445ad8e",
+        "name": "VoltStorm_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "908541307253",
+        "name": "VoltStorm_3",
+        "x": 192,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "c5f662e2af3a",
+        "name": "VoltStorm_4",
+        "x": 256,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "0ce56c84cfa8",
+        "name": "VoltStorm_5",
+        "x": 320,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "c075b880e41e",
+        "name": "VoltStorm_6",
+        "x": 384,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      },
+      {
+        "id": "a59e87967fb4",
+        "name": "VoltStorm_7",
+        "x": 448,
+        "y": 0,
+        "width": 64,
+        "height": 80,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.05
+        }
+      }
+    ]
+  }
+}

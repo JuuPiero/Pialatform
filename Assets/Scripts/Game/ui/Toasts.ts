@@ -74,6 +74,16 @@ export class Toasts extends MonoBehaviour {
           else if (e.flags & QUEST_DONE) this.push(`Quest complete: <color=${GOLD_COLOR}>${q.name}</color>`, null);
           break;
         }
+        case 'recruit': {
+          const name = content.characters.get(e.text)?.name ?? e.text;
+          this.push(e.flags & 1
+            ? `<color=${GOLD_COLOR}>${name}</color> joined the party!`
+            : `<color=${GOLD_COLOR}>${name}</color> joined the roster (change the party at a shrine)`, null);
+          break;
+        }
+        case 'formation':
+          this.push('Party formation changed', null);
+          break;
         case 'blocked':
         case 'denied':
           if (e.text) this.push(`<color=#ff9a8a>${e.text}</color>`, null);

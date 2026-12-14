@@ -115,6 +115,39 @@ export class World {
     return party;
   }
 
+  /**
+   * Rebuilds `party` from its profile's party list (a recruit, a new formation): members that stay keep their state,
+   * new ones come in at full health; the field character stays out if it's still in the party, else the first one
+   * takes its place.
+   */
+  reformParty(party: Party, profile: Profile): void {
+    const old = party.members.slice();
+    const field = party.field;
+    const next: PlayerActor[] = [];
+    for (const id of profile.party) {
+      let m: PlayerActor | null = null;
+      for (const o of old) if (o.def.id === id) m = o;
+      if (!m) {
+        m = new PlayerActor(this._nextId++, this.content.character(id), party.slot);
+        m.party = party;
+      }
+      next.push(m);
+    }
+    party.members.length = 0;
+    for (const m of next) party.members.push(m);
+    party.refreshStats(this.content, profile);
+    for (const m of next) if (old.indexOf(m) < 0) m.hp = m.maxHp;
+    const keep = next.indexOf(field);
+    if (keep >= 0) {
+      party.active = keep;
+      return;
+    }
+    party.active = 0;
+    const inc = next[0];
+    inc.takeOver(field);
+    if (this.actors.indexOf(field) >= 0) this.replaceActor(field, inc);
+  }
+
   /** Releases projectile `id` from `owner` at (x, y) (its center), turned by `angleOffset` degrees. */
   spawnProjectile(id: string, owner: Actor, x: number, y: number, angleOffset: number): Projectile | null {
     if (this.replica) return null;

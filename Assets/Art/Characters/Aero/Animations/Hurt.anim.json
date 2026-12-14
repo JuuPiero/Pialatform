@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Hurt",
+  "length": 0.2,
+  "loop": false,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "7ed82c23c29808d1dbf085f03c77ff9b#3c2a0d951de6",
+        "7ed82c23c29808d1dbf085f03c77ff9b#a9ff67889f39"
+      ]
+    }
+  ],
+  "events": []
+}

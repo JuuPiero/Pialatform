@@ -38,7 +38,7 @@ const MAX_TICKS_PER_ADVANCE = 8;
 const PREDICTED = new Set<string>(['jump', 'wallJump', 'land', 'dash', 'ledgeGrab', 'attack', 'skill', 'ultimate', 'switch', 'blink', 'splash', 'climb', 'energyFull']);
 const REPLICA = new Set<string>(['spawn', 'despawn', 'room']);
 /** RPG events about one party's profile: only its owner shows them. */
-const PERSONAL = new Set<string>(['heal', 'loot', 'itemLost', 'gold', 'exp', 'levelUp', 'quest', 'dialogue', 'chest', 'shop', 'denied', 'discover', 'pickup', 'attune', 'lever', 'blocked']);
+const PERSONAL = new Set<string>(['heal', 'loot', 'itemLost', 'gold', 'exp', 'levelUp', 'quest', 'dialogue', 'chest', 'shop', 'denied', 'discover', 'pickup', 'attune', 'lever', 'blocked', 'recruit', 'formation']);
 
 /**
  * Online play (Docs/Protocol.md): the server owns the world; this session keeps a replica of it.

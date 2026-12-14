@@ -1,0 +1,515 @@
+{
+  "kind": "character",
+  "id": "char.aero",
+  "name": "Aero",
+  "element": "volt",
+  "body": {
+    "w": 0.6,
+    "h": 1.4
+  },
+  "stats": {
+    "level": 1,
+    "hp": 450,
+    "atk": 78,
+    "def": 36,
+    "critRate": 0.1,
+    "critDmg": 0.5,
+    "poise": 0
+  },
+  "movement": {
+    "runSpeed": 8,
+    "groundAccel": 80,
+    "airAccel": 45,
+    "jumpHeight": 3.3,
+    "timeToApex": 0.36,
+    "fallGravityScale": 1.7,
+    "jumpCutGravityScale": 3,
+    "maxFallSpeed": 20,
+    "coyoteTime": 0.1,
+    "jumpBuffer": 0.12,
+    "airJumps": 1,
+    "dashSpeed": 22,
+    "dashTime": 0.14,
+    "dashCooldown": 0.45,
+    "airDashes": 1,
+    "wallSlideSpeed": 3,
+    "wallJumpSpeedX": 9,
+    "wallJumpLock": 0.15,
+    "ledgeClimbTime": 0.3
+  },
+  "moves": [
+    {
+      "id": "aero.slash1",
+      "frames": 16,
+      "hitboxes": [
+        {
+          "from": 3,
+          "to": 7,
+          "x": 0.7,
+          "y": 0.2,
+          "w": 1.4,
+          "h": 1.2
+        }
+      ],
+      "power": 0.72,
+      "knockbackX": 2,
+      "knockbackY": 0,
+      "hitstop": 3,
+      "hitstun": 14,
+      "poiseDamage": 7,
+      "cancelFrom": 8,
+      "next": "aero.slash2",
+      "lunge": 3,
+      "lungeFrames": 4
+    },
+    {
+      "id": "aero.slash2",
+      "frames": 16,
+      "hitboxes": [
+        {
+          "from": 3,
+          "to": 7,
+          "x": 0.8,
+          "y": 0.2,
+          "w": 1.5,
+          "h": 1.2
+        }
+      ],
+      "power": 0.82,
+      "knockbackX": 2,
+      "knockbackY": 0,
+      "hitstop": 3,
+      "hitstun": 14,
+      "poiseDamage": 8,
+      "cancelFrom": 8,
+      "next": "aero.slash3",
+      "lunge": 3,
+      "lungeFrames": 4
+    },
+    {
+      "id": "aero.slash3",
+      "frames": 26,
+      "hitboxes": [
+        {
+          "from": 4,
+          "to": 9,
+          "x": 0.8,
+          "y": 0.2,
+          "w": 1.8,
+          "h": 1.2
+        }
+      ],
+      "power": 0.85,
+      "knockbackX": 3,
+      "knockbackY": 0,
+      "hitstop": 4,
+      "hitstun": 16,
+      "poiseDamage": 10,
+      "cancelFrom": 16,
+      "next": "",
+      "lunge": 4,
+      "lungeFrames": 4,
+      "element": "volt",
+      "energy": 3,
+      "spawns": [
+        {
+          "frame": 9,
+          "projectile": "aero.spark",
+          "x": 0.6,
+          "y": 0.7,
+          "count": 1,
+          "spread": 0
+        }
+      ]
+    },
+    {
+      "id": "aero.airSlash",
+      "frames": 18,
+      "hitboxes": [
+        {
+          "from": 3,
+          "to": 9,
+          "x": 0.2,
+          "y": 0,
+          "w": 2.2,
+          "h": 1.5
+        }
+      ],
+      "power": 0.8,
+      "knockbackX": 2,
+      "knockbackY": 2,
+      "hitstop": 3,
+      "hitstun": 12,
+      "poiseDamage": 6,
+      "cancelFrom": 12,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0
+    },
+    {
+      "id": "aero.voltStep",
+      "frames": 26,
+      "hitboxes": [
+        {
+          "from": 9,
+          "to": 13,
+          "x": -2.4,
+          "y": 0,
+          "w": 5,
+          "h": 1.5
+        }
+      ],
+      "power": 2.1,
+      "knockbackX": 4,
+      "knockbackY": 3,
+      "hitstop": 7,
+      "hitstun": 26,
+      "poiseDamage": 25,
+      "cancelFrom": 20,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "element": "volt",
+      "energy": 8,
+      "iframes": 18,
+      "blink": {
+        "frame": 8,
+        "distance": 5
+      },
+      "hover": true
+    },
+    {
+      "id": "aero.thunderfall",
+      "frames": 52,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 44,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 46,
+      "spawns": [
+        {
+          "frame": 16,
+          "projectile": "aero.storm",
+          "x": 3.2,
+          "y": 2.25,
+          "count": 1,
+          "spread": 0
+        }
+      ]
+    },
+    {
+      "id": "aero.intro",
+      "frames": 24,
+      "hitboxes": [
+        {
+          "from": 8,
+          "to": 12,
+          "x": 0.6,
+          "y": 0,
+          "w": 2.2,
+          "h": 1.4
+        }
+      ],
+      "power": 1.3,
+      "knockbackX": 4,
+      "knockbackY": 2,
+      "hitstop": 5,
+      "hitstun": 20,
+      "poiseDamage": 15,
+      "cancelFrom": 16,
+      "next": "",
+      "lunge": 10,
+      "lungeFrames": 6,
+      "element": "volt",
+      "energy": 4,
+      "iframes": 15
+    },
+    {
+      "id": "aero.parry",
+      "frames": 22,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 22,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "parry": 10,
+      "clip": "Slash2"
+    },
+    {
+      "id": "aero.charged",
+      "frames": 34,
+      "hitboxes": [
+        {
+          "from": 8,
+          "to": 18,
+          "x": 0.8,
+          "y": 0,
+          "w": 2.6,
+          "h": 1.4
+        }
+      ],
+      "power": 2.5,
+      "knockbackX": 7,
+      "knockbackY": 3,
+      "hitstop": 10,
+      "hitstun": 34,
+      "poiseDamage": 65,
+      "cancelFrom": 26,
+      "next": "",
+      "lunge": 11,
+      "lungeFrames": 10,
+      "energy": 6,
+      "clip": "VoltStep",
+      "guardBreak": true,
+      "armor": true,
+      "element": "volt"
+    },
+    {
+      "id": "aero.finisher",
+      "frames": 40,
+      "hitboxes": [
+        {
+          "from": 6,
+          "to": 10,
+          "x": 0.7,
+          "y": 0,
+          "w": 2,
+          "h": 1.4
+        },
+        {
+          "from": 16,
+          "to": 22,
+          "x": 0.7,
+          "y": 0,
+          "w": 2.2,
+          "h": 1.6
+        }
+      ],
+      "power": 3.6,
+      "knockbackX": 7,
+      "knockbackY": 6,
+      "hitstop": 14,
+      "hitstun": 30,
+      "poiseDamage": 0,
+      "cancelFrom": 34,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "iframes": 40,
+      "clip": "Slash3",
+      "finisher": true,
+      "element": "volt"
+    }
+  ],
+  "groundCombo": "aero.slash1",
+  "airAttack": "aero.airSlash",
+  "hurtIframes": 50,
+  "respawnDelay": 120,
+  "skill": "aero.voltStep",
+  "skillCooldown": 220,
+  "ultimate": "aero.thunderfall",
+  "energyCost": 55,
+  "intro": "aero.intro",
+  "outro": "aero.outro",
+  "weaponType": "blade",
+  "startWeapon": "item.blade.prism",
+  "parry": "aero.parry",
+  "charge": "aero.charged",
+  "finisher": "aero.finisher",
+  "talents": [
+    {
+      "id": "aero.t.static",
+      "name": "Static",
+      "description": "ATK +8%.",
+      "cost": 1,
+      "row": 0,
+      "col": 0,
+      "effects": [
+        {
+          "stat": "atkPct",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "id": "aero.t.arcEdge",
+      "name": "Arc Edge",
+      "description": "Combo cuts deal 12% more damage.",
+      "cost": 1,
+      "row": 0,
+      "col": 1,
+      "effects": [
+        {
+          "stat": "normalDmg",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "aero.t.ground",
+      "name": "Grounding",
+      "description": "DEF +12%.",
+      "cost": 1,
+      "row": 0,
+      "col": 2,
+      "effects": [
+        {
+          "stat": "defPct",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "aero.t.overcharge",
+      "name": "Overcharge",
+      "description": "CRIT Rate +6%, CRIT DMG +15%.",
+      "cost": 2,
+      "row": 1,
+      "col": 0,
+      "requires": [
+        "aero.t.static"
+      ],
+      "effects": [
+        {
+          "stat": "critRate",
+          "value": 0.06
+        },
+        {
+          "stat": "critDmg",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "aero.t.stepMastery",
+      "name": "Volt Step Mastery",
+      "description": "Volt Step deals 25% more damage and recharges 20% faster.",
+      "cost": 2,
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "aero.t.arcEdge"
+      ],
+      "effects": [
+        {
+          "stat": "skillDmg",
+          "value": 0.25
+        },
+        {
+          "stat": "skillCooldown",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "aero.t.conductor",
+      "name": "Conductor",
+      "description": "Reactions deal 25% more damage.",
+      "cost": 2,
+      "row": 1,
+      "col": 2,
+      "requires": [
+        "aero.t.ground"
+      ],
+      "effects": [
+        {
+          "stat": "reactionDmg",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "aero.t.surge",
+      "name": "Surge",
+      "description": "Hits give 20% more energy.",
+      "cost": 2,
+      "row": 2,
+      "col": 0,
+      "requires": [
+        "aero.t.overcharge"
+      ],
+      "effects": [
+        {
+          "stat": "energyGain",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "aero.t.fulgur",
+      "name": "Fulgur",
+      "description": "Charged lunges deal 30% more damage and charge 30% faster.",
+      "cost": 2,
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "aero.t.stepMastery"
+      ],
+      "effects": [
+        {
+          "stat": "chargeDmg",
+          "value": 0.3
+        },
+        {
+          "stat": "chargeSpeed",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "aero.t.lightningRod",
+      "name": "Lightning Rod",
+      "description": "Finishers deal 40% more damage; broken foes take 15% more.",
+      "cost": 2,
+      "row": 2,
+      "col": 2,
+      "requires": [
+        "aero.t.conductor"
+      ],
+      "effects": [
+        {
+          "stat": "finisherDmg",
+          "value": 0.4
+        },
+        {
+          "stat": "brokenDmg",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "aero.t.stormcaller",
+      "name": "Stormcaller",
+      "description": "Thunderfall deals 35% more damage; reactions deal 20% more.",
+      "cost": 3,
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "aero.t.fulgur"
+      ],
+      "effects": [
+        {
+          "stat": "ultimateDmg",
+          "value": 0.35
+        },
+        {
+          "stat": "reactionDmg",
+          "value": 0.2
+        }
+      ]
+    }
+  ]
+}

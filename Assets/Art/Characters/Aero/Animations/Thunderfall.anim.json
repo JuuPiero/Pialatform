@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "Thunderfall",
+  "length": 0.88889,
+  "loop": false,
+  "frameRate": 9,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.11111,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.22222,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.44444,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.55556,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.66667,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.77778,
+          "v": 7,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "7ed82c23c29808d1dbf085f03c77ff9b#74a31b977477",
+        "7ed82c23c29808d1dbf085f03c77ff9b#af6bc97fa187",
+        "7ed82c23c29808d1dbf085f03c77ff9b#13627cff153e",
+        "7ed82c23c29808d1dbf085f03c77ff9b#a70431475e7c",
+        "7ed82c23c29808d1dbf085f03c77ff9b#926d3db2bf97",
+        "7ed82c23c29808d1dbf085f03c77ff9b#7ee9325f217e",
+        "7ed82c23c29808d1dbf085f03c77ff9b#b693c5b5e9cd",
+        "7ed82c23c29808d1dbf085f03c77ff9b#06ea228b3cef"
+      ]
+    }
+  ],
+  "events": []
+}

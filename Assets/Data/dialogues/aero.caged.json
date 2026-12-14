@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "aero.caged",
+  "speaker": "Aero",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Another Echo? Then the Veil hasn't swallowed everyone yet.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "The cell doors answer to a lever up on the west wall. Pull it and I owe you a storm.",
+      "next": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "LedgeClimb",
+  "length": 0.33333,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "7ed82c23c29808d1dbf085f03c77ff9b#022ce2a4fe12",
+        "7ed82c23c29808d1dbf085f03c77ff9b#26a7b6ceec59",
+        "7ed82c23c29808d1dbf085f03c77ff9b#4ec566d13b62",
+        "7ed82c23c29808d1dbf085f03c77ff9b#dd8db25f0f84"
+      ]
+    }
+  ],
+  "events": []
+}

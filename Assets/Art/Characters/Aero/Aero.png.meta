@@ -1,0 +1,987 @@
+{
+  "guid": "7ed82c23c29808d1dbf085f03c77ff9b",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 20,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.15
+    },
+    "sprites": [
+      {
+        "id": "cafab189f7b2",
+        "name": "Aero_Idle_0",
+        "x": 0,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "c781df0bd4b2",
+        "name": "Aero_Idle_1",
+        "x": 64,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "b5538fcb1e5e",
+        "name": "Aero_Idle_2",
+        "x": 128,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "cdd883c93752",
+        "name": "Aero_Idle_3",
+        "x": 192,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "568d2ab055a7",
+        "name": "Aero_Idle_4",
+        "x": 256,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "60cc87a88f68",
+        "name": "Aero_Idle_5",
+        "x": 320,
+        "y": 680,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "536f938c07e2",
+        "name": "Aero_Run_0",
+        "x": 0,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3c31953e01cf",
+        "name": "Aero_Run_1",
+        "x": 64,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "fbb25acedb06",
+        "name": "Aero_Run_2",
+        "x": 128,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "6ade4f46c52c",
+        "name": "Aero_Run_3",
+        "x": 192,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "19ab72b13b32",
+        "name": "Aero_Run_4",
+        "x": 256,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "e083227166d4",
+        "name": "Aero_Run_5",
+        "x": 320,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "b4081b6d3ef3",
+        "name": "Aero_Run_6",
+        "x": 384,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3e93aec02e92",
+        "name": "Aero_Run_7",
+        "x": 448,
+        "y": 640,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "0c4330b1bce7",
+        "name": "Aero_Jump_0",
+        "x": 0,
+        "y": 600,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "1dcbe9a4ef68",
+        "name": "Aero_Jump_1",
+        "x": 64,
+        "y": 600,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "69275e5e00c5",
+        "name": "Aero_Jump_2",
+        "x": 128,
+        "y": 600,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "fbd17c3b6cdf",
+        "name": "Aero_Jump_3",
+        "x": 192,
+        "y": 600,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "4a2643117650",
+        "name": "Aero_Fall_0",
+        "x": 0,
+        "y": 560,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "ace62e00dedf",
+        "name": "Aero_Fall_1",
+        "x": 64,
+        "y": 560,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "a00e889f871c",
+        "name": "Aero_Fall_2",
+        "x": 128,
+        "y": 560,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "418cbe305b2d",
+        "name": "Aero_Land_0",
+        "x": 0,
+        "y": 520,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "a97b71a22517",
+        "name": "Aero_Land_1",
+        "x": 64,
+        "y": 520,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "0152b3396fe3",
+        "name": "Aero_Dash_0",
+        "x": 0,
+        "y": 480,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "960d429a9889",
+        "name": "Aero_Dash_1",
+        "x": 64,
+        "y": 480,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "be1287726278",
+        "name": "Aero_Slash1_0",
+        "x": 0,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "4b3ed8fed947",
+        "name": "Aero_Slash1_1",
+        "x": 64,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "ab5097511628",
+        "name": "Aero_Slash1_2",
+        "x": 128,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "439231aeae79",
+        "name": "Aero_Slash1_3",
+        "x": 192,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "307f838b00c5",
+        "name": "Aero_Slash1_4",
+        "x": 256,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "852f6fad2933",
+        "name": "Aero_Slash1_5",
+        "x": 320,
+        "y": 440,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "de440a9aee8d",
+        "name": "Aero_Slash2_0",
+        "x": 0,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "e30e16d99070",
+        "name": "Aero_Slash2_1",
+        "x": 64,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "b2b11fc0b951",
+        "name": "Aero_Slash2_2",
+        "x": 128,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "f65b5e329d2c",
+        "name": "Aero_Slash2_3",
+        "x": 192,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "fee791acc3b2",
+        "name": "Aero_Slash2_4",
+        "x": 256,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "ef21ad41b91c",
+        "name": "Aero_Slash2_5",
+        "x": 320,
+        "y": 400,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "0eacbbc4f897",
+        "name": "Aero_Slash3_0",
+        "x": 0,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "e9bdaf836648",
+        "name": "Aero_Slash3_1",
+        "x": 64,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "24ec2d154ccd",
+        "name": "Aero_Slash3_2",
+        "x": 128,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "84397c49f7c7",
+        "name": "Aero_Slash3_3",
+        "x": 192,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3a8a0e371f63",
+        "name": "Aero_Slash3_4",
+        "x": 256,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "5417af8982a6",
+        "name": "Aero_Slash3_5",
+        "x": 320,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "4d4e610fdd38",
+        "name": "Aero_Slash3_6",
+        "x": 384,
+        "y": 360,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "22d8b25ee3f2",
+        "name": "Aero_AirSlash_0",
+        "x": 0,
+        "y": 320,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "1b9ae72a5b69",
+        "name": "Aero_AirSlash_1",
+        "x": 64,
+        "y": 320,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "43658225e57d",
+        "name": "Aero_AirSlash_2",
+        "x": 128,
+        "y": 320,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3a77f9831022",
+        "name": "Aero_AirSlash_3",
+        "x": 192,
+        "y": 320,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "d427b091f85d",
+        "name": "Aero_VoltStep_0",
+        "x": 0,
+        "y": 280,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "025f5235daa3",
+        "name": "Aero_VoltStep_1",
+        "x": 64,
+        "y": 280,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "190b4181c212",
+        "name": "Aero_VoltStep_2",
+        "x": 128,
+        "y": 280,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "deb8148f4cf7",
+        "name": "Aero_VoltStep_3",
+        "x": 192,
+        "y": 280,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "bbf5db44a22e",
+        "name": "Aero_VoltStep_4",
+        "x": 256,
+        "y": 280,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "74a31b977477",
+        "name": "Aero_Thunderfall_0",
+        "x": 0,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "af6bc97fa187",
+        "name": "Aero_Thunderfall_1",
+        "x": 64,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "13627cff153e",
+        "name": "Aero_Thunderfall_2",
+        "x": 128,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "a70431475e7c",
+        "name": "Aero_Thunderfall_3",
+        "x": 192,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "926d3db2bf97",
+        "name": "Aero_Thunderfall_4",
+        "x": 256,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "7ee9325f217e",
+        "name": "Aero_Thunderfall_5",
+        "x": 320,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "b693c5b5e9cd",
+        "name": "Aero_Thunderfall_6",
+        "x": 384,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "06ea228b3cef",
+        "name": "Aero_Thunderfall_7",
+        "x": 448,
+        "y": 240,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "747720e0e38b",
+        "name": "Aero_Intro_0",
+        "x": 0,
+        "y": 200,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "fe0c8b693dd7",
+        "name": "Aero_Intro_1",
+        "x": 64,
+        "y": 200,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "22ec2996e7ab",
+        "name": "Aero_Intro_2",
+        "x": 128,
+        "y": 200,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "167126a8350d",
+        "name": "Aero_Intro_3",
+        "x": 192,
+        "y": 200,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3c2a0d951de6",
+        "name": "Aero_Hurt_0",
+        "x": 0,
+        "y": 160,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "a9ff67889f39",
+        "name": "Aero_Hurt_1",
+        "x": 64,
+        "y": 160,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "a124bef2a555",
+        "name": "Aero_Death_0",
+        "x": 0,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "3c0b9068b95a",
+        "name": "Aero_Death_1",
+        "x": 64,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "7bda1eafc767",
+        "name": "Aero_Death_2",
+        "x": 128,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "6d9728a1526d",
+        "name": "Aero_Death_3",
+        "x": 192,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "e479151a1143",
+        "name": "Aero_Death_4",
+        "x": 256,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "0960dba68959",
+        "name": "Aero_Death_5",
+        "x": 320,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "d2530b135b0f",
+        "name": "Aero_Death_6",
+        "x": 384,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "6d0c4b6f60f8",
+        "name": "Aero_Death_7",
+        "x": 448,
+        "y": 120,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "25d4139a4ae7",
+        "name": "Aero_WallSlide_0",
+        "x": 0,
+        "y": 80,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "1d585ab83e4f",
+        "name": "Aero_LedgeHang_0",
+        "x": 0,
+        "y": 40,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "022ce2a4fe12",
+        "name": "Aero_LedgeClimb_0",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "26a7b6ceec59",
+        "name": "Aero_LedgeClimb_1",
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "4ec566d13b62",
+        "name": "Aero_LedgeClimb_2",
+        "x": 128,
+        "y": 0,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      },
+      {
+        "id": "dd8db25f0f84",
+        "name": "Aero_LedgeClimb_3",
+        "x": 192,
+        "y": 0,
+        "width": 64,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.15
+        }
+      }
+    ]
+  }
+}

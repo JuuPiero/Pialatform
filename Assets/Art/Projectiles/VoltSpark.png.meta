@@ -1,0 +1,63 @@
+{
+  "guid": "75cc8836e4740ecea22fcd157fa36d3b",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.2
+    },
+    "sprites": [
+      {
+        "id": "01a8dac66f4b",
+        "name": "VoltSpark_0",
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      },
+      {
+        "id": "2101f6fc559d",
+        "name": "VoltSpark_1",
+        "x": 32,
+        "y": 0,
+        "width": 32,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      },
+      {
+        "id": "57d936592deb",
+        "name": "VoltSpark_2",
+        "x": 64,
+        "y": 0,
+        "width": 32,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      },
+      {
+        "id": "62df40bf65fc",
+        "name": "VoltSpark_3",
+        "x": 96,
+        "y": 0,
+        "width": 32,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      }
+    ]
+  }
+}

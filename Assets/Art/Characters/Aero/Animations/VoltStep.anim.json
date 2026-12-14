@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "VoltStep",
+  "length": 0.41667,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.33333,
+          "v": 4,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "7ed82c23c29808d1dbf085f03c77ff9b#d427b091f85d",
+        "7ed82c23c29808d1dbf085f03c77ff9b#025f5235daa3",
+        "7ed82c23c29808d1dbf085f03c77ff9b#190b4181c212",
+        "7ed82c23c29808d1dbf085f03c77ff9b#deb8148f4cf7",
+        "7ed82c23c29808d1dbf085f03c77ff9b#bbf5db44a22e"
+      ]
+    }
+  ],
+  "events": []
+}

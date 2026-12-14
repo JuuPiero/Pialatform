@@ -43,6 +43,8 @@ export type SimEventType =
   | 'shop' // a shop opened: text = shop id
   | 'talent' // a member learned a talent (flags 0: text = talent id) / reset its tree (flags 1: text = character id)
   | 'upgrade' // a weapon was upgraded: target = weapon uid, amount = new level, text = item id
+  | 'recruit' // a character joined the roster: text = character id, flags 1 = it also joined the party
+  | 'formation' // the party was changed (setParty)
   | 'blocked' // a closed exit was touched: text = message
   // world (phase 4)
   | 'splash' // actor entered (flags 1) / left (0) water
