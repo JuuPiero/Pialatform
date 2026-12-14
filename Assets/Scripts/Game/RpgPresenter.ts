@@ -45,6 +45,8 @@ export class RpgPresenter extends MonoBehaviour {
   @field(Toasts) toasts: Toasts | null = null;
   /** Save automatically at rest shrines / quest updates (offline). */
   autosave = true;
+  /** The quest tracker (off in the Playable demo). */
+  showQuests = true;
 
   /** Back to the title screen (set by GameRoot). */
   onQuitToTitle: (() => void) | null = null;
@@ -117,7 +119,7 @@ export class RpgPresenter extends MonoBehaviour {
     this.dialogue?.present(rpg.dialogue, content, this.art, (c) => this.send(c));
     this.shop?.present(rpg.shop, ctx, this.uiInput?.cancel ?? false);
     this.menu?.present(this.uiInput?.tab ?? 0);
-    this.tracker?.present(rpg.profile, content, this.blocking);
+    this.tracker?.present(rpg.profile, content, this.blocking || !this.showQuests);
     this.toasts?.present(events, content, this.art);
   }
 

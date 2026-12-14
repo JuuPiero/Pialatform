@@ -326,7 +326,7 @@ engine (đây cũng là mục tiêu "thử sức engine").
 | **7. Nền tảng** | Mobile (điều khiển cảm ứng, UI co giãn), desktop (Electron / Tauri), 3DS (pia2cpp, giới hạn bộ nhớ), Playable Ad (màn demo 30–60 s) | build chạy trên từng nền tảng | com.pia.mobile, com.pia.desktop, com.pia.3ds, playable |
 | **8. Nội dung + hoàn thiện** | Thêm nhân vật / vùng / quest, cân bằng, hướng dẫn, bản địa hóa (vi / en), phát hành | bản phát hành | toàn bộ |
 
-**Tiến độ**: phase 0–6 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
+**Tiến độ**: phase 0–7 đã xong. Điều kiện "xong" được kiểm tra bằng test Node: `playthrough.test.ts` (phase 1),
 `boss.test.ts` (phase 2), `rpg.test.ts` chuỗi quest mở đầu + `canopy.test.ts` leo giếng tới Canopy Rest (phase 3),
 `chapter1.test.ts` (phase 4: một bot đi hết vùng 2 Drowned Jungle bằng input thật — bơi, leo dây leo, câu đố thùng + bệ
 nhấn, cần gạt, boss Mire Matriarch, rương — rồi dịch chuyển bằng waypoint về nói chuyện với Maren → `chapter1Done`);
@@ -335,7 +335,7 @@ chạy được tới hết phase 5 (9 MB, gồm nhạc vùng 2 dạng WAV 2 MB)
 (giao thức: Docs/Protocol.md). Phase 6: backend là dự án riêng `../LumeraBackend` (Node + TS, SQLite, dashboard React; Sim
 chung qua import), kiểm tra bằng `npm test` của nó (hai tài khoản chơi chung một phòng qua WebSocket thật, tiến độ ghi
 vào DB) và bản build web (đăng nhập + co-op qua backend với hai trình duyệt) — phía game: Docs/Backend.md.
-Phase 7 đang làm: điều khiển cảm ứng xong (ui/TouchControls: stick gốc động + nút kiểu tay cầm dựng lúc chạy, là
+Phase 7: điều khiển cảm ứng xong (ui/TouchControls: stick gốc động + nút kiểu tay cầm dựng lúc chạy, là
 OnScreenStick / OnScreenButton của com.pia.inputsystem lái một Gamepad ảo nên action map Player / UI dùng nguyên —
 trong menu stick điều hướng, JUMP = Submit, DASH = Cancel, MENU mở / đóng; nằm trong Screen.safeArea; hiện trên máy
 cảm ứng, `?touch=1` / `?touch=0` để ép), kiểm tra trên build web bằng chạm giả lập hai ngón trong Chrome headless.
@@ -346,7 +346,10 @@ Chạy thử tự động: `Lumera.exe --user-data-dir=<thư mục tạm> --remo
 --disable-backgrounding-occluded-windows --disable-renderer-backgrounding` rồi nối puppeteer (cửa sổ bị che thì Chromium
 coi là ẩn và dừng khung hình nếu thiếu hai cờ cuối).
 Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape, giữ màn hình sáng, immersive, icon chung),
-đã chạy trên emulator API 35 (AVD tạm ở E:, `ANDROID_USER_HOME` / `ANDROID_AVD_HOME`): tiêu đề → New Game → điều khiển cảm ứng tự bật.
+đã chạy trên emulator API 35 (AVD tạm ở E:, `ANDROID_USER_HOME` / `ANDROID_AVD_HOME`): tiêu đề → New Game → điều khiển cảm ứng tự bật. iOS chưa build (cần máy Mac).
+3DS xong: `--target 3ds` → `.3dsx` (mọi script qua pia2cpp, 60 fps trong Citra; chi tiết ở Docs/Architecture.md §6).
+Playable Ad xong: `--target playable` (target mặc định) → `Build/playable/ActionPlatformerPia/*_Preview.html` (một file
+HTML, ~7.6 MB: vượt giới hạn 5 MB của AppLovin, chấp nhận vì bản này chỉ để thử); màn demo 45 s ở Docs/Architecture.md §7.
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.

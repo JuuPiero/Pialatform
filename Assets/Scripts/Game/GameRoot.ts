@@ -1,4 +1,4 @@
-import { Application, GameObject, JsonAsset, MonoBehaviour, RuntimePlatform, Time, destroy, field, instantiate, serializable } from '@pia/core';
+import { Application, GameObject, JsonAsset, MonoBehaviour, RuntimePlatform, Sprite, Time, destroy, field, instantiate, serializable } from '@pia/core';
 import type { Actor } from '../Sim/actors/Actor';
 import { EnemyActor } from '../Sim/actors/EnemyActor';
 import { PlayerActor } from '../Sim/actors/PlayerActor';
@@ -32,6 +32,7 @@ import { LevelView } from './view/LevelView';
 import { RoomDecor } from './view/RoomDecor';
 import { RegionDirector } from './world/RegionDirector';
 import { pageHost, urlParam } from './pageUrl';
+import { PlayableDemo } from './playable/PlayableDemo';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -83,6 +84,8 @@ export class GameRoot extends MonoBehaviour {
   coopServer = '';
   /** Backend REST address ('' = the page's host name on port 5200; 'off' = no backend). `?backend=` overrides it. */
   backendUrl = '';
+  /** Logo of the Playable Ad end card. */
+  @field(Sprite) playableLogo: Sprite | null = null;
 
   session: Session | null = null;
   private readonly _views = new Map<number, ActorView>();
@@ -99,6 +102,8 @@ export class GameRoot extends MonoBehaviour {
   private _online: Online | null = null;
   /** On-screen stick + buttons (touch devices only). */
   private _touch: TouchControls | null = null;
+  /** Playable Ad demo (playable builds, `?demo=1`): no title, no saves, no backend. */
+  private _demo: PlayableDemo | null = null;
 
   start(): void {
     const db = new ContentDB();
@@ -115,15 +120,28 @@ export class GameRoot extends MonoBehaviour {
       return;
     }
     this._content = db;
+    if (PlayableDemo.active()) {
+      this._demo = this.gameObject.addComponent(PlayableDemo);
+      this._demo.logo = this.playableLogo;
+      this._demo.onReplay = () => this.startDemo();
+      if (this.rpg) {
+        this.rpg.autosave = false; // a demo never touches the player's save
+        this.rpg.showQuests = false; // the story's first quest means nothing in the demo room
+      }
+    }
     if (Application.platform !== RuntimePlatform.Nintendo3DS) {
       // automation / debugging: the page's scripts can reach the running game
       (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
-      // the backend account (fetch + exceptions across awaits: web builds only for now)
-      const backend = urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
+      // the backend account (fetch + exceptions across awaits: web builds only for now; never in the Playable demo)
+      const backend = this._demo ? 'off' : urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
       if (backend !== 'off') this._online = new OnlineAccount(this, backend.replace(/\/+$/, ''));
     }
-    if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
-    if (TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
+    if (this.rpg) this.rpg.onQuitToTitle = () => (this._demo ? this.startDemo() : this.showTitle());
+    if (this._demo || TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
+    if (this._demo) {
+      this.startDemo();
+      return;
+    }
     const coop = urlParam('coop');
     if (coop === 'host' || coop === 'join') {
       this.title?.hide();
@@ -206,6 +224,14 @@ export class GameRoot extends MonoBehaviour {
     return saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
   }
 
+  /** Playable Ad: a new game with the whole party, moved straight into the demo room. */
+  private startDemo(): void {
+    this.endSession();
+    this.title?.hide();
+    this.startSession(null);
+    this._demo!.begin(this.session!.world);
+  }
+
   private startSession(profile: Profile | null): void {
     this._began = true;
     const db = this._content!;
@@ -231,11 +257,16 @@ export class GameRoot extends MonoBehaviour {
   update(): void {
     const s = this.session;
     if (this._touch) {
-      const playing = !!s && !(this.title?.isOpen ?? false) && (!(s instanceof RemoteSession) || this._began);
+      const playing = !!s && !(this.title?.isOpen ?? false) && !(this._demo?.ended ?? false) && (!(s instanceof RemoteSession) || this._began);
       const p0 = s ? s.party(0) : null;
       this._touch.present(playing, p0 ? p0.members.length : 1);
     }
     if (!s) return;
+    if (this._demo) {
+      this._demo.present(s.world);
+      // the end card is up: the world holds its last frame
+      if (this._demo.ended) return;
+    }
     if (s instanceof RemoteSession) {
       if (s.status === 'error' || s.status === 'closed') {
         const why = s.error || 'disconnected';

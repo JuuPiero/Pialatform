@@ -163,3 +163,19 @@ session (Docs/Protocol.md).
 - Chạy thử tự động: build với `--set screenshotFrames=240,900 --set "inputReplay=300-305:A;620-800:Right"
   --set exitAfterFrames=950`, chạy bằng Citra portable (`com.pia.3ds/Tests~/tools/citra-run.ps1`); ảnh ở
   `user/sdmc/pia_<frame>.bmp` của Citra.
+
+## 7. Bản Playable Ad (demo 45 s)
+
+- Build: `node ../PiaEngine/scripts/pia.mjs build .` (target mặc định `playable`, kênh AppLovin) → mở
+  `Build/playable/ActionPlatformerPia/ActionPlatformerPia_Preview.html` trực tiếp (`file://`).
+- `Game/playable/PlayableDemo` bật khi `Playable.isPlayable` (trong bản playable) hoặc có `?demo=1` trên URL. Khi đó
+  `GameRoot` bỏ màn tiêu đề, không nối backend, không autosave, ẩn quest tracker, bật điều khiển cảm ứng và vào thẳng
+  phòng `oakwood.hollow` với cả 3 nhân vật (`rules.startParty`).
+- Màn demo: đồng hồ 45 s (chặn mỗi frame ở 0.1 s để máy giật không ăn mất thời gian chơi), dòng hướng dẫn mờ dần sau 4 s,
+  nút PLAY FREE nhấp nháy (`Playable.openStore()`, ẩn nếu mạng quảng cáo yêu cầu `hideCtaButton`). Hết giờ hoặc diệt hết
+  quái thì báo `Playable.gameEnd()` và hiện end card (logo = trường `playableLogo` của GameRoot, PLAY FREE, Replay =
+  `Playable.gameRetry()` + chơi lại từ đầu).
+- Store URL chưa đặt (game chưa lên store): bản Preview báo lỗi "No store URL" khi bấm PLAY FREE — đặt ở Build Settings ▸
+  Playable Ads khi có.
+- Kiểm tra: driver headless Chrome của engine (`scripts/e2e/editor.mjs` với file Preview), `globalThis.__lumeraRoot._demo`
+  cho biết thời gian / trạng thái end card.

@@ -1058,6 +1058,7 @@
               "index": 0
             },
             "seed": 0,
+            "playableLogo": "eed6cd572ec13840290bb9cf65f0bfda",
             "partyHud": {
               "go": "lzca3c6a55cf50",
               "type": "PartyHud",

@@ -28,6 +28,8 @@ export class PlayableDemo extends MonoBehaviour {
   private _timer: TextMeshProUGUI | null = null;
   private _cta: RectTransform | null = null;
   private _hint: TextMeshProUGUI | null = null;
+  private _hintBg: Image | null = null;
+  private readonly _hintColor = new Color(0.05, 0.04, 0.1, HINT_BG_ALPHA);
   private _card: GameObject | null = null;
   private readonly _scale = new Vector3(1, 1, 1);
 
@@ -50,13 +52,14 @@ export class PlayableDemo extends MonoBehaviour {
     if (!this._canvas) this.build();
     this._canvas!.setActive(true);
     this._card?.setActive(false);
-    if (this._hint) this._hint.alpha = 1;
+    if (!Playable.hideCtaButton) this._cta?.gameObject.setActive(true);
+    this.hintAlpha(1);
   }
 
   /** Per frame (GameRoot): timer, CTA pulse, end conditions. */
   present(world: World): void {
     if (!this._canvas || this._ended) return;
-    const dt = Time.unscaledDeltaTime;
+    const dt = Math.min(Time.unscaledDeltaTime, 0.1); // a hitch (loading, a slow device) doesn't eat the demo
     this._time += dt;
     const left = Math.max(0, this.duration - this._time);
     if (this._timer) {
@@ -64,7 +67,7 @@ export class PlayableDemo extends MonoBehaviour {
       const text = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
       if (this._timer.text !== text) this._timer.text = text;
     }
-    if (this._hint && this._time > 4) this._hint.alpha = Math.max(0, 1 - (this._time - 4) / 0.8);
+    if (this._time > 4 && this._time < 5) this.hintAlpha(Math.max(0, 1 - (this._time - 4) / 0.8));
     if (this._cta) {
       const k = 1 + 0.06 * Math.sin(this._time * 5);
       this._cta.transform.localScale = this._scale.set(k, k, 1);
@@ -74,14 +77,24 @@ export class PlayableDemo extends MonoBehaviour {
     if (left <= 0 || (this._cleared >= 0 && this._time - this._cleared > 1.5)) this.end(this._cleared >= 0);
   }
 
+  private hintAlpha(a: number): void {
+    if (this._hint) this._hint.alpha = a;
+    if (this._hintBg) {
+      this._hintColor.a = HINT_BG_ALPHA * a;
+      this._hintBg.color = this._hintColor;
+    }
+  }
+
   private end(won: boolean): void {
     this._ended = true;
+    this.hintAlpha(0);
     Playable.gameEnd();
     const card = this._card;
     if (!card) return;
-    const sub = card.transform.find('Panel/Subtitle')?.gameObject.getComponent(TextMeshProUGUI);
+    const sub = card.transform.find('Panel/Subtitle/Label')?.gameObject.getComponent(TextMeshProUGUI);
     if (sub) sub.text = won ? 'The hollow is safe — for now.' : 'The Veil is falling. Your party awaits.';
     card.setActive(true);
+    this._cta?.gameObject.setActive(false); // the card has its own
   }
 
   private build(): void {
@@ -102,7 +115,9 @@ export class PlayableDemo extends MonoBehaviour {
     this._timer = text(pill.gameObject, '0:45', 34, new Color(1, 0.95, 0.85, 1));
 
     // hint, centre
-    const hint = rect('Hint', root, 0.5, 0.5, 0.5, 0.5, 0, 120, 1200, 80);
+    const hint = rect('Hint', root, 0.5, 0.5, 0.5, 0.5, 0, 120, 1260, 84);
+    this._hintBg = image(hint.gameObject, this._hintColor, 42);
+    this._hintBg.raycastTarget = false;
     this._hint = text(hint.gameObject, 'Drag on the left to move  ·  tap ATK to strike  ·  SKILL for magic', 36, new Color(1, 1, 1, 1));
 
     // call to action, bottom centre (between the stick and the buttons)
@@ -149,6 +164,9 @@ export class PlayableDemo extends MonoBehaviour {
     go.addComponent(Button).onClick.addListener(() => Playable.openStore());
   }
 }
+
+/** Opacity of the hint's backing pill. */
+const HINT_BG_ALPHA = 0.6;
 
 function rect(name: string, parent: GameObject, minX: number, minY: number, maxX: number, maxY: number, x: number, y: number, w: number, h: number): RectTransform {
   const go = new GameObject(name);
