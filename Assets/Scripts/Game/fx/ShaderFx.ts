@@ -6,6 +6,14 @@ export enum FxShape {
   Pillar = 1,
   Shockwave = 2,
   Sparkle = 3,
+  /** A melee swing (crescent swept top → bottom; negative width = facing left). */
+  Slash = 4,
+  /** A hit: flash, ring, rays. */
+  Impact = 5,
+  /** A defeated enemy: collapsing core + rising wisps. */
+  Soul = 6,
+  /** An ultimate: expanding double ring. */
+  Nova = 7,
 }
 
 /** One playing quad. */

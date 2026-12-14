@@ -1,8 +1,17 @@
 import { Color, GameObject, MonoBehaviour, ParticleSystem, SpriteRenderer, Time, Vector3, field, instantiate, serializable } from '@pia/core';
+import type { Actor } from '../../Sim/actors/Actor';
+import type { World } from '../../Sim/world/World';
+import { EnemyActor } from '../../Sim/actors/EnemyActor';
+import { PlayerActor } from '../../Sim/actors/PlayerActor';
+import { Projectile } from '../../Sim/actors/Projectile';
+import type { MoveDef } from '../../Sim/content/types';
 import { HIT_CRIT, HIT_KILL, SWITCH_RESONANCE, type SimEvent } from '../../Sim/core/events';
+import { Box, SIM_HZ } from '../../Sim/core/math';
 import type { GameRoot } from '../GameRoot';
 import { Afterimages } from './Afterimages';
 import { DamageNumber } from './DamageNumber';
+import { Haptics } from './Haptics';
+import { ScreenFlash } from './ScreenFlash';
 import { FxShape, ShaderFx } from './ShaderFx';
 import { VfxPool } from './VfxPool';
 
@@ -13,6 +22,13 @@ export class ReactionLook {
   vfx = '';
   scale = 1;
   color = new Color(1, 1, 1, 1);
+}
+
+/** The last swing drawn for an actor (one slash per hitbox window of a move). */
+class SwingMark {
+  move: MoveDef | null = null;
+  index = -1;
+  frame = 0;
 }
 
 /**
@@ -72,32 +88,88 @@ export class FxDirector extends MonoBehaviour {
   critColor = new Color(1, 0.75, 0.2, 1);
   hurtColor = new Color(1, 0.35, 0.35, 1);
 
+  // game feel (squash & stretch kicks are scale deviations: +x = wider, +y = taller)
+  /** Slash arcs on melee swings (World Fx shader), their size around the hitbox and enemy color. */
+  slashes = true;
+  slashScale = 1.6;
+  enemySlashColor = new Color(1, 0.45, 0.3, 1);
+  /** Impact flash at hit points: size in units (crits × 1.5). */
+  impactSize = 1.5;
+  /** Rising wisps where an enemy falls. */
+  soulColor = new Color(0.75, 0.95, 1, 1);
+  soulSize = 2.6;
+  /** Screen flashes (ultimate, boss phase, player hurt, crit kill); peak alpha. */
+  ultimateFlash = 0.32;
+  phaseFlash = 0.28;
+  hurtFlash = 0.14;
+  killFlash = 0.1;
+  jumpStretch = 0.22;
+  landSquash = 0.3;
+  hitSquash = 0.16;
+  dashStretch = 0.22;
+
+  /** Full-screen flashes (built at run time). */
+  screenFlash: ScreenFlash | null = null;
+
   private readonly _numbers: DamageNumber[] = [];
   private _drift = 1;
   private readonly _at = new Vector3();
   private _ghostTimer = 0;
+  private readonly _swings = new Map<number, SwingMark>();
+  private readonly _box = new Box();
+  private readonly _c = new Color(1, 1, 1, 1);
+
+  awake(): void {
+    this.screenFlash = this.gameObject.addComponent(ScreenFlash);
+  }
+
+  update(): void {
+    Haptics.update(Time.unscaledDeltaTime);
+  }
 
   play(events: SimEvent[], root: GameRoot): void {
     const playerId = root.localPlayer?.id ?? -1;
+    const world = root.session ? root.session.world : null;
     for (const e of events) {
       switch (e.type) {
         case 'hit': {
-          root.viewOf(e.target)?.flash();
+          const target = root.viewOf(e.target);
           const hurt = e.target === playerId;
           const crit = (e.flags & HIT_CRIT) !== 0;
+          const kill = (e.flags & HIT_KILL) !== 0;
+          if (target) {
+            target.flash();
+            target.hitShake();
+            const k = crit ? 1.5 : 1;
+            target.punch(this.hitSquash * k, -this.hitSquash * 0.8 * k);
+          }
           let shake = hurt ? this.hurtShake : this.hitShake;
-          if (e.flags & HIT_KILL) shake = Math.max(shake, this.killShake);
+          if (kill) shake = Math.max(shake, this.killShake);
           if (crit) shake *= 1.5;
           root.cameraRig?.shake(shake);
           // actor 0 = the environment (spikes, falls): no sparks
-          if (e.actor !== 0) this.emitAt(this.hitSparks, e.x, e.y, crit ? this.sparkCount * 2 : this.sparkCount);
+          if (e.actor !== 0) {
+            this.emitAt(this.hitSparks, e.x, e.y, crit ? this.sparkCount * 2 : this.sparkCount);
+            const size = this.impactSize * (crit ? 1.5 : 1) * (kill ? 1.25 : 1);
+            const c = hurt ? this.hurtColor : this.colorOfAttacker(root, world ? world.actor(e.actor) : null);
+            this.shaderFx?.play(FxShape.Impact, e.x, e.y, size, size, crit ? 0.32 : 0.24, c);
+          }
+          if (hurt) {
+            this.screenFlash?.flash(this.hurtColor, this.hurtFlash, 0.3);
+            Haptics.pulse(0.5, 0.3, 0.14);
+          } else if (e.actor !== 0) {
+            if (kill && crit) this.screenFlash?.flash(this.critColor, this.killFlash, 0.18);
+            Haptics.pulse(kill ? 0.35 : 0.1, crit ? 0.6 : 0.3, kill ? 0.12 : 0.06);
+          }
           if (e.amount > 0) this.number(e.x, e.y + this.numberHeight, e.amount, hurt ? this.hurtColor : crit ? this.critColor : this.damageColor, crit);
           break;
         }
         case 'dash': {
           // the first ghost right away (a short dash may span few frames at a low frame rate)
-          const sprite = root.viewOf(e.actor)?.getComponent(SpriteRenderer);
+          const view = root.viewOf(e.actor);
+          const sprite = view?.getComponent(SpriteRenderer);
           if (sprite) this.afterimages?.spawn(sprite);
+          view?.punch(this.dashStretch, -this.dashStretch * 0.6);
           this._ghostTimer = this.afterimageInterval;
           this.emitAt(this.dust, e.x, e.y, 5);
           break;
@@ -105,9 +177,28 @@ export class FxDirector extends MonoBehaviour {
         case 'jump':
         case 'wallJump':
           this.emitAt(this.dust, e.x, e.y, 5);
+          root.viewOf(e.actor)?.punch(-this.jumpStretch * 0.7, this.jumpStretch);
           break;
-        case 'land':
+        case 'land': {
           if (e.amount >= this.landDustSpeed) this.emitAt(this.dust, e.x, e.y, Math.min(12, Math.round(e.amount / 2)));
+          // squash by the fall speed (a hop barely, a long drop a lot)
+          const k = Math.min(1, e.amount / 22);
+          if (k > 0.15) root.viewOf(e.actor)?.punch(this.landSquash * k, -this.landSquash * 0.85 * k);
+          break;
+        }
+        case 'death': {
+          const a = world ? world.actor(e.actor) : null;
+          if (a instanceof EnemyActor) {
+            const boss = a.def.phases !== undefined && a.def.phases.length > 0;
+            const s = this.soulSize * (boss ? 2 : 1) * Math.max(0.8, a.h / 1.4);
+            this.shaderFx?.play(FxShape.Soul, e.x, e.y + s * 0.4, s, s * 1.3, boss ? 1.6 : 0.9, this.soulColor);
+            this.emitAt(this.hitSparks, e.x, e.y + a.h * 0.5, boss ? 30 : 12);
+            if (boss) this.screenFlash?.flash(this.soulColor, this.phaseFlash, 0.6);
+          }
+          break;
+        }
+        case 'room':
+          this._swings.clear();
           break;
         case 'reaction': {
           const look = this.reactions.find((r) => r.reaction === e.text);
@@ -145,12 +236,19 @@ export class FxDirector extends MonoBehaviour {
           this.vfx?.play(this.puffVfx, e.x, e.y + 0.4, false, 2.4, c);
           this.label(e.x, e.y + 3.6, e.text ? e.text.charAt(0).toUpperCase() + e.text.slice(1) + ' awakens' : 'Enraged', c, 1.5);
           root.cameraRig?.shake(this.phaseShake);
+          this.screenFlash?.flash(c, this.phaseFlash, 0.5);
+          Haptics.pulse(0.7, 0.4, 0.35);
           break;
         }
-        case 'ultimate':
+        case 'ultimate': {
+          const c = this.colorOfAttacker(root, world ? world.actor(e.actor) : null);
           this.vfx?.play(this.burstVfx, e.x, e.y + 0.8, false, 2.6, null);
+          this.shaderFx?.play(FxShape.Nova, e.x, e.y + 0.9, 8, 8, 0.7, c);
+          this.screenFlash?.flash(c, this.ultimateFlash, 0.45);
           root.cameraRig?.shake(this.ultimateShake);
+          Haptics.pulse(0.8, 0.6, 0.3);
           break;
+        }
         // world features
         case 'splash': {
           // the ripple sits on the surface: the event is at the feet; the quad's surface line is 22 % up
@@ -188,6 +286,46 @@ export class FxDirector extends MonoBehaviour {
       }
     }
     this.trail(root);
+    if (world && this.slashes) this.swings(world, root);
+  }
+
+  /** Color of a hit / swing: the attacker's element (a projectile's owner), else the plain hit color. */
+  private colorOfAttacker(root: GameRoot, a: Actor | null): Color {
+    let src = a;
+    if (src instanceof Projectile) src = src.owner;
+    if (src instanceof PlayerActor) {
+      const el = src.move && src.move.element ? src.move.element : src.def.element;
+      if (root.auraMarkers) return root.auraMarkers.colorOf(el);
+    }
+    if (src instanceof EnemyActor) return this.enemySlashColor;
+    return this._c.set(1, 0.95, 0.85, 1);
+  }
+
+  /** A slash arc when a melee move's hitbox window opens (once per window, sized to the hitbox, mirrored by facing). */
+  private swings(world: World, root: GameRoot): void {
+    const fx = this.shaderFx;
+    if (!fx) return;
+    for (const a of world.actors) {
+      if (a.isProjectile || a.dead || a.state !== 'attack' || !a.move) continue;
+      const hb = a.activeHitbox();
+      if (!hb) continue;
+      const index = a.move.hitboxes.indexOf(hb);
+      let mark = this._swings.get(a.id);
+      if (!mark) {
+        mark = new SwingMark();
+        this._swings.set(a.id, mark);
+      }
+      const fresh = mark.move !== a.move || mark.index !== index || a.moveFrame < mark.frame;
+      mark.frame = a.moveFrame;
+      if (!fresh) continue;
+      mark.move = a.move;
+      mark.index = index;
+      const box = a.hitboxBox(hb, this._box);
+      const w = (box.w * this.slashScale + 0.5) * (a.facing < 0 ? -1 : 1);
+      const h = box.h * this.slashScale + 0.5;
+      const life = Math.max(0.16, ((hb.to - hb.from + 6) / SIM_HZ) * 1.4);
+      fx.play(FxShape.Slash, box.x + box.w * 0.5, box.y + box.h * 0.5, w, h, life, this.colorOfAttacker(root, a));
+    }
   }
 
   /** Afterimages behind every dashing actor, one every `afterimageInterval` seconds. */

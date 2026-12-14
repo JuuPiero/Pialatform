@@ -3,7 +3,7 @@ Shader "Lumera/World Fx"
     Properties
     {
         _MainTex ("Quad", 2D) = "white" {}
-        _Mode ("Mode (0 splash, 1 pillar, 2 shockwave, 3 sparkle)", Float) = 0
+        _Mode ("Mode (0 splash, 1 pillar, 2 shockwave, 3 sparkle, 4 slash, 5 impact, 6 soul, 7 nova)", Float) = 0
         _Progress ("Progress", Range(0, 1)) = 0
         _Seed ("Seed", Float) = 0
         _Core ("Core Color", Color) = (1, 1, 1, 1)
@@ -114,6 +114,73 @@ Shader "Lumera/World Fx"
         return v;
     }
 
+    // melee swing: a crescent swept top → bottom around a centre behind the blade (x = -0.55), brightest at the
+    // head and on the outer edge, the trail thinning behind it (the quad is mirrored for left-facing attacks)
+    float slash(vec2 p, float t) {
+        vec2 q = p - vec2(-0.55, 0.0);
+        float d = length(q);
+        float ang = atan(q.y, q.x);
+        float swing = 1.0 - pow(1.0 - min(t * 2.4, 1.0), 3.0);
+        float head = mix(1.25, -1.25, swing);
+        float behind = ang - head;
+        float along = clamp(behind / 1.7, 0.0, 1.0);
+        float trail = step(-0.08, behind) * step(behind, 1.7) * (1.0 - along);
+        float r = 1.0;
+        float w = 0.05 + 0.15 * (1.0 - along);
+        float x = (d - r) / w;
+        float band = exp(-x * x) * trail;
+        float y = (d - r - w * 0.55) / (w * 0.3);
+        float edge = exp(-y * y) * trail;
+        float sparkHead = exp(-dot(p - vec2(-0.55 + cos(head), sin(head)), p - vec2(-0.55 + cos(head), sin(head))) * 60.0) * step(t, 0.45);
+        float fade = 1.0 - smoothstep(0.35, 1.0, t);
+        return (band * 1.3 + edge * 1.6 + sparkHead * 2.0) * fade;
+    }
+
+    // a hit: a white-hot flash, a quick ring and a few rays of random angle
+    float impact(vec2 p, float t) {
+        float d = length(p);
+        float v = exp(-d * d * 16.0) * (1.0 - smoothstep(0.0, 0.45, t)) * 2.2;
+        v += ring(d, 0.12 + t * 0.7, 0.04 + 0.05 * t) * (1.0 - t) * 1.1;
+        float ang = atan(p.y, p.x);
+        for (int i = 0; i < 6; i++) {
+            float fi = float(i);
+            float ai = hash(fi) * 6.28318;
+            float da = abs(mod(ang - ai + 3.14159, 6.28318) - 3.14159);
+            float reach = 0.25 + 0.7 * sqrt(t) * (0.6 + 0.4 * hash(fi + 7.0));
+            float ray = exp(-da * da * 260.0 * (d + 0.08)) * step(d, reach) * smoothstep(reach - 0.6, reach, d);
+            v += ray * (1.0 - t) * 1.5;
+        }
+        return v;
+    }
+
+    // a defeated enemy: the core collapses, a ring escapes and wisps rise and sway
+    float soul(vec2 p, float t) {
+        float d = length(p + vec2(0.0, 0.35));
+        float v = exp(-d * d * 9.0 / (0.15 + 0.6 * (1.0 - t))) * (1.0 - smoothstep(0.0, 0.5, t)) * 1.6;
+        v += ring(d, t * 0.8, 0.05) * (1.0 - t) * 0.9;
+        for (int i = 0; i < 14; i++) {
+            float fi = float(i);
+            float x0 = (hash(fi) - 0.5) * 0.7;
+            float speed = 0.7 + hash(fi + 3.0) * 0.8;
+            float tt = t * speed;
+            float y = -0.35 + tt * 1.25;
+            float x = x0 * (1.0 + tt) + sin(tt * 7.0 + fi * 1.7) * 0.07;
+            float r = 0.05 * (1.0 - tt * 0.6) + 0.015;
+            v += dot2(p, vec2(x, y), r) * (1.0 - t) * 1.4;
+        }
+        return v;
+    }
+
+    // ultimate: a bright expanding ring with an echo and a fading core
+    float nova(vec2 p, float t) {
+        float d = length(p);
+        float e = 1.0 - pow(1.0 - t, 3.0);
+        float v = ring(d, e * 0.92, 0.03 + 0.07 * t) * (1.0 - t) * 1.8;
+        v += ring(d, e * 0.7, 0.02 + 0.05 * t) * (1.0 - t) * 0.8;
+        v += exp(-d * d * 10.0) * (1.0 - smoothstep(0.0, 0.3, t)) * 2.0;
+        return v;
+    }
+
     vec4 frag(vec2 uv) {
         vec2 p = uv * 2.0 - 1.0;
         float t = clamp(_Progress, 0.0, 1.0);
@@ -121,7 +188,11 @@ Shader "Lumera/World Fx"
         if (_Mode < 0.5) v = splash(p, t);
         else if (_Mode < 1.5) v = pillar(p, t);
         else if (_Mode < 2.5) v = shockwave(p, t);
-        else v = sparkle(p, t);
+        else if (_Mode < 3.5) v = sparkle(p, t);
+        else if (_Mode < 4.5) v = slash(p, t);
+        else if (_Mode < 5.5) v = impact(p, t);
+        else if (_Mode < 6.5) v = soul(p, t);
+        else v = nova(p, t);
         // fade towards the quad's border so nothing is clipped hard
         vec2 e = smoothstep(vec2(1.0), vec2(0.85), abs(p));
         v *= e.x * e.y * _Intensity;

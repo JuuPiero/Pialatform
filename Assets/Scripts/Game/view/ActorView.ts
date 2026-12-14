@@ -37,6 +37,11 @@ export class ActorView extends MonoBehaviour {
   alignToVelocity = false;
   /** Degrees per second the sprite turns (spinning blades, vortices); negative = clockwise when facing right. */
   spinSpeed = 0;
+  /** Squash & stretch spring (jumps, landings, hits): stiffness and damping. 0 stiffness = off. */
+  squashStiffness = 380;
+  squashDamping = 16;
+  /** Sideways jitter of a hit target during hitstop (units). */
+  hitShakeAmount = 0.07;
 
   actorId = 0;
   private _anim: Animator | null = null;
@@ -61,14 +66,41 @@ export class ActorView extends MonoBehaviour {
   private _lastTick = -1;
   private _angle = 0;
   private readonly _euler = new Vector3();
+  /** Squash & stretch: deviation of the x / y scale from 1 and its velocity. */
+  private _sx = 0;
+  private _sy = 0;
+  private _svx = 0;
+  private _svy = 0;
+  private readonly _baseScale = new Vector3(1, 1, 1);
+  private readonly _scale = new Vector3(1, 1, 1);
+  private _scaled = false;
+  /** Seconds of hit jitter left (only shown while the actor is frozen by hitstop). */
+  private _shake = 0;
+  private _shakeSign = 1;
 
   awake(): void {
     this._anim = this.getComponent(Animator);
     this._sprite = this.getComponent(SpriteRenderer);
+    const s = this.transform.localScale;
+    this._baseScale.set(s.x, s.y, s.z);
     if (this._anim) {
       this._anim.playAutomatically = false;
       this._anim.speed = 0;
     }
+  }
+
+  /**
+   * Squash & stretch kick: the x / y scale jumps by (dx, dy) and springs back to 1 (jump = thin and tall, landing =
+   * wide and short). Kicks add up.
+   */
+  punch(dx: number, dy: number): void {
+    this._sx += dx;
+    this._sy += dy;
+  }
+
+  /** Sideways jitter while hitstop freezes the actor (the hit target). */
+  hitShake(seconds = 0.12): void {
+    this._shake = Math.max(this._shake, seconds);
   }
 
   /** Brief white flash (called by the Fx layer on hits). */
@@ -81,7 +113,15 @@ export class ActorView extends MonoBehaviour {
     const frozen = a.freeze > 0;
     const t = frozen ? 1 : alpha;
     this._pos.set(a.prevX + (a.x - a.prevX) * t, a.prevY + (a.y - a.prevY) * t, 0);
+    if (this._shake > 0) {
+      this._shake -= dt;
+      if (frozen) {
+        this._shakeSign = -this._shakeSign;
+        this._pos.x += this._shakeSign * this.hitShakeAmount;
+      }
+    }
     this.transform.position = this._pos;
+    this.squash(dt);
     this.orient(a, dt);
     const sprite = this._sprite;
     if (sprite) {
@@ -118,6 +158,32 @@ export class ActorView extends MonoBehaviour {
       sprite.color = this._color;
     }
     this.animate(a, frozen ? 0 : alpha);
+  }
+
+  /** Springs the squash & stretch back to the base scale (a damped spring: one small overshoot). */
+  private squash(dt: number): void {
+    if (this.squashStiffness <= 0) return;
+    if (this._sx === 0 && this._sy === 0 && this._svx === 0 && this._svy === 0) {
+      if (this._scaled) {
+        this._scaled = false;
+        this.transform.localScale = this._baseScale;
+      }
+      return;
+    }
+    const h = Math.min(dt, 1 / 30);
+    const k = this.squashStiffness;
+    const c = this.squashDamping;
+    this._svx += (-k * this._sx - c * this._svx) * h;
+    this._svy += (-k * this._sy - c * this._svy) * h;
+    this._sx += this._svx * h;
+    this._sy += this._svy * h;
+    if (Math.abs(this._sx) + Math.abs(this._sy) < 0.002 && Math.abs(this._svx) + Math.abs(this._svy) < 0.05) {
+      this._sx = this._sy = this._svx = this._svy = 0;
+    }
+    const b = this._baseScale;
+    this._scale.set(b.x * (1 + this._sx), b.y * (1 + this._sy), b.z);
+    this.transform.localScale = this._scale;
+    this._scaled = true;
   }
 
   /** Rotation of projectiles: along the velocity, or spinning. */
