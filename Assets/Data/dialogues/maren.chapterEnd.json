@@ -6,7 +6,27 @@
     {
       "id": "a",
       "text": "Rest while you can, Wayfarer. The Veil Bastion will not be gentle.",
-      "next": ""
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "East of the Sunken Heart the mist stands like a wall. Hold the two shards high — it remembers their light and will part for you.",
+      "next": "c"
+    },
+    {
+      "id": "c",
+      "text": "The Bastion was built to guard the sun's last sliver. Its Sentinel never left its post... even after it forgot why.",
+      "next": "",
+      "actions": [
+        {
+          "type": "setFlag",
+          "id": "bastionOpen"
+        },
+        {
+          "type": "startQuest",
+          "id": "quest.bastion"
+        }
+      ]
     }
   ]
 }

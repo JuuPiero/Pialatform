@@ -1,0 +1,4215 @@
+{
+  "guid": "a20f53291029d5dfb2490fa75e469274",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "4f49f69c0136",
+        "name": "Bastion_0_0",
+        "x": 0,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ad0b8911919d",
+        "name": "Bastion_1_0",
+        "x": 16,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8b314382dce0",
+        "name": "Bastion_2_0",
+        "x": 32,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8aba1761c1f8",
+        "name": "Bastion_3_0",
+        "x": 48,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "183bce7a9a6b",
+        "name": "Bastion_4_0",
+        "x": 64,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1890cda0176b",
+        "name": "Bastion_5_0",
+        "x": 80,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "26fe9038c1d0",
+        "name": "Bastion_6_0",
+        "x": 96,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3df200ee5889",
+        "name": "Bastion_7_0",
+        "x": 112,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4a4ef405c38c",
+        "name": "Bastion_8_0",
+        "x": 128,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "be1d2f5a366c",
+        "name": "Bastion_9_0",
+        "x": 144,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "89370f6df6ac",
+        "name": "Bastion_10_0",
+        "x": 160,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "96a5106b6209",
+        "name": "Bastion_11_0",
+        "x": 176,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7a8f0e554360",
+        "name": "Bastion_12_0",
+        "x": 192,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "937b93dc8d65",
+        "name": "Bastion_13_0",
+        "x": 208,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c680f87f6e42",
+        "name": "Bastion_14_0",
+        "x": 224,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f13e0c2245e1",
+        "name": "Bastion_15_0",
+        "x": 240,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5eec0cc14913",
+        "name": "Bastion_16_0",
+        "x": 256,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a327edb7a571",
+        "name": "Bastion_17_0",
+        "x": 272,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "451bd46adc03",
+        "name": "Bastion_18_0",
+        "x": 288,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4a2672de7030",
+        "name": "Bastion_19_0",
+        "x": 304,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9a66cbd5f8b5",
+        "name": "Bastion_20_0",
+        "x": 320,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c481ff10700e",
+        "name": "Bastion_21_0",
+        "x": 336,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5c72cc6c4576",
+        "name": "Bastion_22_0",
+        "x": 352,
+        "y": 224,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f326323ff938",
+        "name": "Bastion_0_1",
+        "x": 0,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ff79dbc49c82",
+        "name": "Bastion_1_1",
+        "x": 16,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b4d485be4900",
+        "name": "Bastion_2_1",
+        "x": 32,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "561eb41edf9c",
+        "name": "Bastion_3_1",
+        "x": 48,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "252c639c78c2",
+        "name": "Bastion_4_1",
+        "x": 64,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6da7b29381ff",
+        "name": "Bastion_5_1",
+        "x": 80,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "36180689c79d",
+        "name": "Bastion_6_1",
+        "x": 96,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e653f91c3818",
+        "name": "Bastion_7_1",
+        "x": 112,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cf807b31a0a1",
+        "name": "Bastion_8_1",
+        "x": 128,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "040f6af5e608",
+        "name": "Bastion_9_1",
+        "x": 144,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4f9a3ea73a02",
+        "name": "Bastion_10_1",
+        "x": 160,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "34d615ee66bb",
+        "name": "Bastion_11_1",
+        "x": 176,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "188497570f7f",
+        "name": "Bastion_12_1",
+        "x": 192,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b558e15bac15",
+        "name": "Bastion_13_1",
+        "x": 208,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "fc976ba7e21d",
+        "name": "Bastion_14_1",
+        "x": 224,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e5f1c19eca35",
+        "name": "Bastion_15_1",
+        "x": 240,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "80cb560677b4",
+        "name": "Bastion_16_1",
+        "x": 256,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e9919cab4836",
+        "name": "Bastion_17_1",
+        "x": 272,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "41e2cac12bd3",
+        "name": "Bastion_18_1",
+        "x": 288,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "943a89fa767c",
+        "name": "Bastion_19_1",
+        "x": 304,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "88d840eae686",
+        "name": "Bastion_20_1",
+        "x": 320,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "91c5307752be",
+        "name": "Bastion_21_1",
+        "x": 336,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1e35508eebf6",
+        "name": "Bastion_22_1",
+        "x": 352,
+        "y": 208,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bb815f46a033",
+        "name": "Bastion_0_2",
+        "x": 0,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "aeadcde66864",
+        "name": "Bastion_1_2",
+        "x": 16,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0853692d5472",
+        "name": "Bastion_2_2",
+        "x": 32,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "52584b6d5d8d",
+        "name": "Bastion_3_2",
+        "x": 48,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b24431667db4",
+        "name": "Bastion_4_2",
+        "x": 64,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2b9694da41e9",
+        "name": "Bastion_5_2",
+        "x": 80,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cba8228c7c97",
+        "name": "Bastion_6_2",
+        "x": 96,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "efe10b7366f1",
+        "name": "Bastion_7_2",
+        "x": 112,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "64685f165533",
+        "name": "Bastion_8_2",
+        "x": 128,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f2a944f905aa",
+        "name": "Bastion_9_2",
+        "x": 144,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8ad2eaf6da2c",
+        "name": "Bastion_10_2",
+        "x": 160,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cd4516833286",
+        "name": "Bastion_11_2",
+        "x": 176,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9d513f1eaf12",
+        "name": "Bastion_12_2",
+        "x": 192,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7376fd0fd6ff",
+        "name": "Bastion_13_2",
+        "x": 208,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ea4519cf7fa8",
+        "name": "Bastion_14_2",
+        "x": 224,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b33f59318a7a",
+        "name": "Bastion_15_2",
+        "x": 240,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "59708bb60048",
+        "name": "Bastion_16_2",
+        "x": 256,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0bd5aa1bd257",
+        "name": "Bastion_17_2",
+        "x": 272,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5e3007b8b1b5",
+        "name": "Bastion_18_2",
+        "x": 288,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "87195b9bc2dd",
+        "name": "Bastion_19_2",
+        "x": 304,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e752ccd39d81",
+        "name": "Bastion_20_2",
+        "x": 320,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "adafd8d1eff9",
+        "name": "Bastion_21_2",
+        "x": 336,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c7de63b27e85",
+        "name": "Bastion_22_2",
+        "x": 352,
+        "y": 192,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "af56ece80eff",
+        "name": "Bastion_0_3",
+        "x": 0,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4ce59ea5fa5d",
+        "name": "Bastion_1_3",
+        "x": 16,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8aa9914627a9",
+        "name": "Bastion_2_3",
+        "x": 32,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "11b274f8e6d7",
+        "name": "Bastion_3_3",
+        "x": 48,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cc926dd82a93",
+        "name": "Bastion_4_3",
+        "x": 64,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2e247b3ec720",
+        "name": "Bastion_5_3",
+        "x": 80,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4b05273c61f0",
+        "name": "Bastion_6_3",
+        "x": 96,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "af56d7ba2320",
+        "name": "Bastion_7_3",
+        "x": 112,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c78a09dfd192",
+        "name": "Bastion_8_3",
+        "x": 128,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "891cff743124",
+        "name": "Bastion_9_3",
+        "x": 144,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2d65cb54dfdd",
+        "name": "Bastion_10_3",
+        "x": 160,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "05586115b69a",
+        "name": "Bastion_11_3",
+        "x": 176,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "085808197030",
+        "name": "Bastion_12_3",
+        "x": 192,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a60faf119b04",
+        "name": "Bastion_13_3",
+        "x": 208,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b72cd35163b8",
+        "name": "Bastion_14_3",
+        "x": 224,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3b475bc135da",
+        "name": "Bastion_15_3",
+        "x": 240,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ed1c9c688938",
+        "name": "Bastion_16_3",
+        "x": 256,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b0b66b0badb0",
+        "name": "Bastion_17_3",
+        "x": 272,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8ecb51a27d3f",
+        "name": "Bastion_18_3",
+        "x": 288,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7b3e0eaaf645",
+        "name": "Bastion_19_3",
+        "x": 304,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ce7d6b670ac2",
+        "name": "Bastion_20_3",
+        "x": 320,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bd9ec738765c",
+        "name": "Bastion_21_3",
+        "x": 336,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d0bb9e34b72e",
+        "name": "Bastion_22_3",
+        "x": 352,
+        "y": 176,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "997d68500fa5",
+        "name": "Bastion_0_4",
+        "x": 0,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "088595afec31",
+        "name": "Bastion_1_4",
+        "x": 16,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "fb4827bb228b",
+        "name": "Bastion_2_4",
+        "x": 32,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e606cac40382",
+        "name": "Bastion_3_4",
+        "x": 48,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "948a3d3f6b1d",
+        "name": "Bastion_4_4",
+        "x": 64,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ccc008755c12",
+        "name": "Bastion_5_4",
+        "x": 80,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "681486702a8f",
+        "name": "Bastion_6_4",
+        "x": 96,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e373c06ed385",
+        "name": "Bastion_7_4",
+        "x": 112,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3f7675eaebbf",
+        "name": "Bastion_8_4",
+        "x": 128,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e913155ada1c",
+        "name": "Bastion_9_4",
+        "x": 144,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f03f93ec6c0f",
+        "name": "Bastion_10_4",
+        "x": 160,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "27a50f8964b5",
+        "name": "Bastion_11_4",
+        "x": 176,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "18f68c1b8dbe",
+        "name": "Bastion_12_4",
+        "x": 192,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "40a987195262",
+        "name": "Bastion_13_4",
+        "x": 208,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "87ac9471bb66",
+        "name": "Bastion_14_4",
+        "x": 224,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2c3d67aeb37a",
+        "name": "Bastion_15_4",
+        "x": 240,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f6f11bdc43ad",
+        "name": "Bastion_16_4",
+        "x": 256,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "339c9c07b977",
+        "name": "Bastion_17_4",
+        "x": 272,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cd75bc0050df",
+        "name": "Bastion_18_4",
+        "x": 288,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "be57444a247c",
+        "name": "Bastion_19_4",
+        "x": 304,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "07d00d1dd97a",
+        "name": "Bastion_20_4",
+        "x": 320,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "971c5b3d999c",
+        "name": "Bastion_21_4",
+        "x": 336,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "338aea468288",
+        "name": "Bastion_22_4",
+        "x": 352,
+        "y": 160,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a10ca6c4fb02",
+        "name": "Bastion_0_5",
+        "x": 0,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b890db2de8e5",
+        "name": "Bastion_1_5",
+        "x": 16,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f4eabe7195aa",
+        "name": "Bastion_2_5",
+        "x": 32,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b0bae54859b0",
+        "name": "Bastion_3_5",
+        "x": 48,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "44729c84490e",
+        "name": "Bastion_4_5",
+        "x": 64,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "fd50a216a55a",
+        "name": "Bastion_5_5",
+        "x": 80,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b9f9eab8bc54",
+        "name": "Bastion_6_5",
+        "x": 96,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "20d868e01bc3",
+        "name": "Bastion_7_5",
+        "x": 112,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "11d0fca849f5",
+        "name": "Bastion_8_5",
+        "x": 128,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "17afbfe52a80",
+        "name": "Bastion_9_5",
+        "x": 144,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1fad60c8669e",
+        "name": "Bastion_10_5",
+        "x": 160,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1b10924bcb4e",
+        "name": "Bastion_11_5",
+        "x": 176,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "21c070d6915e",
+        "name": "Bastion_12_5",
+        "x": 192,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "15c7cb6658f9",
+        "name": "Bastion_13_5",
+        "x": 208,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "03ea7ca72fa1",
+        "name": "Bastion_14_5",
+        "x": 224,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7b067340a373",
+        "name": "Bastion_15_5",
+        "x": 240,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0eac317e17b6",
+        "name": "Bastion_16_5",
+        "x": 256,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cd14dd3d4d8e",
+        "name": "Bastion_17_5",
+        "x": 272,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d69d5333f513",
+        "name": "Bastion_18_5",
+        "x": 288,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d936ba9d944c",
+        "name": "Bastion_19_5",
+        "x": 304,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "410701ddc0e2",
+        "name": "Bastion_20_5",
+        "x": 320,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "621c42a72d13",
+        "name": "Bastion_21_5",
+        "x": 336,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "254c7712716f",
+        "name": "Bastion_22_5",
+        "x": 352,
+        "y": 144,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bbf249becd79",
+        "name": "Bastion_0_6",
+        "x": 0,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "dac3ae14a2be",
+        "name": "Bastion_1_6",
+        "x": 16,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "13c91db1eb6d",
+        "name": "Bastion_2_6",
+        "x": 32,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c78cec1e4080",
+        "name": "Bastion_3_6",
+        "x": 48,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cebd3aa9523f",
+        "name": "Bastion_4_6",
+        "x": 64,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7edb41f50d3f",
+        "name": "Bastion_5_6",
+        "x": 80,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0b2a200d8fa9",
+        "name": "Bastion_6_6",
+        "x": 96,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "59de999034ad",
+        "name": "Bastion_7_6",
+        "x": 112,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "068719c2af88",
+        "name": "Bastion_8_6",
+        "x": 128,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "680ce42e1e1b",
+        "name": "Bastion_9_6",
+        "x": 144,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "aca0738513d0",
+        "name": "Bastion_10_6",
+        "x": 160,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d4f7f5f20799",
+        "name": "Bastion_11_6",
+        "x": 176,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "08645833022c",
+        "name": "Bastion_12_6",
+        "x": 192,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "aab145c7ad8d",
+        "name": "Bastion_13_6",
+        "x": 208,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d6e59c6a047a",
+        "name": "Bastion_14_6",
+        "x": 224,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4767e76f1253",
+        "name": "Bastion_15_6",
+        "x": 240,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "367eb64f9a90",
+        "name": "Bastion_16_6",
+        "x": 256,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1cf2daa35184",
+        "name": "Bastion_17_6",
+        "x": 272,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "750820f1ab76",
+        "name": "Bastion_18_6",
+        "x": 288,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "828345c69c2d",
+        "name": "Bastion_19_6",
+        "x": 304,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bfe35e476898",
+        "name": "Bastion_20_6",
+        "x": 320,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "868b4050340c",
+        "name": "Bastion_21_6",
+        "x": 336,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9ed59e6c312f",
+        "name": "Bastion_22_6",
+        "x": 352,
+        "y": 128,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "66447015172d",
+        "name": "Bastion_0_7",
+        "x": 0,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a96a53ccd32d",
+        "name": "Bastion_1_7",
+        "x": 16,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f09a98fdcd94",
+        "name": "Bastion_2_7",
+        "x": 32,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7215d4f3e6de",
+        "name": "Bastion_3_7",
+        "x": 48,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b4c0319089c4",
+        "name": "Bastion_4_7",
+        "x": 64,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1c71dc07d235",
+        "name": "Bastion_5_7",
+        "x": 80,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2f6e931c5894",
+        "name": "Bastion_6_7",
+        "x": 96,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "46464c5b054a",
+        "name": "Bastion_7_7",
+        "x": 112,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "518c5b828c33",
+        "name": "Bastion_8_7",
+        "x": 128,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "042f00d41522",
+        "name": "Bastion_9_7",
+        "x": 144,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "53dcdf2d4058",
+        "name": "Bastion_10_7",
+        "x": 160,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8e81dd7b4433",
+        "name": "Bastion_11_7",
+        "x": 176,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b70a6cf6f583",
+        "name": "Bastion_12_7",
+        "x": 192,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0ff97411fa4c",
+        "name": "Bastion_13_7",
+        "x": 208,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a2440f9cd5bf",
+        "name": "Bastion_14_7",
+        "x": 224,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ea86ee20e8e5",
+        "name": "Bastion_15_7",
+        "x": 240,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9259e34b2c34",
+        "name": "Bastion_16_7",
+        "x": 256,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d010bf3cc026",
+        "name": "Bastion_17_7",
+        "x": 272,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4f718c72dfdf",
+        "name": "Bastion_18_7",
+        "x": 288,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "45f991be9576",
+        "name": "Bastion_19_7",
+        "x": 304,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ccda73e4962e",
+        "name": "Bastion_20_7",
+        "x": 320,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4a5762618d28",
+        "name": "Bastion_21_7",
+        "x": 336,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c966aca57d6d",
+        "name": "Bastion_22_7",
+        "x": 352,
+        "y": 112,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "41d7469e024d",
+        "name": "Bastion_0_8",
+        "x": 0,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d77fc98379d3",
+        "name": "Bastion_1_8",
+        "x": 16,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "234785342282",
+        "name": "Bastion_2_8",
+        "x": 32,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f1db5069ee7b",
+        "name": "Bastion_3_8",
+        "x": 48,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "54534b9fe18d",
+        "name": "Bastion_4_8",
+        "x": 64,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8564b3018275",
+        "name": "Bastion_5_8",
+        "x": 80,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c38221bd671e",
+        "name": "Bastion_6_8",
+        "x": 96,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d6bff5645764",
+        "name": "Bastion_7_8",
+        "x": 112,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "754ebe91a0c2",
+        "name": "Bastion_8_8",
+        "x": 128,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c378db43ca4b",
+        "name": "Bastion_9_8",
+        "x": 144,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b80e9827f5d5",
+        "name": "Bastion_10_8",
+        "x": 160,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b03ef40d4a03",
+        "name": "Bastion_11_8",
+        "x": 176,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "aa09e7a81224",
+        "name": "Bastion_12_8",
+        "x": 192,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "740da5ea9ddd",
+        "name": "Bastion_13_8",
+        "x": 208,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "85c9ba7c107f",
+        "name": "Bastion_14_8",
+        "x": 224,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "fef8fa02598c",
+        "name": "Bastion_15_8",
+        "x": 240,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bb8088411687",
+        "name": "Bastion_16_8",
+        "x": 256,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b9d5a2da00b7",
+        "name": "Bastion_17_8",
+        "x": 272,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bff6b18583af",
+        "name": "Bastion_18_8",
+        "x": 288,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b21f8078434d",
+        "name": "Bastion_19_8",
+        "x": 304,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6064db888f8f",
+        "name": "Bastion_20_8",
+        "x": 320,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "508de37147af",
+        "name": "Bastion_21_8",
+        "x": 336,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9f6a326dc1f9",
+        "name": "Bastion_22_8",
+        "x": 352,
+        "y": 96,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ffd52bc18aa6",
+        "name": "Bastion_0_9",
+        "x": 0,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "20b67c55e004",
+        "name": "Bastion_1_9",
+        "x": 16,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9e74bc1a0041",
+        "name": "Bastion_2_9",
+        "x": 32,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9b51a6ca906e",
+        "name": "Bastion_3_9",
+        "x": 48,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1f09ddbfa79a",
+        "name": "Bastion_4_9",
+        "x": 64,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ca9053126e93",
+        "name": "Bastion_5_9",
+        "x": 80,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e4e584d073c5",
+        "name": "Bastion_6_9",
+        "x": 96,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3faf7b9820dc",
+        "name": "Bastion_7_9",
+        "x": 112,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7332a95510eb",
+        "name": "Bastion_8_9",
+        "x": 128,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "530a08a54b6e",
+        "name": "Bastion_9_9",
+        "x": 144,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "149873e63955",
+        "name": "Bastion_10_9",
+        "x": 160,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d314b9b9ea8b",
+        "name": "Bastion_11_9",
+        "x": 176,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d10d435ad6e2",
+        "name": "Bastion_12_9",
+        "x": 192,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0d7e1d911d58",
+        "name": "Bastion_13_9",
+        "x": 208,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3333486055ee",
+        "name": "Bastion_14_9",
+        "x": 224,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b1228176cc36",
+        "name": "Bastion_15_9",
+        "x": 240,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "551275afd6cc",
+        "name": "Bastion_16_9",
+        "x": 256,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "83ffc8e22707",
+        "name": "Bastion_17_9",
+        "x": 272,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1cd6f1515e14",
+        "name": "Bastion_18_9",
+        "x": 288,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "07f6e1e6fd8d",
+        "name": "Bastion_19_9",
+        "x": 304,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "866a4fc3e553",
+        "name": "Bastion_20_9",
+        "x": 320,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f431be624757",
+        "name": "Bastion_21_9",
+        "x": 336,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "37b07300a0f4",
+        "name": "Bastion_22_9",
+        "x": 352,
+        "y": 80,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2d8d3c42ffac",
+        "name": "Bastion_0_10",
+        "x": 0,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c9df838f2c62",
+        "name": "Bastion_1_10",
+        "x": 16,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b85c15b4b7ab",
+        "name": "Bastion_2_10",
+        "x": 32,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f4d7fff76a23",
+        "name": "Bastion_3_10",
+        "x": 48,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "58b96ad4b927",
+        "name": "Bastion_4_10",
+        "x": 64,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bc3fdde6d381",
+        "name": "Bastion_5_10",
+        "x": 80,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "dd1c584fb3c7",
+        "name": "Bastion_6_10",
+        "x": 96,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a3f37985fc79",
+        "name": "Bastion_7_10",
+        "x": 112,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "628a42a2f9ad",
+        "name": "Bastion_8_10",
+        "x": 128,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "21ae7b7f0611",
+        "name": "Bastion_9_10",
+        "x": 144,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a06c57186a03",
+        "name": "Bastion_10_10",
+        "x": 160,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "64587901b337",
+        "name": "Bastion_11_10",
+        "x": 176,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2a4179d0d6fe",
+        "name": "Bastion_12_10",
+        "x": 192,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ea1c6bcc5798",
+        "name": "Bastion_13_10",
+        "x": 208,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "54e2d83647e5",
+        "name": "Bastion_14_10",
+        "x": 224,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "91317146951e",
+        "name": "Bastion_15_10",
+        "x": 240,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "16d9a0f9c7c9",
+        "name": "Bastion_16_10",
+        "x": 256,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "57846ca1e578",
+        "name": "Bastion_17_10",
+        "x": 272,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2a957a787159",
+        "name": "Bastion_18_10",
+        "x": 288,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e8f83913f1f0",
+        "name": "Bastion_19_10",
+        "x": 304,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b48b6284aaf3",
+        "name": "Bastion_20_10",
+        "x": 320,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c80cecee959e",
+        "name": "Bastion_21_10",
+        "x": 336,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a4f55b20498f",
+        "name": "Bastion_22_10",
+        "x": 352,
+        "y": 64,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "082c5d392d9c",
+        "name": "Bastion_0_11",
+        "x": 0,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b60feee793de",
+        "name": "Bastion_1_11",
+        "x": 16,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3410fe6cf7c1",
+        "name": "Bastion_2_11",
+        "x": 32,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5ad26275f80f",
+        "name": "Bastion_3_11",
+        "x": 48,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "60b8f47af3d0",
+        "name": "Bastion_4_11",
+        "x": 64,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9d1a13af56cf",
+        "name": "Bastion_5_11",
+        "x": 80,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9b5a8025ffb1",
+        "name": "Bastion_6_11",
+        "x": 96,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "d05d7dcb6faf",
+        "name": "Bastion_7_11",
+        "x": 112,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ab2d1715834f",
+        "name": "Bastion_8_11",
+        "x": 128,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1032c80f02ea",
+        "name": "Bastion_9_11",
+        "x": 144,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9a9ac2ea74af",
+        "name": "Bastion_10_11",
+        "x": 160,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "abb28e331bf0",
+        "name": "Bastion_11_11",
+        "x": 176,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8beac087d2ea",
+        "name": "Bastion_12_11",
+        "x": 192,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b05f6681ebe9",
+        "name": "Bastion_13_11",
+        "x": 208,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2e3ac8dd3590",
+        "name": "Bastion_14_11",
+        "x": 224,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3a698169e63a",
+        "name": "Bastion_15_11",
+        "x": 240,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4280e6a907d7",
+        "name": "Bastion_16_11",
+        "x": 256,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "467a05e85bd2",
+        "name": "Bastion_17_11",
+        "x": 272,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "48ebc48b1ac5",
+        "name": "Bastion_18_11",
+        "x": 288,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4e677f92a885",
+        "name": "Bastion_19_11",
+        "x": 304,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b36f1b99e4d6",
+        "name": "Bastion_20_11",
+        "x": 320,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0d8c99600200",
+        "name": "Bastion_21_11",
+        "x": 336,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "93093219ed41",
+        "name": "Bastion_22_11",
+        "x": 352,
+        "y": 48,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "241d13a2f812",
+        "name": "Bastion_0_12",
+        "x": 0,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0f8bee7ef1fe",
+        "name": "Bastion_1_12",
+        "x": 16,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1b1d9b8e50e1",
+        "name": "Bastion_2_12",
+        "x": 32,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f15f26579fc1",
+        "name": "Bastion_3_12",
+        "x": 48,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "fafd017fbefc",
+        "name": "Bastion_4_12",
+        "x": 64,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "ce2524117a52",
+        "name": "Bastion_5_12",
+        "x": 80,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2abb8e3a49d3",
+        "name": "Bastion_6_12",
+        "x": 96,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "aa1b94ad5ff8",
+        "name": "Bastion_7_12",
+        "x": 112,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "10ce1f9d4e42",
+        "name": "Bastion_8_12",
+        "x": 128,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "51473a7627c8",
+        "name": "Bastion_9_12",
+        "x": 144,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "48df201d2949",
+        "name": "Bastion_10_12",
+        "x": 160,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5e90347b8f63",
+        "name": "Bastion_11_12",
+        "x": 176,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "16839de09b74",
+        "name": "Bastion_12_12",
+        "x": 192,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5ae5995eb244",
+        "name": "Bastion_13_12",
+        "x": 208,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3d8120d715f0",
+        "name": "Bastion_14_12",
+        "x": 224,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0c58bfe7eb9e",
+        "name": "Bastion_15_12",
+        "x": 240,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "afe467d04f7e",
+        "name": "Bastion_16_12",
+        "x": 256,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "27193b29cd6d",
+        "name": "Bastion_17_12",
+        "x": 272,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c2d29bb58fa6",
+        "name": "Bastion_18_12",
+        "x": 288,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "744b8a9ab774",
+        "name": "Bastion_19_12",
+        "x": 304,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "c75a5bf7a1c4",
+        "name": "Bastion_20_12",
+        "x": 320,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "810f19953f49",
+        "name": "Bastion_21_12",
+        "x": 336,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3a9318cce97b",
+        "name": "Bastion_22_12",
+        "x": 352,
+        "y": 32,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "954316312e4b",
+        "name": "Bastion_0_13",
+        "x": 0,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "64b828b8d0a8",
+        "name": "Bastion_1_13",
+        "x": 16,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2e10dfcd21fb",
+        "name": "Bastion_2_13",
+        "x": 32,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "71e1444f14dc",
+        "name": "Bastion_3_13",
+        "x": 48,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b9effa4551b1",
+        "name": "Bastion_4_13",
+        "x": 64,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "888f91586601",
+        "name": "Bastion_5_13",
+        "x": 80,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "50cedf667766",
+        "name": "Bastion_6_13",
+        "x": 96,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "779a4568a24c",
+        "name": "Bastion_7_13",
+        "x": 112,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "84573b0cb895",
+        "name": "Bastion_8_13",
+        "x": 128,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "84ebe6446642",
+        "name": "Bastion_9_13",
+        "x": 144,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "a36227aa45bc",
+        "name": "Bastion_10_13",
+        "x": 160,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2b33be20f476",
+        "name": "Bastion_11_13",
+        "x": 176,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3ab1ebd01943",
+        "name": "Bastion_12_13",
+        "x": 192,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2b1fbcf4eea5",
+        "name": "Bastion_13_13",
+        "x": 208,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "02ba9cb05fd9",
+        "name": "Bastion_14_13",
+        "x": 224,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "44937868040c",
+        "name": "Bastion_15_13",
+        "x": 240,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "53ce4b5df988",
+        "name": "Bastion_16_13",
+        "x": 256,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "2f1ac13c3754",
+        "name": "Bastion_17_13",
+        "x": 272,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "318eb1b3ad29",
+        "name": "Bastion_18_13",
+        "x": 288,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "59c606d4cead",
+        "name": "Bastion_19_13",
+        "x": 304,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "1245ead4f7c3",
+        "name": "Bastion_20_13",
+        "x": 320,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3355ed068422",
+        "name": "Bastion_21_13",
+        "x": 336,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "447e2f6fa591",
+        "name": "Bastion_22_13",
+        "x": 352,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f1c57c61fd9a",
+        "name": "Bastion_0_14",
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "829997990531",
+        "name": "Bastion_1_14",
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "9e165761c727",
+        "name": "Bastion_2_14",
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7d7646c66fc3",
+        "name": "Bastion_3_14",
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "47ba132c99ec",
+        "name": "Bastion_4_14",
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "53e938ed48eb",
+        "name": "Bastion_5_14",
+        "x": 80,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "34736c26a7e8",
+        "name": "Bastion_6_14",
+        "x": 96,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "3407bb83e879",
+        "name": "Bastion_7_14",
+        "x": 112,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "b6c8e70ff9cb",
+        "name": "Bastion_8_14",
+        "x": 128,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "5a0dce8d8d2a",
+        "name": "Bastion_9_14",
+        "x": 144,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "99887ae29731",
+        "name": "Bastion_10_14",
+        "x": 160,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "0a0359ad7c5b",
+        "name": "Bastion_11_14",
+        "x": 176,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "4b6057a17f8d",
+        "name": "Bastion_12_14",
+        "x": 192,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "37805febb632",
+        "name": "Bastion_13_14",
+        "x": 208,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "53c8d7b96455",
+        "name": "Bastion_14_14",
+        "x": 224,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7864d779e050",
+        "name": "Bastion_15_14",
+        "x": 240,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "965913a6d9d2",
+        "name": "Bastion_16_14",
+        "x": 256,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "19617eb817e0",
+        "name": "Bastion_17_14",
+        "x": 272,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "cdbcacdbe1e1",
+        "name": "Bastion_18_14",
+        "x": 288,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6f6756ce6c22",
+        "name": "Bastion_19_14",
+        "x": 304,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "e5d5542a1d76",
+        "name": "Bastion_20_14",
+        "x": 320,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "6d56d654c3ac",
+        "name": "Bastion_21_14",
+        "x": 336,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "bc7117ce0887",
+        "name": "Bastion_22_14",
+        "x": 352,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "53bfc113e794",
+        "name": "Bastion_Window",
+        "x": 2,
+        "y": 32,
+        "width": 60,
+        "height": 110,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      },
+      {
+        "id": "090e9c249bbf",
+        "name": "Bastion_Banner",
+        "x": 128,
+        "y": 192,
+        "width": 16,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        }
+      },
+      {
+        "id": "ff1aa36b551d",
+        "name": "Bastion_Chain",
+        "x": 112,
+        "y": 192,
+        "width": 16,
+        "height": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        }
+      },
+      {
+        "id": "a758d7ef7799",
+        "name": "Bastion_Cage",
+        "x": 106,
+        "y": 146,
+        "width": 26,
+        "height": 78,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        }
+      },
+      {
+        "id": "e164a9952691",
+        "name": "Bastion_Vase",
+        "x": 306,
+        "y": 224,
+        "width": 12,
+        "height": 15,
+        "pivot": {
+          "x": 0.5,
+          "y": 0
+        }
+      }
+    ]
+  }
+}

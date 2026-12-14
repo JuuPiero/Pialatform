@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "name": "Walk",
+  "length": 1,
+  "loop": true,
+  "frameRate": 16,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.0625,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.125,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.1875,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.3125,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.375,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.4375,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.5625,
+          "v": 9,
+          "i": "constant"
+        },
+        {
+          "t": 0.625,
+          "v": 10,
+          "i": "constant"
+        },
+        {
+          "t": 0.6875,
+          "v": 11,
+          "i": "constant"
+        },
+        {
+          "t": 0.75,
+          "v": 12,
+          "i": "constant"
+        },
+        {
+          "t": 0.8125,
+          "v": 13,
+          "i": "constant"
+        },
+        {
+          "t": 0.875,
+          "v": 14,
+          "i": "constant"
+        },
+        {
+          "t": 0.9375,
+          "v": 15,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "a189f64d7015a0c84a6702f23c877a20#15cf96aba25f",
+        "a189f64d7015a0c84a6702f23c877a20#cc0993b480fb",
+        "a189f64d7015a0c84a6702f23c877a20#16c4f8f46d09",
+        "a189f64d7015a0c84a6702f23c877a20#09c57007e0af",
+        "a189f64d7015a0c84a6702f23c877a20#a3fb4f0a361f",
+        "a189f64d7015a0c84a6702f23c877a20#e9a3b60e7846",
+        "a189f64d7015a0c84a6702f23c877a20#178724a82c2a",
+        "a189f64d7015a0c84a6702f23c877a20#03af634acdd6",
+        "a189f64d7015a0c84a6702f23c877a20#e7611f884d7b",
+        "a189f64d7015a0c84a6702f23c877a20#8cfc5eec052a",
+        "a189f64d7015a0c84a6702f23c877a20#e9b4392062b3",
+        "a189f64d7015a0c84a6702f23c877a20#a78c224e45da",
+        "a189f64d7015a0c84a6702f23c877a20#ea7045431510",
+        "a189f64d7015a0c84a6702f23c877a20#bc03a7b72bc4",
+        "a189f64d7015a0c84a6702f23c877a20#9bc7ce0d58f6",
+        "a189f64d7015a0c84a6702f23c877a20#9754ed0c9547"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": 0.25,
+      "function": "onFootstep"
+    },
+    {
+      "time": 0.75,
+      "function": "onFootstep"
+    }
+  ]
+}

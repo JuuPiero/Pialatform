@@ -1,0 +1,32 @@
+{
+  "kind": "projectile",
+  "id": "sentinel.crescent",
+  "w": 0.9,
+  "h": 1.5,
+  "speed": 10,
+  "vy": 0,
+  "angle": 90,
+  "gravity": 0,
+  "lifetime": 90,
+  "pierce": true,
+  "hitInterval": 0,
+  "stopOnWall": true,
+  "pull": 0,
+  "pullRadius": 0,
+  "follow": false,
+  "hit": {
+    "id": "sentinel.crescent",
+    "frames": 1,
+    "hitboxes": [],
+    "power": 1.2,
+    "knockbackX": 7,
+    "knockbackY": 6,
+    "hitstop": 6,
+    "hitstun": 20,
+    "poiseDamage": 0,
+    "cancelFrom": 1,
+    "next": "",
+    "lunge": 0,
+    "lungeFrames": 0
+  }
+}

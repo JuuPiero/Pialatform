@@ -1,0 +1,28 @@
+{
+  "kind": "loot",
+  "id": "loot.sentinel",
+  "gold": [
+    700,
+    700
+  ],
+  "rolls": [
+    {
+      "item": "item.starOre",
+      "chance": 1,
+      "min": 5,
+      "max": 7
+    },
+    {
+      "item": "item.mireCore",
+      "chance": 1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "item.journal",
+      "chance": 1,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

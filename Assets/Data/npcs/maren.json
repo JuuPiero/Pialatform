@@ -8,6 +8,38 @@
       "if": [
         {
           "type": "questDone",
+          "id": "quest.bastion"
+        }
+      ],
+      "dialogue": "maren.chapter2End"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.bastion"
+        },
+        {
+          "type": "questStep",
+          "id": "quest.bastion",
+          "value": 3
+        }
+      ],
+      "dialogue": "maren.bastionDone"
+    },
+    {
+      "if": [
+        {
+          "type": "questActive",
+          "id": "quest.bastion"
+        }
+      ],
+      "dialogue": "maren.bastionHint"
+    },
+    {
+      "if": [
+        {
+          "type": "questDone",
           "id": "quest.drowned"
         }
       ],

@@ -1,0 +1,235 @@
+{
+  "kind": "enemy",
+  "id": "enemy.sentinel",
+  "name": "Veil Sentinel",
+  "body": {
+    "w": 1,
+    "h": 2.8
+  },
+  "stats": {
+    "level": 12,
+    "hp": 9400,
+    "atk": 230,
+    "def": 110,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 170
+  },
+  "moveSpeed": 2.2,
+  "gravity": 30,
+  "maxFallSpeed": 18,
+  "contactPower": 0,
+  "contactKnockbackX": 0,
+  "contactKnockbackY": 0,
+  "ai": {
+    "type": "boss",
+    "aggroRange": 20,
+    "attackRange": 2.4,
+    "attackCooldown": 80,
+    "hopInterval": 0,
+    "hopSpeedX": 0,
+    "hopSpeedY": 0,
+    "patrolRange": 0,
+    "attackMove": ""
+  },
+  "moves": [
+    {
+      "id": "sentinel.cut",
+      "frames": 48,
+      "hitboxes": [
+        {
+          "from": 24,
+          "to": 30,
+          "x": 1.5,
+          "y": 0.3,
+          "w": 2.8,
+          "h": 2.2
+        }
+      ],
+      "power": 1.5,
+      "knockbackX": 7,
+      "knockbackY": 4,
+      "hitstop": 7,
+      "hitstun": 22,
+      "poiseDamage": 0,
+      "cancelFrom": 48,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Attack"
+    },
+    {
+      "id": "sentinel.iaido",
+      "frames": 72,
+      "hitboxes": [
+        {
+          "from": 38,
+          "to": 42,
+          "x": -3,
+          "y": 0.3,
+          "w": 7,
+          "h": 2.2
+        }
+      ],
+      "power": 2,
+      "knockbackX": 10,
+      "knockbackY": 5,
+      "hitstop": 9,
+      "hitstun": 30,
+      "poiseDamage": 0,
+      "cancelFrom": 72,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Attack",
+      "blink": {
+        "frame": 38,
+        "distance": 7
+      },
+      "unparryable": true,
+      "armor": true
+    },
+    {
+      "id": "sentinel.crescent",
+      "frames": 58,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 58,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Attack",
+      "spawns": [
+        {
+          "frame": 32,
+          "projectile": "sentinel.crescent",
+          "x": 1.2,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "sentinel.crescents",
+      "frames": 64,
+      "hitboxes": [],
+      "power": 0,
+      "knockbackX": 0,
+      "knockbackY": 0,
+      "hitstop": 0,
+      "hitstun": 0,
+      "poiseDamage": 0,
+      "cancelFrom": 64,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Attack",
+      "spawns": [
+        {
+          "frame": 34,
+          "projectile": "sentinel.crescent",
+          "x": 1.2,
+          "y": 0.9,
+          "count": 3,
+          "spread": 16
+        }
+      ]
+    },
+    {
+      "id": "sentinel.roar",
+      "frames": 66,
+      "hitboxes": [
+        {
+          "from": 22,
+          "to": 28,
+          "x": 0,
+          "y": 0,
+          "w": 6.5,
+          "h": 3.4
+        }
+      ],
+      "power": 0.4,
+      "knockbackX": 13,
+      "knockbackY": 8,
+      "hitstop": 4,
+      "hitstun": 22,
+      "poiseDamage": 0,
+      "cancelFrom": 66,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Idle",
+      "iframes": 66
+    }
+  ],
+  "corpseTicks": 240,
+  "boss": true,
+  "phases": [
+    {
+      "hpBelow": 1,
+      "aura": "umbra",
+      "moveSpeed": 2.2,
+      "attackCooldown": 75,
+      "enterMove": "",
+      "attacks": [
+        {
+          "move": "sentinel.cut",
+          "minRange": 0,
+          "maxRange": 3.2,
+          "weight": 3
+        },
+        {
+          "move": "sentinel.crescent",
+          "minRange": 3,
+          "maxRange": 14,
+          "weight": 2
+        },
+        {
+          "move": "sentinel.iaido",
+          "minRange": 3.5,
+          "maxRange": 8,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "hpBelow": 0.5,
+      "aura": "volt",
+      "moveSpeed": 2.8,
+      "attackCooldown": 52,
+      "enterMove": "sentinel.roar",
+      "attacks": [
+        {
+          "move": "sentinel.cut",
+          "minRange": 0,
+          "maxRange": 3.2,
+          "weight": 3
+        },
+        {
+          "move": "sentinel.iaido",
+          "minRange": 3,
+          "maxRange": 9,
+          "weight": 2
+        },
+        {
+          "move": "sentinel.crescents",
+          "minRange": 3,
+          "maxRange": 14,
+          "weight": 2
+        },
+        {
+          "move": "sentinel.crescent",
+          "minRange": 0,
+          "maxRange": 14,
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "exp": 3200,
+  "loot": "loot.sentinel"
+}

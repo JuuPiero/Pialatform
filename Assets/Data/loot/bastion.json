@@ -1,0 +1,28 @@
+{
+  "kind": "loot",
+  "id": "loot.bastion",
+  "gold": [
+    24,
+    40
+  ],
+  "rolls": [
+    {
+      "item": "item.boneShard",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "item.starOre",
+      "chance": 0.5,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "item.notes",
+      "chance": 0.08,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

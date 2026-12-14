@@ -1,0 +1,106 @@
+{
+  "kind": "enemy",
+  "id": "enemy.veilReaver",
+  "name": "Veil Reaver",
+  "body": {
+    "w": 0.6,
+    "h": 1.5
+  },
+  "stats": {
+    "level": 10,
+    "hp": 990,
+    "atk": 213,
+    "def": 88,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 42
+  },
+  "moveSpeed": 2.3,
+  "gravity": 30,
+  "maxFallSpeed": 18,
+  "contactPower": 0,
+  "contactKnockbackX": 0,
+  "contactKnockbackY": 0,
+  "ai": {
+    "type": "fighter",
+    "aggroRange": 9,
+    "attackRange": 1.5,
+    "attackCooldown": 51,
+    "hopInterval": 0,
+    "hopSpeedX": 0,
+    "hopSpeedY": 0,
+    "patrolRange": 3,
+    "attackMove": "",
+    "keepAway": 0,
+    "attacks": [
+      {
+        "move": "reaver.slash",
+        "minRange": 0,
+        "maxRange": 1.8,
+        "weight": 3
+      },
+      {
+        "move": "reaver.lunge",
+        "minRange": 2.2,
+        "maxRange": 5,
+        "weight": 2
+      }
+    ]
+  },
+  "moves": [
+    {
+      "id": "reaver.slash",
+      "frames": 46,
+      "hitboxes": [
+        {
+          "from": 18,
+          "to": 26,
+          "x": 0.9,
+          "y": 0.2,
+          "w": 1.7,
+          "h": 1.3
+        }
+      ],
+      "power": 1.4,
+      "knockbackX": 6,
+      "knockbackY": 3,
+      "hitstop": 6,
+      "hitstun": 22,
+      "poiseDamage": 0,
+      "cancelFrom": 46,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Flail"
+    },
+    {
+      "id": "reaver.lunge",
+      "frames": 50,
+      "hitboxes": [
+        {
+          "from": 14,
+          "to": 24,
+          "x": 0.8,
+          "y": 0.2,
+          "w": 1.6,
+          "h": 1.2
+        }
+      ],
+      "power": 1.7,
+      "knockbackX": 8,
+      "knockbackY": 4,
+      "hitstop": 7,
+      "hitstun": 26,
+      "poiseDamage": 0,
+      "cancelFrom": 50,
+      "next": "",
+      "lunge": 12,
+      "lungeFrames": 16,
+      "clip": "Flail",
+      "unparryable": true
+    }
+  ],
+  "exp": 330,
+  "loot": "loot.bastion",
+  "corpseTicks": 90
+}

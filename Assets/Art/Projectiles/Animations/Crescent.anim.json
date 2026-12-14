@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Crescent",
+  "length": 0.28571,
+  "loop": true,
+  "frameRate": 14,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.07143,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.14286,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.21429,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "b38aa81be8da3599ef494a6964777435#9cb95611c5b1",
+        "b38aa81be8da3599ef494a6964777435#f0e440777ff0",
+        "b38aa81be8da3599ef494a6964777435#7aace7b83c7f",
+        "b38aa81be8da3599ef494a6964777435#8474854b9ce1"
+      ]
+    }
+  ],
+  "events": []
+}

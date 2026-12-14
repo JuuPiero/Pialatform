@@ -14,6 +14,9 @@ export function arenaWithStart(): unknown {
   return { ...arena, id: 't.arena', rows };
 }
 
+/** Boss projectiles that travel along the floor: the bot jumps them. */
+const GROUND_WAVES = ['warden.wave', 'sentinel.crescent'];
+
 /** Fights the boss of the room with the whole party (switches, skills, ultimates, last-moment dashes). */
 export class BossBot {
   private tick = 0;
@@ -51,14 +54,16 @@ export class BossBot {
       const h = m.hitboxes[0];
       const until = h.from - b.moveFrame;
       const reach = h.x + h.w * 0.5 + 0.6;
-      if (until >= 0 && until <= 2 && dist <= reach) {
+      // a blink-cut (the Sentinel's iaido) reaches along its whole path
+      const far = m.blink ? m.blink.distance + 1 : 0;
+      if (until >= 0 && until <= 2 && (dist <= reach || dist <= far)) {
         press(BTN_DASH);
         btn |= dir > 0 ? BTN_RIGHT : BTN_LEFT;
       }
     }
     // ground waves coming at us: jump them
     for (const a of this.s.world.actors) {
-      if (!(a instanceof Projectile) || a.team === p.team || a.def.id !== 'warden.wave') continue;
+      if (!(a instanceof Projectile) || a.team === p.team || !GROUND_WAVES.includes(a.def.id)) continue;
       const toward = (p.x - a.x) * Math.sign(a.vx);
       if (toward > 0 && toward < 2.2 && p.grounded && this.jumpHold === 0) this.jumpHold = 14;
     }

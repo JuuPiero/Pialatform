@@ -1,0 +1,18 @@
+{
+  "kind": "chest",
+  "id": "chest.veilShard",
+  "art": "shard",
+  "if": [
+    {
+      "type": "questActive",
+      "id": "quest.bastion"
+    }
+  ],
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.heartShard",
+      "value": 1
+    }
+  ]
+}

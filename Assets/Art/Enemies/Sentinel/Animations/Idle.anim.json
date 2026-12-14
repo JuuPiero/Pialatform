@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "Idle",
+  "length": 1,
+  "loop": true,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 6,
+          "i": "constant"
+        },
+        {
+          "t": 0.7,
+          "v": 7,
+          "i": "constant"
+        },
+        {
+          "t": 0.8,
+          "v": 8,
+          "i": "constant"
+        },
+        {
+          "t": 0.9,
+          "v": 9,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "a189f64d7015a0c84a6702f23c877a20#cad0d8e29fd4",
+        "a189f64d7015a0c84a6702f23c877a20#3620f6038c29",
+        "a189f64d7015a0c84a6702f23c877a20#61fe5dc12747",
+        "a189f64d7015a0c84a6702f23c877a20#1ad1879def16",
+        "a189f64d7015a0c84a6702f23c877a20#e84729ce871d",
+        "a189f64d7015a0c84a6702f23c877a20#77e548765fbf",
+        "a189f64d7015a0c84a6702f23c877a20#3b5e7fd4249e",
+        "a189f64d7015a0c84a6702f23c877a20#df62a1f40eeb",
+        "a189f64d7015a0c84a6702f23c877a20#be5ea7c262f9",
+        "a189f64d7015a0c84a6702f23c877a20#e65415dbad97"
+      ]
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,13 @@
+{
+  "guid": "7c807fd508403711ede5525efea4f6d4",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Single",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  }
+}

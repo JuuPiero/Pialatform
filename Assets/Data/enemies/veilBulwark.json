@@ -1,0 +1,107 @@
+{
+  "kind": "enemy",
+  "id": "enemy.veilBulwark",
+  "name": "Veil Bulwark",
+  "body": {
+    "w": 0.7,
+    "h": 1.55
+  },
+  "stats": {
+    "level": 10,
+    "hp": 1460,
+    "atk": 204,
+    "def": 176,
+    "critRate": 0,
+    "critDmg": 0,
+    "poise": 75
+  },
+  "moveSpeed": 1.38,
+  "gravity": 30,
+  "maxFallSpeed": 18,
+  "contactPower": 0,
+  "contactKnockbackX": 0,
+  "contactKnockbackY": 0,
+  "ai": {
+    "type": "fighter",
+    "aggroRange": 8,
+    "attackRange": 1.4,
+    "attackCooldown": 68,
+    "hopInterval": 0,
+    "hopSpeedX": 0,
+    "hopSpeedY": 0,
+    "patrolRange": 3,
+    "attackMove": "",
+    "keepAway": 0,
+    "attacks": [
+      {
+        "move": "bulwark.bash",
+        "minRange": 0,
+        "maxRange": 1.9,
+        "weight": 2
+      },
+      {
+        "move": "bulwark.thrust",
+        "minRange": 2,
+        "maxRange": 4.5,
+        "weight": 1
+      }
+    ]
+  },
+  "moves": [
+    {
+      "id": "bulwark.bash",
+      "frames": 58,
+      "hitboxes": [
+        {
+          "from": 22,
+          "to": 30,
+          "x": 0.9,
+          "y": 0.1,
+          "w": 1.6,
+          "h": 1.4
+        }
+      ],
+      "power": 1.5,
+      "knockbackX": 7,
+      "knockbackY": 3,
+      "hitstop": 6,
+      "hitstun": 24,
+      "poiseDamage": 0,
+      "cancelFrom": 58,
+      "next": "",
+      "lunge": 0,
+      "lungeFrames": 0,
+      "clip": "Flail"
+    },
+    {
+      "id": "bulwark.thrust",
+      "frames": 56,
+      "hitboxes": [
+        {
+          "from": 18,
+          "to": 28,
+          "x": 0.9,
+          "y": 0.2,
+          "w": 1.6,
+          "h": 1.1
+        }
+      ],
+      "power": 1.9,
+      "knockbackX": 9,
+      "knockbackY": 3,
+      "hitstop": 7,
+      "hitstun": 28,
+      "poiseDamage": 0,
+      "cancelFrom": 56,
+      "next": "",
+      "lunge": 9,
+      "lungeFrames": 20,
+      "clip": "Flail",
+      "unparryable": true
+    }
+  ],
+  "guard": true,
+  "exp": 390,
+  "loot": "loot.bastion",
+  "corpseTicks": 90
+}

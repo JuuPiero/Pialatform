@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.bastionHint",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "The Bastion lies east of the Sunken Heart. Its halls are cruel — find the lever that frees the Oubliette's gate.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "And when the Sentinel vanishes, do not stand where it was looking. Move.",
+      "next": ""
+    }
+  ]
+}

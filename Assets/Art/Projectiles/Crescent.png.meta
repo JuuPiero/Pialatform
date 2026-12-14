@@ -1,0 +1,63 @@
+{
+  "guid": "b38aa81be8da3599ef494a6964777435",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "sprites": [
+      {
+        "id": "9cb95611c5b1",
+        "name": "Crescent_0",
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "f0e440777ff0",
+        "name": "Crescent_1",
+        "x": 32,
+        "y": 0,
+        "width": 32,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "7aace7b83c7f",
+        "name": "Crescent_2",
+        "x": 64,
+        "y": 0,
+        "width": 32,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      {
+        "id": "8474854b9ce1",
+        "name": "Crescent_3",
+        "x": 96,
+        "y": 0,
+        "width": 32,
+        "height": 40,
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      }
+    ]
+  }
+}

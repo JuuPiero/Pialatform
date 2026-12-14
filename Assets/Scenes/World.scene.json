@@ -163,6 +163,10 @@
               {
                 "key": "swamp",
                 "texture": "Assets/Art/Tilesets/Swamp/Swamp.png"
+              },
+              {
+                "key": "bastion",
+                "texture": "Assets/Art/Tilesets/Bastion/Bastion.png"
               }
             ],
             "spikes": "Assets/Art/Props/Spikes.png",
@@ -565,6 +569,36 @@
                 "sprite": "e96186e4d53ee01dc4592a866fbc812f#Swamp_PillarB",
                 "prefab": null,
                 "sortingOrder": 1
+              },
+              {
+                "key": "bs.window",
+                "sprite": "a20f53291029d5dfb2490fa75e469274#Bastion_Window",
+                "prefab": null,
+                "sortingOrder": -1
+              },
+              {
+                "key": "bs.banner",
+                "sprite": "a20f53291029d5dfb2490fa75e469274#Bastion_Banner",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "bs.chain",
+                "sprite": "a20f53291029d5dfb2490fa75e469274#Bastion_Chain",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "bs.cage",
+                "sprite": "a20f53291029d5dfb2490fa75e469274#Bastion_Cage",
+                "prefab": null,
+                "sortingOrder": 1
+              },
+              {
+                "key": "bs.vase",
+                "sprite": "a20f53291029d5dfb2490fa75e469274#Bastion_Vase",
+                "prefab": null,
+                "sortingOrder": 2
               }
             ],
             "scatter": [
@@ -600,6 +634,15 @@
                   "sw.mushroom"
                 ],
                 "pieceChance": 0.06
+              },
+              {
+                "tileset": "bastion",
+                "tufts": [
+                  "bs.vase"
+                ],
+                "tuftChance": 0.015,
+                "pieces": [],
+                "pieceChance": 0
               }
             ],
             "material": "dd23bfb69b658f1bc6d34fe25608aa4d"
@@ -855,11 +898,16 @@
               "0bd04ff73de7102f6d482e213c5b5665",
               "9ffce5959d4e8f8b999d3acff019e634",
               "8a1cec6ae1df2a1ecd030cc76f913670",
+              "3c4aa33eb77e8586ad0b9b3c3308837f",
               "c92de1a3f47479fbdbfe2745c4853e20",
               "b83909197e243463a480bb8c01f94713",
               "e77298bac26ee399c66565b5f5158a4a",
+              "07bc4585c58b34cef7d72906a5d1c77e",
               "df379fa2a900c690947fdf36af976ead",
               "bfd35bf257111fa17eca91db76499907",
+              "9f43bf64a01cc8a0c3e170207670fc94",
+              "a38a30dc4864d8c1a63989a39defed64",
+              "23e41dfac36c73199074497b6563e285",
               "8be365cc9e8f353061c3e0d5cefc480e",
               "728cee6646783b692d41683244013c21",
               "1aa1b6f32fb81174ee5b9338628b97fe",
@@ -878,8 +926,12 @@
               "943b1c0de34067aa4a99a214a73bdeb3",
               "e063fd05f41c1c6a5eeb390d31d5430a",
               "e0bc7deabc75d5495b63d2181ff4a0a9",
+              "8d770dff7a9a0895be73253f729f1dc0",
               "d687bb75cf3756f1c56baa59bc8477e4",
               "9c5188dff0ab8d005816c314c9b5f622",
+              "52851792baad88b32d950043abeeec64",
+              "7e7bb4dbd31bbf3dfdb8b078c3d1e211",
+              "255ef553dc7bf5dc95bb8994ef07bcbb",
               "54c22acb718e0d2afc5526a2d9f28b5a",
               "b7214c754e49e65482b213b681365448",
               "0e2bb32fa2ff86772ed1b4ccf9df5659",
@@ -900,8 +952,10 @@
               "38ba4e5eff10fff5ac6e799693101d9c",
               "1329e34db3484dbf4962679be8d14357",
               "ef1ce84ae096792ae588b24f3d4025cc",
+              "3c962e5c07124fd586e593ff54ce14d7",
               "151365089dfc742b9355d3d153ef1f0a",
               "9c795fc087e0349fa3c420c8adfb7748",
+              "055cec9aa9cc3fa59d0488fac460c8d1",
               "07f6517e6d116a10eab483388379ba4a",
               "489ac6d48517e70654618733ea12dadf",
               "5194988d2c0ed27c4d3a477dea684a2f",
@@ -915,19 +969,27 @@
               "7c416e75b8e9ef01173c5bb4a709e8f5",
               "2398a1006d5e82d9d3eb1c567f7a2ee0",
               "b9e4caebf2c2038e5fdd664291369f6e",
+              "adbefddf7b34f5618821ccfd28145cdb",
               "f49541ce43b3af88679bab57ab17baae",
               "2a94699cf433d46e1ee02efd6d991f58",
               "c65cf3fd3fc2983b8575e8b528536980",
               "e0071fb178f6ed86178955ddefeab0ee",
               "f12aa7aac4a4539888940eb5f914ec3e",
+              "1fc72c1bfd33865f971469807a2d726f",
               "352b001a71a9baf792a7dffb933cd3fe",
               "ff05acf83b5c37c4446d0c5e7bb2141c",
               "8ba4d1e3b791457defc603e6ed0dd73c",
               "8ecfcb3af6b9922bd9ec38942bd2ba1f",
               "fd4e3e6c612e7fbbbc69e92a974d0afd",
+              "6519164e172777d1a5baf13c0ff64f03",
               "a24e335c7e1a53dba3df60c1766b8c12",
               "4af5deefe5de03f995ef1f1c407d90a2",
               "da620f9e42788e8a54229d28af0f1dce",
+              "8792c1119aead0f4fe10710b632a5e90",
+              "24e1fed1ffd3d3d8867f7124351c898e",
+              "351dc2fdb0649c265e3f4071462c594e",
+              "bb78864f65d0922ee47e195208568893",
+              "122dc2b129d60741c59dcd0011a53c65",
               "35526a53a9be74805967691005dfd162",
               "b38633d6912b9ebcf525a0f4990c7e7e",
               "fe56cd0a39b057d3c718c1b8a345d0c9",
@@ -938,11 +1000,15 @@
               "534fab2f16f598b2861a57e1193a4f46",
               "c7b86fac785f982fa29d6c2195f69069",
               "c5f88f1cadaddae4790bfbd76ff02e0b",
+              "5c2ffdffdb89727a4929438bf754b4b7",
               "2e799a1cc51c40f89a1f00975ae12da4",
+              "45b7985be54232cc02d746db6cda22a4",
               "6b3324c5afeba7f45ead76a9645154d2",
               "8906bcbef3551a5755498f074a49eee3",
+              "65c730a31782272d80e0040a44084825",
               "d27955c3904d908ba5d9ddfca25ddad9",
               "1a9c7149f29de2d9fec7b8a03a1e50d9",
+              "51548e042c3a44abf02ad9be4b93dee3",
               "1baa220a9ee408c5bed48f3b15fa1257"
             ],
             "views": [
@@ -1017,6 +1083,26 @@
               {
                 "id": "warden.wave",
                 "prefab": "93f7c641cb3fd8070dc3b57c66249c9e"
+              },
+              {
+                "id": "enemy.sentinel",
+                "prefab": "6928a6dddcf51165e781ceee106f3c7d"
+              },
+              {
+                "id": "sentinel.crescent",
+                "prefab": "0375923d18248a8b21a1f6fb183698fe"
+              },
+              {
+                "id": "enemy.veilArcher",
+                "prefab": "be7b2cca8f21d46e4a93a09711969715"
+              },
+              {
+                "id": "enemy.veilBulwark",
+                "prefab": "fbf949811f1a3c130d159356d8afe2b4"
+              },
+              {
+                "id": "enemy.veilReaver",
+                "prefab": "38674a544fd77b5bbe64c4de18f82171"
               },
               {
                 "id": "warden.thorn",
@@ -1132,6 +1218,10 @@
               {
                 "region": "drowned",
                 "scene": "492a045b450d57ef0d29e5d6f71ddf59"
+              },
+              {
+                "region": "bastion",
+                "scene": "ce14b83ae173b55082cba0878a1fc782"
               }
             ],
             "audio": {
@@ -5406,6 +5496,11 @@
               {
                 "key": "drowned",
                 "clip": "1087af7caecc086ae6a8919ecbdc7942",
+                "volume": 0.45
+              },
+              {
+                "key": "bastion",
+                "clip": "e37857bfe5132dc9454617dc7e4cc0b7",
                 "volume": 0.45
               }
             ],

@@ -52,7 +52,7 @@ Vùng đất (mỗi vùng = một bộ tile / nhạc / quái riêng, mở dần 
 |---|---|---|
 | Rừng Sồi Thắp (Kindled Oakwood) | tile oak woods của prototype | vùng mở đầu, hướng dẫn |
 | Rừng Rậm Ngập (Drowned Jungle) | tile Jungle của prototype | vùng 2, nước / leo trèo |
-| Pháo Đài Sương (Veil Bastion) | (cần thêm art) | vùng 3, hầm ngục + boss |
+| Pháo Đài Sương (Veil Bastion) | tile "Legacy Dungeon" của Anokolisa + nền tự vẽ | vùng 3, pháo đài + boss Veil Sentinel (đã làm) |
 
 Nhân vật mở đầu (ánh xạ từ art có sẵn của prototype):
 
@@ -140,6 +140,19 @@ Bộ xương khổng lồ phủ rêu canh **Warden's Hollow**, đấu trường 
 - **Pha 2 (≤ 50 % máu) — dấu Nước**: gầm đẩy lùi, nhanh hơn, thêm lao chém tầm trung và **mưa gai** bắn vòng cung.
   Vex gây **Chìm**; thanh máu boss đổi màu theo dấu.
 - Thanh giáp lớn: phá giáp (Shield Bash, chuỗi đòn nặng, tuyệt kỹ) → boss choáng 2 s, nhận thêm sát thương.
+
+### 3.6 Vùng 3: Pháo Đài Sương và Veil Sentinel (đã làm)
+Sau khi xong chương 1, Maren (hội thoại `maren.chapterEnd`) đặt cờ `bastionOpen` và mở `quest.bastion`: lối ra phía
+đông của Sunken Heart (bị "bức tường sương" chặn trước đó, có thông báo) dẫn tới 5 phòng — **Mistgate** (waypoint, lũy
+bậc thang có cung thủ, một Lumen Seed), **Hall of Banners** (sàn gai vượt bằng gờ đá), **The Oubliette** (cần gạt trên
+cao mở cổng ngục, rương), **Moonlit Ramparts** (leo lên qua cung thủ, đền nghỉ, Lumen Seed thứ hai), **Throne of Veils**
+(boss). Quái mới: Veil Archer / Bulwark / Reaver (biến thể cấp 9–10 của quái xương). Boss **Veil Sentinel** (kiếm sĩ
+già, art Samurai):
+- **Pha 1 — dấu Bóng**: chém rút kiếm (đỡ / phản đòn được), **lưỡi trăng** bay sát sàn (nhảy qua), **iaido** — biến
+  mất rồi chém xuyên qua cả đoạn đường lao tới (dấu đỏ: không đỡ được, phải lướt né).
+- **Pha 2 (≤ 50 %) — dấu Sét**: gầm đẩy lùi, nhanh hơn, iaido thường hơn, ba lưỡi trăng xòe hình quạt.
+- Xong boss: rương mảnh Tâm Quang thứ ba → về nói với Maren → `chapter2Done` (vàng, kinh nghiệm, Lumen Seed, Star Ore).
+Kiểm tra: `Tests~/chapter2.test.ts` (cửa sương đóng / mở, cần gạt, bot đánh thắng Sentinel qua đủ hai pha).
 
 ## 4. Hệ thống RPG
 
@@ -318,7 +331,7 @@ Slime, oak woods, Jungle, FXpack13, Lightling, âm thanh). Trước khi phát h�
 kèm file license, ví dụ `Lightling/Frostwindz Asset License Agreement.docx`; oak woods là gói trả phí trên itch) và
 ghi lại trong `Docs/Credits.md`. Phase 3 dùng thêm các gói trong `E:\asset` (qua `Tools~/import-packs.mjs`): Battle
 maid (Pip), Portraits_v1 (chân dung), "Fantasy Minimal Pixel Art GUI" của eta (khung UI, dùng thương mại miễn phí),
-âm thanh UI từ RPG_Essentials_Free — cũng phải kiểm tra license từng gói. Thiếu art cho vùng 3, boss, UI, chân dung → dùng placeholder và ghi vào danh sách
+âm thanh UI từ RPG_Essentials_Free — cũng phải kiểm tra license từng gói. Thiếu art cho boss, UI, chân dung → dùng placeholder và ghi vào danh sách
 cần đặt vẽ.
 
 Phase 4: vùng 2 (Drowned Jungle) dùng gói **"Fantasy Swamp Forest" bản free của The Flavare** (`Assets/Art/Tilesets/Swamp`,
@@ -328,6 +341,13 @@ chỉnh ảnh; credit "The Flavare" trong màn credits. Art của thùng / cổn
 Seed (`Tools~/gen-world-art.mjs`), âm thanh nước / thùng / cổng / cần gạt / waypoint (`Tools~/gen-sfx.mjs`) và các hiệu
 ứng thế giới (shader `Lumera/World Fx`: vẽ toàn bộ bằng shader, không dùng sprite) là do dự án tự tạo. Từ phase 4,
 hiệu ứng skill / VFX mới đều tự tạo art bằng script hoặc vẽ hoàn toàn bằng shader.
+
+Vùng 3 (Veil Bastion, `Tools~/import-bastion.mjs`): tile pháo đài từ **"Legacy Dungeon" (v0.2) của Anokolisa**
+(miễn phí, dùng thương mại, **được sửa**, credit không bắt buộc nhưng ghi "Anokolisa" trong credits) — đã sửa: làm trong
+suốt nền sau cửa sổ gothic + tô kính ánh trăng, dời gờ đá lên đỉnh ô cho bục một chiều. Boss Veil Sentinel từ
+**"FREE Samurai 2D Pixel Art" (v1.2)** (dùng trong game thương mại, được sửa, không phân phối lại dưới dạng asset; credit
+tùy chọn) — thêm dải Death tự vẽ từ khung Hurt. Ba lớp nền pháo đài trong sương tím, lưỡi trăng của boss (sprite tự vẽ
++ shader Skill Glow) và nhạc `Bastion.wav` (`Tools~/gen-music-bastion.mjs`) là do dự án tự tạo.
 
 ## 9. Kế hoạch theo phase
 
@@ -370,10 +390,11 @@ Android xong: `--target android` → `Build/android/Lumera.apk` (7 MB, landscape
 3DS xong: `--target 3ds` → `.3dsx` (mọi script qua pia2cpp, 60 fps trong Citra; chi tiết ở Docs/Architecture.md §6).
 Playable Ad xong: `--target playable` (target mặc định) → `Build/playable/ActionPlatformerPia/*_Preview.html` (một file
 HTML, ~7.6 MB: vượt giới hạn 5 MB của AppLovin, chấp nhận vì bản này chỉ để thử); màn demo 45 s ở Docs/Architecture.md §7.
+Phase 8 (đang làm): game feel + Settings, combat sâu hơn (đỡ / phản đòn, đòn tụ lực, kết liễu), nâng cấp nhân vật (talent, nâng cấp vũ khí), **vùng 3 Pháo Đài Sương** (§3.6, `chapter2.test.ts`).
 
 ## 10. Rủi ro và câu hỏi còn mở
 - **Ngôn ngữ backend**: Node + TypeScript để dùng chung `Sim` (khuyến nghị); ngôn ngữ khác = viết `Sim` hai lần.
 - **3DS + mạng**: không có TLS → backend cần một cổng `http://` / `ws://` (hoặc proxy trong LAN) cho máy 3DS.
-- **Asset**: license của từng gói; thiếu art cho vùng 3 / boss / chân dung.
+- **Asset**: license của từng gói; thiếu art cho boss / chân dung (vùng 3 đã có).
 - **Kiếm tiền**: gacha, cửa hàng, quảng cáo — chưa quyết định (ảnh hưởng thiết kế kinh tế và backend).
 - **Phạm vi**: "game hoàn chỉnh" là khối lượng lớn; mỗi phase phải ra bản chơi được để cắt bớt khi cần.

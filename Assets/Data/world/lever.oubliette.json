@@ -1,0 +1,7 @@
+{
+  "kind": "lever",
+  "id": "lever.oubliette",
+  "art": "lever",
+  "var": "bastion.cellLever",
+  "once": true
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "dialogue",
+  "id": "maren.bastionDone",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Three shards. I can feel the sun's warmth in my hands again, Wayfarer.",
+      "next": "b"
+    },
+    {
+      "id": "b",
+      "text": "The Sentinel kept its oath to the very end. Let us honour it by finishing what it began. Take these.",
+      "next": ""
+    }
+  ]
+}

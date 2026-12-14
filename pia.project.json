@@ -5,7 +5,8 @@
   "scenes": [
     "Assets/Scenes/World.scene.json",
     "Assets/Scenes/Regions/Oakwood.scene.json",
-    "Assets/Scenes/Regions/Drowned.scene.json"
+    "Assets/Scenes/Regions/Drowned.scene.json",
+    "Assets/Scenes/Regions/Bastion.scene.json"
   ],
   "physics": {
     "backend2d": "builtin"

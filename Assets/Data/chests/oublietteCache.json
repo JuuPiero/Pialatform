@@ -1,0 +1,22 @@
+{
+  "kind": "chest",
+  "id": "chest.oublietteCache",
+  "art": "chest",
+  "if": [],
+  "actions": [
+    {
+      "type": "gold",
+      "value": 600
+    },
+    {
+      "type": "give",
+      "id": "item.starOre",
+      "value": 3
+    },
+    {
+      "type": "give",
+      "id": "item.draught",
+      "value": 2
+    }
+  ]
+}

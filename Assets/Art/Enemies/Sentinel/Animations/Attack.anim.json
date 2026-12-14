@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Attack",
+  "length": 0.7,
+  "loop": false,
+  "frameRate": 10,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.1,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.2,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.3,
+          "v": 3,
+          "i": "constant"
+        },
+        {
+          "t": 0.4,
+          "v": 4,
+          "i": "constant"
+        },
+        {
+          "t": 0.5,
+          "v": 5,
+          "i": "constant"
+        },
+        {
+          "t": 0.6,
+          "v": 6,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "a189f64d7015a0c84a6702f23c877a20#abd69678905b",
+        "a189f64d7015a0c84a6702f23c877a20#4aabade41109",
+        "a189f64d7015a0c84a6702f23c877a20#fad457fa52d3",
+        "a189f64d7015a0c84a6702f23c877a20#22db3ec5d491",
+        "a189f64d7015a0c84a6702f23c877a20#116c8d4c14b4",
+        "a189f64d7015a0c84a6702f23c877a20#f4b50f149574",
+        "a189f64d7015a0c84a6702f23c877a20#f5c2e9657f0a"
+      ]
+    }
+  ],
+  "events": []
+}

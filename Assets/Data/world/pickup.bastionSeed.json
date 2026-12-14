@@ -1,0 +1,13 @@
+{
+  "kind": "pickup",
+  "id": "pickup.bastionSeed",
+  "art": "lumenSeed",
+  "actions": [
+    {
+      "type": "give",
+      "id": "item.lumenSeed",
+      "value": 1
+    }
+  ],
+  "respawn": 0
+}

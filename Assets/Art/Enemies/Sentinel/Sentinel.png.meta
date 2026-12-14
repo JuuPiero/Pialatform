@@ -1,0 +1,555 @@
+{
+  "guid": "a189f64d7015a0c84a6702f23c877a20",
+  "importer": {
+    "filterMode": "Point",
+    "pixelsPerUnit": 16,
+    "wrapMode": "Clamp",
+    "spriteMode": "Multiple",
+    "spritePivot": {
+      "x": 0.48,
+      "y": 0.156
+    },
+    "sprites": [
+      {
+        "id": "cad0d8e29fd4",
+        "name": "Sentinel_Idle_0",
+        "x": 0,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "3620f6038c29",
+        "name": "Sentinel_Idle_1",
+        "x": 96,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "61fe5dc12747",
+        "name": "Sentinel_Idle_2",
+        "x": 192,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "1ad1879def16",
+        "name": "Sentinel_Idle_3",
+        "x": 288,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e84729ce871d",
+        "name": "Sentinel_Idle_4",
+        "x": 384,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "77e548765fbf",
+        "name": "Sentinel_Idle_5",
+        "x": 480,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "3b5e7fd4249e",
+        "name": "Sentinel_Idle_6",
+        "x": 576,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "df62a1f40eeb",
+        "name": "Sentinel_Idle_7",
+        "x": 672,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "be5ea7c262f9",
+        "name": "Sentinel_Idle_8",
+        "x": 768,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e65415dbad97",
+        "name": "Sentinel_Idle_9",
+        "x": 864,
+        "y": 384,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "15cf96aba25f",
+        "name": "Sentinel_Walk_0",
+        "x": 0,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "cc0993b480fb",
+        "name": "Sentinel_Walk_1",
+        "x": 96,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "16c4f8f46d09",
+        "name": "Sentinel_Walk_2",
+        "x": 192,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "09c57007e0af",
+        "name": "Sentinel_Walk_3",
+        "x": 288,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "a3fb4f0a361f",
+        "name": "Sentinel_Walk_4",
+        "x": 384,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e9a3b60e7846",
+        "name": "Sentinel_Walk_5",
+        "x": 480,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "178724a82c2a",
+        "name": "Sentinel_Walk_6",
+        "x": 576,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "03af634acdd6",
+        "name": "Sentinel_Walk_7",
+        "x": 672,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e7611f884d7b",
+        "name": "Sentinel_Walk_8",
+        "x": 768,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "8cfc5eec052a",
+        "name": "Sentinel_Walk_9",
+        "x": 864,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e9b4392062b3",
+        "name": "Sentinel_Walk_10",
+        "x": 960,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "a78c224e45da",
+        "name": "Sentinel_Walk_11",
+        "x": 1056,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "ea7045431510",
+        "name": "Sentinel_Walk_12",
+        "x": 1152,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "bc03a7b72bc4",
+        "name": "Sentinel_Walk_13",
+        "x": 1248,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "9bc7ce0d58f6",
+        "name": "Sentinel_Walk_14",
+        "x": 1344,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "9754ed0c9547",
+        "name": "Sentinel_Walk_15",
+        "x": 1440,
+        "y": 288,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "abd69678905b",
+        "name": "Sentinel_Attack_0",
+        "x": 0,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "4aabade41109",
+        "name": "Sentinel_Attack_1",
+        "x": 96,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "fad457fa52d3",
+        "name": "Sentinel_Attack_2",
+        "x": 192,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "22db3ec5d491",
+        "name": "Sentinel_Attack_3",
+        "x": 288,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "116c8d4c14b4",
+        "name": "Sentinel_Attack_4",
+        "x": 384,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "f4b50f149574",
+        "name": "Sentinel_Attack_5",
+        "x": 480,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "f5c2e9657f0a",
+        "name": "Sentinel_Attack_6",
+        "x": 576,
+        "y": 192,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "56aaed184ba0",
+        "name": "Sentinel_Hurt_0",
+        "x": 0,
+        "y": 96,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "a540f442d05b",
+        "name": "Sentinel_Hurt_1",
+        "x": 96,
+        "y": 96,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "d13e5cfa7b8f",
+        "name": "Sentinel_Hurt_2",
+        "x": 192,
+        "y": 96,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "aa7bf08c8bb0",
+        "name": "Sentinel_Hurt_3",
+        "x": 288,
+        "y": 96,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "28ea23f3902a",
+        "name": "Sentinel_Death_0",
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "9e08a4ac8ca0",
+        "name": "Sentinel_Death_1",
+        "x": 96,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "7cf20aa4abcd",
+        "name": "Sentinel_Death_2",
+        "x": 192,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "e6569f4efcae",
+        "name": "Sentinel_Death_3",
+        "x": 288,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "00952fb7aa01",
+        "name": "Sentinel_Death_4",
+        "x": 384,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "d041e61bbaf6",
+        "name": "Sentinel_Death_5",
+        "x": 480,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "7dc3e096f64f",
+        "name": "Sentinel_Death_6",
+        "x": 576,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      },
+      {
+        "id": "ed98ebc31f77",
+        "name": "Sentinel_Death_7",
+        "x": 672,
+        "y": 0,
+        "width": 96,
+        "height": 96,
+        "pivot": {
+          "x": 0.48,
+          "y": 0.156
+        }
+      }
+    ]
+  }
+}

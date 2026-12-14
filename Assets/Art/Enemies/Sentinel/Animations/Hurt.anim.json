@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Hurt",
+  "length": 0.33333,
+  "loop": false,
+  "frameRate": 12,
+  "curves": [
+    {
+      "path": "",
+      "component": "SpriteRenderer",
+      "property": "sprite",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0,
+          "i": "constant"
+        },
+        {
+          "t": 0.08333,
+          "v": 1,
+          "i": "constant"
+        },
+        {
+          "t": 0.16667,
+          "v": 2,
+          "i": "constant"
+        },
+        {
+          "t": 0.25,
+          "v": 3,
+          "i": "constant"
+        }
+      ],
+      "refs": [
+        "a189f64d7015a0c84a6702f23c877a20#56aaed184ba0",
+        "a189f64d7015a0c84a6702f23c877a20#a540f442d05b",
+        "a189f64d7015a0c84a6702f23c877a20#d13e5cfa7b8f",
+        "a189f64d7015a0c84a6702f23c877a20#aa7bf08c8bb0"
+      ]
+    }
+  ],
+  "events": []
+}

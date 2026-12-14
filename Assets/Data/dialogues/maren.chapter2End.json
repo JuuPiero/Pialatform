@@ -1,0 +1,12 @@
+{
+  "kind": "dialogue",
+  "id": "maren.chapter2End",
+  "speaker": "Elder Maren",
+  "nodes": [
+    {
+      "id": "a",
+      "text": "Beyond the Bastion the Veil is thinnest. When you are ready, the last shards will call to you.",
+      "next": ""
+    }
+  ]
+}

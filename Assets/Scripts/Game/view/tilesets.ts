@@ -76,7 +76,37 @@ function s(col: number, row: number): string {
   return `Swamp_${col}_${row}`;
 }
 
-const RULES: Record<string, TilesetRules> = { oakwood: new OakWoodsRules(), swamp: new SwampRules() };
+/**
+ * Legacy Dungeon (16 px cells, names Bastion_<col>_<row>; Tools~/import-bastion.mjs): stone slabs (4..6, 12) on top
+ * of walls, grey stone columns on their sides (1 / 5, 2..3), red brick inside (13..14, 6..7), the stone ledge on
+ * wooden braces of row 14 (moved up to the top of its cells by the import) for one-way platforms.
+ */
+class BastionRules implements TilesetRules {
+  spriteFor(grid: TileGrid, cx: number, cy: number): string | null {
+    const c = grid.get(cx, cy);
+    if (c === CELL_PLATFORM) {
+      const l = grid.get(cx - 1, cy) === CELL_PLATFORM, r = grid.get(cx + 1, cy) === CELL_PLATFORM;
+      return b(l && r ? 8 + ((cx + cy) & 1) : l ? 10 : r ? 7 : 8, 14);
+    }
+    if (c !== CELL_SOLID) return null;
+    const solid = (dx: number, dy: number): boolean => grid.get(cx + dx, cy + dy) === CELL_SOLID;
+    const up = solid(0, 1) || cy === grid.height - 1;
+    const left = solid(-1, 0) || cx === 0, right = solid(1, 0) || cx === grid.width - 1;
+    const down = solid(0, -1) || cy === 0;
+    const alt = (cx * 7 + cy * 3) & 1;
+    if (!up) return b(!left ? 4 : !right ? 6 : 5, 12);
+    if (!left) return b(1, 2 + alt);
+    if (!right) return b(5, 2 + alt);
+    if (!down) return b(3, 4);
+    return b(13 + alt, (cx + cy * 5) % 3 === 0 ? 7 : 6);
+  }
+}
+
+function b(col: number, row: number): string {
+  return `Bastion_${col}_${row}`;
+}
+
+const RULES: Record<string, TilesetRules> = { oakwood: new OakWoodsRules(), swamp: new SwampRules(), bastion: new BastionRules() };
 
 export function tilesetRules(key: string): TilesetRules {
   const r = RULES[key];
