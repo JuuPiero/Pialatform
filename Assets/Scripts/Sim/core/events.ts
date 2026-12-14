@@ -41,6 +41,8 @@ export type SimEventType =
   | 'dialogue' // a dialogue opened (flags 1) / moved on (0) / closed (2): text = dialogue id, target = npc object id
   | 'chest' // a chest was opened: target = object id, text = chest id
   | 'shop' // a shop opened: text = shop id
+  | 'talent' // a member learned a talent (flags 0: text = talent id) / reset its tree (flags 1: text = character id)
+  | 'upgrade' // a weapon was upgraded: target = weapon uid, amount = new level, text = item id
   | 'blocked' // a closed exit was touched: text = message
   // world (phase 4)
   | 'splash' // actor entered (flags 1) / left (0) water

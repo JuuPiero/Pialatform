@@ -233,6 +233,28 @@ export interface CharacterDef {
   parry?: string;
   charge?: string;
   finisher?: string;
+  /** Talent tree (absent = none): nodes bought with talent points (Sim/rpg/talents.ts). */
+  talents?: TalentDef[];
+}
+
+/**
+ * One talent node: `cost` points, unlocked once every `requires` node is (same character). `row` / `col` place it
+ * in the tree screen (row 0 = top). Effects add to a TalentMods value (stat names in Sim/rpg/talents.ts TALENT_STATS).
+ */
+export interface TalentDef {
+  id: string;
+  name: string;
+  description: string;
+  cost: number;
+  row: number;
+  col: number;
+  requires?: string[];
+  effects: TalentEffectDef[];
+}
+
+export interface TalentEffectDef {
+  stat: string;
+  value: number;
 }
 
 export interface AiDef {
@@ -600,6 +622,30 @@ export interface ProgressionDef {
   statPerLevel: number;
   statPerAscension: number;
   ascensions: AscensionDef[];
+  /** Talent points (absent = defaults of Sim/rpg/talents.ts): talentStart + floor(level / talentEvery) +
+   * ascension × talentPerAscension; resetting a tree costs talentResetGold. */
+  talentStart?: number | null;
+  talentEvery?: number | null;
+  talentPerAscension?: number | null;
+  talentResetGold?: number | null;
+  /** Weapon upgrades at the forge (absent = weapons can't be upgraded). */
+  weaponUpgrade?: WeaponUpgradeDef;
+}
+
+/**
+ * Weapon levels: the cap is `maxLevel[rarity - 1]` (the last entry for higher rarities); going from level L to L + 1
+ * costs round(goldBase × goldGrowth^(L - 1)) gold and the items of the first band with L < upTo.
+ */
+export interface WeaponUpgradeDef {
+  maxLevel: number[];
+  goldBase: number;
+  goldGrowth: number;
+  bands: WeaponUpgradeBandDef[];
+}
+
+export interface WeaponUpgradeBandDef {
+  upTo: number;
+  items: ItemCountDef[];
 }
 
 /** A dialogue an NPC opens when its conditions hold (the first matching entry wins). */

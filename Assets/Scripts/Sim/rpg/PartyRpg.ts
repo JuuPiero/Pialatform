@@ -7,6 +7,7 @@ import type { WorldObject } from '../world/WorldObject';
 import type { Command } from './Command';
 import { type Profile, QuestProgress } from './Profile';
 import { addExp, levelCap } from './stats';
+import { learnBlocker, talentResetGold, weaponMaxLevel, weaponUpgradeGold, weaponUpgradeItems } from './talents';
 import { isPickedUp, pickedKey } from './world';
 
 /** The dialogue a party is in: the line shown and the choices offered (filtered by their conditions). */
@@ -382,6 +383,12 @@ export class PartyRpg {
         return this.levelUp(w, c.member, c.item, c.a);
       case 'ascend':
         return this.ascend(w, c.member);
+      case 'learnTalent':
+        return this.learnTalent(w, c.member, c.item);
+      case 'resetTalents':
+        return this.resetTalents(w, c.member);
+      case 'upgradeWeapon':
+        return this.upgradeWeapon(w, c.a);
       case 'track':
         if (c.item === '' || this.profile.quest(c.item)) this.profile.tracked = c.item;
         return;
@@ -470,9 +477,46 @@ export class PartyRpg {
     this.emit(w, 'levelUp', m.level, 1, 0, member);
   }
 
+  private learnTalent(w: World, member: string, id: string): void {
+    const m = this.profile.member(member);
+    if (!m) return this.deny(w, 'no such member');
+    const why = learnBlocker(w.content, m, id);
+    if (why) return this.deny(w, why);
+    m.talents.push(id);
+    this.party.refreshStats(w.content, this.profile);
+    this.emit(w, 'talent', 0, 0, 0, id);
+  }
+
+  private resetTalents(w: World, member: string): void {
+    const m = this.profile.member(member);
+    if (!m || m.talents.length === 0) return this.deny(w, 'no talents to reset');
+    const gold = talentResetGold(w.content);
+    if (this.profile.gold < gold) return this.deny(w, 'not enough gold');
+    this.addGold(w, -gold);
+    m.talents.length = 0;
+    this.party.refreshStats(w.content, this.profile);
+    this.emit(w, 'talent', 0, 1, 0, member);
+  }
+
+  private upgradeWeapon(w: World, uid: number): void {
+    const wp = this.profile.weapon(uid);
+    if (!wp) return this.deny(w, 'no such weapon');
+    const item = w.content.item(wp.item);
+    if (wp.level >= weaponMaxLevel(w.content, item)) return this.deny(w, 'weapon at its highest level');
+    const gold = weaponUpgradeGold(w.content, wp.level);
+    const items = weaponUpgradeItems(w.content, wp.level);
+    if (this.profile.gold < gold) return this.deny(w, 'not enough gold');
+    for (const it of items) if (this.profile.count(it.item) < it.count) return this.deny(w, 'missing materials');
+    this.addGold(w, -gold);
+    for (const it of items) this.take(w, it.item, it.count);
+    wp.level++;
+    this.party.refreshStats(w.content, this.profile);
+    this.emit(w, 'upgrade', wp.level, 0, uid, wp.item);
+  }
+
   // ------------------------------------------------------------------ helpers
 
-  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied' | 'lever' | 'pickup' | 'attune', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
+  private emit(w: World, type: 'loot' | 'itemLost' | 'gold' | 'exp' | 'levelUp' | 'quest' | 'dialogue' | 'chest' | 'shop' | 'denied' | 'lever' | 'pickup' | 'attune' | 'talent' | 'upgrade', amount = 0, flags = 0, target = 0, text = '', x = 0, y = 0): void {
     const f = this.party.field;
     w.events.emit(new SimEvent(type, f.id, target, x || f.x, y || f.y, amount, flags, text));
   }

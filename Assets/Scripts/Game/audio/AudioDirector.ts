@@ -223,6 +223,10 @@ export class AudioDirector extends MonoBehaviour {
       case 'levelUp':
         if (e.actor === localPlayer) k.push(e.flags & 1 ? 'ascend' : 'levelUp', 'levelUp');
         break;
+      case 'talent':
+      case 'upgrade':
+        if (e.actor === localPlayer && (e.flags & 1) === 0) k.push(e.type, 'ascend', 'levelUp');
+        break;
       case 'quest':
         if (e.actor === localPlayer) k.push(e.flags & QUEST_DONE ? 'quest.done' : e.flags & QUEST_START ? 'quest.start' : 'quest.step', 'quest');
         break;

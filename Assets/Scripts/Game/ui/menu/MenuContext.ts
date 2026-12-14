@@ -15,6 +15,8 @@ export interface MenuContext {
   art: RpgArt | null;
   /** Sends a command (applied by the Sim; the screens re-read the profile afterwards). */
   send(c: Command): void;
+  /** Opens the talent tree of a member over the menu. */
+  openTalents(member: string): void;
 }
 
 /** A tab panel of the GameMenu: rebuilt from the profile, and the control to select when it opens. */

@@ -306,5 +306,184 @@
   "startWeapon": "item.bow.hunter",
   "parry": "rhea.parry",
   "charge": "rhea.charged",
-  "finisher": "rhea.finisher"
+  "finisher": "rhea.finisher",
+  "talents": [
+    {
+      "id": "rhea.t.keenEye",
+      "name": "Keen Eye",
+      "description": "CRIT Rate +5%.",
+      "cost": 1,
+      "row": 0,
+      "col": 0,
+      "effects": [
+        {
+          "stat": "critRate",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.swiftString",
+      "name": "Swift String",
+      "description": "Combo shots deal 12% more damage.",
+      "cost": 1,
+      "row": 0,
+      "col": 1,
+      "effects": [
+        {
+          "stat": "normalDmg",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.tailwind",
+      "name": "Tailwind",
+      "description": "Hits give 15% more energy.",
+      "cost": 1,
+      "row": 0,
+      "col": 2,
+      "effects": [
+        {
+          "stat": "energyGain",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.deadeye",
+      "name": "Deadeye",
+      "description": "CRIT DMG +25%.",
+      "cost": 2,
+      "row": 1,
+      "col": 0,
+      "requires": [
+        "rhea.t.keenEye"
+      ],
+      "effects": [
+        {
+          "stat": "critDmg",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.galeMastery",
+      "name": "Gale Mastery",
+      "description": "Gale Cutter deals 25% more damage and recharges 15% faster.",
+      "cost": 2,
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "rhea.t.swiftString"
+      ],
+      "effects": [
+        {
+          "stat": "skillDmg",
+          "value": 0.25
+        },
+        {
+          "stat": "skillCooldown",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.stormCaller",
+      "name": "Storm Caller",
+      "description": "Elemental reactions deal 25% more damage.",
+      "cost": 2,
+      "row": 1,
+      "col": 2,
+      "requires": [
+        "rhea.t.tailwind"
+      ],
+      "effects": [
+        {
+          "stat": "reactionDmg",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.drawnBreath",
+      "name": "Drawn Breath",
+      "description": "Charged volleys deal 30% more damage and charge 25% faster.",
+      "cost": 2,
+      "row": 2,
+      "col": 0,
+      "requires": [
+        "rhea.t.deadeye"
+      ],
+      "effects": [
+        {
+          "stat": "chargeDmg",
+          "value": 0.3
+        },
+        {
+          "stat": "chargeSpeed",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.featherStep",
+      "name": "Feather Step",
+      "description": "The parry window lasts 4 ticks longer; a parry restores 5% max HP.",
+      "cost": 2,
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "rhea.t.galeMastery"
+      ],
+      "effects": [
+        {
+          "stat": "parryWindow",
+          "value": 4
+        },
+        {
+          "stat": "parryHeal",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.eyeOfTheStorm",
+      "name": "Eye of the Storm",
+      "description": "Tempest deals 30% more damage.",
+      "cost": 2,
+      "row": 2,
+      "col": 2,
+      "requires": [
+        "rhea.t.stormCaller"
+      ],
+      "effects": [
+        {
+          "stat": "ultimateDmg",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "rhea.t.windborne",
+      "name": "Windborne",
+      "description": "ATK +15%; finishers deal 30% more damage.",
+      "cost": 3,
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "rhea.t.featherStep"
+      ],
+      "effects": [
+        {
+          "stat": "atkPct",
+          "value": 0.15
+        },
+        {
+          "stat": "finisherDmg",
+          "value": 0.3
+        }
+      ]
+    }
+  ]
 }

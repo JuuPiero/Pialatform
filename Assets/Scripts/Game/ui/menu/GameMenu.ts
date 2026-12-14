@@ -10,6 +10,7 @@ import { PartyPanel } from './PartyPanel';
 import { QuestPanel } from './QuestPanel';
 import { SystemPanel } from './SystemPanel';
 import { SettingsScreen } from '../SettingsScreen';
+import { TalentScreen } from '../TalentScreen';
 
 /**
  * The in-game menu (Docs/GameDesign.md §9): tabs Party / Bag / Quests / Map / System over a framed panel. Opening it pauses
@@ -81,7 +82,7 @@ export class GameMenu extends MonoBehaviour {
 
   /** Per frame while open: tab keys, rebuilds, the fade. */
   present(tabDelta: number): void {
-    if (SettingsScreen.isOpen) return;
+    if (SettingsScreen.isOpen || TalentScreen.isOpen) return;
     const g = this.group;
     const dt = Time.unscaledDeltaTime;
     if (g) {

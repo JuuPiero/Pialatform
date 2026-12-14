@@ -12,6 +12,10 @@
       "price": 120
     },
     {
+      "item": "item.starOre",
+      "price": 90
+    },
+    {
       "item": "item.notes",
       "price": 80
     },

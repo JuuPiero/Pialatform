@@ -51,6 +51,22 @@ export class Toasts extends MonoBehaviour {
           this.push(e.flags & 1 ? `${name} ascended!` : `${name} reached <color=${GOLD_COLOR}>Lv. ${e.amount}</color>`, null);
           break;
         }
+        case 'talent': {
+          if (e.flags & 1) {
+            this.push(`${content.characters.get(e.text)?.name ?? e.text}'s talents were reset`, null);
+            break;
+          }
+          for (const c of content.characters.values()) {
+            const t = c.talents?.find((x) => x.id === e.text);
+            if (t) this.push(`${c.name} learned <color=${GOLD_COLOR}>${t.name}</color>`, null);
+          }
+          break;
+        }
+        case 'upgrade': {
+          const item = content.items.get(e.text);
+          if (item) this.push(`${itemName(item)} reached <color=${GOLD_COLOR}>Lv. ${e.amount}</color>`, art?.icon(item.icon) ?? null);
+          break;
+        }
         case 'quest': {
           const q = content.quests.get(e.text);
           if (!q) break;

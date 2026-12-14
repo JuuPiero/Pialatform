@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "item.starOre",
+  "name": "Star Ore",
+  "category": "material",
+  "rarity": 2,
+  "description": "A shard of fallen starlight, still faintly humming. Smiths temper weapons with it.",
+  "icon": "starOre",
+  "value": 15
+}

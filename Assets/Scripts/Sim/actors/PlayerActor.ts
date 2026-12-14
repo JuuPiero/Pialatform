@@ -8,6 +8,7 @@ import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import { Actor } from './Actor';
 import type { Party } from './Party';
+import { MOVE_CHARGE, MOVE_FINISHER, MOVE_NORMAL, MOVE_OTHER, MOVE_SKILL, MOVE_ULTIMATE, TalentMods, isMove } from '../rpg/talents';
 
 /** How far below a ledge's top the body's top may be for a grab (tiles). */
 const LEDGE_REACH = 0.5;
@@ -48,6 +49,8 @@ export class PlayerActor extends Actor {
   riposte = 0;
   /** Ticks Attack has been held (charging starts past rules.chargeStart). */
   private _hold = 0;
+  /** Effects of the member's learned talents (rebuilt with its stats by Party.refreshStats). */
+  readonly talents = new TalentMods();
 
   private _coyote = 0;
   private _jumpBuf = 0;
@@ -406,9 +409,10 @@ export class PlayerActor extends Actor {
    */
   private tickCharge(w: World): void {
     const c = w.combat;
-    if (this.stateTick === c.chargeTicks) w.events.emit(new SimEvent('charge', this.id, 0, this.x, this.y, 0, 1));
+    const full = this.chargeTicks(w);
+    if (this.stateTick === full) w.events.emit(new SimEvent('charge', this.id, 0, this.x, this.y, 0, 1));
     if (!this.input.down(BTN_ATTACK)) {
-      if (this.stateTick >= c.chargeTicks && this.def.charge) {
+      if (this.stateTick >= full && this.def.charge) {
         this.faceInput();
         this.startMove(w, this.moveOf(this.def.charge));
       } else {
@@ -565,10 +569,28 @@ export class PlayerActor extends Actor {
     return false;
   }
 
+  /** Ticks to a full charge (rules.chargeTicks shortened by talents, at least a quarter of it). */
+  chargeTicks(w: World): number {
+    return Math.round(w.combat.chargeTicks * (1 - Math.min(0.75, this.talents.chargeSpeed)));
+  }
+
+  /** What a move counts as for talents (MOVE_*). */
+  moveKind(m: MoveDef | null): number {
+    const d = this.def;
+    if (m === null) return MOVE_OTHER;
+    if (isMove(m, d.skill)) return MOVE_SKILL;
+    if (isMove(m, d.ultimate)) return MOVE_ULTIMATE;
+    if (isMove(m, d.charge)) return MOVE_CHARGE;
+    if (isMove(m, d.finisher)) return MOVE_FINISHER;
+    if (isMove(m, d.parry) || isMove(m, d.intro)) return MOVE_OTHER;
+    return MOVE_NORMAL;
+  }
+
   /** True while the parry stance would parry an attack coming from `fromX` with move `m` (null = contact). */
   parries(fromX: number, m: MoveDef | null): boolean {
     const mv = this.move;
-    if (this.state !== 'attack' || !mv || this.moveFrame >= (mv.parry ?? 0)) return false;
+    const win = mv ? mv.parry ?? 0 : 0;
+    if (this.state !== 'attack' || !mv || win <= 0 || this.moveFrame >= win + this.talents.parryWindow) return false;
     if (m && m.unparryable === true) return false;
     // facing it (an attacker overlapping the body counts as in front)
     return (fromX - this.x) * this.facing > -0.3;
@@ -580,7 +602,11 @@ export class PlayerActor extends Actor {
     this.riposte = c.riposteTicks;
     this.move = null;
     this.iframes = Math.max(this.iframes, 20);
-    if (this.party) this.party.onHitLanded(w, this, c.parryEnergy);
+    if (this.party) {
+      this.party.onHitLanded(w, this, c.parryEnergy);
+      const heal = Math.round(this.maxHp * this.talents.parryHeal);
+      if (heal > 0 && this.hp < this.maxHp) this.party.heal(w, this, heal);
+    }
     this.toNeutral();
   }
 
@@ -607,7 +633,7 @@ export class PlayerActor extends Actor {
   private trySkill(w: World): boolean {
     if (this._skillBuf === 0 || this.skillCooldown > 0 || !this.def.skill) return false;
     this._skillBuf = 0;
-    this.skillCooldown = this.def.skillCooldown;
+    this.skillCooldown = Math.round(this.def.skillCooldown * (1 - Math.min(0.75, this.talents.skillCooldown)));
     this.faceInput();
     this.startMove(w, this.moveOf(this.def.skill));
     w.events.emit(new SimEvent('skill', this.id, 0, this.x, this.y, 0, 0, this.def.skill));

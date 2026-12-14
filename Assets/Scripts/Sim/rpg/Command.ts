@@ -11,6 +11,9 @@
  *   equip       member, a = weapon uid
  *   levelUp     member, item = exp book, a = count
  *   ascend      member
+ *   learnTalent member, item = talent id
+ *   resetTalents member (costs gold)
+ *   upgradeWeapon a = weapon uid (gold + materials, up to its rarity's cap)
  *   setParty    party = character ids (outside combat only: at a rest shrine)
  *   track       item = quest id ('' = none)
  *   travel      item = waypoint id (attuned): the party goes there

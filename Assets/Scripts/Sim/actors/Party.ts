@@ -4,6 +4,7 @@ import { BTN_SWAP1, InputState } from '../core/input';
 import type { PartyRpg } from '../rpg/PartyRpg';
 import type { Profile } from '../rpg/Profile';
 import { computeStats, seedCount } from '../rpg/stats';
+import { computeTalentMods } from '../rpg/talents';
 import type { ByteReader, ByteWriter } from '../net/codec';
 import type { World } from '../world/World';
 import type { PlayerActor } from './PlayerActor';
@@ -104,7 +105,7 @@ export class Party {
 
   /** Credits a hit landed by `by` (energy, Resonance). */
   onHitLanded(w: World, by: PlayerActor, energy: number): void {
-    by.gainEnergy(w, energy);
+    by.gainEnergy(w, energy * (1 + by.talents.energyGain));
     const share = energy * w.rules.benchEnergyShare;
     for (const m of this.members) if (m !== by) m.gainEnergy(w, share);
     if (this.resonance < this.resonanceMax) this.resonance = Math.min(this.resonanceMax, this.resonance + w.rules.resonancePerHit);
@@ -134,7 +135,8 @@ export class Party {
       const m = profile.member(a.def.id);
       if (!m) continue;
       const ratio = a.maxHp > 0 ? a.hp / a.maxHp : 1;
-      computeStats(content, m, profile.weapon(m.weapon), a.stats, seedCount(content, profile));
+      computeTalentMods(content, m, a.talents);
+      computeStats(content, m, profile.weapon(m.weapon), a.stats, seedCount(content, profile), a.talents);
       if (!a.dead) a.hp = Math.max(1, Math.round(a.stats.hp * ratio));
     }
   }

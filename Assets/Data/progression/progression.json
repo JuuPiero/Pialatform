@@ -53,5 +53,70 @@
         }
       ]
     }
-  ]
+  ],
+  "talentStart": 1,
+  "talentEvery": 4,
+  "talentPerAscension": 1,
+  "talentResetGold": 500,
+  "weaponUpgrade": {
+    "maxLevel": [
+      10,
+      15,
+      20,
+      30,
+      40
+    ],
+    "goldBase": 150,
+    "goldGrowth": 1.12,
+    "bands": [
+      {
+        "upTo": 10,
+        "items": [
+          {
+            "item": "item.starOre",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "upTo": 20,
+        "items": [
+          {
+            "item": "item.starOre",
+            "count": 2
+          },
+          {
+            "item": "item.boneShard",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "upTo": 30,
+        "items": [
+          {
+            "item": "item.starOre",
+            "count": 3
+          },
+          {
+            "item": "item.emberCore",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "upTo": 40,
+        "items": [
+          {
+            "item": "item.starOre",
+            "count": 4
+          },
+          {
+            "item": "item.wardenHeart",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
 }

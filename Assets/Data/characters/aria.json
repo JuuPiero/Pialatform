@@ -300,5 +300,192 @@
   "startWeapon": "item.sword.training",
   "parry": "aria.parry",
   "charge": "aria.charged",
-  "finisher": "aria.finisher"
+  "finisher": "aria.finisher",
+  "talents": [
+    {
+      "id": "aria.t.stoneskin",
+      "name": "Stoneskin",
+      "description": "Granite under the skin: DEF +15%.",
+      "cost": 1,
+      "row": 0,
+      "col": 0,
+      "effects": [
+        {
+          "stat": "defPct",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "aria.t.honedEdge",
+      "name": "Honed Edge",
+      "description": "Combo strikes deal 12% more damage.",
+      "cost": 1,
+      "row": 0,
+      "col": 1,
+      "effects": [
+        {
+          "stat": "normalDmg",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "aria.t.steadyWard",
+      "name": "Steady Ward",
+      "description": "The parry window lasts 4 ticks longer.",
+      "cost": 1,
+      "row": 0,
+      "col": 2,
+      "effects": [
+        {
+          "stat": "parryWindow",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "aria.t.mountainHeart",
+      "name": "Mountain Heart",
+      "description": "Max HP +15% and Poise +10.",
+      "cost": 2,
+      "row": 1,
+      "col": 0,
+      "requires": [
+        "aria.t.stoneskin"
+      ],
+      "effects": [
+        {
+          "stat": "hpPct",
+          "value": 0.15
+        },
+        {
+          "stat": "poise",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "aria.t.bashMastery",
+      "name": "Bash Mastery",
+      "description": "Shield Bash deals 25% more damage and recharges 15% faster.",
+      "cost": 2,
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "aria.t.honedEdge"
+      ],
+      "effects": [
+        {
+          "stat": "skillDmg",
+          "value": 0.25
+        },
+        {
+          "stat": "skillCooldown",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "aria.t.ironRiposte",
+      "name": "Iron Riposte",
+      "description": "Ripostes deal +50% damage; a parry restores 5% max HP.",
+      "cost": 2,
+      "row": 1,
+      "col": 2,
+      "requires": [
+        "aria.t.steadyWard"
+      ],
+      "effects": [
+        {
+          "stat": "riposteDmg",
+          "value": 0.5
+        },
+        {
+          "stat": "parryHeal",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "aria.t.quarryStrength",
+      "name": "Quarry Strength",
+      "description": "Charged strikes deal 30% more damage and charge 25% faster.",
+      "cost": 2,
+      "row": 2,
+      "col": 0,
+      "requires": [
+        "aria.t.mountainHeart"
+      ],
+      "effects": [
+        {
+          "stat": "chargeDmg",
+          "value": 0.3
+        },
+        {
+          "stat": "chargeSpeed",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "aria.t.breaker",
+      "name": "Breaker",
+      "description": "Broken foes take 20% more damage; finishers deal 30% more.",
+      "cost": 2,
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "aria.t.bashMastery"
+      ],
+      "effects": [
+        {
+          "stat": "brokenDmg",
+          "value": 0.2
+        },
+        {
+          "stat": "finisherDmg",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "aria.t.resolve",
+      "name": "Resolve",
+      "description": "Hits give 20% more energy.",
+      "cost": 2,
+      "row": 2,
+      "col": 2,
+      "requires": [
+        "aria.t.ironRiposte"
+      ],
+      "effects": [
+        {
+          "stat": "energyGain",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "aria.t.earthshaker",
+      "name": "Earthshaker",
+      "description": "Quake deals 35% more damage; CRIT DMG +20%.",
+      "cost": 3,
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "aria.t.breaker"
+      ],
+      "effects": [
+        {
+          "stat": "ultimateDmg",
+          "value": 0.35
+        },
+        {
+          "stat": "critDmg",
+          "value": 0.2
+        }
+      ]
+    }
+  ]
 }

@@ -117,6 +117,7 @@ export class World {
   spawnProjectile(id: string, owner: Actor, x: number, y: number, angleOffset: number): Projectile | null {
     if (this.replica) return null;
     const p = new Projectile(this._nextId++, this.content.projectile(id), owner, x, y, owner.facing, angleOffset);
+    if (owner instanceof PlayerActor) p.kind = owner.moveKind(owner.move);
     this.add(p);
     return p;
   }

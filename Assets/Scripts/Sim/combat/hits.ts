@@ -186,7 +186,7 @@ function applyHit(w: World, a: Actor, t: Actor, m: MoveDef, power: number, dir: 
     flags |= HIT_FOCUS;
   }
   if (src instanceof PlayerActor && src.riposte > 0) {
-    bonus += c.riposteBonus;
+    bonus += c.riposteBonus + src.talents.riposteDmg;
     flags |= HIT_RIPOSTE;
     src.riposte = 0;
   }
@@ -201,6 +201,13 @@ function applyHit(w: World, a: Actor, t: Actor, m: MoveDef, power: number, dir: 
     flags |= HIT_FINISH;
   }
   if (t.broken > 0) mult *= w.rules.breakDamageBonus;
+  if (src instanceof PlayerActor) {
+    // talents: the kind of move (a projectile keeps the kind of the move that released it), reactions, broken foes
+    const tm = src.talents;
+    mult *= tm.kindMult(a instanceof Projectile ? a.kind : src.moveKind(m));
+    if (reaction) mult *= 1 + tm.reactionDmg;
+    if (t.broken > 0) mult *= 1 + tm.brokenDmg;
+  }
   rollDamage(src.stats, power * mult, bonus, t.stats, w.rng, _roll, t.shred, t.critTaken);
   flags |= t.takeHit(w, _roll.amount, dir, m, poise) | (_roll.crit ? HIT_CRIT : 0);
   if (finishing && !t.dead) t.broken = 0;

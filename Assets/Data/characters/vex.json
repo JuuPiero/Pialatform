@@ -335,5 +335,192 @@
   "startWeapon": "item.dagger.twin",
   "parry": "vex.parry",
   "charge": "vex.charged",
-  "finisher": "vex.finisher"
+  "finisher": "vex.finisher",
+  "talents": [
+    {
+      "id": "vex.t.shadowEdge",
+      "name": "Shadow Edge",
+      "description": "ATK +8%.",
+      "cost": 1,
+      "row": 0,
+      "col": 0,
+      "effects": [
+        {
+          "stat": "atkPct",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "id": "vex.t.quickHands",
+      "name": "Quick Hands",
+      "description": "Combo cuts deal 12% more damage.",
+      "cost": 1,
+      "row": 0,
+      "col": 1,
+      "effects": [
+        {
+          "stat": "normalDmg",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "vex.t.slip",
+      "name": "Slip",
+      "description": "The parry window lasts 3 ticks longer.",
+      "cost": 1,
+      "row": 0,
+      "col": 2,
+      "effects": [
+        {
+          "stat": "parryWindow",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "vex.t.cruelCuts",
+      "name": "Cruel Cuts",
+      "description": "CRIT Rate +6%, CRIT DMG +15%.",
+      "cost": 2,
+      "row": 1,
+      "col": 0,
+      "requires": [
+        "vex.t.shadowEdge"
+      ],
+      "effects": [
+        {
+          "stat": "critRate",
+          "value": 0.06
+        },
+        {
+          "stat": "critDmg",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "vex.t.stepMastery",
+      "name": "Shadowstep Mastery",
+      "description": "Shadowstep deals 25% more damage and recharges 20% faster.",
+      "cost": 2,
+      "row": 1,
+      "col": 1,
+      "requires": [
+        "vex.t.quickHands"
+      ],
+      "effects": [
+        {
+          "stat": "skillDmg",
+          "value": 0.25
+        },
+        {
+          "stat": "skillCooldown",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "vex.t.opportunist",
+      "name": "Opportunist",
+      "description": "Ripostes deal +60% damage.",
+      "cost": 2,
+      "row": 1,
+      "col": 2,
+      "requires": [
+        "vex.t.slip"
+      ],
+      "effects": [
+        {
+          "stat": "riposteDmg",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "vex.t.executioner",
+      "name": "Executioner",
+      "description": "Finishers deal 40% more damage; broken foes take 15% more.",
+      "cost": 2,
+      "row": 2,
+      "col": 0,
+      "requires": [
+        "vex.t.cruelCuts"
+      ],
+      "effects": [
+        {
+          "stat": "finisherDmg",
+          "value": 0.4
+        },
+        {
+          "stat": "brokenDmg",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "vex.t.umbralCharge",
+      "name": "Umbral Charge",
+      "description": "Charged lunges deal 30% more damage and charge 30% faster.",
+      "cost": 2,
+      "row": 2,
+      "col": 1,
+      "requires": [
+        "vex.t.stepMastery"
+      ],
+      "effects": [
+        {
+          "stat": "chargeDmg",
+          "value": 0.3
+        },
+        {
+          "stat": "chargeSpeed",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "vex.t.duskHunger",
+      "name": "Dusk Hunger",
+      "description": "A parry restores 6% max HP; hits give 15% more energy.",
+      "cost": 2,
+      "row": 2,
+      "col": 2,
+      "requires": [
+        "vex.t.opportunist"
+      ],
+      "effects": [
+        {
+          "stat": "parryHeal",
+          "value": 0.06
+        },
+        {
+          "stat": "energyGain",
+          "value": 0.15
+        }
+      ]
+    },
+    {
+      "id": "vex.t.eclipse",
+      "name": "Eclipse",
+      "description": "Knife Fan deals 35% more damage; reactions deal 20% more.",
+      "cost": 3,
+      "row": 3,
+      "col": 1,
+      "requires": [
+        "vex.t.umbralCharge"
+      ],
+      "effects": [
+        {
+          "stat": "ultimateDmg",
+          "value": 0.35
+        },
+        {
+          "stat": "reactionDmg",
+          "value": 0.2
+        }
+      ]
+    }
+  ]
 }

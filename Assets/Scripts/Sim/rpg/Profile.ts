@@ -1,4 +1,5 @@
 import type { ContentDB } from '../content/ContentDB';
+import { talentPoints } from './talents';
 
 /** Save format version: bump it with a migration in `Profile.fromJSON` when the JSON layout changes. */
 export const SAVE_VERSION = 1;
@@ -11,6 +12,8 @@ export class MemberProgress {
   ascension = 0;
   /** Equipped weapon (WeaponItem.uid, 0 = none). */
   weapon = 0;
+  /** Learned talent ids, in the order learned (Sim/rpg/talents.ts). */
+  readonly talents: string[] = [];
 
   constructor(readonly id: string) {}
 }
@@ -144,6 +147,7 @@ export class Profile {
       c.exp = m.exp;
       c.ascension = m.ascension;
       c.weapon = m.weapon;
+      for (const t of m.talents) c.talents.push(t);
       this.members.push(c);
     }
     this.party = p.party.slice();
@@ -180,7 +184,7 @@ export class Profile {
   toJSON(): SaveData {
     return {
       version: SAVE_VERSION,
-      members: this.members.map((m) => ({ id: m.id, level: m.level, exp: m.exp, ascension: m.ascension, weapon: m.weapon })),
+      members: this.members.map(saveMember),
       party: this.party.slice(),
       items: sortedEntries(this.items),
       weapons: this.weapons.map((w) => ({ uid: w.uid, item: w.item, level: w.level })),
@@ -219,6 +223,15 @@ export class Profile {
       mp.exp = Math.max(0, num(m.exp, 0));
       mp.ascension = Math.max(0, num(m.ascension, 0));
       mp.weapon = p.weapon(num(m.weapon, 0)) ? num(m.weapon, 0) : 0;
+      // talents the content still has, each once, as long as the points earned cover them (content may change)
+      const tree = content.character(m.id).talents ?? [];
+      let left = talentPoints(content, mp);
+      for (const id of arr(m.talents)) {
+        const t = tree.find((x) => x.id === id);
+        if (!t || mp.talents.indexOf(id) >= 0 || t.cost > left) continue;
+        mp.talents.push(id);
+        left -= t.cost;
+      }
       p.members.push(mp);
     }
     // a member without a valid weapon gets its start weapon back
@@ -260,13 +273,23 @@ export class Profile {
   }
 }
 
+export interface SaveMember {
+  id: string;
+  level: number;
+  exp: number;
+  ascension: number;
+  weapon: number;
+  /** Since the talent trees (absent in older saves). */
+  talents?: string[];
+}
+
 /** A save's map entry: [id, value] (one JSON array; a mixed tuple has no native type on 3DS). */
 export type SaveEntry = (string | number)[];
 
 /** The JSON of a save (what `Profile.toJSON` writes). */
 export interface SaveData {
   version: number;
-  members: { id: string; level: number; exp: number; ascension: number; weapon: number }[];
+  members: SaveMember[];
   party: string[];
   items: SaveEntry[];
   weapons: { uid: number; item: string; level: number }[];
@@ -283,6 +306,10 @@ export interface SaveData {
   /** Since phase 4 (absent in older saves). */
   visited?: string[];
   picked?: SaveEntry[];
+}
+
+function saveMember(m: MemberProgress): SaveMember {
+  return { id: m.id, level: m.level, exp: m.exp, ascension: m.ascension, weapon: m.weapon, talents: m.talents.slice() };
 }
 
 function sortedEntries(m: Map<string, number>): SaveEntry[] {

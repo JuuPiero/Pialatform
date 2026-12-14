@@ -36,6 +36,7 @@ import { PlayableDemo } from './playable/PlayableDemo';
 import { Haptics } from './fx/Haptics';
 import { GameSettings } from './save/GameSettings';
 import { SettingsScreen } from './ui/SettingsScreen';
+import { TalentScreen } from './ui/TalentScreen';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -147,6 +148,12 @@ export class GameRoot extends MonoBehaviour {
     this._settings = settings;
     if (this.rpg) this.rpg.onSettings = () => settings.open(null);
     if (this.title) this.title.onSettings = (back) => settings.open(back);
+    if (this.rpg) {
+      const talents = this.gameObject.addComponent(TalentScreen);
+      talents.uiInput = this.rpg.uiInput;
+      talents.fontFrom = settings.fontFrom;
+      this.rpg.talentScreen = talents;
+    }
     this.applySettings();
     if (this.rpg) this.rpg.onQuitToTitle = () => (this._demo ? this.startDemo() : this.showTitle());
     if (this._demo || TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);

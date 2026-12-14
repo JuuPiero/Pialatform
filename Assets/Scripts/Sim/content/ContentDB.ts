@@ -22,6 +22,7 @@ import type {
   ShopDef,
   WaypointDef,
 } from './types';
+import { TALENT_STATS } from '../rpg/talents';
 import { SHAPES, checkShape } from './validate';
 
 /** Character fields naming a move (checked by `finish`, in this order). */
@@ -150,6 +151,7 @@ export class ContentDB {
       if (parry && !((parry.parry ?? 0) > 0)) p.push(`${owner}: parry move '${c.parry}' needs parry > 0`);
       const fin = c.finisher ? findMove(c.moves, c.finisher) : undefined;
       if (fin && fin.finisher !== true) p.push(`${owner}: finisher move '${c.finisher}' needs finisher: true`);
+      checkTalents(c, owner, p);
       if (c.outro && !this.projectiles.has(c.outro)) p.push(`${owner}: outro '${c.outro}' is not a projectile`);
       if (c.ultimate && c.energyCost <= 0) p.push(`${owner}: energyCost must be > 0`);
       const w = this.items.get(c.startWeapon)?.weapon;
@@ -341,6 +343,24 @@ function matches(pattern: string, element: string): boolean {
   return pattern === '*' ? element !== '' && element !== 'gale' && element !== 'stone' : pattern === element;
 }
 
+/** Talent trees: unique ids, known effect stats, requirements inside the tree and above the node (no cycles). */
+function checkTalents(c: CharacterDef, owner: string, p: string[]): void {
+  const tree = c.talents ?? [];
+  for (let i = 0; i < tree.length; i++) {
+    const t = tree[i];
+    const where = `${owner}: talent '${t.id}'`;
+    for (let k = 0; k < i; k++) if (tree[k].id === t.id) p.push(`${where} is defined twice`);
+    if (!(t.cost > 0)) p.push(`${where}: cost must be > 0`);
+    if (t.effects.length === 0) p.push(`${where}: no effects`);
+    for (const e of t.effects) if (TALENT_STATS.indexOf(e.stat) < 0) p.push(`${where}: unknown stat '${e.stat}'`);
+    for (const r of t.requires ?? []) {
+      const req = tree.find((x) => x.id === r);
+      if (!req) p.push(`${where}: requires unknown talent '${r}'`);
+      else if (req.row >= t.row) p.push(`${where}: requires '${r}', which must sit on an earlier row`);
+    }
+  }
+}
+
 function checkElement(el: string | null | undefined, owner: string, p: string[], db: ContentDB): void {
   if (!el || el === 'stone' || el === 'gale') return;
   if (db.hasReactions && !db.isAuraElement(el)) p.push(`${owner}: unknown element '${el}'`);
@@ -448,6 +468,17 @@ function checkRpg(db: ContentDB, p: string[]): void {
       if (a.level <= last || a.level >= pr.maxLevel) p.push(`progression: ascension levels must increase and stay below maxLevel`);
       last = a.level;
       for (const c of a.items) checkItem(c.item, `progression: ascension ${a.level}`, p, db);
+    }
+    const u = pr.weaponUpgrade;
+    if (u) {
+      if (u.maxLevel.length === 0) p.push('progression: weaponUpgrade.maxLevel is empty');
+      let top = 0;
+      for (const b of u.bands) {
+        if (b.upTo <= top) p.push('progression: weaponUpgrade bands must have increasing upTo');
+        top = b.upTo;
+        for (const c of b.items) checkItem(c.item, `progression: weaponUpgrade band ${b.upTo}`, p, db);
+      }
+      for (const m of u.maxLevel) if (m > top) p.push(`progression: weapon level ${m} has no upgrade band (bands end at ${top})`);
     }
   }
   for (const n of db.npcs.values()) {

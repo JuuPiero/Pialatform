@@ -24,6 +24,8 @@ function hitMoveOf(def: ProjectileDef): MoveDef {
 export class Projectile extends Actor {
   /** Ticks lived. */
   life = 0;
+  /** What the releasing move counts as for its owner's talents (MOVE_* of Sim/rpg/talents.ts; server side only). */
+  kind = 5;
 
   constructor(
     id: number,

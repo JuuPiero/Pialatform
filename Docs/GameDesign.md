@@ -146,6 +146,13 @@ Bộ xương khổng lồ phủ rêu canh **Warden's Hollow**, đấu trường 
 ### 4.1 Nhân vật và tiến triển
 - **Cấp nhân vật** 1–60 (kinh nghiệm từ sách / quái), mỗi 10 cấp cần **đột phá** (vật liệu vùng + vật liệu boss).
 - **Cấp kỹ năng** (đánh thường / skill / tuyệt kỹ) 1–10, nâng bằng vật liệu.
+- **Thiên phú (Talent)** — đã làm: mỗi nhân vật một cây ~10 nút (`talents` trong file nhân vật: hàng = bậc, nút cần
+  nút bậc trên). Điểm = `talentStart` + cấp / `talentEvery` + đột phá × `talentPerAscension` (progression.json;
+  1 + 10 + 3 = 14 ở cấp tối đa, cây tốn ~18: phải chọn hướng). Hiệu ứng (`Sim/rpg/talents.ts` TALENT_STATS): chỉ số
+  (HP / ATK / DEF %, chí mạng, giáp), sát thương theo loại đòn (thường / skill / tuyệt kỹ / tụ lực / kết liễu), phản
+  ứng, quái vỡ giáp, phản kích, cửa sổ đỡ, tụ lực nhanh, hồi skill, năng lượng, hồi máu khi đỡ. Đạn giữ loại đòn đã bắn
+  ra nó. Đặt lại cả cây tốn `talentResetGold`. Màn hình: menu ▸ Party ▸ Talents (ui/TalentScreen, Q / E đổi người,
+  chạm lần hai / Submit để học).
 - **Chỉ số**: HP, ATK, DEF, Tỉ lệ / Sát thương chí mạng, Tăng sát thương nguyên tố, Hồi năng lượng, Tinh thông
   phản ứng, Giáp (Poise), Tốc chạy.
 - **Cấp Lữ Khách** (cấp tài khoản): mở vùng, quest, độ khó quái.
@@ -153,6 +160,9 @@ Bộ xương khổng lồ phủ rêu canh **Warden's Hollow**, đấu trường 
 
 ### 4.2 Trang bị
 - **Vũ khí**: một cái / nhân vật, theo loại (kiếm, cung, dao, trượng), cấp + tinh luyện, chỉ số chính + phụ, hiệu ứng.
+  **Cường hóa** — đã làm: menu ▸ Party ▸ Upgrade, mỗi cấp tốn vàng (`goldBase × goldGrowth^(cấp-1)`) + vật liệu theo
+  dải cấp (`progression.weaponUpgrade.bands`: **Star Ore** từ quái xương / slime / boss / cửa hàng Pip, thêm Bone
+  Shard / Ember Core / Warden Heartwood ở dải cao); cấp tối đa theo độ hiếm (`maxLevel`: 10 / 15 / 20 / 30 / 40).
 - **Ấn Ký (Sigil)**: 3 ô / nhân vật, chỉ số chính ngẫu nhiên theo ô, 2–4 chỉ số phụ, **bộ** 2 / 3 món cho hiệu ứng.
 - Chỉ số được tính bởi `Sim/stats` (chỉ số gốc theo cấp + vũ khí + ấn ký + buff), không lưu chỉ số cuối vào save.
 

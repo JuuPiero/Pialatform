@@ -1,13 +1,14 @@
 import type { ContentDB } from '../content/ContentDB';
 import type { ItemDef, StatsDef } from '../content/types';
 import type { MemberProgress, Profile, WeaponItem } from './Profile';
+import { TalentMods, computeTalentMods } from './talents';
 
 /**
  * A character's final stats (Docs/GameDesign.md §4.1): the level-1 stats of its CharacterDef scaled by level and
- * ascensions, plus its weapon (ATK + substat), plus the Lumen Seeds found (`seeds` × rules.seedHpBonus of HP).
+ * ascensions, plus its weapon (ATK + substat), plus its talents' stat effects, plus the Lumen Seeds found (`seeds` × rules.seedHpBonus of HP).
  * Written into `out` (no allocation).
  */
-export function computeStats(content: ContentDB, m: MemberProgress, weapon: WeaponItem | null, out: StatsDef, seeds = 0): StatsDef {
+export function computeStats(content: ContentDB, m: MemberProgress, weapon: WeaponItem | null, out: StatsDef, seeds = 0, talents: TalentMods | null = null): StatsDef {
   const base = content.character(m.id).stats;
   const pr = content.progression;
   const scale = 1 + pr.statPerLevel * (m.level - 1) + pr.statPerAscension * m.ascension;
@@ -39,6 +40,14 @@ export function computeStats(content: ContentDB, m: MemberProgress, weapon: Weap
         out.def += Math.round(base.def * scale * v);
         break;
     }
+  }
+  if (talents) {
+    out.hp += Math.round(base.hp * scale * talents.hpPct);
+    out.atk += Math.round(base.atk * scale * talents.atkPct);
+    out.def += Math.round(base.def * scale * talents.defPct);
+    out.critRate += talents.critRate;
+    out.critDmg += talents.critDmg;
+    out.poise += talents.poise;
   }
   if (seeds > 0) out.hp = Math.round(out.hp * (1 + seeds * content.rules.seedHpBonus));
   return out;
@@ -83,7 +92,8 @@ export function addExp(content: ContentDB, m: MemberProgress, amount: number): n
 export function memberStats(content: ContentDB, profile: Profile, id: string): StatsDef {
   const m = profile.member(id);
   if (!m) throw new Error(`memberStats: '${id}' isn't in the roster`);
-  return computeStats(content, m, profile.weapon(m.weapon), { level: 1, hp: 0, atk: 0, def: 0, critRate: 0, critDmg: 0, poise: 0 }, seedCount(content, profile));
+  const mods = computeTalentMods(content, m, new TalentMods());
+  return computeStats(content, m, profile.weapon(m.weapon), { level: 1, hp: 0, atk: 0, def: 0, critRate: 0, critDmg: 0, poise: 0 }, seedCount(content, profile), mods);
 }
 
 /** Lumen Seeds the profile holds (0 when the rules name no seed item). */

@@ -15,6 +15,7 @@ import { ShopScreen } from './ui/ShopScreen';
 import { Toasts } from './ui/Toasts';
 import { GameMenu } from './ui/menu/GameMenu';
 import { SettingsScreen } from './ui/SettingsScreen';
+import { TalentScreen } from './ui/TalentScreen';
 import type { MenuContext } from './ui/menu/MenuContext';
 import { ObjectView } from './view/ObjectView';
 
@@ -26,9 +27,9 @@ export class ObjectViewBinding {
 }
 
 /** Events after which the game saves itself (offline). */
-const AUTOSAVE_EVENTS = new Set(['rest', 'quest', 'chest', 'levelUp']);
+const AUTOSAVE_EVENTS = new Set(['rest', 'quest', 'chest', 'levelUp', 'talent', 'upgrade']);
 /** Events that change what the menu / shop show. */
-const PROFILE_EVENTS = new Set(['loot', 'itemLost', 'gold', 'exp', 'levelUp', 'quest', 'heal']);
+const PROFILE_EVENTS = new Set(['loot', 'itemLost', 'gold', 'exp', 'levelUp', 'quest', 'heal', 'talent', 'upgrade']);
 
 /**
  * The RPG side of the presentation (phase 3): NPC / chest views, dialogue, shop, menu, quest tracker, notices,
@@ -53,6 +54,8 @@ export class RpgPresenter extends MonoBehaviour {
   onQuitToTitle: (() => void) | null = null;
   /** Opens the Settings screen (GameRoot; the menu takes the selection back when it closes). */
   onSettings: (() => void) | null = null;
+  /** The talent tree screen (created by GameRoot). */
+  talentScreen: TalentScreen | null = null;
 
   private _session: Session | null = null;
   private readonly _views = new Map<number, ObjectView>();
@@ -72,7 +75,7 @@ export class RpgPresenter extends MonoBehaviour {
     this.clearViews();
     const party = session.party(0);
     const rpg = party?.rpg;
-    this._ctx = party && rpg ? new SessionMenuContext(session.world.content, rpg.profile, party, this.art, session, (c) => this.send(c)) : null;
+    this._ctx = party && rpg ? new SessionMenuContext(session.world.content, rpg.profile, party, this.art, session, (c) => this.send(c), (m) => this.openTalents(m)) : null;
     if (this.menu?.system) {
       this.menu.system.onSave = () => this.save();
       this.menu.system.onSettings = () => this.onSettings?.();
@@ -84,6 +87,7 @@ export class RpgPresenter extends MonoBehaviour {
   }
 
   end(): void {
+    this.talentScreen?.close();
     this.menu?.close();
     this.clearViews();
     this._session = null;
@@ -94,7 +98,7 @@ export class RpgPresenter extends MonoBehaviour {
   handleInput(): void {
     const ui = this.uiInput;
     const menu = this.menu;
-    if (!ui || !menu || !this._ctx || SettingsScreen.isOpen) return;
+    if (!ui || !menu || !this._ctx || SettingsScreen.isOpen || TalentScreen.isOpen) return;
     if (menu.isOpen) {
       if (ui.menu || ui.cancel) menu.close();
     } else if (ui.menu && !this.blocking) menu.open(this._ctx);
@@ -116,6 +120,7 @@ export class RpgPresenter extends MonoBehaviour {
     }
     if (save && this.autosave) this.save();
     if (dirty) {
+      this.talentScreen?.markDirty();
       this.menu?.markDirty();
       this.shop?.markDirty();
     }
@@ -132,6 +137,10 @@ export class RpgPresenter extends MonoBehaviour {
     this.clearViews();
   }
 
+  private openTalents(member: string): void {
+    if (this._ctx) this.talentScreen?.open(this._ctx, member);
+  }
+
   save(): boolean {
     const rpg = this.party?.rpg;
     return rpg ? SaveStore.save(rpg.profile) : false;
@@ -139,6 +148,7 @@ export class RpgPresenter extends MonoBehaviour {
 
   private send(c: Command): void {
     this._session?.command(0, c);
+    this.talentScreen?.markDirty();
     this.menu?.markDirty();
     this.shop?.markDirty();
   }
@@ -216,7 +226,12 @@ class SessionMenuContext implements MenuContext {
     readonly art: RpgArt | null,
     private readonly session: Session,
     private readonly sendCommand: (c: Command) => void,
+    private readonly talents: (member: string) => void,
   ) {}
+
+  openTalents(member: string): void {
+    this.talents(member);
+  }
 
   get room(): string {
     return this.session.world.room.id;
