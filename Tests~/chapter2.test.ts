@@ -11,7 +11,8 @@ import { Command } from '../Assets/Scripts/Sim/rpg/Command';
 import type { PartyRpg } from '../Assets/Scripts/Sim/rpg/PartyRpg';
 import { Profile, QuestProgress } from '../Assets/Scripts/Sim/rpg/Profile';
 import { LocalSession } from '../Assets/Scripts/Sim/session/LocalSession';
-import { CELL_EMPTY, CELL_GATE } from '../Assets/Scripts/Sim/world/TileGrid';
+import { Room } from '../Assets/Scripts/Sim/world/Room';
+import { CELL_CRATE, CELL_EMPTY, CELL_GATE, CELL_HAZARD, CELL_PLATFORM, CELL_SOLID } from '../Assets/Scripts/Sim/world/TileGrid';
 import { BossBot } from './bots';
 import { assert, done, loadContent, test } from './harness';
 
@@ -182,6 +183,9 @@ test('chapter 2: the Veil Bastion, its lever gate, the Veil Sentinel, the third 
   assert(count('phase') === 1 && boss.phase === 1, 'went through the second phase');
   for (const m of ['sentinel.cut', 'sentinel.iaido', 'sentinel.crescent', 'sentinel.roar']) assert(moves.has(m), `the Sentinel never used ${m}`);
   assert(crescents.size > 0, 'crescents flew');
+  // the Matriarch already cleared the Sunken Heart this session: the Bastion's clear is still announced
+  run(s, 2);
+  assert(count('levelComplete') + run(s, 1).filter((e) => e.type === 'levelComplete').length === 1, 'the Bastion clear is announced');
   run(s, 3);
   assert(questStep(s, 'quest.bastion') === 2, `Sentinel down (step ${questStep(s, 'quest.bastion')})`);
 
@@ -201,6 +205,74 @@ test('chapter 2: the Veil Bastion, its lever gate, the Veil Sentinel, the third 
     assert(r.profile.visited.includes(room), `${room} is on the map`);
   }
   console.log(`    rooms visited ${r.profile.visited.length}, gold ${r.profile.gold}, events ${events.length}`);
+});
+
+/**
+ * Cells a player can stand on that are reachable from `from` with a coarse jump model: walks, falls (reach grows with
+ * the drop), jumps up to UP cells and ACROSS cells sideways (jump + air jump), along an L-shaped clear path (rise then
+ * move, or move then drop). Open gates are passable, hazards are never stood on. Head room: 2 cells.
+ */
+function reachable(room: Room, from: [number, number]): Set<number> {
+  const UP = 5, ACROSS = 5;
+  const g = room.grid, W = g.width, H = g.height;
+  const free = (x: number, y: number): boolean => {
+    if (x < 0 || x >= W || y < 0) return false;
+    if (y >= H) return true;
+    const c = g.get(x, y);
+    return c !== CELL_SOLID && c !== CELL_CRATE;
+  };
+  const support = (x: number, y: number): boolean => {
+    const c = g.get(x, y);
+    return c === CELL_SOLID || c === CELL_PLATFORM || c === CELL_CRATE;
+  };
+  const stand = (x: number, y: number): boolean => free(x, y) && free(x, y + 1) && g.get(x, y) !== CELL_HAZARD && y > 0 && support(x, y - 1);
+  const rowClear = (y: number, x0: number, x1: number): boolean => {
+    for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) if (!free(x, y) || !free(x, y + 1)) return false;
+    return true;
+  };
+  const colClear = (x: number, y0: number, y1: number): boolean => {
+    for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) if (!free(x, y) || !free(x, y + 1)) return false;
+    return true;
+  };
+  const seen = new Set<number>([from[1] * 4096 + from[0]]);
+  const queue = [from];
+  while (queue.length) {
+    const [x, y] = queue.shift()!;
+    for (let dy = -H; dy <= UP; dy++) {
+      const reach = dy >= 0 ? ACROSS : ACROSS + Math.ceil(-dy / 2);
+      for (let dx = -reach; dx <= reach; dx++) {
+        const nx = x + dx, ny = y + dy, k = ny * 4096 + nx;
+        if (seen.has(k) || !stand(nx, ny)) continue;
+        const ok = dy >= 0
+          ? (colClear(x, y, ny) && rowClear(ny, x, nx)) || (rowClear(y, x, nx) && colClear(nx, y, ny))
+          : rowClear(y, x, nx) && colClear(nx, ny, y);
+        if (!ok) continue;
+        seen.add(k);
+        queue.push([nx, ny]);
+      }
+    }
+  }
+  return seen;
+}
+
+test('Bastion rooms: every exit, object and the shrine can be reached from each entrance', () => {
+  for (const def of content.rooms.values()) {
+    if (def.region !== 'bastion') continue;
+    const room = new Room(def);
+    for (const gate of room.gates) for (let i = 0; i < gate.cells.length; i += 2) room.grid.set(gate.cells[i], gate.cells[i + 1], CELL_EMPTY);
+    const targets: [string, number, number][] = [];
+    for (const e of room.exits) targets.push([`exit ${e.key}`, Math.floor(e.x), Math.floor(e.y)]);
+    for (const o of room.objects) targets.push([o.key, Math.floor(o.x), Math.floor(o.y)]);
+    if (room.shrine) targets.push(['shrine', Math.floor(room.shrine.x), Math.floor(room.shrine.y)]);
+    for (const e of room.exits) {
+      const seen = reachable(room, [Math.floor(e.x), Math.floor(e.y)]);
+      for (const [name, tx, ty] of targets) {
+        let hit = false;
+        for (let dx = -1; dx <= 1 && !hit; dx++) for (let dy = -1; dy <= 1 && !hit; dy++) hit = seen.has((ty + dy) * 4096 + tx + dx);
+        assert(hit, `${def.id}: ${name} (${tx}, ${ty}) can't be reached from exit ${e.key}`);
+      }
+    }
+  }
 });
 
 done();

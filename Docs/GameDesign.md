@@ -152,7 +152,11 @@ già, art Samurai):
   mất rồi chém xuyên qua cả đoạn đường lao tới (dấu đỏ: không đỡ được, phải lướt né).
 - **Pha 2 (≤ 50 %) — dấu Sét**: gầm đẩy lùi, nhanh hơn, iaido thường hơn, ba lưỡi trăng xòe hình quạt.
 - Xong boss: rương mảnh Tâm Quang thứ ba → về nói với Maren → `chapter2Done` (vàng, kinh nghiệm, Lumen Seed, Star Ore).
-Kiểm tra: `Tests~/chapter2.test.ts` (cửa sương đóng / mở, cần gạt, bot đánh thắng Sentinel qua đủ hai pha).
+- Cân bằng: Sentinel 12 000 HP, nhắm cho đội ~cấp 18 (đã thăng 1): bot thắng trong ~45 s, đội còn ít máu; cấp 22 ~35 s.
+  Banner "khu vực hoàn thành" hiện một lần cho mỗi phòng boss (trước đây chỉ một lần cho cả thế giới: Sentinel không hiện).
+Kiểm tra: `Tests~/chapter2.test.ts` (cửa sương đóng / mở, cần gạt, bot đánh thắng Sentinel qua đủ hai pha, banner hoàn thành;
+mọi lối ra, vật thể và đền nghỉ của 5 phòng tới được từ mỗi lối vào — BFS theo tầm nhảy).
+Trên 3DS: UI dùng usage `<Gamepad>/{Submit}` / `{Cancel}` để nút A xác nhận, B quay lại (quy ước Nintendo).
 
 ## 4. Hệ thống RPG
 

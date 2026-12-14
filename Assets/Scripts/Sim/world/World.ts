@@ -68,6 +68,8 @@ export class World {
   private _nextId = 1;
   private _pendingExit: Marker | null = null;
   private _blockedTick = -1000;
+  /** Rooms whose clear was announced (complete()). */
+  private readonly _clearedRooms: string[] = [];
   /** Last safe ground position per player id (after falling out). */
   private readonly _safe = new Map<number, number[]>();
 
@@ -586,9 +588,11 @@ export class World {
     }
   }
 
-  /** The region is cleared (goal reached or its boss defeated): once per world. */
+  /** The region is cleared (goal reached or its boss defeated): once per room and world. */
   complete(by: number): void {
-    if (this.completed) return;
+    const id = this.room.id;
+    for (const r of this._clearedRooms) if (r === id) return;
+    this._clearedRooms.push(id);
     this.completed = true;
     this.events.emit(new SimEvent('levelComplete', by));
   }

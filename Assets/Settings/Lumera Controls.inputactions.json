@@ -732,7 +732,7 @@
         {
           "name": "",
           "id": "131540a2-37f5-ffbc-599d-b74a58b9440d",
-          "path": "<Gamepad>/buttonSouth",
+          "path": "<Gamepad>/{Submit}",
           "interactions": "",
           "processors": "",
           "groups": "Gamepad",
@@ -765,7 +765,7 @@
         {
           "name": "",
           "id": "b3b3a595-8837-a3a3-cacc-50d495667102",
-          "path": "<Gamepad>/buttonEast",
+          "path": "<Gamepad>/{Cancel}",
           "interactions": "",
           "processors": "",
           "groups": "Gamepad",
