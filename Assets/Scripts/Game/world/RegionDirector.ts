@@ -40,18 +40,21 @@ export class RegionDirector extends MonoBehaviour {
       if (old) SceneManager.unloadSceneAsync(old);
       return;
     }
-    void SceneManager.loadScene(path, LoadSceneMode.Additive).then(
-      (scene) => {
-        if (ticket !== this._ticket) {
-          // another region was entered meanwhile
-          SceneManager.unloadSceneAsync(scene);
-          return;
-        }
-        this._scene = scene;
-        if (old && old.isLoaded) SceneManager.unloadSceneAsync(old);
-      },
-      (e: unknown) => console.error(`[Lumera] region scene '${path}' failed to load: ${String(e)}`),
-    );
+    void this.load(path, ticket, old);
+  }
+
+  private async load(path: string, ticket: number, old: Scene | null): Promise<void> {
+    const op = SceneManager.loadSceneAsync(path, LoadSceneMode.Additive);
+    await op;
+    const scene = op.result;
+    if (!scene) return;
+    if (ticket !== this._ticket) {
+      // another region was entered meanwhile
+      SceneManager.unloadSceneAsync(scene);
+      return;
+    }
+    this._scene = scene;
+    if (old && old.isLoaded) SceneManager.unloadSceneAsync(old);
   }
 
   onDestroy(): void {

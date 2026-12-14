@@ -39,7 +39,8 @@ export class PlayerInputSource extends MonoBehaviour {
   private _move: InputAction | null = null;
   /** "Next character" (gamepad): becomes the switch bit of the member after the field one. */
   private _next: InputAction | null = null;
-  private _buttons: [InputAction | null, number][] = [];
+  private _buttons: (InputAction | null)[] = [];
+  private _bits: number[] = [];
   private readonly _v = new Vector2();
 
   awake(): void {
@@ -50,16 +51,17 @@ export class PlayerInputSource extends MonoBehaviour {
     }
     this._move = a.findAction('Player/Move');
     this._buttons = [
-      [a.findAction('Player/Jump'), BTN_JUMP],
-      [a.findAction('Player/Attack'), BTN_ATTACK],
-      [a.findAction('Player/Dash'), BTN_DASH],
-      [a.findAction('Player/Skill'), BTN_SKILL],
-      [a.findAction('Player/Ultimate'), BTN_ULTIMATE],
-      [a.findAction('Player/Interact'), BTN_INTERACT],
-      [a.findAction('Player/Switch1'), BTN_SWAP1],
-      [a.findAction('Player/Switch2'), BTN_SWAP2],
-      [a.findAction('Player/Switch3'), BTN_SWAP3],
+      a.findAction('Player/Jump'),
+      a.findAction('Player/Attack'),
+      a.findAction('Player/Dash'),
+      a.findAction('Player/Skill'),
+      a.findAction('Player/Ultimate'),
+      a.findAction('Player/Interact'),
+      a.findAction('Player/Switch1'),
+      a.findAction('Player/Switch2'),
+      a.findAction('Player/Switch3'),
     ];
+    this._bits = [BTN_JUMP, BTN_ATTACK, BTN_DASH, BTN_SKILL, BTN_ULTIMATE, BTN_INTERACT, BTN_SWAP1, BTN_SWAP2, BTN_SWAP3];
     this._next = a.findAction('Player/SwitchNext');
   }
 
@@ -82,8 +84,11 @@ export class PlayerInputSource extends MonoBehaviour {
       if (v.y > DEADZONE) bits |= BTN_UP;
       else if (v.y < -DEADZONE) bits |= BTN_DOWN;
     }
-    for (const [action, bit] of this._buttons) if (action?.isPressed()) bits |= bit;
-    if (partySize > 1 && this._next?.isPressed()) bits |= BTN_SWAP1 << (active + 1) % partySize;
+    for (let i = 0; i < this._buttons.length; i++) {
+      const action = this._buttons[i];
+      if (action && action.isPressed()) bits |= this._bits[i];
+    }
+    if (partySize > 1 && this._next && this._next.isPressed()) bits |= BTN_SWAP1 << (active + 1) % partySize;
     return bits;
   }
 

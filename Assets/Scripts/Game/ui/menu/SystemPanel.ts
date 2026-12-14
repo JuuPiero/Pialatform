@@ -3,11 +3,11 @@ import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { SIM_HZ } from '../../../Sim/core/math';
 import { DIM_COLOR, GOLD_COLOR, playTime } from '../rpgText';
 import { onClick } from '../widgets';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 
 /**
  * System tab: save, back to the title screen, quit (desktop builds only: a copy of the title button), and a summary of the save (gold, play time, where it resumes). */
-export class SystemPanel extends MonoBehaviour {
+export class SystemPanel extends MonoBehaviour implements Panel {
   @field(Button) saveButton: Button | null = null;
   @field(Button) titleButton: Button | null = null;
   @field(TextMeshProUGUI) infoText: TextMeshProUGUI | null = null;
@@ -21,7 +21,7 @@ export class SystemPanel extends MonoBehaviour {
 
   awake(): void {
     onClick(this.saveButton, () => {
-      const ok = this.onSave?.() ?? false;
+      const ok = this.onSave ? this.onSave() : false;
       this._status = ok ? `<color=${GOLD_COLOR}>Saved.</color>` : `<color=#ff9a8a>Could not save.</color>`;
       if (this._ctx) this.refresh(this._ctx);
     });

@@ -317,12 +317,12 @@ export class World {
     for (let i = 0; i < room.objects.length; i++) {
       const m = room.objects[i];
       const place = `${room.id}@${Math.floor(m.x)},${m.y}`;
-      this.objects.push(new WorldObject(objectIds[i] ?? 0, this.content.objectKind(m.key), m.key, m.x, m.y, place));
+      this.objects.push(new WorldObject(i < objectIds.length ? objectIds[i] : 0, this.content.objectKind(m.key), m.key, m.x, m.y, place));
     }
     this.crates.length = 0;
     for (let i = 0; i < room.crates.length; i++) {
       const m = room.crates[i];
-      this.crates.push(new Crate(crateIds[i] ?? 0, Math.floor(m.x), m.y, CELL_EMPTY));
+      this.crates.push(new Crate(i < crateIds.length ? crateIds[i] : 0, Math.floor(m.x), m.y, CELL_EMPTY));
     }
     this.platesDown.length = 0;
     for (let i = 0; i < room.plates.length; i++) this.platesDown.push(false);

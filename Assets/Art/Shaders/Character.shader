@@ -17,6 +17,8 @@ Shader "Lumera/Character"
     }
     Pipeline 2D
     Blend Alpha
+    // platforms that can't run the program (the 3DS PICA): drawn as a plain sprite
+    Fallback "Sprites/Default"
 
     GLSLPROGRAM
     // Lumera's character look: lit by the 2D lights like URP's Sprite-Lit-Default, plus an "Echo" outline drawn

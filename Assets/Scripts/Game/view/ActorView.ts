@@ -110,13 +110,12 @@ export class ActorView extends MonoBehaviour {
         }
         f = 0;
       }
-      const c = this._color;
       const tint = this.tint;
-      c.r = f ? this.flashColor.r : tint.r;
-      c.g = f ? this.flashColor.g : tint.g;
-      c.b = f ? this.flashColor.b : tint.b;
-      c.a = this.opacity(a) * tint.a;
-      sprite.color = c;
+      this._color.r = f ? this.flashColor.r : tint.r;
+      this._color.g = f ? this.flashColor.g : tint.g;
+      this._color.b = f ? this.flashColor.b : tint.b;
+      this._color.a = this.opacity(a) * tint.a;
+      sprite.color = this._color;
     }
     this.animate(a, frozen ? 0 : alpha);
   }

@@ -24,6 +24,9 @@ import type {
 } from './types';
 import { SHAPES, checkShape } from './validate';
 
+/** Character fields naming a move (checked by `finish`, in this order). */
+const MOVE_REF_KEYS = ['airAttack', 'skill', 'ultimate', 'intro'];
+
 /** Thrown when content fails validation: lists every problem found. */
 export class ContentError extends Error {
   constructor(public problems: string[]) {
@@ -69,54 +72,54 @@ export class ContentDB {
     const before = this._problems.length;
     checkShape(json, shape, source, this._problems);
     if (this._problems.length > before) return;
-    const def = json as { id: string };
-    const table = this.tableOf(kind as string);
-    if (table) {
-      if (table.has(def.id)) this._problems.push(`${source}: duplicate ${kind} id '${def.id}'`);
-      table.set(def.id, json);
-    } else if (kind === 'rules') {
-      this._rules = json as RulesDef;
-    } else if (kind === 'reactions') {
-      this._reactions = json as ReactionsDef;
-    } else if (kind === 'progression') {
-      this._progression = json as ProgressionDef;
+    const id = (json as { id: string }).id;
+    // one typed table per kind (the JSON is read as that definition: on 3DS a class built from the JSON)
+    switch (kind) {
+      case 'character':
+        return this.put(this.characters, id, json as CharacterDef, kind, source);
+      case 'enemy':
+        return this.put(this.enemies, id, json as EnemyDef, kind, source);
+      case 'room':
+        return this.put(this.rooms, id, json as RoomDef, kind, source);
+      case 'projectile':
+        return this.put(this.projectiles, id, json as ProjectileDef, kind, source);
+      case 'item':
+        return this.put(this.items, id, json as ItemDef, kind, source);
+      case 'loot':
+        return this.put(this.loots, id, json as LootDef, kind, source);
+      case 'npc':
+        return this.put(this.npcs, id, json as NpcDef, kind, source);
+      case 'chest':
+        return this.put(this.chests, id, json as ChestDef, kind, source);
+      case 'dialogue':
+        return this.put(this.dialogues, id, json as DialogueDef, kind, source);
+      case 'quest':
+        return this.put(this.quests, id, json as QuestDef, kind, source);
+      case 'shop':
+        return this.put(this.shops, id, json as ShopDef, kind, source);
+      case 'region':
+        return this.put(this.regions, id, json as RegionDef, kind, source);
+      case 'waypoint':
+        return this.put(this.waypoints, id, json as WaypointDef, kind, source);
+      case 'lever':
+        return this.put(this.levers, id, json as LeverDef, kind, source);
+      case 'pickup':
+        return this.put(this.pickups, id, json as PickupDef, kind, source);
+      case 'rules':
+        this._rules = json as RulesDef;
+        return;
+      case 'reactions':
+        this._reactions = json as ReactionsDef;
+        return;
+      case 'progression':
+        this._progression = json as ProgressionDef;
+        return;
     }
   }
 
-  private tableOf(kind: string): Map<string, unknown> | null {
-    switch (kind) {
-      case 'character':
-        return this.characters;
-      case 'enemy':
-        return this.enemies;
-      case 'room':
-        return this.rooms;
-      case 'projectile':
-        return this.projectiles;
-      case 'item':
-        return this.items;
-      case 'loot':
-        return this.loots;
-      case 'npc':
-        return this.npcs;
-      case 'chest':
-        return this.chests;
-      case 'dialogue':
-        return this.dialogues;
-      case 'quest':
-        return this.quests;
-      case 'shop':
-        return this.shops;
-      case 'region':
-        return this.regions;
-      case 'waypoint':
-        return this.waypoints;
-      case 'lever':
-        return this.levers;
-      case 'pickup':
-        return this.pickups;
-    }
-    return null;
+  private put<T>(table: Map<string, T>, id: string, def: T, kind: string, source: string): void {
+    if (table.has(id)) this._problems.push(`${source}: duplicate ${kind} id '${id}'`);
+    table.set(id, def);
   }
 
   /** What a room `objects` id is: 'npc' / 'chest' / 'waypoint' / 'lever' / 'pickup' ('' = unknown). */
@@ -139,8 +142,9 @@ export class ContentDB {
       const owner = `character ${c.id}`;
       checkMoveRefs(c.moves, owner, p, this);
       if (!findMove(c.moves, c.groundCombo)) p.push(`${owner}: groundCombo '${c.groundCombo}' is not a move`);
-      for (const key of ['airAttack', 'skill', 'ultimate', 'intro'] as const) {
-        if (c[key] && !findMove(c.moves, c[key])) p.push(`${owner}: ${key} '${c[key]}' is not a move`);
+      const refs = [c.airAttack, c.skill, c.ultimate, c.intro];
+      for (let i = 0; i < refs.length; i++) {
+        if (refs[i] && !findMove(c.moves, refs[i])) p.push(`${owner}: ${MOVE_REF_KEYS[i]} '${refs[i]}' is not a move`);
       }
       if (c.outro && !this.projectiles.has(c.outro)) p.push(`${owner}: outro '${c.outro}' is not a projectile`);
       if (c.ultimate && c.energyCost <= 0) p.push(`${owner}: energyCost must be > 0`);
@@ -331,7 +335,7 @@ function matches(pattern: string, element: string): boolean {
   return pattern === '*' ? element !== '' && element !== 'gale' && element !== 'stone' : pattern === element;
 }
 
-function checkElement(el: string | undefined, owner: string, p: string[], db: ContentDB): void {
+function checkElement(el: string | null | undefined, owner: string, p: string[], db: ContentDB): void {
   if (!el || el === 'stone' || el === 'gale') return;
   if (db.hasReactions && !db.isAuraElement(el)) p.push(`${owner}: unknown element '${el}'`);
 }
@@ -394,7 +398,7 @@ const ACTIONS = ['give', 'take', 'gold', 'exp', 'setVar', 'addVar', 'setFlag', '
 const OBJECTIVES = ['talk', 'kill', 'collect', 'enter', 'interact'];
 const CATEGORIES = ['weapon', 'material', 'consumable', 'quest'];
 
-function checkItem(id: string | undefined, where: string, p: string[], db: ContentDB): void {
+function checkItem(id: string | null | undefined, where: string, p: string[], db: ContentDB): void {
   if (!id || !db.items.has(id)) p.push(`${where}: unknown item '${id ?? ''}'`);
 }
 
@@ -485,9 +489,7 @@ function checkRpg(db: ContentDB, p: string[]): void {
       if (!OBJECTIVES.includes(o.type)) p.push(`${at}: unknown objective '${o.type}'`);
       if (o.count < 1) p.push(`${at}: count must be >= 1`);
       if (o.targets.length === 0) p.push(`${at}: no targets`);
-      const table: Map<string, unknown> | null =
-        o.type === 'talk' ? db.npcs : o.type === 'kill' ? db.enemies : o.type === 'collect' ? db.items : o.type === 'enter' ? db.rooms : o.type === 'interact' ? db.chests : null;
-      if (table) for (const t of o.targets) if (!table.has(t)) p.push(`${at}: unknown ${o.type} target '${t}'`);
+      for (const t of o.targets) if (!objectiveTargetKnown(db, o.type, t)) p.push(`${at}: unknown ${o.type} target '${t}'`);
     });
   }
   for (const s of db.shops.values()) for (const it of s.stock) checkItem(it.item, `shop ${s.id}`, p, db);
@@ -510,5 +512,17 @@ function checkRpg(db: ContentDB, p: string[]): void {
     for (const key of Object.keys(r.exits)) {
       checkConditions(r.exits[key].requires, `${where} exit ${key}`, p, db);
     }
+  }
+}
+
+/** whether an objective's target exists (types without a table: true); one Map per branch (native maps don't convert) */
+function objectiveTargetKnown(db: ContentDB, type: string, id: string): boolean {
+  switch (type) {
+    case 'talk': return db.npcs.has(id);
+    case 'kill': return db.enemies.has(id);
+    case 'collect': return db.items.has(id);
+    case 'enter': return db.rooms.has(id);
+    case 'interact': return db.chests.has(id);
+    default: return true;
   }
 }

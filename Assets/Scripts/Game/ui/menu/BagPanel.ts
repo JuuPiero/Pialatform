@@ -6,7 +6,7 @@ import { Command } from '../../../Sim/rpg/Command';
 import { weaponAtk } from '../../../Sim/rpg/stats';
 import { DIM_COLOR, itemName, rarityColor, stars, substatText } from '../rpgText';
 import { TemplateList, onClick, select, selectedIn } from '../widgets';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 
 /** One bag entry: a stack of an item, or one weapon instance. */
 class Entry {
@@ -26,7 +26,7 @@ const CATEGORY_ORDER = ['weapon', 'consumable', 'material', 'quest'];
  * entry's details. Consumables can be used: on the party member who needs it most (lowest health, or a fallen
  * one for a reviving item).
  */
-export class BagPanel extends MonoBehaviour {
+export class BagPanel extends MonoBehaviour implements Panel {
   /** A Button with an Image child (icon) and a TextMeshProUGUI child (count). */
   @field('gameObject') slotTemplate: GameObject | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;

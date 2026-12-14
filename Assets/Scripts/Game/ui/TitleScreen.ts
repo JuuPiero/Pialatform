@@ -117,11 +117,14 @@ export class TitleScreen extends MonoBehaviour {
     this.refreshAccountButton();
     const signedIn = (this._account?.name ?? '') !== '';
     if (on) {
-      for (const o of [this.nameInput, this.passwordInput, this.signInButton, this.registerButton]) o?.gameObject.setActive(!signedIn);
+      this.nameInput?.gameObject.setActive(!signedIn);
+      this.passwordInput?.gameObject.setActive(!signedIn);
+      this.signInButton?.gameObject.setActive(!signedIn);
+      this.registerButton?.gameObject.setActive(!signedIn);
       this.signOutButton?.gameObject.setActive(signedIn);
       if (this.passwordInput) this.passwordInput.text = '';
       this.setStatus(status || (signedIn ? `Signed in as ${this._account!.name}: your progress is saved online.` : 'Sign in to save online and play co-op through the server.'));
-      select((signedIn ? this.signOutButton : this.nameInput)?.gameObject ?? null);
+      select(signedIn ? (this.signOutButton?.gameObject ?? null) : (this.nameInput?.gameObject ?? null));
     } else {
       this.setStatus(status);
       select(this.accountButton?.gameObject ?? null);
@@ -158,7 +161,7 @@ export class TitleScreen extends MonoBehaviour {
     const password = this.passwordInput?.text ?? '';
     if (!name || !password) {
       this.setStatus('Enter a name and a password.');
-      select((name ? this.passwordInput : this.nameInput)?.gameObject ?? null);
+      select(name ? (this.passwordInput?.gameObject ?? null) : (this.nameInput?.gameObject ?? null));
       return;
     }
     this._busy = true;
@@ -174,7 +177,7 @@ export class TitleScreen extends MonoBehaviour {
 
   /** Updates what Continue resumes while the screen is open (the online save arrived). */
   setSaveInfo(saveInfo: string): void {
-    const had = this.continueButton?.gameObject.activeSelf ?? false;
+    const had = !!this.continueButton && this.continueButton.gameObject.activeSelf;
     this.continueButton?.gameObject.setActive(saveInfo !== '');
     if (this.saveText) this.saveText.text = saveInfo;
     if (!had && saveInfo !== '' && this.mainPanel?.activeSelf) select(this.continueButton?.gameObject ?? null);

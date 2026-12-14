@@ -140,7 +140,7 @@ export class FxDirector extends MonoBehaviour {
           break;
         }
         case 'phase': {
-          const c = root.auraMarkers?.colorOf(e.text) ?? this.breakColor;
+          const c = root.auraMarkers ? root.auraMarkers.colorOf(e.text) : this.breakColor;
           this.vfx?.play(this.phaseVfx, e.x, e.y, false, 1.8, c);
           this.vfx?.play(this.puffVfx, e.x, e.y + 0.4, false, 2.4, c);
           this.label(e.x, e.y + 3.6, e.text ? e.text.charAt(0).toUpperCase() + e.text.slice(1) + ' awakens' : 'Enraged', c, 1.5);

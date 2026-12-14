@@ -146,3 +146,20 @@ session (Docs/Protocol.md).
   `GameRoot.content` thiếu (nút thêm, có Undo), thử đối thoại NPC với luật thật (game mới hoặc bản sao save), xem / xoá save.
 - `PlayerInputSource.replay` — input kịch bản cho chạy thử tự động (`<nút>:<frame>;...`, nút L R U D J A S K I,
   `-` = không bấm). Để trống khi lưu scene.
+
+## 6. Bản Nintendo 3DS
+
+- Build: `node ../PiaEngine/scripts/pia.mjs build . --target 3ds` → `Build/3ds/ActionPlatformerPia.3dsx` (+ `.cia`).
+  Toàn bộ script (Sim + Game) được pia2cpp dịch sang C++; chạy 60 fps trong Citra (New 3DS).
+- Tính năng online (tài khoản, đồng bộ save qua HTTP) chỉ có trên web: code bọc trong
+  `Application.platform !== RuntimePlatform.Nintendo3DS` (nhánh này bị loại khi biên dịch cho 3DS).
+  Điều khiển cảm ứng (`TouchControls`) tắt trên 3DS (dùng nút của máy).
+- Shader của game khai báo `Fallback` như Unity cho máy không chạy được chúng (PICA của 3DS không có fragment
+  shader): `Character` → `Sprites/Default`, `Skill Glow` → `Sprites/Additive`; các hiệu ứng procedural
+  (`World Fx`, `Water Sheen`, `Ambient Motes`) → `Fallback Off` (không vẽ). Shader mới cũng phải có `Fallback`,
+  nếu không sprite của nó hiện thành ô trắng trên 3DS.
+- Viết code cho cả 3DS: tránh truy cập member qua union nhiều class (`a.def` khi `a` là `A | B`: kiểm tra từng
+  class), tránh gán `Map<string, X>` vào `Map<string, unknown>` (C++ không đổi kiểu Map được).
+- Chạy thử tự động: build với `--set screenshotFrames=240,900 --set "inputReplay=300-305:A;620-800:Right"
+  --set exitAfterFrames=950`, chạy bằng Citra portable (`com.pia.3ds/Tests~/tools/citra-run.ps1`); ảnh ở
+  `user/sdmc/pia_<frame>.bmp` của Citra.

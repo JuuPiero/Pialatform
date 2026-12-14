@@ -16,6 +16,8 @@ Shader "Lumera/Ambient Motes"
     }
     Pipeline 2D
     Blend Additive
+    // platforms that can't run the program (the 3DS PICA): not drawn (procedural, no art)
+    Fallback Off
 
     GLSLPROGRAM
     // Drifting spores / fireflies of a region, drawn on one quad that AmbientMotes keeps over the view (_View = the

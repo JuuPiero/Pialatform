@@ -11,6 +11,8 @@ Shader "Lumera/World Fx"
     }
     Pipeline 2D
     Blend Additive
+    // platforms that can't run the program (the 3DS PICA): not drawn (procedural, no art)
+    Fallback Off
 
     GLSLPROGRAM
     // Procedural one-shot effects of the world (no sprite art: the quad's uv is the canvas). ShaderFx sets _Mode /

@@ -19,12 +19,12 @@ export class LocalSession implements Session {
   constructor(
     readonly content: ContentDB,
     seed: number,
-    /** Each local player slot: a saved profile, or character ids for a new game with that party. */
-    parties: (string[] | Profile)[] = [content.rules.startParty],
+    /** Each local player slot's profile (a new game: `Profile.newGame(content, party)`). */
+    parties: Profile[] = [Profile.newGame(content)],
     /** Start room (default: the first profile's rest room, else the rules' start room). */
     roomId = '',
   ) {
-    const profiles = parties.map((p) => (p instanceof Profile ? p : Profile.newGame(content, p)));
+    const profiles = parties;
     this.world = new World(content, seed, roomId || profiles[0]?.room || content.rules.startRoom);
     for (let i = 0; i < profiles.length; i++) this._parties.push(this.world.spawnParty(profiles[i], i));
   }

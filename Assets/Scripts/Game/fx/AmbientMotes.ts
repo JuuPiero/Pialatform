@@ -14,7 +14,8 @@ export class AmbientMotes extends MonoBehaviour {
   private readonly _block = new MaterialPropertyBlock();
   private readonly _pos = new Vector3();
   private readonly _scale = new Vector3(1, 1, 1);
-  private readonly _rect = { x: 0, y: 0, z: 1, w: 1 };
+  /** _View: x, y of the bottom-left corner, width, height. */
+  private readonly _rect = [0, 0, 1, 1];
   private readonly _onCamera = (brain: CinemachineBrain): void => this.place(brain.transform.position, brain.getComponent(Camera));
 
   awake(): void {
@@ -40,10 +41,10 @@ export class AmbientMotes extends MonoBehaviour {
     this._scale.set(w, h, 1);
     this.transform.localScale = this._scale;
     const r = this._rect;
-    r.x = cam.x - w / 2;
-    r.y = cam.y - h / 2;
-    r.z = w;
-    r.w = h;
+    r[0] = cam.x - w / 2;
+    r[1] = cam.y - h / 2;
+    r[2] = w;
+    r[3] = h;
     this._block.setVector('_View', r);
     sr.setPropertyBlock(this._block);
   }

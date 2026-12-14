@@ -6,6 +6,7 @@ import { Projectile } from '../Assets/Scripts/Sim/actors/Projectile';
 import { SWITCH_DEATH, SWITCH_RESONANCE, type SimEvent } from '../Assets/Scripts/Sim/core/events';
 import { BTN_ATTACK, BTN_DASH, BTN_LEFT, BTN_RIGHT, BTN_SKILL, BTN_SWAP1, BTN_SWAP2, BTN_SWAP3, BTN_ULTIMATE } from '../Assets/Scripts/Sim/core/input';
 import { LocalSession } from '../Assets/Scripts/Sim/session/LocalSession';
+import { Profile } from '../Assets/Scripts/Sim/rpg/Profile';
 import { assert, done, loadContent, test } from './harness';
 
 console.log('party');
@@ -28,7 +29,7 @@ const content = loadContent(ROOMS);
 const PARTY = ['char.aria', 'char.rhea', 'char.vex'];
 
 function session(roomId: string, party = PARTY, seed = 1): LocalSession {
-  return new LocalSession(content, seed, [party], roomId);
+  return new LocalSession(content, seed, [Profile.newGame(content, party)], roomId);
 }
 function field(s: LocalSession): PlayerActor {
   return s.party(0)!.field;

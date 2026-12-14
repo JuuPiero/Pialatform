@@ -1,6 +1,7 @@
-import { Application, Canvas, Color, GameObject, GraphicRaycaster, Image, Input, MonoBehaviour, RectTransform, Screen, Vector2 } from '@pia/core';
+import { Application, Canvas, Color, GameObject, GraphicRaycaster, Image, Input, MonoBehaviour, RectTransform, RuntimePlatform, Screen, Vector2 } from '@pia/core';
 import { OnScreenButton, OnScreenStick } from 'com.pia.inputsystem';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { urlParam } from '../pageUrl';
 
 /** One on-screen button: the gamepad control it presses (Lumera Controls binds it), place, size, label, tint. */
 interface ButtonSpec {
@@ -56,6 +57,8 @@ export class TouchControls extends MonoBehaviour {
 
   /** Whether this device gets touch controls (URL `?touch=1|0` overrides the detection). */
   static wanted(): boolean {
+    // the console's pad is the controller (its touchscreen is the bottom screen)
+    if (Application.platform === RuntimePlatform.Nintendo3DS) return false;
     const forced = urlParam('touch');
     if (forced === '1' || forced === 'true') return true;
     if (forced === '0' || forced === 'false') return false;
@@ -104,14 +107,17 @@ export class TouchControls extends MonoBehaviour {
   /** Pads the controls' root by the screen's safe area (notches, rounded corners, home indicator). */
   private fitSafeArea(): void {
     const safe = this._safe;
-    const canvas = this._canvas?.getComponent(Canvas);
-    if (!safe || !canvas) return;
+    const root = this._canvas?.getComponent(RectTransform);
+    if (!safe || !root) return;
     const w = Screen.width, h = Screen.height;
+    // canvas units per screen pixel (the root's laid-out size; 0 before the first layout)
+    const cw = root.rect.width;
+    if (cw <= 0) return;
     const s = Screen.safeArea;
-    const key = `${w},${h},${s.x},${s.y},${s.width},${s.height}`;
+    const key = `${w},${h},${cw},${s.x},${s.y},${s.width},${s.height}`;
     if (key === this._safeKey || w <= 0 || h <= 0) return;
     this._safeKey = key;
-    const k = 1 / canvas._scaleFor(w, h);
+    const k = cw / w;
     const l = s.x * k, b = s.y * k, r = (w - s.x - s.width) * k, t = (h - s.y - s.height) * k;
     safe.anchoredPosition = new Vector2((l - r) / 2, (b - t) / 2);
     safe.sizeDelta = new Vector2(-(l + r), -(b + t));
@@ -190,7 +196,3 @@ function disc(go: GameObject, color: Color): Image {
   return img;
 }
 
-function urlParam(name: string): string {
-  const search = (globalThis as { location?: { search?: string } }).location?.search ?? '';
-  return new URLSearchParams(search).get(name) ?? '';
-}

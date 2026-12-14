@@ -5,14 +5,14 @@ import { Command } from '../../../Sim/rpg/Command';
 import { expToNext, levelCap, memberStats, weaponAtk } from '../../../Sim/rpg/stats';
 import { DIM_COLOR, GOLD_COLOR, itemName, stars, statLines, substatText } from '../rpgText';
 import { TemplateList, onClick, select, selectedIn, setRight } from '../widgets';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 
 /**
  * Party tab: the members (list), and for the highlighted one its level / experience, stats, weapon, and the
  * actions — read an experience book, ascend, change weapon. Every action is a Command; the panel re-reads the
  * profile when the menu refreshes it.
  */
-export class PartyPanel extends MonoBehaviour {
+export class PartyPanel extends MonoBehaviour implements Panel {
   /** A Button with a TextMeshProUGUI child; one per member. */
   @field('gameObject') memberTemplate: GameObject | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;

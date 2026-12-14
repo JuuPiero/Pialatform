@@ -126,12 +126,14 @@ export class ShopScreen extends MonoBehaviour {
     if (this.titleText) this.titleText.text = shop.name;
     this._tabStrip?.show(this._selling ? 1 : 0);
     if (this.goldText) this.goldText.text = `<color=${GOLD_COLOR}>${profile.gold}</color>`;
-    this._list = this._selling
-      ? [...profile.items]
-          .map(([id, n]) => ({ it: content.items.get(id), n }))
-          .filter((e): e is { it: ItemDef; n: number } => !!e.it && e.n > 0 && e.it.value > 0 && e.it.category !== 'quest' && !e.it.weapon)
-          .map((e) => new Row(e.it, e.it.value))
-      : shop.stock.map((s) => new Row(content.item(s.item), s.price));
+    if (this._selling) {
+      const list: Row[] = [];
+      for (const id of Array.from(profile.items.keys())) {
+        const it = content.items.get(id);
+        if (it && profile.items.get(id)! > 0 && it.value > 0 && it.category !== 'quest' && !it.weapon) list.push(new Row(it, it.value));
+      }
+      this._list = list;
+    } else this._list = shop.stock.map((s) => new Row(content.item(s.item), s.price));
     const rows = this._rows?.show(this._list.length) ?? [];
     for (let i = 0; i < this._list.length; i++) {
       const r = this._list[i];

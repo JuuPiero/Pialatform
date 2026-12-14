@@ -5,17 +5,10 @@ import { GOLD_COLOR } from '../rpgText';
 import { TabStrip, onClick, select, selectedIn } from '../widgets';
 import { BagPanel } from './BagPanel';
 import { MapPanel } from './MapPanel';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 import { PartyPanel } from './PartyPanel';
 import { QuestPanel } from './QuestPanel';
 import { SystemPanel } from './SystemPanel';
-
-/** A tab panel: rebuilt from the profile, and the control to select when it opens. */
-interface Panel {
-  readonly gameObject: GameObject;
-  readonly first: GameObject | null;
-  refresh(ctx: MenuContext): void;
-}
 
 /**
  * The in-game menu (Docs/GameDesign.md §9): tabs Party / Bag / Quests / Map / System over a framed panel. Opening it pauses

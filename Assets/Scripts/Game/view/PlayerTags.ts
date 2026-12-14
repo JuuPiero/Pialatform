@@ -1,4 +1,4 @@
-import { Color, GameObject, MonoBehaviour, Vector3 } from '@pia/core';
+import { Color, GameObject, MonoBehaviour, Vector2, Vector3 } from '@pia/core';
 import { TextMeshPro } from 'com.pia.textmeshpro';
 import type { World } from '../../Sim/world/World';
 import type { GameRoot } from '../GameRoot';
@@ -32,7 +32,7 @@ export class PlayerTags extends MonoBehaviour {
         const tag = this.tagAt(used++);
         const label = `P${party.slot + 1}`;
         if (tag.text !== label) tag.text = label;
-        const c = this.colors[party.slot % this.colors.length] ?? this._color;
+        const c = this.colors.length ? this.colors[party.slot % this.colors.length] : this._color;
         this._color.set(c.r, c.g, c.b, party.slot === this.ownSlot ? 0.55 : 1);
         if (!tag.color.equals(this._color)) tag.color = this._color.clone();
         const p = view.transform.position;
@@ -51,7 +51,7 @@ export class PlayerTags extends MonoBehaviour {
       t = go.addComponent(TextMeshPro);
       t.fontSize = this.fontSize;
       t.fontStyle = 1;
-      t.rectSize.set(3, 1);
+      t.rectSize = new Vector2(3, 1);
       t.horizontalAlignment = 'Center';
       t.verticalAlignment = 'Middle';
       t.textWrappingMode = 'NoWrap';

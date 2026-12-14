@@ -61,9 +61,8 @@ export class OneShotVfx extends MonoBehaviour {
     if (s) {
       const tail = this._len * this.fadeTail;
       const left = this._len - this._t;
-      const c = this._color;
-      c.set(this._base.r, this._base.g, this._base.b, this._base.a * (tail > 0 && left < tail ? left / tail : 1));
-      s.color = c;
+      this._color.set(this._base.r, this._base.g, this._base.b, this._base.a * (tail > 0 && left < tail ? left / tail : 1));
+      s.color = this._color;
     }
   }
 }

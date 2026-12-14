@@ -3,13 +3,13 @@ import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { Command } from '../../../Sim/rpg/Command';
 import { DIM_COLOR, GOLD_COLOR, objectiveLine } from '../rpgText';
 import { TemplateList, onClick, selectedIn } from '../widgets';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 
 /**
  * Quests tab: active quests (main first), then finished ones; the highlighted quest's description, current
  * objective and finished steps. Submit on a quest tracks it on the HUD.
  */
-export class QuestPanel extends MonoBehaviour {
+export class QuestPanel extends MonoBehaviour implements Panel {
   /** A Button with a TextMeshProUGUI child. */
   @field('gameObject') questTemplate: GameObject | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;

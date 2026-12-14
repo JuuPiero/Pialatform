@@ -228,7 +228,10 @@ export class Profile {
       for (const id of content.rules.startParty) p.addMember(content, id);
       p.party = content.rules.startParty.slice();
     }
-    for (const e of arr(json.items)) if (content.items.has(e[0]) && num(e[1], 0) > 0) p.items.set(e[0], num(e[1], 0));
+    for (const e of arr(json.items)) {
+      const id = e[0];
+      if (typeof id === 'string' && content.items.has(id) && num(e[1], 0) > 0) p.items.set(id, num(e[1], 0));
+    }
     p.gold = Math.max(0, num(json.gold, 0));
     for (const q of arr(json.quests)) {
       if (!content.quests.has(q.id)) continue;
@@ -239,29 +242,38 @@ export class Profile {
       p.quests.push(qp);
     }
     p.tracked = typeof json.tracked === 'string' && p.quest(json.tracked) ? json.tracked : '';
-    for (const e of arr(json.vars)) if (typeof e[0] === 'string') p.vars.set(e[0], num(e[1], 0));
+    for (const e of arr(json.vars)) {
+      const k = e[0];
+      if (typeof k === 'string') p.vars.set(k, num(e[1], 0));
+    }
     for (const f of arr(json.flags)) if (typeof f === 'string') p.flags.push(f);
     p.room = typeof json.room === 'string' && content.rooms.has(json.room) ? json.room : content.rules.startRoom;
     p.x = num(json.x, 0);
     p.y = num(json.y, 0);
     p.playTicks = num(json.playTicks, 0);
     for (const r of arr(json.visited)) if (typeof r === 'string' && content.rooms.has(r)) p.visit(r);
-    for (const e of arr(json.picked)) if (typeof e[0] === 'string') p.picked.set(e[0], num(e[1], 0));
+    for (const e of arr(json.picked)) {
+      const k = e[0];
+      if (typeof k === 'string') p.picked.set(k, num(e[1], 0));
+    }
     return p;
   }
 }
+
+/** A save's map entry: [id, value] (one JSON array; a mixed tuple has no native type on 3DS). */
+export type SaveEntry = (string | number)[];
 
 /** The JSON of a save (what `Profile.toJSON` writes). */
 export interface SaveData {
   version: number;
   members: { id: string; level: number; exp: number; ascension: number; weapon: number }[];
   party: string[];
-  items: [string, number][];
+  items: SaveEntry[];
   weapons: { uid: number; item: string; level: number }[];
   gold: number;
   quests: { id: string; step: number; count: number; done: boolean }[];
   tracked: string;
-  vars: [string, number][];
+  vars: SaveEntry[];
   flags: string[];
   room: string;
   x: number;
@@ -270,10 +282,10 @@ export interface SaveData {
   nextUid: number;
   /** Since phase 4 (absent in older saves). */
   visited?: string[];
-  picked?: [string, number][];
+  picked?: SaveEntry[];
 }
 
-function sortedEntries(m: Map<string, number>): [string, number][] {
+function sortedEntries(m: Map<string, number>): SaveEntry[] {
   const keys = Array.from(m.keys()).sort();
   return keys.map((k) => [k, m.get(k)!]);
 }

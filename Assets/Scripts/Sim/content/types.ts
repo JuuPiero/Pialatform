@@ -86,7 +86,7 @@ export interface MoveDef {
   /** Element the hits apply ('' / absent = physical). See ReactionsDef. */
   element?: string;
   /** Energy the attacker's party gains per target hit (absent = rules.energyPerHit). */
-  energy?: number;
+  energy?: number | null;
   /** Invulnerable for the first N ticks of the move (skills, intros). */
   iframes?: number;
   /** Projectiles released during the move. */
@@ -457,7 +457,7 @@ export interface RulesDef {
 export interface ConditionDef {
   type: string;
   id?: string;
-  value?: number;
+  value?: number | null;
   not?: boolean;
 }
 
@@ -470,7 +470,7 @@ export interface ConditionDef {
 export interface ActionDef {
   type: string;
   id?: string;
-  value?: number;
+  value?: number | null;
 }
 
 /** Restores health when used from the inventory (`heal` = fraction of max HP, plus `healFlat`). */

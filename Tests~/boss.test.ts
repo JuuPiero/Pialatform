@@ -5,6 +5,7 @@
 // poise break all happening along the way.
 import type { SimEvent } from '../Assets/Scripts/Sim/core/events';
 import { LocalSession } from '../Assets/Scripts/Sim/session/LocalSession';
+import { Profile } from '../Assets/Scripts/Sim/rpg/Profile';
 import { BossBot, arenaWithStart } from './bots';
 import { assert, done, loadContent, test } from './harness';
 
@@ -12,7 +13,7 @@ console.log('boss');
 
 test('the Hollow Warden: a party fight that uses every phase-2 mechanic', () => {
   const content = loadContent([arenaWithStart()]);
-  const s = new LocalSession(content, 11, [content.rules.startParty], 't.arena');
+  const s = new LocalSession(content, 11, [Profile.newGame(content)], 't.arena');
   const bot = new BossBot(s);
   const boss = bot.boss();
   assert(boss, 'the arena spawns the boss');

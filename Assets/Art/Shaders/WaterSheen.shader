@@ -13,6 +13,8 @@ Shader "Lumera/Water Sheen"
     }
     Pipeline 2D
     Blend Additive
+    // platforms that can't run the program (the 3DS PICA): not drawn (procedural, no art)
+    Fallback Off
 
     GLSLPROGRAM
     // Light on the water, drawn over the water tiles by LevelView: one quad per horizontal run of water cells. The

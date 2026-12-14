@@ -21,7 +21,8 @@ export class WebSocketLink implements NetLink {
       this._queue.length = 0;
     };
     ws.onmessage = (e: MessageEvent) => {
-      if (e.data instanceof ArrayBuffer) onMessage(new Uint8Array(e.data));
+      // binaryType arraybuffer: every binary message is an ArrayBuffer
+      if (typeof e.data !== 'string') onMessage(new Uint8Array(e.data as ArrayBuffer));
     };
     // a refused connection fires error then close: report once, from close
     ws.onerror = () => {};

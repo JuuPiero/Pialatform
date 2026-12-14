@@ -42,7 +42,7 @@ export class RoomDecor extends MonoBehaviour {
     for (const o of this._objects) destroy(o);
     this._objects.length = 0;
     const h = room.height;
-    for (const p of room.def.props ?? []) this.place(p.key, p.col + 0.5 + (p.dx ?? 0), h - 1 - p.row, !!p.flip);
+    for (const p of room.def.props ?? []) this.place(p.key, p.col + 0.5 + (p.dx || 0), h - 1 - p.row, !!p.flip);
     const sc = this.scatter.find((s) => s.tileset === room.def.tileset);
     if (sc) this.scatterOn(room, sc);
   }

@@ -201,7 +201,7 @@ export class LevelView extends MonoBehaviour {
         sr.sortingOrder = this.sheenOrder;
         sr.sharedMaterials = [mat];
         const block = new MaterialPropertyBlock();
-        block.setVector('_Rect', { x: cx, y: cy, z: len, w: 1 });
+        block.setVector('_Rect', [cx, cy, len, 1]);
         block.setFloat('_Depth', depth);
         block.setFloat('_Surface', top ? 1 : 0);
         sr.setPropertyBlock(block);

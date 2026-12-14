@@ -1,4 +1,4 @@
-import { GameObject, JsonAsset, MonoBehaviour, Time, destroy, field, instantiate, serializable } from '@pia/core';
+import { Application, GameObject, JsonAsset, MonoBehaviour, RuntimePlatform, Time, destroy, field, instantiate, serializable } from '@pia/core';
 import type { Actor } from '../Sim/actors/Actor';
 import { EnemyActor } from '../Sim/actors/EnemyActor';
 import { PlayerActor } from '../Sim/actors/PlayerActor';
@@ -18,9 +18,10 @@ import { SaveStore } from './save/SaveStore';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
-import { BackendClient, BackendError } from './net/BackendClient';
+import type { Online } from './net/Online';
+import { OnlineAccount } from './net/OnlineAccount';
 import { WebSocketLink } from './net/WebSocketLink';
-import { type TitleAccount, TitleChoice, TitleScreen } from './ui/TitleScreen';
+import { TitleChoice, TitleScreen } from './ui/TitleScreen';
 import { playTime } from './ui/rpgText';
 import { TouchControls } from './ui/TouchControls';
 import { AuraMarkers } from './view/AuraMarkers';
@@ -30,6 +31,7 @@ import { CameraRig } from './view/CameraRig';
 import { LevelView } from './view/LevelView';
 import { RoomDecor } from './view/RoomDecor';
 import { RegionDirector } from './world/RegionDirector';
+import { pageHost, urlParam } from './pageUrl';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -93,16 +95,8 @@ export class GameRoot extends MonoBehaviour {
   private _tags: PlayerTags | null = null;
   /** The online session's first snapshot arrived (screens and level are set up). */
   private _began = false;
-  private _backend: BackendClient | null = null;
-  /** Content version from the backend (0 = the game's own files). */
-  private _contentVersion = 0;
-  /** Revision of the cloud save this device last read / wrote. */
-  private _rev = 0;
-  private _pushing = false;
-  private _pending: Profile | null = null;
-  /** Writing the server's save locally (not pushed back). */
-  private _pulling = false;
-  private _account: TitleAccount | null = null;
+  /** The backend account (web builds; null = no backend). */
+  private _online: Online | null = null;
   /** On-screen stick + buttons (touch devices only). */
   private _touch: TouchControls | null = null;
 
@@ -110,7 +104,7 @@ export class GameRoot extends MonoBehaviour {
     const db = new ContentDB();
     for (const asset of this.content) {
       if (!asset) continue;
-      if (!asset.isLoaded) console.error(`Content file not loaded: ${asset.name} (${asset.guid})`);
+      if (!asset.isLoaded) console.error(`Content file not loaded: ${asset.name}`);
       else db.add(asset.json, asset.name);
     }
     try {
@@ -121,14 +115,12 @@ export class GameRoot extends MonoBehaviour {
       return;
     }
     this._content = db;
-    // automation / debugging: the page's scripts can reach the running game
-    (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
-    const backend = urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
-    if (backend !== 'off') {
-      this._backend = new BackendClient(backend.replace(/\/+$/, ''));
-      this._account = this.makeAccount(this._backend);
-      SaveStore.onSaved = (p) => this.pushSave(p);
-      if (this._backend.signedIn) void this.resumeAccount();
+    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+      // automation / debugging: the page's scripts can reach the running game
+      (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
+      // the backend account (fetch + exceptions across awaits: web builds only for now)
+      const backend = urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
+      if (backend !== 'off') this._online = new OnlineAccount(this, backend.replace(/\/+$/, ''));
     }
     if (this.rpg) this.rpg.onQuitToTitle = () => this.showTitle();
     if (TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
@@ -141,8 +133,18 @@ export class GameRoot extends MonoBehaviour {
     this.showTitle();
   }
 
+  /** The content the game runs (null until loaded). */
+  get contentDB(): ContentDB | null {
+    return this._content;
+  }
+
+  /** Swaps the content (the backend's bundle; never under a running session). */
+  useContent(db: ContentDB): void {
+    this._content = db;
+  }
+
   /** Ends the session (if any) and shows the title screen; without one, starts a new game. `status`: co-op message. */
-  private showTitle(status = ''): void {
+  showTitle(status = ''): void {
     this.endSession();
     const db = this._content;
     if (!db) return;
@@ -158,117 +160,8 @@ export class GameRoot extends MonoBehaviour {
         else this.startSession(c.kind === 'continue' ? SaveStore.load(this._content!) : null);
       },
       status,
-      this._account,
+      this._online ? this._online.account : null,
     );
-  }
-
-  // ------------------------------------------------------------------ backend account
-
-  private makeAccount(b: BackendClient): TitleAccount {
-    return {
-      get name() {
-        return b.name;
-      },
-      signIn: async (name, password, create) => {
-        try {
-          await b.signIn(name, password, create);
-        } catch (e) {
-          return e instanceof BackendError ? e.message : String(e);
-        }
-        await this.syncAccount();
-        if (!this.session) this.showTitle();
-        return '';
-      },
-      signOut: () => {
-        b.signOut();
-        this._rev = 0;
-      },
-    };
-  }
-
-  /** The saved session of the last run: resumed in the background, then the title shows the online save. */
-  private async resumeAccount(): Promise<void> {
-    if (!(await this._backend!.resume())) return;
-    await this.syncAccount();
-    if (!this.session && this.title?.isOpen) this.showTitle();
-  }
-
-  /** After signing in: the server's content, then its save (or this device's progress for a fresh account). */
-  private async syncAccount(): Promise<void> {
-    await this.syncContent();
-    await this.pullSave(true);
-  }
-
-  /** Uses the server's content when it differs from what the game runs. */
-  private async syncContent(): Promise<void> {
-    const b = this._backend!;
-    try {
-      const v = await b.contentVersion();
-      if (v.version === this._contentVersion) return;
-      const bundle = await b.contentBundle();
-      const db = new ContentDB();
-      for (const [file, json] of Object.entries(bundle.files)) db.add(json, file);
-      db.finish();
-      if (this.session) return; // never swap the content under a running session
-      this._content = db;
-      this._contentVersion = bundle.version;
-      console.log(`[Lumera] content v${bundle.version} from the server (${Object.keys(bundle.files).length} files)`);
-    } catch (e) {
-      console.warn(`[Lumera] server content not used: ${String((e as Error).message ?? e)}`);
-    }
-  }
-
-  /**
-   * The server's save becomes the local one. `adopt`: a fresh server save (never played) takes this device's
-   * progress instead, so playing offline first loses nothing.
-   */
-  private async pullSave(adopt: boolean): Promise<void> {
-    const b = this._backend!;
-    const db = this._content!;
-    try {
-      const me = await b.me();
-      const local = SaveStore.load(db);
-      if (adopt && me.rev === 1 && me.profile.playTicks === 0 && local && local.playTicks > 0) {
-        this._rev = await b.save(local.toJSON(), me.rev);
-        console.log('[Lumera] this device\'s progress uploaded to the new account');
-        return;
-      }
-      this._rev = me.rev;
-      this._pulling = true;
-      SaveStore.save(Profile.fromJSON(me.profile, db));
-    } catch (e) {
-      console.warn(`[Lumera] online save not read: ${String((e as Error).message ?? e)}`);
-    } finally {
-      this._pulling = false;
-    }
-  }
-
-  /** Copies a local save to the cloud (one write at a time; the latest profile wins). Co-op rooms save themselves. */
-  private pushSave(p: Profile): void {
-    const b = this._backend;
-    if (!b?.signedIn || this._pulling || this.session instanceof RemoteSession) return;
-    this._pending = p;
-    if (this._pushing) return;
-    this._pushing = true;
-    void (async () => {
-      while (this._pending) {
-        const json = this._pending.toJSON();
-        this._pending = null;
-        try {
-          this._rev = await b.save(json, this._rev);
-        } catch (e) {
-          if (e instanceof BackendError && e.code === 'conflict') {
-            // another device wrote first: this one is being played, its progress wins
-            const cur = e.body.current as { rev: number } | undefined;
-            if (cur) {
-              this._rev = cur.rev;
-              this._pending ??= Profile.fromJSON(json, this._content!);
-            }
-          } else console.warn(`[Lumera] online save failed: ${String((e as Error).message ?? e)}`);
-        }
-      }
-      this._pushing = false;
-    })();
   }
 
   /**
@@ -278,20 +171,18 @@ export class GameRoot extends MonoBehaviour {
   private async startOnline(c: TitleChoice): Promise<void> {
     this.endSession();
     this.title?.hide();
-    const b = this._backend;
     let url = urlParam('server') || this.coopServer || `ws://${pageHost()}:5190`;
     let code = c.code;
-    if (b?.signedIn && !urlParam('server')) {
+    const online = this._online;
+    if (online && online.signedIn && !urlParam('server')) {
       this.title?.setStatus(c.kind === 'host' ? 'Opening a room…' : `Joining room ${c.code}…`);
-      try {
-        const pass = c.kind === 'host' ? await b.hostRoom(c.code) : await b.joinRoom(c.code);
-        if (pass.contentVersion !== this._contentVersion) await this.syncContent();
-        url = pass.socketUrl;
-        code = pass.code;
-      } catch (e) {
-        this.showTitle(e instanceof BackendError ? e.message : String(e));
+      const room = await online.openRoom(c);
+      if (room.error) {
+        this.showTitle(room.error);
         return;
       }
+      url = room.url;
+      code = room.code;
     }
     const db = this._content!;
     const profile = SaveStore.load(db) ?? Profile.newGame(db);
@@ -309,7 +200,7 @@ export class GameRoot extends MonoBehaviour {
   }
 
   /** What Continue resumes ('' = no save). */
-  private saveInfo(): string {
+  saveInfo(): string {
     const db = this._content!;
     const saved = SaveStore.load(db);
     return saved ? `${db.rooms.get(saved.room)?.name ?? saved.room}  ·  ${playTime(saved.playTicks, SIM_HZ)}` : '';
@@ -318,7 +209,7 @@ export class GameRoot extends MonoBehaviour {
   private startSession(profile: Profile | null): void {
     this._began = true;
     const db = this._content!;
-    this.session = new LocalSession(db, this.seed || (Date.now() & 0x7fffffff), [profile ?? Profile.newGame(db)]);
+    this.session = new LocalSession(db, this.seed || clockSeed(), [profile ?? Profile.newGame(db)]);
     this._roomVersion = -1;
     this.rpg?.begin(this.session);
     this.syncRoom();
@@ -327,10 +218,7 @@ export class GameRoot extends MonoBehaviour {
   private endSession(): void {
     if (!this.session) return;
     // a co-op room saved the account's progress on the server: read it back
-    if (this.session instanceof RemoteSession && this._backend?.signedIn)
-      void this.pullSave(false).then(() => {
-        if (!this.session && this.title?.isOpen) this.title.setSaveInfo(this.saveInfo());
-      });
+    if (this.session instanceof RemoteSession && this._online && this._online.signedIn) this._online.coopEnded();
     this.rpg?.end();
     for (const v of this._views.values()) destroy(v.gameObject);
     this._views.clear();
@@ -344,7 +232,8 @@ export class GameRoot extends MonoBehaviour {
     const s = this.session;
     if (this._touch) {
       const playing = !!s && !(this.title?.isOpen ?? false) && (!(s instanceof RemoteSession) || this._began);
-      this._touch.present(playing, (s && s.party(0)?.members.length) || 1);
+      const p0 = s ? s.party(0) : null;
+      this._touch.present(playing, p0 ? p0.members.length : 1);
     }
     if (!s) return;
     if (s instanceof RemoteSession) {
@@ -368,7 +257,7 @@ export class GameRoot extends MonoBehaviour {
     const party = s.party(0);
     this.rpg?.handleInput();
     const blocking = this.rpg?.blocking ?? false;
-    const held = this.input?.read(party?.active ?? 0, party?.members.length ?? 1) ?? 0;
+    const held = this.input ? this.input.read(party ? party.active : 0, party ? party.members.length : 1) : 0;
     if (blocking) this._muted = held;
     else this._muted &= held;
     s.setInput(0, blocking ? 0 : held & ~this._muted);
@@ -467,7 +356,8 @@ export class GameRoot extends MonoBehaviour {
   }
 
   private createView(a: Actor): ActorView | null {
-    const id = a instanceof PlayerActor || a instanceof EnemyActor || a instanceof Projectile ? a.def.id : '';
+    // one class per test (3DS: a member of a union of classes is read through one class)
+    const id = a instanceof PlayerActor ? a.def.id : a instanceof EnemyActor ? a.def.id : a instanceof Projectile ? a.def.id : '';
     const prefab = this.views.find((b) => b.id === id)?.prefab;
     if (!prefab) {
       console.warn(`[Lumera] no view prefab for '${id}'`);
@@ -481,14 +371,11 @@ export class GameRoot extends MonoBehaviour {
   }
 }
 
-/** A query parameter of the page URL ('' when absent or not in a browser). */
-function urlParam(name: string): string {
-  const search = typeof location !== 'undefined' ? location.search : '';
-  return new URLSearchParams(search).get(name) ?? '';
-}
-
-function pageHost(): string {
-  return typeof location !== 'undefined' && location.hostname ? location.hostname : 'localhost';
+/** A session seed from the clock. */
+function clockSeed(): number {
+  // epoch milliseconds don't fit a 3DS number (float): random bits there
+  if (Application.platform === RuntimePlatform.Nintendo3DS) return Math.floor(Math.random() * 0x7fffffff) + 1;
+  return Date.now() & 0x7fffffff;
 }
 
 function isBoss(a: Actor | null): boolean {

@@ -3,6 +3,7 @@ import type { Party } from '../Sim/actors/Party';
 import type { SimEvent } from '../Sim/core/events';
 import type { ContentDB } from '../Sim/content/ContentDB';
 import type { Command } from '../Sim/rpg/Command';
+import type { Profile } from '../Sim/rpg/Profile';
 import type { Session } from '../Sim/session/Session';
 import type { WorldObject } from '../Sim/world/WorldObject';
 import { UiInputSource } from './input/UiInputSource';
@@ -66,7 +67,7 @@ export class RpgPresenter extends MonoBehaviour {
     this.clearViews();
     const party = session.party(0);
     const rpg = party?.rpg;
-    this._ctx = party && rpg ? { content: session.world.content, profile: rpg.profile, party, art: this.art, get room() { return session.world.room.id; }, send: (c) => this.send(c) } : null;
+    this._ctx = party && rpg ? new SessionMenuContext(session.world.content, rpg.profile, party, this.art, session, (c) => this.send(c)) : null;
     if (this.menu?.system) {
       this.menu.system.onSave = () => this.save();
       this.menu.system.onTitle = () => {
@@ -198,4 +199,24 @@ function objectArt(content: ContentDB, o: WorldObject): string {
     case 'pickup': return content.pickup(o.defId).art;
   }
   return '';
+}
+
+/** What the menu screens see of the running session. */
+class SessionMenuContext implements MenuContext {
+  constructor(
+    readonly content: ContentDB,
+    readonly profile: Profile,
+    readonly party: Party,
+    readonly art: RpgArt | null,
+    private readonly session: Session,
+    private readonly sendCommand: (c: Command) => void,
+  ) {}
+
+  get room(): string {
+    return this.session.world.room.id;
+  }
+
+  send(c: Command): void {
+    this.sendCommand(c);
+  }
 }

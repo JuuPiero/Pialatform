@@ -13,6 +13,8 @@ Shader "Lumera/Skill Glow"
     }
     Pipeline 2D
     Blend Additive
+    // platforms that can't run the program (the 3DS PICA): drawn as a plain sprite
+    Fallback "Sprites/Additive"
 
     GLSLPROGRAM
     // Skill / ultimate / hit effects: drawn additively and unlit. The sprite's bright parts turn white-hot

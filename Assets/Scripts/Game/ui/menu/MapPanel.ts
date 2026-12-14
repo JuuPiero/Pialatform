@@ -7,7 +7,7 @@ import { waypointFlag } from '../../../Sim/rpg/PartyRpg';
 import type { Profile } from '../../../Sim/rpg/Profile';
 import { DIM_COLOR, GOLD_COLOR } from '../rpgText';
 import { TemplateList, onClick, selectedIn } from '../widgets';
-import type { MenuContext } from './MenuContext';
+import type { MenuContext, Panel } from './MenuContext';
 
 /** One region's map: its texture (1 pixel per tile) and its size in tiles. */
 class RegionMap {
@@ -24,7 +24,7 @@ class RegionMap {
  * the profile has visited, the current one tinted — with a marker per attuned waypoint and one for the party. The
  * list holds the attuned waypoints; Submit travels there (Sim command `travel`) and closes the menu.
  */
-export class MapPanel extends MonoBehaviour {
+export class MapPanel extends MonoBehaviour implements Panel {
   @field(RawImage) mapImage: RawImage | null = null;
   /** Size the map is fitted into (canvas pixels). */
   mapArea = new Vector2(640, 300);
@@ -233,5 +233,5 @@ function regionOf(content: ContentDB, waypoint: string, room = ''): string {
 function mapX(content: ContentDB, waypoint: string): number {
   const place = content.waypointPlace(waypoint);
   const room = content.rooms.get(place.room);
-  return (room?.map?.[0] ?? 0) + place.x;
+  return (room && room.map ? room.map[0] : 0) + place.x;
 }

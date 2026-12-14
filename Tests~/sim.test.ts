@@ -4,6 +4,7 @@ import type { PlayerActor } from '../Assets/Scripts/Sim/actors/PlayerActor';
 import type { SimEvent } from '../Assets/Scripts/Sim/core/events';
 import { BTN_ATTACK, BTN_DASH, BTN_JUMP, BTN_LEFT, BTN_RIGHT } from '../Assets/Scripts/Sim/core/input';
 import { LocalSession } from '../Assets/Scripts/Sim/session/LocalSession';
+import { Profile } from '../Assets/Scripts/Sim/rpg/Profile';
 import { assert, done, loadContent, near, test } from './harness';
 
 console.log('sim');
@@ -30,7 +31,7 @@ const ROOMS = [
 const content = loadContent(ROOMS);
 
 function session(roomId: string, seed = 1): LocalSession {
-  return new LocalSession(content, seed, [['char.aria']], roomId);
+  return new LocalSession(content, seed, [Profile.newGame(content, ['char.aria'])], roomId);
 }
 
 function player(s: LocalSession): PlayerActor {
