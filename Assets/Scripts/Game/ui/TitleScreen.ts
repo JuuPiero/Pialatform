@@ -1,4 +1,4 @@
-import { Button, CanvasGroup, GameObject, MonoBehaviour, Time, field } from '@pia/core';
+import { Button, CanvasGroup, GameObject, MonoBehaviour, Time, field, instantiate } from '@pia/core';
 import { TMP_InputField, TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { AudioDirector } from '../audio/AudioDirector';
 import { onClick, select } from './widgets';
@@ -34,6 +34,9 @@ export class TitleScreen extends MonoBehaviour {
   @field(TextMeshProUGUI) saveText: TextMeshProUGUI | null = null;
   /** Co-op: opens the co-op panel (host / join) in place of the main buttons. */
   @field(Button) coopButton: Button | null = null;
+  /** Opens the Settings screen (set by GameRoot); the button is a copy of Co-op, made once. */
+  onSettings: ((back: () => void) => void) | null = null;
+  private _settingsButton: Button | null = null;
   @field('gameObject') mainPanel: GameObject | null = null;
   @field('gameObject') coopPanel: GameObject | null = null;
   @field(Button) hostButton: Button | null = null;
@@ -87,6 +90,7 @@ export class TitleScreen extends MonoBehaviour {
     onClick(this.continueButton, () => this.pick(new TitleChoice('continue')));
     onClick(this.newGameButton, () => this.pick(new TitleChoice('new')));
     onClick(this.coopButton, () => this.showCoop(true, ''));
+    this.makeSettingsButton();
     onClick(this.backButton, () => this.showCoop(false, ''));
     onClick(this.hostButton, () => this.pick(new TitleChoice('host')));
     onClick(this.joinButton, () => {
@@ -190,6 +194,24 @@ export class TitleScreen extends MonoBehaviour {
   update(): void {
     const g = this.group;
     if (g && !this._open && g.alpha > 0) g.alpha = Math.max(0, g.alpha - Time.unscaledDeltaTime * this.fadeSpeed);
+  }
+
+  private makeSettingsButton(): void {
+    const coop = this.coopButton;
+    if (!coop || !this.onSettings) return;
+    if (!this._settingsButton) {
+      const go = instantiate(coop.gameObject, coop.transform.parent);
+      go.name = 'Settings Button';
+      go.transform.setSiblingIndex(coop.transform.getSiblingIndex() + 1);
+      const label = go.getComponentInChildren(TextMeshProUGUI);
+      if (label) label.text = 'Settings';
+      this._settingsButton = go.getComponent(Button);
+    }
+    const b = this._settingsButton;
+    onClick(b, () => {
+      if (!this._open) return;
+      this.onSettings?.(() => select(b ? b.gameObject : null));
+    });
   }
 
   private pick(c: TitleChoice): void {

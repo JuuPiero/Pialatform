@@ -33,6 +33,9 @@ import { RoomDecor } from './view/RoomDecor';
 import { RegionDirector } from './world/RegionDirector';
 import { pageHost, urlParam } from './pageUrl';
 import { PlayableDemo } from './playable/PlayableDemo';
+import { Haptics } from './fx/Haptics';
+import { GameSettings } from './save/GameSettings';
+import { SettingsScreen } from './ui/SettingsScreen';
 
 /** Which prefab draws actors of a content id (character / enemy / projectile id). */
 @serializable
@@ -104,6 +107,8 @@ export class GameRoot extends MonoBehaviour {
   private _touch: TouchControls | null = null;
   /** Playable Ad demo (playable builds, `?demo=1`): no title, no saves, no backend. */
   private _demo: PlayableDemo | null = null;
+  private _settings: SettingsScreen | null = null;
+  private _settingsVersion = -1;
 
   start(): void {
     const db = new ContentDB();
@@ -136,6 +141,13 @@ export class GameRoot extends MonoBehaviour {
       const backend = this._demo ? 'off' : urlParam('backend') || this.backendUrl || `http://${pageHost()}:5200`;
       if (backend !== 'off') this._online = new OnlineAccount(this, backend.replace(/\/+$/, ''));
     }
+    const settings = this.gameObject.addComponent(SettingsScreen);
+    settings.uiInput = this.rpg ? this.rpg.uiInput : null;
+    settings.fontFrom = this.rpg?.menu?.system?.infoText ?? null;
+    this._settings = settings;
+    if (this.rpg) this.rpg.onSettings = () => settings.open(null);
+    if (this.title) this.title.onSettings = (back) => settings.open(back);
+    this.applySettings();
     if (this.rpg) this.rpg.onQuitToTitle = () => (this._demo ? this.startDemo() : this.showTitle());
     if (this._demo || TouchControls.wanted()) this._touch = this.gameObject.addComponent(TouchControls);
     if (this._demo) {
@@ -254,10 +266,27 @@ export class GameRoot extends MonoBehaviour {
     this._slow = 0;
   }
 
+  /** Pushes GameSettings into the systems they tune (once per change). */
+  private applySettings(): void {
+    if (this._settingsVersion === GameSettings.version) return;
+    this._settingsVersion = GameSettings.version;
+    if (this.audio) {
+      this.audio.musicGain = GameSettings.get('music');
+      this.audio.sfxGain = GameSettings.get('sfx');
+    }
+    if (this.cameraRig) this.cameraRig.shakeScale = GameSettings.get('shake');
+    if (this.fx) {
+      if (this.fx.screenFlash) this.fx.screenFlash.intensity = GameSettings.get('flash');
+      this.fx.showNumbers = GameSettings.get('numbers') > 0;
+    }
+    Haptics.intensity = GameSettings.get('vibration');
+  }
+
   update(): void {
+    this.applySettings();
     const s = this.session;
     if (this._touch) {
-      const playing = !!s && !(this.title?.isOpen ?? false) && !(this._demo?.ended ?? false) && (!(s instanceof RemoteSession) || this._began);
+      const playing = !!s && !(this.title?.isOpen ?? false) && !(this._demo?.ended ?? false) && !SettingsScreen.isOpen && (!(s instanceof RemoteSession) || this._began);
       const p0 = s ? s.party(0) : null;
       this._touch.present(playing, p0 ? p0.members.length : 1);
     }

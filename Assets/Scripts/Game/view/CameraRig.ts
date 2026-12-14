@@ -9,6 +9,8 @@ export class CameraRig extends MonoBehaviour {
   @field(CinemachineCamera) vcam: CinemachineCamera | null = null;
   @field(PolygonCollider2D) bounds: PolygonCollider2D | null = null;
   @field(CinemachineImpulseSource) impulse: CinemachineImpulseSource | null = null;
+  /** Settings ▸ Screen shake (0 = off). */
+  shakeScale = 1;
 
   follow(target: Transform | null): void {
     if (this.vcam) this.vcam.follow = target;
@@ -27,6 +29,6 @@ export class CameraRig extends MonoBehaviour {
 
   /** Camera shake; `force` 1 = the impulse source's default strength. */
   shake(force: number): void {
-    this.impulse?.generateImpulse(force);
+    if (this.shakeScale > 0) this.impulse?.generateImpulse(force * this.shakeScale);
   }
 }

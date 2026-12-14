@@ -108,6 +108,9 @@ export class FxDirector extends MonoBehaviour {
   hitSquash = 0.16;
   dashStretch = 0.22;
 
+  /** Settings ▸ Damage numbers. */
+  showNumbers = true;
+
   /** Full-screen flashes (built at run time). */
   screenFlash: ScreenFlash | null = null;
 
@@ -161,7 +164,7 @@ export class FxDirector extends MonoBehaviour {
             if (kill && crit) this.screenFlash?.flash(this.critColor, this.killFlash, 0.18);
             Haptics.pulse(kill ? 0.35 : 0.1, crit ? 0.6 : 0.3, kill ? 0.12 : 0.06);
           }
-          if (e.amount > 0) this.number(e.x, e.y + this.numberHeight, e.amount, hurt ? this.hurtColor : crit ? this.critColor : this.damageColor, crit);
+          if (e.amount > 0 && this.showNumbers) this.number(e.x, e.y + this.numberHeight, e.amount, hurt ? this.hurtColor : crit ? this.critColor : this.damageColor, crit);
           break;
         }
         case 'dash': {

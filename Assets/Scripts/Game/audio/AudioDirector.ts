@@ -35,6 +35,10 @@ export class AudioDirector extends MonoBehaviour {
   /** Region music by key: `setMusic` crossfades to it over `musicFade` seconds. */
   @field({ type: MusicTrack, array: true }) tracks: MusicTrack[] = [];
   musicFade = 1.8;
+  /** Settings ▸ Music volume / Sound effects (multiply every track / cue). */
+  musicGain = 1;
+  sfxGain = 1;
+  private _appliedGain = 1;
   /** Simultaneous one-shots. */
   voices = 8;
   /** Landings slower than this (units / s) make no sound (stepping off a small ledge). */
@@ -94,7 +98,7 @@ export class AudioDirector extends MonoBehaviour {
     if (playing.clip === track.clip && playing.isPlaying) {
       // already this clip (the scene's Play On Awake music): just settle its volume
       this._inVolume = track.volume;
-      playing.volume = track.volume;
+      playing.volume = track.volume * this.musicGain;
       return;
     }
     // the playing source fades out, the other one takes the new clip
@@ -110,10 +114,16 @@ export class AudioDirector extends MonoBehaviour {
   }
 
   update(): void {
-    if (this._fade >= 1) return;
+    if (this._fade >= 1) {
+      if (this._appliedGain !== this.musicGain && this._musicIn) this._musicIn.volume = this._inVolume * this.musicGain;
+      this._appliedGain = this.musicGain;
+      return;
+    }
     this._fade = Math.min(1, this._fade + Time.unscaledDeltaTime / Math.max(0.01, this.musicFade));
     const f = this._fade;
-    if (this._musicIn) this._musicIn.volume = this._inVolume * f;
+    const g = this.musicGain;
+    this._appliedGain = g;
+    if (this._musicIn) this._musicIn.volume = this._inVolume * f * g;
     if (this._musicOut) {
       this._musicOut.volume = this._outVolume * (1 - f);
       if (f >= 1) this._musicOut.stop();
@@ -157,7 +167,8 @@ export class AudioDirector extends MonoBehaviour {
     this._next = (this._next + 1) % this._pool.length;
     src.stop();
     src.pitch = cue.pitchMin + Math.random() * (cue.pitchMax - cue.pitchMin);
-    src.volume = cue.volume * gain;
+    src.volume = cue.volume * gain * this.sfxGain;
+    if (src.volume <= 0) return;
     src.playOneShot(clip);
   }
 

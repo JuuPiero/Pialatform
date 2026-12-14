@@ -1,0 +1,255 @@
+import { Application, Button, Canvas, RuntimePlatform, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, Time, Vector2, type Transform } from '@pia/core';
+import { TextMeshProUGUI } from 'com.pia.textmeshpro';
+import { AudioDirector } from '../audio/AudioDirector';
+import type { UiInputSource } from '../input/UiInputSource';
+import { GameSettings, SettingDef } from '../save/GameSettings';
+import { onClick, select } from './widgets';
+
+/** One option line: the row button, its value label and its setting. */
+class SettingRow {
+  constructor(
+    readonly def: SettingDef,
+    readonly go: GameObject,
+    readonly bg: Image,
+    readonly value: TextMeshProUGUI,
+    readonly label: TextMeshProUGUI,
+  ) {}
+}
+
+/** Seconds a held left / right waits before repeating, then between repeats. */
+const REPEAT_DELAY = 0.4;
+const REPEAT_RATE = 0.09;
+
+/**
+ * Settings (GameSettings): one row per option, opened from the title screen and the menu's System tab. Built at run
+ * time on its own Canvas over every other screen. Up / down (keyboard, pad, the EventSystem's navigation) pick a row,
+ * left / right change its value (held = repeats), Submit or a tap cycles it; the small ‹ › buttons are for touch.
+ * Cancel or Back closes it. Every change is saved and applied at once.
+ */
+export class SettingsScreen extends MonoBehaviour {
+  /** True while the screen is up (other screens leave the input alone). */
+  static isOpen = false;
+
+  /** The UI buttons (Cancel, Navigate); set by the owner. */
+  uiInput: UiInputSource | null = null;
+  /** A label whose font the screen copies (else TextMeshPro's built-in font). */
+  fontFrom: TextMeshProUGUI | null = null;
+  rowColor = new Color(1, 1, 1, 0.06);
+  rowSelectedColor = new Color(1, 0.8, 0.45, 0.22);
+  labelColor = new Color(0.92, 0.9, 0.86, 1);
+  valueColor = new Color(1, 0.86, 0.55, 1);
+
+  private _root: GameObject | null = null;
+  private readonly _rows: SettingRow[] = [];
+  private _back: GameObject | null = null;
+  private _onClose: (() => void) | null = null;
+  private _shown = -1;
+  private _held = 0;
+  private _repeat = 0;
+  private _selected: GameObject | null = null;
+
+  open(onClose: (() => void) | null): void {
+    if (!this._root) this.build();
+    this._onClose = onClose;
+    this._root!.setActive(true);
+    SettingsScreen.isOpen = true;
+    this._shown = -1;
+    this._held = 0;
+    AudioDirector.current?.playKey('ui.open');
+    select(this._rows.length > 0 ? this._rows[0].go : this._back);
+  }
+
+  close(): void {
+    if (!SettingsScreen.isOpen) return;
+    SettingsScreen.isOpen = false;
+    this._root?.setActive(false);
+    AudioDirector.current?.playKey('ui.close');
+    select(null);
+    const cb = this._onClose;
+    this._onClose = null;
+    cb?.();
+  }
+
+  update(): void {
+    if (!SettingsScreen.isOpen) return;
+    const ui = this.uiInput;
+    if (ui && ui.cancel) {
+      this.close();
+      return;
+    }
+    const es = EventSystem.current;
+    let sel = es ? es.currentSelectedGameObject : null;
+    if (!sel || !this.owns(sel)) {
+      // the selection left the screen (a click outside): take it back
+      sel = this._rows.length > 0 ? this._rows[0].go : this._back;
+      select(sel);
+    }
+    // left / right on the selected row (held = repeat)
+    const x = ui ? ui.horizontal : 0;
+    const row = this.rowOf(sel);
+    if (x !== 0 && row) {
+      const dt = Time.unscaledDeltaTime;
+      if (x !== this._held) {
+        this._held = x;
+        this._repeat = REPEAT_DELAY;
+        this.change(row, x);
+      } else {
+        this._repeat -= dt;
+        if (this._repeat <= 0) {
+          this._repeat = REPEAT_RATE;
+          this.change(row, x);
+        }
+      }
+    } else this._held = 0;
+    if (this._shown !== GameSettings.version || sel !== this._selected) this.refresh(sel);
+  }
+
+  private change(row: SettingRow, delta: number): void {
+    const before = GameSettings.get(row.def.key);
+    GameSettings.step(row.def, delta);
+    if (GameSettings.get(row.def.key) !== before) AudioDirector.current?.playKey('ui.move');
+  }
+
+  private refresh(sel: GameObject | null): void {
+    this._shown = GameSettings.version;
+    this._selected = sel;
+    for (const r of this._rows) {
+      const i = GameSettings.indexOf(r.def);
+      const name = r.def.names[i];
+      const text = `${i > 0 ? '‹' : ' '}  ${name}  ${i < r.def.values.length - 1 ? '›' : ' '}`;
+      if (r.value.text !== text) r.value.text = text;
+      r.bg.color = r.go === sel ? this.rowSelectedColor : this.rowColor;
+    }
+  }
+
+  private rowOf(go: GameObject | null): SettingRow | null {
+    for (const r of this._rows) if (r.go === go) return r;
+    return null;
+  }
+
+  private owns(go: GameObject): boolean {
+    for (let t: Transform | null = go.transform; t; t = t.parent) if (t.gameObject === this._root) return true;
+    return false;
+  }
+
+  private build(): void {
+    const root = new GameObject('Settings Screen');
+    root.layer = 5;
+    root.transform.setParent(this.transform, false);
+    root.addComponent(RectTransform);
+    const canvas = root.addComponent(Canvas);
+    canvas.uiScaleMode = 'Scale With Screen Size';
+    canvas.referenceResolution = new Vector2(1920, 1080);
+    canvas.matchWidthOrHeight = 1;
+    canvas.sortingOrder = 70;
+    root.addComponent(GraphicRaycaster);
+    this._root = root;
+
+    // dim the game / menu behind (and catch clicks)
+    const shade = rect('Shade', root, 0, 0, 1, 1, 0, 0, 0, 0);
+    image(shade.gameObject, new Color(0.02, 0.01, 0.05, 0.72));
+
+    const defs = GameSettings.defs;
+    const rowH = 84;
+    const panelH = 210 + defs.length * (rowH + 12) + 120;
+    const panel = rect('Panel', root, 0.5, 0.5, 0.5, 0.5, 0, 0, 1000, panelH);
+    image(panel.gameObject, new Color(0.1, 0.075, 0.18, 0.97)).raycastTarget = false;
+    const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 0, -80, -80, 80);
+    this.text(title.gameObject, 'Settings', 60, new Color(1, 0.86, 0.5, 1), 'Center');
+
+    for (let i = 0; i < defs.length; i++) {
+      const def = defs[i];
+      const y = -180 - i * (rowH + 12) - rowH * 0.5;
+      const row = rect(def.label, panel.gameObject, 0, 1, 1, 1, 0, y, -100, rowH);
+      const bg = image(row.gameObject, this.rowColor);
+      const button = row.gameObject.addComponent(Button);
+      button.transition = 'None';
+      onClick(button, () => {
+        GameSettings.cycle(def);
+        AudioDirector.current?.playKey('ui.move');
+      });
+      const labelRt = rect('Label', row.gameObject, 0, 0, 0.55, 1, 0, 0, -40, 0);
+      labelRt.anchoredPosition = new Vector2(20, 0);
+      const label = this.text(labelRt.gameObject, def.label, 38, this.labelColor, 'Left');
+      const valueRt = rect('Value', row.gameObject, 0.55, 0, 1, 1, 0, 0, -150, 0);
+      const value = this.text(valueRt.gameObject, '', 38, this.valueColor, 'Center');
+      // touch: ‹ / › at the row's ends (not reachable by navigation)
+      this.arrow(row.gameObject, 0.55, '‹', () => GameSettings.step(def, -1));
+      this.arrow(row.gameObject, 1, '›', () => GameSettings.step(def, 1));
+      this._rows.push(new SettingRow(def, row.gameObject, bg, value, label));
+    }
+
+    // bottom: Defaults + Back
+    const defaults = rect('Defaults', panel.gameObject, 0.5, 0, 0.5, 0, -200, 80, 340, 84);
+    this.button(defaults.gameObject, 'Defaults', () => {
+      GameSettings.reset();
+      AudioDirector.current?.playKey('ui.move');
+    });
+    const back = rect('Back', panel.gameObject, 0.5, 0, 0.5, 0, 200, 80, 340, 84);
+    this.button(back.gameObject, 'Back', () => this.close());
+    this._back = back.gameObject;
+    root.setActive(false);
+  }
+
+  private arrow(row: GameObject, anchorX: number, glyph: string, fn: () => void): void {
+    const rt = rect(glyph === '‹' ? 'Less' : 'More', row, anchorX, 0, anchorX, 1, anchorX === 1 ? -60 : 50, 0, 90, 0);
+    const img = image(rt.gameObject, new Color(1, 1, 1, 0));
+    img.raycastTarget = true;
+    const b = rt.gameObject.addComponent(Button);
+    b.transition = 'None';
+    b.navigation.mode = 'None';
+    onClick(b, () => {
+      fn();
+      AudioDirector.current?.playKey('ui.move');
+    });
+  }
+
+  private button(go: GameObject, label: string, fn: () => void): void {
+    image(go, new Color(1, 0.72, 0.25, 0.9));
+    const b = go.addComponent(Button);
+    onClick(b, fn);
+    this.text(go, label, 40, new Color(0.18, 0.09, 0.02, 1), 'Center');
+  }
+
+  /** A label filling `go` (in a child, so `go` keeps its Image). */
+  private text(go: GameObject, value: string, size: number, color: Color, align: 'Left' | 'Center'): TextMeshProUGUI {
+    const rt = rect('Text', go, 0, 0, 1, 1, 0, 0, 0, 0);
+    const t = rt.gameObject.addComponent(TextMeshProUGUI);
+    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+      // the game's font (the 3DS bakes its own atlases from the texts)
+      const from = this.fontFrom;
+      if (from && from.font) {
+        t.font = from.font;
+        t.fontSharedMaterial = from.fontSharedMaterial;
+      }
+    }
+    t.text = value;
+    t.fontSize = size;
+    t.fontStyle = 1;
+    t.horizontalAlignment = align;
+    t.verticalAlignment = 'Middle';
+    t.textWrappingMode = 'NoWrap';
+    t.color = color;
+    t.raycastTarget = false;
+    return t;
+  }
+}
+
+function rect(name: string, parent: GameObject, minX: number, minY: number, maxX: number, maxY: number, x: number, y: number, w: number, h: number): RectTransform {
+  const go = new GameObject(name);
+  go.layer = 5;
+  go.transform.setParent(parent.transform, false);
+  const rt = go.addComponent(RectTransform);
+  rt.anchorMin = new Vector2(minX, minY);
+  rt.anchorMax = new Vector2(maxX, maxY);
+  rt.anchoredPosition = new Vector2(x, y);
+  rt.sizeDelta = new Vector2(w, h);
+  return rt;
+}
+
+function image(go: GameObject, color: Color): Image {
+  const img = go.addComponent(Image);
+  img.color = color;
+  img.cornerRadius = 18;
+  return img;
+}

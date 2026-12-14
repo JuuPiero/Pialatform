@@ -14,6 +14,7 @@ import { RpgArt } from './ui/RpgArt';
 import { ShopScreen } from './ui/ShopScreen';
 import { Toasts } from './ui/Toasts';
 import { GameMenu } from './ui/menu/GameMenu';
+import { SettingsScreen } from './ui/SettingsScreen';
 import type { MenuContext } from './ui/menu/MenuContext';
 import { ObjectView } from './view/ObjectView';
 
@@ -50,6 +51,8 @@ export class RpgPresenter extends MonoBehaviour {
 
   /** Back to the title screen (set by GameRoot). */
   onQuitToTitle: (() => void) | null = null;
+  /** Opens the Settings screen (GameRoot; the menu takes the selection back when it closes). */
+  onSettings: (() => void) | null = null;
 
   private _session: Session | null = null;
   private readonly _views = new Map<number, ObjectView>();
@@ -72,6 +75,7 @@ export class RpgPresenter extends MonoBehaviour {
     this._ctx = party && rpg ? new SessionMenuContext(session.world.content, rpg.profile, party, this.art, session, (c) => this.send(c)) : null;
     if (this.menu?.system) {
       this.menu.system.onSave = () => this.save();
+      this.menu.system.onSettings = () => this.onSettings?.();
       this.menu.system.onTitle = () => {
         this.menu?.close();
         this.onQuitToTitle?.();
@@ -90,7 +94,7 @@ export class RpgPresenter extends MonoBehaviour {
   handleInput(): void {
     const ui = this.uiInput;
     const menu = this.menu;
-    if (!ui || !menu || !this._ctx) return;
+    if (!ui || !menu || !this._ctx || SettingsScreen.isOpen) return;
     if (menu.isOpen) {
       if (ui.menu || ui.cancel) menu.close();
     } else if (ui.menu && !this.blocking) menu.open(this._ctx);

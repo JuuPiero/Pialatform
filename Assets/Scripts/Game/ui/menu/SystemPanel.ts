@@ -15,6 +15,7 @@ export class SystemPanel extends MonoBehaviour implements Panel {
   /** Set by the menu's owner (GameRoot). */
   onSave: (() => boolean) | null = null;
   onTitle: (() => void) | null = null;
+  onSettings: (() => void) | null = null;
 
   private _status = '';
   private _ctx: MenuContext | null = null;
@@ -26,6 +27,16 @@ export class SystemPanel extends MonoBehaviour implements Panel {
       if (this._ctx) this.refresh(this._ctx);
     });
     onClick(this.titleButton, () => this.onTitle?.());
+    if (this.titleButton) {
+      // Settings above Back to Title (a copy of that button)
+      const parent = this.titleButton.transform.parent;
+      const go = instantiate(this.titleButton.gameObject, parent);
+      go.name = 'Settings Button';
+      go.transform.setSiblingIndex(this.titleButton.transform.getSiblingIndex());
+      const label = go.getComponentInChildren(TextMeshProUGUI);
+      if (label) label.text = 'Settings';
+      onClick(go.getComponent(Button), () => this.onSettings?.());
+    }
     if (isDesktop() && this.titleButton) {
       // desktop: Quit game under Back to Title (saves first, like the title button)
       const go = instantiate(this.titleButton.gameObject, this.titleButton.transform.parent);

@@ -34,6 +34,9 @@
         ],
         "keepAwake": true,
         "iconBackground": "#1B1437"
+      },
+      "3ds": {
+        "fontChars": "‹›"
       }
     }
   }

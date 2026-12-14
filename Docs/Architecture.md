@@ -179,3 +179,14 @@ session (Docs/Protocol.md).
   Playable Ads khi có.
 - Kiểm tra: driver headless Chrome của engine (`scripts/e2e/editor.mjs` với file Preview), `globalThis.__lumeraRoot._demo`
   cho biết thời gian / trạng thái end card.
+
+## 8. Cảm giác game + Settings
+
+- Hiệu ứng đánh (Game/fx): `FxDirector` đọc event của Sim — vệt chém theo cửa sổ hitbox của mỗi đòn (màu nguyên tố),
+  chớp va chạm, linh hồn khi quái chết, vòng nova khi ult (đều là các `_Mode` của shader `Lumera/World Fx`, vẽ bởi
+  `ShaderFx`), squash & stretch + rung khi trúng đòn trong hitstop (`ActorView.punch` / `hitShake`), flash màn hình
+  (`ScreenFlash`) và rung tay cầm (`Haptics`, không có trên 3DS). Chỉ là trình bày: Sim không đổi.
+- Settings (`save/GameSettings` + `ui/SettingsScreen`, dựng lúc chạy): âm lượng nhạc / SFX, rung màn hình, flash, rung
+  tay cầm, số sát thương. Lưu ở PlayerPrefs `lumera.settings.<key>`; `GameRoot.applySettings` đẩy giá trị vào
+  AudioDirector / CameraRig / FxDirector / Haptics mỗi khi `GameSettings.version` đổi. Mở từ màn tiêu đề và
+  menu ▸ System; trái / phải đổi giá trị, chạm vào dòng để xoay vòng.
