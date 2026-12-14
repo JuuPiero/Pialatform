@@ -219,12 +219,12 @@ export class MapPanel extends MonoBehaviour implements Panel {
   }
 }
 
-const WALL = new Color32(96, 80, 88, 255);
-const WALL_CUR = new Color32(128, 104, 100, 255);
-const AIR = new Color32(196, 178, 140, 235);
-const AIR_CUR = new Color32(236, 214, 160, 245);
-const WATER = new Color32(92, 150, 190, 240);
-const LEDGE = new Color32(150, 112, 80, 255);
+const WALL = new Color32(52, 66, 92, 255);
+const WALL_CUR = new Color32(78, 96, 128, 255);
+const AIR = new Color32(120, 148, 186, 220);
+const AIR_CUR = new Color32(196, 214, 236, 240);
+const WATER = new Color32(70, 160, 200, 240);
+const LEDGE = new Color32(230, 200, 130, 255);
 
 function regionOf(content: ContentDB, waypoint: string, room = ''): string {
   const id = waypoint ? content.waypointPlace(waypoint).room : room;

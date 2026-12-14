@@ -29,6 +29,9 @@ export class ShopScreen extends MonoBehaviour {
   /** The look of the current Buy / Sell tab (the other keeps its own sprite) and the label colors. */
   @field(Sprite) tabSelectedSprite: Sprite | null = null;
   tabLabelColor = new Color(1, 0.97, 0.9, 1);
+  /** Tint of the tab Images, and of the current one. */
+  tabImageColor = new Color(0.22, 0.27, 0.38, 0.9);
+  tabSelectedImageColor = new Color(1, 1, 1, 1);
   tabSelectedLabelColor = new Color(0.2, 0.15, 0.12, 1);
   @field(Button) closeButton: Button | null = null;
   /** A Button with an Image child (icon) and two TextMeshProUGUI children (name, price). */
@@ -48,7 +51,7 @@ export class ShopScreen extends MonoBehaviour {
 
   awake(): void {
     if (this.rowTemplate) this._rows = new TemplateList(this.rowTemplate);
-    this._tabStrip = new TabStrip([this.buyTab, this.sellTab], this.tabSelectedSprite, this.tabLabelColor, this.tabSelectedLabelColor);
+    this._tabStrip = new TabStrip([this.buyTab, this.sellTab], this.tabSelectedSprite, this.tabLabelColor, this.tabSelectedLabelColor, this.tabImageColor, this.tabSelectedImageColor);
     onClick(this.buyTab, () => this.setMode(false));
     onClick(this.sellTab, () => this.setMode(true));
     onClick(this.closeButton, () => this.close());

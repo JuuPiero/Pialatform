@@ -19,6 +19,7 @@ export class Hud extends MonoBehaviour {
   @field(RectTransform) hpTrail: RectTransform | null = null;
   @field(TextMeshProUGUI) hpText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;
+  @field(TextMeshProUGUI) levelText: TextMeshProUGUI | null = null;
   /** Seconds the trail waits before catching up, and its speed (bar widths per second). */
   trailDelay = 0.45;
   trailSpeed = 1.2;
@@ -33,12 +34,19 @@ export class Hud extends MonoBehaviour {
   completeTitle = 'Path Cleared';
 
   @field(ScreenFader) fader: ScreenFader | null = null;
+  /** HP bar, party and skills: faded out while a screen (dialogue, shop, menu) blocks the game. */
+  @field(CanvasGroup) status: CanvasGroup | null = null;
+  /** Status fade speed (alpha per second). */
+  statusFadeSpeed = 6;
+  /** Set by GameRoot each frame: true while a screen blocks the game. */
+  hidden = false;
 
   private _ratio = 1;
   private _trail = 1;
   private _trailWait = 0;
   private _hp = -1;
   private _maxHp = -1;
+  private _level = -1;
   private _roomVersion = -1;
   private _bannerTime = -1;
   private _bannerHold = 0;
@@ -47,6 +55,12 @@ export class Hud extends MonoBehaviour {
   present(world: World, player: PlayerActor | null, events: readonly SimEvent[]): void {
     const dt = Time.deltaTime;
     if (player) this.presentHp(player, dt);
+    const status = this.status;
+    if (status) {
+      const to = this.hidden ? 0 : 1;
+      const a = status.alpha;
+      if (a !== to) status.alpha = to > a ? Math.min(to, a + dt * this.statusFadeSpeed) : Math.max(to, a - dt * this.statusFadeSpeed);
+    }
 
     if (world.roomVersion !== this._roomVersion) {
       this._roomVersion = world.roomVersion;
@@ -73,6 +87,10 @@ export class Hud extends MonoBehaviour {
   }
 
   private presentHp(player: PlayerActor, dt: number): void {
+    if (player.stats.level !== this._level) {
+      this._level = player.stats.level;
+      if (this.levelText) this.levelText.text = `Lv. ${this._level}`;
+    }
     if (player.hp !== this._hp || player.maxHp !== this._maxHp) {
       const ratio = player.maxHp > 0 ? player.hp / player.maxHp : 0;
       if (ratio < this._ratio) this._trailWait = this.trailDelay;

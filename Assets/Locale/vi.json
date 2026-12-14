@@ -1080,6 +1080,10 @@
       "text": "Hệ thống"
     },
     {
+      "en": "Weapon",
+      "text": "Vũ khí"
+    },
+    {
       "en": "Join party",
       "text": "Vào đội"
     },
@@ -1098,6 +1102,10 @@
     {
       "en": "No quests yet.",
       "text": "Chưa có nhiệm vụ."
+    },
+    {
+      "en": "Quest Rewards",
+      "text": "Phần thưởng nhiệm vụ"
     },
     {
       "en": "Save game",
@@ -1444,10 +1452,6 @@
       "text": "{0}: dịch chuyển tới đó"
     },
     {
-      "en": "reserve",
-      "text": "dự bị"
-    },
-    {
       "en": "No weapon",
       "text": "Không có vũ khí"
     },
@@ -1490,6 +1494,14 @@
     {
       "en": "Max level",
       "text": "Cấp tối đa"
+    },
+    {
+      "en": "Crit Rate",
+      "text": "Tỉ lệ chí mạng"
+    },
+    {
+      "en": "Crit DMG",
+      "text": "ST chí mạng"
     },
     {
       "en": "Read {0}",
@@ -1554,14 +1566,6 @@
     {
       "en": "The game also saves at every rest shrine and quest update.",
       "text": "Game cũng tự lưu ở mọi đền nghỉ và khi nhiệm vụ cập nhật."
-    },
-    {
-      "en": "Crit Rate",
-      "text": "Tỉ lệ chí mạng"
-    },
-    {
-      "en": "Crit DMG",
-      "text": "ST chí mạng"
     },
     {
       "en": "<color=#ffd98a>F</color>  Talk",

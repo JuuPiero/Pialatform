@@ -9,6 +9,8 @@ import { AudioDirector } from '../audio/AudioDirector';
 import type { UiInputSource } from '../input/UiInputSource';
 import type { MenuContext } from './menu/MenuContext';
 import { DIM_COLOR, GOLD_COLOR } from './rpgText';
+import type { RpgArt } from './RpgArt';
+import { skinned, waveTint } from './SettingsScreen';
 import { onClick, select } from './widgets';
 
 /** One node of the tree on screen. */
@@ -39,12 +41,14 @@ export class TalentScreen extends MonoBehaviour {
   uiInput: UiInputSource | null = null;
   /** A label whose font the screen copies (else TextMeshPro's built-in font). */
   fontFrom: TextMeshProUGUI | null = null;
-  learnedColor = new Color(1, 0.78, 0.35, 0.95);
-  availableColor = new Color(0.36, 0.3, 0.52, 0.95);
-  lockedColor = new Color(0.16, 0.13, 0.22, 0.9);
-  selectedTint = new Color(1, 1, 1, 0.18);
-  lineOn = new Color(1, 0.8, 0.4, 0.9);
-  lineOff = new Color(0.4, 0.36, 0.5, 0.6);
+  /** The skin sprites (`ui.*` / `icon.*` keys); without it the screen draws flat colors. */
+  art: RpgArt | null = null;
+  learnedColor = new Color(0.95, 0.83, 0.56, 1);
+  availableColor = new Color(0.36, 0.44, 0.6, 0.95);
+  lockedColor = new Color(0.17, 0.2, 0.27, 0.9);
+  selectedTint = new Color(0.96, 0.86, 0.6, 1);
+  lineOn = new Color(0.92, 0.8, 0.52, 0.95);
+  lineOff = new Color(0.34, 0.4, 0.52, 0.6);
 
   private _root: GameObject | null = null;
   private _tree: GameObject | null = null;
@@ -130,7 +134,7 @@ export class TalentScreen extends MonoBehaviour {
         const ax = x0 + req.col * COL_STEP, ay = -90 - req.row * ROW_STEP - NODE_H / 2;
         const bx = x0 + d.col * COL_STEP, by = -90 - d.row * ROW_STEP + NODE_H / 2;
         const len = Math.hypot(bx - ax, by - ay);
-        const line = rect('Line', tree, 0.5, 1, 0.5, 1, (ax + bx) / 2, (ay + by) / 2, 8, len);
+        const line = rect('Line', tree, 0.5, 1, 0.5, 1, (ax + bx) / 2, (ay + by) / 2, 4, len);
         line.transform.localEulerAngles = new Vector3(0, 0, (Math.atan2(bx - ax, ay - by) * 180) / Math.PI);
         const img = line.gameObject.addComponent(Image);
         img.raycastTarget = false;
@@ -139,8 +143,7 @@ export class TalentScreen extends MonoBehaviour {
     }
     for (const d of defs) {
       const rt = rect(d.id, tree, 0.5, 1, 0.5, 1, x0 + d.col * COL_STEP, -90 - d.row * ROW_STEP, NODE_W, NODE_H);
-      const bg = rt.gameObject.addComponent(Image);
-      bg.cornerRadius = 22;
+      const bg = skinned(rt.gameObject, this.art, 'ui.card', new Color(1, 1, 1, 1), new Color(1, 1, 1, 1), true);
       const b = rt.gameObject.addComponent(Button);
       b.transition = 'None';
       const go = rt.gameObject;
@@ -196,7 +199,7 @@ export class TalentScreen extends MonoBehaviour {
       const why = learned ? '' : learnBlocker(content, m, n.def.id);
       const open = !learned && (why === '' || why === 'not enough talent points');
       n.bg.color = learned ? this.learnedColor : open ? this.availableColor : this.lockedColor;
-      const c = learned ? '#2a1a08' : open ? '#fff4e0' : '#8a8096';
+      const c = learned ? '#1c1a14' : open ? '#f2f4f8' : '#7c8496';
       n.label.text = `<color=${c}>${n.def.name}\n<size=75%>${learned ? tr('Learned') : `${n.def.cost} pt`}</size></color>`;
       if (n.go === sel) focus = n;
     }
@@ -249,47 +252,59 @@ export class TalentScreen extends MonoBehaviour {
     this._root = root;
 
     const shade = rect('Shade', root, 0, 0, 1, 1, 0, 0, 0, 0);
-    image(shade.gameObject, new Color(0.02, 0.01, 0.05, 0.78));
+    skinned(shade.gameObject, this.art, 'ui.backdrop', new Color(1, 1, 1, 0.97), new Color(0.03, 0.04, 0.08, 0.92), false);
     const panel = rect('Panel', root, 0.5, 0.5, 0.5, 0.5, 0, 0, 1640, 940);
-    image(panel.gameObject, new Color(0.09, 0.07, 0.16, 0.97)).raycastTarget = false;
-    const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 0, -70, -100, 90);
-    this._title = this.text(title.gameObject, '', 58, new Color(1, 0.86, 0.5, 1), 'Left', false);
+    skinned(panel.gameObject, this.art, 'ui.round', new Color(0.04, 0.06, 0.11, 0.45), new Color(0.06, 0.08, 0.13, 0.9), true).raycastTarget = false;
+    // header: talent icon + member name, a gold rule under it; points on the right
+    const icon = rect('Header Icon', panel.gameObject, 0, 1, 0, 1, 86, -70, 64, 64);
+    const iconSprite = this.art ? this.art.icon('icon.talent') : null;
+    if (iconSprite) {
+      const img = icon.gameObject.addComponent(Image);
+      img.sprite = iconSprite;
+      img.color = new Color(0.96, 0.86, 0.6, 1);
+      img.raycastTarget = false;
+    }
+    const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 70, -70, -240, 90);
+    this._title = this.text(title.gameObject, '', 52, new Color(0.95, 0.96, 0.98, 1), 'Left', false);
     const points = rect('Points', panel.gameObject, 0, 1, 1, 1, 0, -70, -100, 90);
-    this._points = this.text(points.gameObject, '', 40, new Color(1, 0.95, 0.85, 1), 'Right', false);
+    this._points = this.text(points.gameObject, '', 38, new Color(0.92, 0.94, 0.97, 1), 'Right', false);
+    const rule = rect('Rule', panel.gameObject, 0, 1, 1, 1, 0, -128, -100, 12);
+    skinned(rule.gameObject, this.art, 'ui.line', new Color(0.85, 0.74, 0.5, 0.8), new Color(0.85, 0.74, 0.5, 0.5), true).raycastTarget = false;
 
     // tree on the left, details on the right
     const tree = rect('Tree', panel.gameObject, 0, 0, 0, 1, 520, -50, 960, -230);
     this._tree = tree.gameObject;
     const hl = rect('Highlight', tree.gameObject, 0.5, 1, 0.5, 1, 0, 0, NODE_W + 22, NODE_H + 22);
-    const hlImg = image(hl.gameObject, this.selectedTint);
-    hlImg.cornerRadius = 30;
+    const hlImg = skinned(hl.gameObject, this.art, 'ui.frame', this.selectedTint, new Color(1, 1, 1, 0.18), true);
+    if (!hlImg.sprite) hlImg.cornerRadius = 30;
     hlImg.raycastTarget = false;
     this._highlight = hl;
     const detailBg = rect('Details', panel.gameObject, 1, 0, 1, 1, -330, 20, 560, -320);
-    image(detailBg.gameObject, new Color(1, 1, 1, 0.05)).raycastTarget = false;
+    skinned(detailBg.gameObject, this.art, 'ui.round', new Color(0.03, 0.05, 0.1, 0.55), new Color(1, 1, 1, 0.05), true).raycastTarget = false;
     const detail = rect('Text', detailBg.gameObject, 0, 0, 1, 1, 0, 0, -60, -60);
     this._detail = this.textOn(detail.gameObject, '', 34, new Color(0.93, 0.9, 0.86, 1), 'Left', true);
     this._detail.verticalAlignment = 'Top';
 
     const reset = rect('Reset', panel.gameObject, 1, 0, 1, 0, -500, 80, 340, 84);
-    this._resetLabel = this.button(reset.gameObject, '', () => {
+    this._resetLabel = this.button(reset.gameObject, '', false, () => {
       const m = this.member;
       if (!m || m.talents.length === 0 || !this._ctx) return;
       this._ctx.send(new Command('resetTalents', this._member));
       this._dirty = true;
     });
     const back = rect('Back', panel.gameObject, 1, 0, 1, 0, -180, 80, 260, 84);
-    this.button(back.gameObject, 'Back', () => this.close());
+    this.button(back.gameObject, 'Back', true, () => this.close());
     this._back = back.gameObject;
     Loc.applyScene([root]);
     root.setActive(false);
   }
 
-  private button(go: GameObject, label: string, fn: () => void): TextMeshProUGUI {
-    image(go, new Color(1, 0.72, 0.25, 0.9));
+  private button(go: GameObject, label: string, light: boolean, fn: () => void): TextMeshProUGUI {
+    skinned(go, this.art, light ? 'ui.buttonLight' : 'ui.button', new Color(1, 1, 1, 1), light ? new Color(0.9, 0.88, 0.82, 1) : new Color(0.22, 0.27, 0.38, 0.9), true);
     const b = go.addComponent(Button);
+    waveTint(b, light);
     onClick(b, fn);
-    return this.text(go, label, 36, new Color(0.18, 0.09, 0.02, 1), 'Center', false);
+    return this.text(go, label, 34, light ? new Color(0.1, 0.12, 0.18, 1) : new Color(0.92, 0.94, 0.97, 1), 'Center', false);
   }
 
   /** A label filling `go` (in a child, so `go` keeps its Image). */
@@ -335,9 +350,3 @@ function rect(name: string, parent: GameObject, minX: number, minY: number, maxX
   return rt;
 }
 
-function image(go: GameObject, color: Color): Image {
-  const img = go.addComponent(Image);
-  img.color = color;
-  img.cornerRadius = 18;
-  return img;
-}

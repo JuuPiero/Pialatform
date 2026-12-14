@@ -1,29 +1,34 @@
-import { Button, GameObject, Image, MonoBehaviour, RectTransform, field } from '@pia/core';
+import { Button, Color, GameObject, Image, MonoBehaviour, RectTransform, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { tr, trf } from '../../i18n/Loc';
-import type { ItemDef } from '../../../Sim/content/types';
+import type { ItemDef, StatsDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
 import { PartyRpg } from '../../../Sim/rpg/PartyRpg';
 import { expToNext, levelCap, memberStats, weaponAtk } from '../../../Sim/rpg/stats';
 import { talentPoints, talentSpent, weaponMaxLevel, weaponUpgradeGold, weaponUpgradeItems } from '../../../Sim/rpg/talents';
-import { DIM_COLOR, GOLD_COLOR, itemName, stars, statLines, substatText } from '../rpgText';
-import { TemplateList, onClick, select, selectedIn, setRight } from '../widgets';
+import { DIM_COLOR, GOLD_COLOR, itemName, pct, stars, substatText } from '../rpgText';
+import { TemplateList, child, childImage, childText, onClick, select, selectedIn, setRight, showChild } from '../widgets';
 import type { MenuContext, Panel } from './MenuContext';
 
 /**
- * Party tab: the roster (list; active party members first, marked), and for the highlighted one its level /
- * experience, stats, weapon, and the actions — read an experience book, ascend, change weapon, join / leave the
+ * Party tab: the roster (cards: portrait, element, level; active party members first, marked), the highlighted one
+ * showcased in the middle, and its level / experience, stat rows, weapon, and the actions — read an experience book, ascend, change weapon, join / leave the
  * active party (the Sim allows that only at a rest shrine or a waypoint). Every action is a Command; the panel
  * re-reads the profile when the menu refreshes it.
  */
 export class PartyPanel extends MonoBehaviour implements Panel {
-  /** A Button with a TextMeshProUGUI child; one per member. */
+  /** A card Button with children Portrait / Element (Image), Name / Level (text), Stripe, In Party, Selected. */
   @field('gameObject') memberTemplate: GameObject | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) levelText: TextMeshProUGUI | null = null;
   @field(RectTransform) expFill: RectTransform | null = null;
   @field(TextMeshProUGUI) expText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) statsText: TextMeshProUGUI | null = null;
+  /** Rows Stat 1..5 (HP, ATK, DEF, crit rate, crit damage), each with Label and Value texts. */
+  @field('gameObject') statsRoot: GameObject | null = null;
+  /** The highlighted member, large, and the light behind it (tinted by the element). */
+  @field(Image) showcase: Image | null = null;
+  @field(Image) showcaseGlow: Image | null = null;
   @field(Image) weaponIcon: Image | null = null;
   @field(TextMeshProUGUI) weaponText: TextMeshProUGUI | null = null;
   @field(Button) levelUpButton: Button | null = null;
@@ -63,9 +68,25 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     const rows = this._rows?.show(ids.length) ?? [];
     for (let i = 0; i < ids.length; i++) {
       const m = ctx.profile.member(ids[i]);
-      const label = rows[i].getComponentInChildren(TextMeshProUGUI);
+      const row = rows[i];
       const inParty = ctx.profile.party.indexOf(ids[i]) >= 0;
-      if (label && m) label.text = `${inParty ? '' : `<color=${DIM_COLOR}>`}${ctx.content.character(m.id).name}${inParty ? '' : '</color>'}  <color=${DIM_COLOR}>Lv. ${m.level}${inParty ? '' : ` · ${tr('reserve')}`}</color>`;
+      if (m) {
+        const def = ctx.content.character(m.id);
+        const name = childText(row, 'Name');
+        if (name) name.text = def.name;
+        const level = childText(row, 'Level');
+        if (level) level.text = `Lv. ${m.level}`;
+        const portrait = childImage(row, 'Portrait');
+        if (portrait) {
+          portrait.sprite = ctx.art?.portrait(m.id) ?? null;
+          portrait.color = new Color(1, 1, 1, inParty ? 1 : 0.55);
+        }
+        const element = childImage(row, 'Element');
+        if (element) element.sprite = ctx.art?.elementIcon(def.element) ?? null;
+        const stripe = childImage(row, 'Stripe');
+        if (stripe && ctx.art) stripe.color = ctx.art.elementColor(def.element);
+        showChild(row, 'In Party', inParty);
+      }
       const index = i;
       onClick(rows[i].getComponent(Button), () => {
         this._member = index;
@@ -106,7 +127,14 @@ export class PartyPanel extends MonoBehaviour implements Panel {
     const need = m.level < content.progression.maxLevel ? expToNext(content, m.level) : 0;
     setRight(this.expFill, need > 0 ? m.exp / need : 1);
     if (this.expText) this.expText.text = need > 0 ? `${m.exp} / ${need} EXP` : 'MAX';
-    if (this.statsText) this.statsText.text = statLines(memberStats(content, profile, id));
+    this.showStats(memberStats(content, profile, id));
+    const rows = this._rows?.items ?? [];
+    for (let i = 0; i < rows.length; i++) showChild(rows[i], 'Selected', i === this._member);
+    if (this.showcase) this.showcase.sprite = ctx.art?.portrait(id) ?? null;
+    if (this.showcaseGlow && ctx.art) {
+      const c = ctx.art.elementColor(def.element);
+      this.showcaseGlow.color = new Color(c.r, c.g, c.b, 0.3);
+    }
     const wp = profile.weapon(m.weapon);
     const item = wp ? content.items.get(wp.item) : undefined;
     if (this.weaponIcon) {
@@ -147,6 +175,18 @@ export class PartyPanel extends MonoBehaviour implements Panel {
           : `<color=${DIM_COLOR}>${tr('Max level')}</color>`,
       );
     } else setLabel(this.upgradeButton, `<color=${DIM_COLOR}>${tr('No weapon')}</color>`);
+  }
+
+  private showStats(s: StatsDef): void {
+    const labels = ['HP', 'ATK', 'DEF', tr('Crit Rate'), tr('Crit DMG')];
+    const values = [`${s.hp}`, `${s.atk}`, `${s.def}`, pct(s.critRate), pct(s.critDmg)];
+    for (let i = 0; i < labels.length; i++) {
+      const row = child(this.statsRoot, `Stat ${i + 1}`);
+      const label = childText(row, 'Label');
+      if (label) label.text = labels[i];
+      const value = childText(row, 'Value');
+      if (value) value.text = values[i];
+    }
   }
 
   /** The smallest experience book owned (wastes the least at a cap). */

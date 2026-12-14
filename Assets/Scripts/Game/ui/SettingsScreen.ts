@@ -4,6 +4,7 @@ import { AudioDirector } from '../audio/AudioDirector';
 import type { UiInputSource } from '../input/UiInputSource';
 import { GameSettings, SettingDef } from '../save/GameSettings';
 import { Loc, tr } from '../i18n/Loc';
+import type { RpgArt } from './RpgArt';
 import { onClick, select } from './widgets';
 
 /** One option line: the row button, its value label and its setting. */
@@ -35,10 +36,12 @@ export class SettingsScreen extends MonoBehaviour {
   uiInput: UiInputSource | null = null;
   /** A label whose font the screen copies (else TextMeshPro's built-in font). */
   fontFrom: TextMeshProUGUI | null = null;
-  rowColor = new Color(1, 1, 1, 0.06);
-  rowSelectedColor = new Color(1, 0.8, 0.45, 0.22);
-  labelColor = new Color(0.92, 0.9, 0.86, 1);
-  valueColor = new Color(1, 0.86, 0.55, 1);
+  /** The skin sprites (`ui.*` / `icon.*` keys); without it the screen draws flat colors. */
+  art: RpgArt | null = null;
+  rowColor = new Color(0.16, 0.2, 0.28, 0.72);
+  rowSelectedColor = new Color(0.62, 0.54, 0.38, 0.85);
+  labelColor = new Color(0.9, 0.92, 0.95, 1);
+  valueColor = new Color(0.96, 0.86, 0.6, 1);
 
   private _root: GameObject | null = null;
   private readonly _rows: SettingRow[] = [];
@@ -160,22 +163,33 @@ export class SettingsScreen extends MonoBehaviour {
 
     // dim the game / menu behind (and catch clicks)
     const shade = rect('Shade', root, 0, 0, 1, 1, 0, 0, 0, 0);
-    image(shade.gameObject, new Color(0.02, 0.01, 0.05, 0.72));
+    skinned(shade.gameObject, this.art, 'ui.backdrop', new Color(1, 1, 1, 0.97), new Color(0.03, 0.04, 0.08, 0.9), false);
 
     const defs = GameSettings.defs;
     const rowButtons: Button[] = [];
     const rowH = 74;
     const panelH = 210 + defs.length * (rowH + 12) + 120;
     const panel = rect('Panel', root, 0.5, 0.5, 0.5, 0.5, 0, 0, 1000, panelH);
-    image(panel.gameObject, new Color(0.1, 0.075, 0.18, 0.97)).raycastTarget = false;
-    const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 0, -80, -80, 80);
-    this.fixed(this.text(title.gameObject, 'Settings', 60, new Color(1, 0.86, 0.5, 1), 'Center'));
+    skinned(panel.gameObject, this.art, 'ui.round', new Color(0.04, 0.06, 0.11, 0.6), new Color(0.06, 0.08, 0.13, 0.9), true).raycastTarget = false;
+    // header: gear icon + title on the left, a thin gold rule under it
+    const icon = rect('Header Icon', panel.gameObject, 0, 1, 0, 1, 76, -80, 64, 64);
+    const iconSprite = this.art ? this.art.icon('icon.settings') : null;
+    if (iconSprite) {
+      const img = icon.gameObject.addComponent(Image);
+      img.sprite = iconSprite;
+      img.color = new Color(0.96, 0.86, 0.6, 1);
+      img.raycastTarget = false;
+    }
+    const title = rect('Title', panel.gameObject, 0, 1, 1, 1, 70, -80, -260, 80);
+    this.fixed(this.text(title.gameObject, 'Settings', 52, new Color(0.95, 0.96, 0.98, 1), 'Left'));
+    const rule = rect('Rule', panel.gameObject, 0, 1, 1, 1, 0, -136, -100, 12);
+    skinned(rule.gameObject, this.art, 'ui.line', new Color(0.85, 0.74, 0.5, 0.8), new Color(0.85, 0.74, 0.5, 0.5), true).raycastTarget = false;
 
     for (let i = 0; i < defs.length; i++) {
       const def = defs[i];
       const y = -180 - i * (rowH + 12) - rowH * 0.5;
       const row = rect(def.label, panel.gameObject, 0, 1, 1, 1, 0, y, -100, rowH);
-      const bg = image(row.gameObject, this.rowColor);
+      const bg = skinned(row.gameObject, this.art, 'ui.round', this.rowColor, this.rowColor, true);
       const button = row.gameObject.addComponent(Button);
       rowButtons.push(button);
       button.transition = 'None';
@@ -196,12 +210,12 @@ export class SettingsScreen extends MonoBehaviour {
 
     // bottom: Defaults + Back
     const defaults = rect('Defaults', panel.gameObject, 0.5, 0, 0.5, 0, -200, 80, 340, 84);
-    const defaultsButton = this.button(defaults.gameObject, 'Defaults', () => {
+    const defaultsButton = this.button(defaults.gameObject, 'Defaults', false, () => {
       GameSettings.reset();
       AudioDirector.current?.playKey('ui.move');
     });
     const back = rect('Back', panel.gameObject, 0.5, 0, 0.5, 0, 200, 80, 340, 84);
-    const backButton = this.button(back.gameObject, 'Back', () => this.close());
+    const backButton = this.button(back.gameObject, 'Back', true, () => this.close());
     this._back = back.gameObject;
 
     // explicit navigation: the title screen's buttons stay active behind this screen (automatic navigation reached them)
@@ -236,11 +250,12 @@ export class SettingsScreen extends MonoBehaviour {
     });
   }
 
-  private button(go: GameObject, label: string, fn: () => void): Button {
-    image(go, new Color(1, 0.72, 0.25, 0.9));
+  private button(go: GameObject, label: string, light: boolean, fn: () => void): Button {
+    skinned(go, this.art, light ? 'ui.buttonLight' : 'ui.button', new Color(1, 1, 1, 1), light ? new Color(0.9, 0.88, 0.82, 1) : new Color(0.22, 0.27, 0.38, 0.9), true);
     const b = go.addComponent(Button);
+    waveTint(b, light);
     onClick(b, fn);
-    this.fixed(this.text(go, label, 40, new Color(0.18, 0.09, 0.02, 1), 'Center'));
+    this.fixed(this.text(go, label, 36, light ? new Color(0.1, 0.12, 0.18, 1) : new Color(0.92, 0.94, 0.97, 1), 'Center'));
     return b;
   }
 
@@ -290,4 +305,30 @@ function image(go: GameObject, color: Color): Image {
   img.color = color;
   img.cornerRadius = 18;
   return img;
+}
+
+/** An Image with the skin sprite `key` (9-sliced when `sliced`) tinted `color`, else a rounded flat `fallback`. */
+export function skinned(go: GameObject, art: RpgArt | null, key: string, color: Color, fallback: Color, sliced: boolean): Image {
+  const sprite = art ? art.icon(key) : null;
+  if (!sprite) return image(go, fallback);
+  const img = go.addComponent(Image);
+  img.sprite = sprite;
+  img.color = color;
+  if (sliced) img.type = 'Sliced';
+  return img;
+}
+
+/** Button tints of the Wave skin (dark buttons are tinted from gray; light ones stay near white). */
+export function waveTint(b: Button, light: boolean): void {
+  if (light) {
+    b.normalColor = new Color(0.92, 0.92, 0.92, 1);
+    b.highlightedColor = new Color(1, 1, 1, 1);
+    b.selectedColor = new Color(1, 0.9, 0.68, 1);
+    b.pressedColor = new Color(0.8, 0.74, 0.6, 1);
+  } else {
+    b.normalColor = new Color(0.22, 0.27, 0.38, 0.9);
+    b.highlightedColor = new Color(0.4, 0.47, 0.62, 1);
+    b.selectedColor = new Color(0.66, 0.58, 0.42, 1);
+    b.pressedColor = new Color(0.7, 0.58, 0.38, 1);
+  }
 }

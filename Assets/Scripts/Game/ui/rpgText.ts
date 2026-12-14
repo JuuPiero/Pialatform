@@ -1,5 +1,5 @@
 import type { ContentDB } from '../../Sim/content/ContentDB';
-import type { ItemDef, StatsDef } from '../../Sim/content/types';
+import type { ItemDef } from '../../Sim/content/types';
 import type { Profile } from '../../Sim/rpg/Profile';
 import { tr } from '../i18n/Loc';
 
@@ -56,11 +56,6 @@ export function substatText(id: string, v: number): string {
 
 export function pct(v: number): string {
   return `${(v * 100).toFixed(1)}%`;
-}
-
-/** The stats block of the party screen. */
-export function statLines(s: StatsDef): string {
-  return [`HP  ${s.hp}`, `ATK  ${s.atk}`, `DEF  ${s.def}`, `${tr('Crit Rate')}  ${pct(s.critRate)}`, `${tr('Crit DMG')}  ${pct(s.critDmg)}`].join('\n');
 }
 
 /** Ticks → "1h 05m" / "12m". */

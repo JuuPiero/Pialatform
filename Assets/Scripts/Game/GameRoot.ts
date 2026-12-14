@@ -21,6 +21,7 @@ import { InputScheme } from './ui/glyphs';
 import { Hud } from './ui/Hud';
 import { BossBar } from './ui/BossBar';
 import { PartyHud } from './ui/PartyHud';
+import { SkillHud } from './ui/SkillHud';
 import type { Online } from './net/Online';
 import { OnlineAccount } from './net/OnlineAccount';
 import { WebSocketLink } from './net/WebSocketLink';
@@ -77,6 +78,7 @@ export class GameRoot extends MonoBehaviour {
   /** Tutorial hints of the rooms (bottom of the HUD). */
   @field(HintPanel) hints: HintPanel | null = null;
   @field(PartyHud) partyHud: PartyHud | null = null;
+  @field(SkillHud) skillHud: SkillHud | null = null;
   @field(AuraMarkers) auraMarkers: AuraMarkers | null = null;
   @field(BossBar) bossBar: BossBar | null = null;
   @field(RpgPresenter) rpg: RpgPresenter | null = null;
@@ -155,6 +157,7 @@ export class GameRoot extends MonoBehaviour {
     const settings = this.gameObject.addComponent(SettingsScreen);
     settings.uiInput = this.rpg ? this.rpg.uiInput : null;
     settings.fontFrom = this.rpg?.menu?.system?.infoText ?? null;
+    settings.art = this.rpg?.art ?? null;
     this._settings = settings;
     if (this.rpg) this.rpg.onSettings = () => settings.open(null);
     if (this.title) this.title.onSettings = (back) => settings.open(back);
@@ -162,6 +165,7 @@ export class GameRoot extends MonoBehaviour {
       const talents = this.gameObject.addComponent(TalentScreen);
       talents.uiInput = this.rpg.uiInput;
       talents.fontFrom = settings.fontFrom;
+      talents.art = settings.art;
       this.rpg.talentScreen = talents;
     }
     this.applySettings();
@@ -374,7 +378,10 @@ export class GameRoot extends MonoBehaviour {
     }
     this.fx?.play(events, this);
     this.audio?.play(events, s.world, me);
-    this.hud?.present(s.world, this.localPlayer, events);
+    if (this.hud) {
+      this.hud.hidden = blocking;
+      this.hud.present(s.world, this.localPlayer, events);
+    }
     this.hints?.present(blocking ? null : s.world, blocking ? null : this.localPlayer);
     this.auraMarkers?.present(s.world, this);
     if (s.world.parties.length > 1 || this._tags) {
@@ -383,6 +390,7 @@ export class GameRoot extends MonoBehaviour {
       this._tags.present(s.world, this);
     }
     this.partyHud?.present(party, this.auraMarkers);
+    this.skillHud?.present(this.localPlayer);
     this.bossBar?.present(s.world, this.auraMarkers);
     this.rpg?.present(events);
   }

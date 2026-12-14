@@ -4,13 +4,15 @@ import type { Party } from '../../Sim/actors/Party';
 import type { PlayerActor } from '../../Sim/actors/PlayerActor';
 import { SIM_HZ } from '../../Sim/core/math';
 import type { AuraMarkers } from '../view/AuraMarkers';
+import { RpgArt } from './RpgArt';
 import { setRight } from './widgets';
 
-/** One party member's entry: key, name, element, HP, energy toward the ultimate, skill cooldown. */
+/** One party member's entry: round head, key, element, HP, energy toward the ultimate, skill cooldown. */
 export class PartySlot extends MonoBehaviour {
   @field(TextMeshProUGUI) keyText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;
   @field(Image) elementIcon: Image | null = null;
+  @field(Image) headImage: Image | null = null;
   /** Stretched fills: their right anchor = the ratio. */
   @field(RectTransform) hpFill: RectTransform | null = null;
   @field(RectTransform) energyFill: RectTransform | null = null;
@@ -28,7 +30,7 @@ export class PartySlot extends MonoBehaviour {
   private _skill = -1;
   private readonly _c = new Color(1, 1, 1, 1);
 
-  present(m: PlayerActor | null, index: number, onField: boolean, icon: Sprite | null): void {
+  present(m: PlayerActor | null, index: number, onField: boolean, icon: Sprite | null, art: RpgArt | null): void {
     if (!m) {
       if (this.gameObject.activeSelf) this.gameObject.setActive(false);
       return;
@@ -39,6 +41,7 @@ export class PartySlot extends MonoBehaviour {
       if (this.nameText) this.nameText.text = m.def.name;
       if (this.keyText) this.keyText.text = String(index + 1);
       if (this.elementIcon && icon) this.elementIcon.sprite = icon;
+      if (this.headImage) this.headImage.sprite = art ? art.portrait(`${m.def.id}.head`) : null;
     }
     setRight(this.hpFill, m.maxHp > 0 ? m.hp / m.maxHp : 0);
     setRight(this.energyFill, m.maxEnergy > 0 ? m.energy / m.maxEnergy : 0);
@@ -65,6 +68,8 @@ export class PartySlot extends MonoBehaviour {
  */
 export class PartyHud extends MonoBehaviour {
   @field({ type: PartySlot, array: true }) slots: PartySlot[] = [];
+  /** Round heads: portraits keyed `<character id>.head`. */
+  @field(RpgArt) art: RpgArt | null = null;
   @field(RectTransform) resonanceFill: RectTransform | null = null;
   @field(Image) resonanceImage: Image | null = null;
   resonanceColor = new Color(0.65, 0.55, 1, 1);
@@ -76,7 +81,7 @@ export class PartyHud extends MonoBehaviour {
     for (let i = 0; i < this.slots.length; i++) {
       const m = party && i < party.members.length ? party.members[i] : null;
       const icon = m ? (markers?.elements.find((e) => e.element === m.def.element)?.icon ?? null) : null;
-      this.slots[i]?.present(m, i, !!party && party.active === i, icon);
+      this.slots[i]?.present(m, i, !!party && party.active === i, icon, this.art);
     }
     if (!party) return;
     setRight(this.resonanceFill, party.resonanceMax > 0 ? party.resonance / party.resonanceMax : 0);

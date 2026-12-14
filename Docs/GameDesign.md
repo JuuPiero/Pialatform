@@ -202,6 +202,20 @@ dòng của Settings (`language`: 0 English, 1 = bảng đầu tiên), đổi l�
 - 3DS: font TMP dựng sẵn (Inter SDF) có đủ dấu tiếng Việt; chữ do script tạo (Settings, Talents) cần bản sửa engine
   `TMP_Text::add` (PiaEngine 74f5265). Màn Settings dùng điều hướng Explicit (các nút màn tiêu đề phía sau từng "bắt" phím xuống).
 
+### 3.10 Giao diện "Wave" (đã làm)
+Phong cách UI chung: kính xanh navy tối, viền mảnh màu vàng champagne, icon nét mảnh, thẻ dạng lưới + bảng chi tiết.
+Toàn bộ art là art tự sinh: `node Tools~/gen-ui-art.mjs` vẽ SVG → PNG vào `Assets/Art/UI/Wave/` (nền sao, khung 9-slice,
+nút sáng / tối, đường kẻ, kim cương, icon menu / chỉ số, chân dung cắt từ sprite nhân vật, đầu tròn cho HUD) và ghi
+.meta với GUID cố định.
+- **Menu**: thanh icon dọc bên trái (RailTabs: icon đổi màu + vạch vàng ở tab đang mở), tiêu đề có icon, ô vàng góc phải,
+  nút đóng. Party = lưới thẻ nhân vật + nhân vật lớn ở giữa + cột chỉ số có icon; Bag = lưới thẻ vật phẩm (dải màu độ hiếm)
+  + bảng chi tiết; Quests = danh sách + phần thưởng dạng thẻ + nút theo dõi; Map / System cùng khung.
+- **HUD**: thanh máu dưới giữa (tên trái, cấp phải), đội hình đầu tròn bên phải, nút Skill / Ultimate tròn góc phải dưới
+  (SkillHud: hồi chiêu dạng quạt, vòng sáng khi Ultimate sẵn sàng; ẩn trên cảm ứng vì đã có nút ảo), quest tracker góc trái
+  trên. Khi một màn chặn game (thoại, cửa hàng, menu) nhóm Status (CanvasGroup) mờ đi.
+- **Thoại / Cửa hàng / Tiêu đề / Settings / Talents** dùng cùng bộ sprite; Settings / Talents dựng bằng code lấy sprite
+  qua `RpgArt.icons` (khóa `ui.*`, `icon.*`), thiếu thì vẽ màu phẳng.
+
 ## 4. Hệ thống RPG
 
 ### 4.1 Nhân vật và tiến triển

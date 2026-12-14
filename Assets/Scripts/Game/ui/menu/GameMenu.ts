@@ -1,9 +1,9 @@
-import { Button, CanvasGroup, Color, EventSystem, GameObject, MonoBehaviour, Sprite, Time, field } from '@pia/core';
+import { Button, CanvasGroup, Color, EventSystem, Image, MonoBehaviour, Time, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { tr } from '../../i18n/Loc';
 import { AudioDirector } from '../../audio/AudioDirector';
 import { GOLD_COLOR } from '../rpgText';
-import { TabStrip, onClick, select, selectedIn } from '../widgets';
+import { RailTabs, onClick, select, selectedIn } from '../widgets';
 import { BagPanel } from './BagPanel';
 import { MapPanel } from './MapPanel';
 import type { MenuContext, Panel } from './MenuContext';
@@ -14,7 +14,8 @@ import { SettingsScreen } from '../SettingsScreen';
 import { TalentScreen } from '../TalentScreen';
 
 /**
- * The in-game menu (Docs/GameDesign.md §9): tabs Party / Bag / Quests / Map / System over a framed panel. Opening it pauses
+ * The in-game menu (Docs/GameDesign.md §9): a full-screen page with an icon rail (Party / Bag / Quests / Map / System),
+ * the current tab's icon + title in the header, gold and a close button top right. Opening it pauses
  * the game offline (GameRoot). Tabs switch with their buttons or TabPrev / TabNext (Q / E, shoulder buttons);
  * keyboard / gamepad move between controls through the EventSystem's navigation.
  */
@@ -22,10 +23,12 @@ export class GameMenu extends MonoBehaviour {
   @field(CanvasGroup) group: CanvasGroup | null = null;
   /** One button per tab, in the order of the panels below. */
   @field({ type: Button, array: true }) tabs: Button[] = [];
-  /** Sprite of the active tab's image (the others keep their own) and the label colors on each. */
-  @field(Sprite) tabSelectedSprite: Sprite | null = null;
-  tabLabelColor = new Color(1, 0.97, 0.9, 1);
-  tabSelectedLabelColor = new Color(0.2, 0.15, 0.12, 1);
+  /** Tint of the rail icons, and of the current one. */
+  tabIconColor = new Color(0.62, 0.66, 0.74, 1);
+  tabSelectedIconColor = new Color(0.96, 0.86, 0.6, 1);
+  /** Shows the current tab's icon next to the title. */
+  @field(Image) headerIcon: Image | null = null;
+  @field(Button) closeButton: Button | null = null;
   @field(PartyPanel) party: PartyPanel | null = null;
   @field(BagPanel) bag: BagPanel | null = null;
   @field(QuestPanel) quests: QuestPanel | null = null;
@@ -39,7 +42,7 @@ export class GameMenu extends MonoBehaviour {
   private _tab = 0;
   private _ctx: MenuContext | null = null;
   private _dirty = false;
-  private _tabStrip: TabStrip | null = null;
+  private _rail: RailTabs | null = null;
 
   get isOpen(): boolean {
     return this._open;
@@ -55,7 +58,8 @@ export class GameMenu extends MonoBehaviour {
       onClick(this.tabs[i], () => this.showTab(index, true));
     }
     if (this.map) this.map.onTravel = () => this.close();
-    this._tabStrip = new TabStrip(this.tabs, this.tabSelectedSprite, this.tabLabelColor, this.tabSelectedLabelColor);
+    this._rail = new RailTabs(this.tabs, this.tabIconColor, this.tabSelectedIconColor);
+    onClick(this.closeButton, () => this.close());
     this.setVisible(false, true);
   }
 
@@ -109,7 +113,8 @@ export class GameMenu extends MonoBehaviour {
     if (sound) AudioDirector.current?.playKey('ui.move');
     const panels = this.panels;
     for (let k = 0; k < panels.length; k++) panels[k]?.gameObject.setActive(k === i);
-    this._tabStrip?.show(i);
+    this._rail?.show(i);
+    if (this.headerIcon) this.headerIcon.sprite = this._rail?.icon(i) ?? null;
     this.refresh();
     select(panels[i]?.first ?? this.tabs[i]?.gameObject ?? null);
   }

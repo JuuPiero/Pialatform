@@ -70,7 +70,8 @@ Game/  (component Pia)
                   MapPanel = bản đồ vùng vẽ vào Texture2D 1 px / ô từ các phòng đã ghé, vị trí phòng = `RoomDef.map`
                   do `Tools~/layout-map.mjs` tính; chọn waypoint đã kích hoạt để dịch chuyển),
                   ShopScreen, QuestTracker, Toasts, TitleScreen (Continue khi có save), widgets.ts (TemplateList,
-                  TabStrip, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung theo khoá)
+                  TabStrip, RailTabs, chọn / điều hướng), rpgText.ts (định dạng chữ), RpgArt (icon / chân dung / sprite giao
+                  diện `ui.*` theo khoá), SkillHud (nút Skill / Ultimate tròn); art giao diện do `Tools~/gen-ui-art.mjs` sinh
   ui/TouchControls (phase 7)  stick + nút cảm ứng trên Canvas riêng (dựng lúc chạy, chỉ trên máy cảm ứng / `?touch=1`):
                   OnScreenStick / OnScreenButton của com.pia.inputsystem → Gamepad ảo, nên input không đổi gì;
                   GameRoot gọi `present(đang chơi, cỡ đội)` mỗi frame (ẩn ở màn hình tiêu đề), lề theo Screen.safeArea

@@ -1,4 +1,4 @@
-import { Button, GameObject, Image, MonoBehaviour, field } from '@pia/core';
+import { Button, Color, GameObject, Image, MonoBehaviour, field } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { tr, trf } from '../../i18n/Loc';
 import type { PlayerActor } from '../../../Sim/actors/PlayerActor';
@@ -6,7 +6,7 @@ import type { ItemDef } from '../../../Sim/content/types';
 import { Command } from '../../../Sim/rpg/Command';
 import { weaponAtk } from '../../../Sim/rpg/stats';
 import { DIM_COLOR, itemName, rarityColor, stars, substatText } from '../rpgText';
-import { TemplateList, onClick, select, selectedIn } from '../widgets';
+import { TemplateList, childImage, childText, onClick, select, selectedIn, showChild } from '../widgets';
 import type { MenuContext, Panel } from './MenuContext';
 
 /** One bag entry: a stack of an item, or one weapon instance. */
@@ -28,13 +28,15 @@ const CATEGORY_ORDER = ['weapon', 'consumable', 'material', 'quest'];
  * one for a reviving item).
  */
 export class BagPanel extends MonoBehaviour implements Panel {
-  /** A Button with an Image child (icon) and a TextMeshProUGUI child (count). */
+  /** A card Button with children Icon (Image), Count (text), Stripe (rarity color) and Selected. */
   @field('gameObject') slotTemplate: GameObject | null = null;
   @field(TextMeshProUGUI) nameText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) infoText: TextMeshProUGUI | null = null;
   @field(TextMeshProUGUI) descriptionText: TextMeshProUGUI | null = null;
   @field(Button) useButton: Button | null = null;
   @field(TextMeshProUGUI) emptyText: TextMeshProUGUI | null = null;
+  /** The highlighted entry's icon, large, in the detail card. */
+  @field(Image) detailIcon: Image | null = null;
 
   private _rows: TemplateList | null = null;
   private _entries: Entry[] = [];
@@ -56,10 +58,12 @@ export class BagPanel extends MonoBehaviour implements Panel {
     const rows = this._rows?.show(this._entries.length) ?? [];
     for (let i = 0; i < this._entries.length; i++) {
       const e = this._entries[i];
-      const icon = rows[i].getComponentsInChildren(Image).find((img) => img.gameObject !== rows[i]);
+      const icon = childImage(rows[i], 'Icon');
       if (icon) icon.sprite = ctx.art?.icon(e.item.icon) ?? null;
-      const label = rows[i].getComponentInChildren(TextMeshProUGUI);
-      if (label) label.text = e.uid ? '' : `${e.count}`;
+      const label = childText(rows[i], 'Count');
+      if (label) label.text = e.uid ? `Lv. ${ctx.profile.weapon(e.uid)?.level ?? 1}` : `${e.count}`;
+      const stripe = childImage(rows[i], 'Stripe');
+      if (stripe) stripe.color = Color.fromHex(rarityColor(e.item.rarity));
       const index = i;
       onClick(rows[i].getComponent(Button), () => {
         this._index = index;
@@ -89,6 +93,12 @@ export class BagPanel extends MonoBehaviour implements Panel {
     if (this.nameText) this.nameText.text = e ? itemName(e.item) : '';
     if (this.infoText) this.infoText.text = e ? infoLine(ctx!, e) : '';
     if (this.descriptionText) this.descriptionText.text = e ? e.item.description : '';
+    if (this.detailIcon) {
+      this.detailIcon.sprite = e ? (ctx?.art?.icon(e.item.icon) ?? null) : null;
+      this.detailIcon.gameObject.setActive(!!e);
+    }
+    const rows = this._rows?.items ?? [];
+    for (let i = 0; i < rows.length; i++) showChild(rows[i], 'Selected', i === this._index);
     const target = e && ctx ? this.useTarget(e.item) : null;
     const b = this.useButton;
     if (b) {
