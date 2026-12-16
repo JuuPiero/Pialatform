@@ -1,4 +1,4 @@
-import { Application, Button, Canvas, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, RuntimePlatform, Vector2, Vector3, destroy, type Transform } from '@pia/core';
+import { Application, Button, Canvas, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, Vector2, Vector3, destroy, type Transform } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { Loc, tr, trf, trMessage } from '../i18n/Loc';
 import type { TalentDef } from '../../Sim/content/types';
@@ -315,7 +315,7 @@ export class TalentScreen extends MonoBehaviour {
 
   private textOn(go: GameObject, value: string, size: number, color: Color, align: 'Left' | 'Center' | 'Right', wrap: boolean): TextMeshProUGUI {
     const t = go.addComponent(TextMeshProUGUI);
-    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+    if (!Application.isConsolePlatform) {
       const from = this.fontFrom;
       if (from && from.font) {
         t.font = from.font;

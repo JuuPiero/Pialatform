@@ -154,9 +154,13 @@ session (Docs/Protocol.md).
 
 - Build: `node ../PiaEngine/scripts/pia.mjs build . --target 3ds` → `Build/3ds/ActionPlatformerPia.3dsx` (+ `.cia`).
   Toàn bộ script (Sim + Game) được pia2cpp dịch sang C++; chạy 60 fps trong Citra (New 3DS).
-- Tính năng online (tài khoản, đồng bộ save qua HTTP) chỉ có trên web: code bọc trong
-  `Application.platform !== RuntimePlatform.Nintendo3DS` (nhánh này bị loại khi biên dịch cho 3DS).
-  Điều khiển cảm ứng (`TouchControls`) tắt trên 3DS (dùng nút của máy).
+- Bản Switch / PS Vita: `--target switch` / `--target vita`, cùng bộ dịch với 3DS.
+- Tính năng online (tài khoản, đồng bộ save qua HTTP) không có trên console: code bọc trong
+  `!Application.isConsolePlatform` (nhánh này bị loại khi biên dịch cho 3DS / Switch / Vita).
+  Điều khiển cảm ứng (`TouchControls`) tắt trên console (dùng nút của máy).
+- Tên nút trên màn hình theo từng máy: `ui/glyphs.ts` (Vita: mặt lưng trái / phải = L2 / R2: Switch / Ultimate).
+- PS Vita: `AmbientMotes` vẽ mỗi hạt bằng một sprite nhỏ (`Art/Fx/Mote.png`) thay cho shader phủ kín màn hình,
+  GPU của máy không đủ sức chạy shader đó trên mọi pixel.
 - Shader của game khai báo `Fallback` như Unity cho máy không chạy được chúng (PICA của 3DS không có fragment
   shader): `Character` → `Sprites/Default`, `Skill Glow` → `Sprites/Additive`; các hiệu ứng procedural
   (`World Fx`, `Water Sheen`, `Ambient Motes`) → `Fallback Off` (không vẽ). Shader mới cũng phải có `Fallback`,

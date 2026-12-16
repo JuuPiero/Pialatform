@@ -1,4 +1,4 @@
-import { Application, Button, Canvas, RuntimePlatform, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, Time, Vector2, type Transform } from '@pia/core';
+import { Application, Button, Canvas, Color, EventSystem, GameObject, GraphicRaycaster, Image, MonoBehaviour, RectTransform, Time, Vector2, type Transform } from '@pia/core';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { AudioDirector } from '../audio/AudioDirector';
 import type { UiInputSource } from '../input/UiInputSource';
@@ -268,7 +268,7 @@ export class SettingsScreen extends MonoBehaviour {
   private text(go: GameObject, value: string, size: number, color: Color, align: 'Left' | 'Center'): TextMeshProUGUI {
     const rt = rect('Text', go, 0, 0, 1, 1, 0, 0, 0, 0);
     const t = rt.gameObject.addComponent(TextMeshProUGUI);
-    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+    if (!Application.isConsolePlatform) {
       // the game's font (the 3DS bakes its own atlases from the texts)
       const from = this.fontFrom;
       if (from && from.font) {

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "type": "Material",
+  "data": {
+    "shader": "builtin:Sprites/Additive",
+    "properties": {}
+  }
+}

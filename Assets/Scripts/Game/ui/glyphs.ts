@@ -1,15 +1,17 @@
 import { Application, RuntimePlatform } from '@pia/core';
 import { Gamepad, Keyboard } from 'com.pia.inputsystem';
 
-/** How inputs are named on screen: keyboard, a generic (Xbox-style) gamepad, the 3DS pad or the touch buttons. */
+/** How inputs are named on screen: keyboard, a generic (Xbox-style) gamepad, the touch buttons or a console's own pad. */
 export const SCHEME_KEYBOARD = 0;
 export const SCHEME_GAMEPAD = 1;
 export const SCHEME_3DS = 2;
 export const SCHEME_TOUCH = 3;
+export const SCHEME_SWITCH = 4;
+export const SCHEME_VITA = 5;
 
 /**
  * Names of the inputs of `HINT_ACTIONS` (Sim/content/types.ts) per scheme, in that order. Kept next to the bindings
- * of Assets/Settings/Lumera Controls.inputactions.json (the 3DS pad by position: south B, east A, west Y, north X).
+ * of Assets/Settings/Lumera Controls.inputactions.json (console pads by position: south B, east A, west Y, north X on the 3DS / Switch; the Vita's rear panel = L2 / R2).
  */
 const NAMES: string[][] = [
   // Move, Jump, Attack, Dash, Skill, Ultimate, Interact, Switch, Down, Up, Menu
@@ -17,6 +19,8 @@ const NAMES: string[][] = [
   ['Left Stick', 'A', 'X', 'B', 'Y', 'RT', 'LB', 'LT', 'Down', 'Up', 'Menu'],
   ['Circle Pad', 'B', 'Y', 'A', 'X', 'ZR', 'L', 'ZL', 'Down', 'Up', 'START'],
   ['Stick', 'JUMP', 'ATK', 'DASH', 'SKILL', 'ULT', 'USE', 'SWAP', 'Stick down', 'Stick up', 'MENU'],
+  ['Left Stick', 'B', 'Y', 'A', 'X', 'ZR', 'L', 'ZL', 'Down', 'Up', '+'],
+  ['Left Stick', 'Cross', 'Square', 'Circle', 'Triangle', 'Rear Right', 'L', 'Rear Left', 'Down', 'Up', 'START'],
 ];
 const ACTIONS = ['Move', 'Jump', 'Attack', 'Dash', 'Skill', 'Ultimate', 'Interact', 'Switch', 'Down', 'Up', 'Menu'];
 
@@ -24,23 +28,25 @@ const ACTIONS = ['Move', 'Jump', 'Attack', 'Dash', 'Skill', 'Ultimate', 'Interac
 export const GLYPH_COLOR = '#ffd77a';
 
 /**
- * The scheme in use: the 3DS pad on the console, touch buttons where they are shown, else the last device that was
+ * The scheme in use: the console's pad on a console, touch buttons where they are shown, else the last device that was
  * used (keyboard or gamepad; a connected pad counts until a key is pressed). `update` once per frame.
  */
 export class InputScheme {
   static touch = false;
   private static _last = -1;
 
-  // (web-only device code sits inside `platform !== Nintendo3DS` branches: pia2cpp compiles them out)
+  // (web-only device code sits inside `!isConsolePlatform` branches: pia2cpp compiles them out)
   static get current(): number {
     if (InputScheme.touch) return SCHEME_TOUCH;
     if (InputScheme._last >= 0) return InputScheme._last;
-    if (Application.platform !== RuntimePlatform.Nintendo3DS) return Gamepad.current ? SCHEME_GAMEPAD : SCHEME_KEYBOARD;
+    if (!Application.isConsolePlatform) return Gamepad.current ? SCHEME_GAMEPAD : SCHEME_KEYBOARD;
+    if (Application.platform === RuntimePlatform.PSP2) return SCHEME_VITA;
+    if (Application.platform === RuntimePlatform.Switch) return SCHEME_SWITCH;
     return SCHEME_3DS;
   }
 
   static update(): void {
-    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+    if (!Application.isConsolePlatform) {
       const kb = Keyboard.current;
       if (kb && kb.anyKey.wasPressedThisFrame) InputScheme._last = SCHEME_KEYBOARD;
       const pad = Gamepad.current;

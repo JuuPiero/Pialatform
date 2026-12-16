@@ -1,4 +1,4 @@
-import { Application, Canvas, Color, GameObject, GraphicRaycaster, Image, Input, MonoBehaviour, RectTransform, RuntimePlatform, Screen, Vector2 } from '@pia/core';
+import { Application, Canvas, Color, GameObject, GraphicRaycaster, Image, Input, MonoBehaviour, RectTransform, Screen, Vector2 } from '@pia/core';
 import { OnScreenButton, OnScreenStick } from 'com.pia.inputsystem';
 import { TextMeshProUGUI } from 'com.pia.textmeshpro';
 import { urlParam } from '../pageUrl';
@@ -58,7 +58,7 @@ export class TouchControls extends MonoBehaviour {
   /** Whether this device gets touch controls (URL `?touch=1|0` overrides the detection). */
   static wanted(): boolean {
     // the console's pad is the controller (its touchscreen is the bottom screen)
-    if (Application.platform === RuntimePlatform.Nintendo3DS) return false;
+    if (Application.isConsolePlatform) return false;
     const forced = urlParam('touch');
     if (forced === '1' || forced === 'true') return true;
     if (forced === '0' || forced === 'false') return false;

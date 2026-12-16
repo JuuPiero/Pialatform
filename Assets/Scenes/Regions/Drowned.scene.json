@@ -204,7 +204,9 @@
         {
           "type": "AmbientMotes",
           "data": {
-            "margin": 1
+            "margin": 1,
+            "mote": "5d0e7c1a94b24f6c8a3be2f1076d9c48",
+            "moteMaterial": "a71f3b0c5e8d4296b1c4d80f92e6370d"
           }
         }
       ]
@@ -244,7 +246,9 @@
         {
           "type": "AmbientMotes",
           "data": {
-            "margin": 1
+            "margin": 1,
+            "mote": "5d0e7c1a94b24f6c8a3be2f1076d9c48",
+            "moteMaterial": "a71f3b0c5e8d4296b1c4d80f92e6370d"
           }
         }
       ]

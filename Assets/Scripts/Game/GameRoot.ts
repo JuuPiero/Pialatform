@@ -1,4 +1,4 @@
-import { Application, GameObject, JsonAsset, MonoBehaviour, RuntimePlatform, Sprite, Time, destroy, field, instantiate, serializable } from '@pia/core';
+import { Application, GameObject, JsonAsset, MonoBehaviour, Sprite, Time, destroy, field, instantiate, serializable } from '@pia/core';
 import type { Actor } from '../Sim/actors/Actor';
 import { EnemyActor } from '../Sim/actors/EnemyActor';
 import { PlayerActor } from '../Sim/actors/PlayerActor';
@@ -147,7 +147,7 @@ export class GameRoot extends MonoBehaviour {
         this.rpg.showQuests = false; // the story's first quest means nothing in the demo room
       }
     }
-    if (Application.platform !== RuntimePlatform.Nintendo3DS) {
+    if (!Application.isConsolePlatform) {
       // automation / debugging: the page's scripts can reach the running game
       (globalThis as { __lumeraRoot?: GameRoot }).__lumeraRoot = this;
       // the backend account (fetch + exceptions across awaits: web builds only for now; never in the Playable demo)
@@ -476,7 +476,7 @@ export class GameRoot extends MonoBehaviour {
 /** A session seed from the clock. */
 function clockSeed(): number {
   // epoch milliseconds don't fit a 3DS number (float): random bits there
-  if (Application.platform === RuntimePlatform.Nintendo3DS) return Math.floor(Math.random() * 0x7fffffff) + 1;
+  if (Application.isConsolePlatform) return Math.floor(Math.random() * 0x7fffffff) + 1;
   return Date.now() & 0x7fffffff;
 }
 
